@@ -170,6 +170,8 @@
   .cbar .cbtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
   .cbar .cbtag.lock{color:#8ef0c4;border-color:#1f6a49;background:rgba(61,220,151,.08)}
   .cbar .cbtag.prev{color:#8fc1ff;border-color:#2c4d76;background:rgba(78,155,255,.08)}
+  .cbar .cbtag.base{color:#8ef0c4;border-color:#1f6a49;background:rgba(61,220,151,.08)}
+  .cbar .cbhint{font-size:10.5px;color:var(--tx3);font-weight:600;white-space:nowrap}
   .cbar .cbclose{margin-left:auto;appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--tx);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
   .cbar .cbrow{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:baseline}
   .cbar .cbv{font-weight:800;white-space:nowrap}
@@ -870,7 +872,7 @@
     svg += '<line id="cx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
     svg += '<g id="mk"></g>';
     svg += '<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
-    svg += '</svg><div class="cbar hint" id="cbar">👆 그래프를 터치하면 해당 위치에 점과 수치가 고정됩니다</div>';
+    svg += '</svg><div class="cbar" id="cbar"></div>';
 
     box.innerHTML = svg;
     var fn = $("futnote");
@@ -937,20 +939,19 @@
       }
       mkG.innerHTML = m;
     }
-    function renderBar(idx, locked){
-      if(idx == null){
-        bar.className = "cbar hint";
-        bar.innerHTML = "👆 그래프를 터치하면 해당 위치에 점과 수치가 고정됩니다";
-        return;
-      }
-      bar.className = "cbar";
-      var tag = locked ? '<span class="cbtag lock">📍 고정</span>' : '<span class="cbtag prev">👁 미리보기</span>';
+    function renderBar(idx, locked, isDefault){
+      if(idx == null){ idx = HN - 1; locked = false; isDefault = true; }
+      bar.className = "cbar" + (isDefault ? " default" : "");
+      var tag = isDefault ? '<span class="cbtag base">📍 현재 (기본)</span>'
+              : (locked ? '<span class="cbtag lock">📍 고정</span>' : '<span class="cbtag prev">👁 미리보기</span>');
       var closeBtn = locked ? '<button type="button" class="cbclose" id="cbclear" aria-label="고정 해제">해제 ✕</button>' : "";
+      var hint = isDefault ? '<span class="cbhint">· 그래프 터치 시 해당 위치 고정</span>' : "";
       var h = '<div class="cbhead">';
       if(idx <= HN - 1){
         var ago = HN - 1 - idx;
         h += '<span class="cbdate">' + esc(dates[idx]) + '</span>' +
-             '<span class="cbtag">' + (ago === 0 ? "현재" : "과거 · " + ago + "거래일 전") + '</span>' + tag + closeBtn + '</div>';
+             (isDefault ? "" : '<span class="cbtag">' + (ago === 0 ? "현재" : "과거 · " + ago + "거래일 전") + '</span>') +
+             tag + closeBtn + hint + '</div>';
         h += '<div class="cbrow">';
         h += '<span class="cbv" style="color:#4e9bff">종가 ' + fmt(close[idx]) + '</span>';
         if(idx > 0 && close[idx] != null && close[idx - 1] != null && close[idx - 1] > 0){
@@ -984,11 +985,12 @@
       if(dragId != null && dragIdx != null){ renderMarker(dragIdx, false); renderBar(dragIdx, false); }
       else if(lockIdx != null){ renderMarker(lockIdx, true); renderBar(lockIdx, true); }
       else if(hoverIdx != null){ renderMarker(hoverIdx, false); renderBar(hoverIdx, false); }
-      else { renderMarker(null); renderBar(null); }
+      else { renderMarker(null); renderBar(HN - 1, false, true); }
     }
     function setLock(idx){
       lockIdx = idx;
       state.lock = (idx == null) ? null : {sector: sector.id, range: rangeN, idx: idx};
+      if(idx == null){ hoverIdx = null; dragIdx = null; }
       refresh();
     }
     hit.addEventListener("pointerdown", function(ev){
