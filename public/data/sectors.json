@@ -2,8 +2,8 @@
  "meta": {
   "app": "🔮 예언자",
   "version": "1.0",
-  "updated_at": "2026-12-19T20:35:07+09:00",
-  "updated_at_kst": "2026-12-19 20:35 KST",
+  "updated_at": "2026-12-19T21:12:29+09:00",
+  "updated_at_kst": "2026-12-19 21:12 KST",
   "data_asof": "2026-12-18",
   "sources": [
    "Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
@@ -531,6 +531,14 @@
      "lang": "en"
     },
     {
+     "title": "[데일리 머니마켓] 나스닥 1.92% 상승 - 빅터뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90elFnYjRvQ1Z0ejB3eTRUVUJkdEczaDZkeXVjR3dQSDFDbkxQcDhwRlNIS2tGRUxOaW41YlFQUF9EVmdfemFNQzJYSHVHcjBFNEM0UnBtQ2NsYi1YbWxVTi04SkNYeVk?oc=5",
+     "source": "빅터뉴스",
+     "published": "2026-12-19T07:17+09:00",
+     "published_utc": "2026-12-18T22:17:26+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "U.S. stocks rally to the finish of their best 3-day stretch since two Aprils ago - BNN Bloomberg",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPekVzZEVybHZtcmZJOUE1Z21sRmZPNVFpTWhWRW1rNl9vZnVRdmE1MlkxeF85T3NJc05mSzVwX2p3aDFTdXk3dkJGWUN6bWlWUEJheC14MWNLdnk2NkhYdWlTbEpwOXRqMll5TUFZUWs1VVhYVWN0dUFmVDJpb2lha0s0bEpOc0gtSzF0dmhlZzdERU5fNGpyUzV3T190Zw?oc=5",
      "source": "BNN Bloomberg",
@@ -577,14 +585,6 @@
      "published": "2026-12-19T04:19+09:00",
      "published_utc": "2026-12-18T19:19:24+00:00",
      "lang": "en"
-    },
-    {
-     "title": "[뉴욕마감]AI 자금난·추가 긴축 공포에 급락…다우 3.13%↓ > 시애틀 뉴스/핫이슈 - SeattleN",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFAwcDhaVE05S09sb3hxaUxzVHZyTVR1RE40Z1hPb3JvczNWZi0xTTE4MEFpNlVseFFTU2dmb1Zad05UeUhfTEtiN0Jn?oc=5",
-     "source": "SeattleN",
-     "published": "2026-12-19T03:48+09:00",
-     "published_utc": "2026-12-18T18:48:39+00:00",
-     "lang": "ko"
     },
     {
      "title": "The Fed’s Hammack Sees “a Few More” Rate Hikes in 2027 - 24/7 Wall St.",
@@ -738,7 +738,7 @@
     "dist_ma300_pct": -1.18,
     "vs_ma150": "▼",
     "vs_ma300": "▼",
-    "trailing_pe": 30.6
+    "trailing_pe": 25.4
    },
    "future": {
     "forward_pe": 12.7,
@@ -777,7 +777,7 @@
      "dist_ma300_pct": -1.18,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
-     "trailing_pe": 30.6,
+     "trailing_pe": 25.4,
      "forward_pe": null,
      "price_to_book": null,
      "revenue_growth_pct": null,
@@ -1000,11 +1000,35 @@
    ],
    "raw_news": [
     {
+     "title": "Why is the world fighting over AI chips? - Al Jazeera",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZ0FibFZKdUFkOEc5RU13eUdHR1Awd3dPeENPdUhQWXlOOF9wVXVrMjg0bGkydlRaRjNzQWpsYi1ZcEh1ZVdpaW90aWRDR2ZjaUxVbmVwZUxDb2w3UGRHZnJZcU05cW9DVzU3SW9GSzBVUm9MSjZDd3VTZkhhYlk0bWRZZXdzN2htTWdyR9IBkgFBVV95cUxPR3JLc3dRR1dHNWpoNEhESWdJZllfbURTUUloMVI1Mkk2QXhSYS1LTDdmelV4Nkp3QUs3YWRWRmFCcWFSMzUxM09mMU9nSnVBdXlfZW1WWGp5c2NNZ3BjNkg1eTNCRjZtZm9sRHh3TlF5Zm1HaWVZODQ5V09sZEowOTI5Z3RVanlnS05Oc0gwNll3QQ?oc=5",
+     "source": "Al Jazeera",
+     "published": "2026-12-19T20:37+09:00",
+     "published_utc": "2026-12-19T11:37:30+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Chipmakers Are “Basically Buying Ahead” on HBM Memory, per Elad Gil. Micron’s $172 Billion Order Book Shows It - TIKR.com",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdXJfanJtZTFfelFWSFVPSVlOem9vakZ5Tm51WVJ5T19weEVteU1YNnVtTkthRm5nV1F4SHM3VjExZ1FOaDNXc1d4SWZSd0VnbURraVM2bXFiX05fS3R6dV9GZ1k5MUUzd0FQd0t2RmFnd2o3VnBVdmZOdjVqVE5ZNUNZRW02SWQ4aVEwVDhnc3JFR0Z2b3pfT1pNajhDTEpTcC1VejQxcm9qZUt2VENiOVRPa0J6TE14dnBhRnQySzl6MXAtemtHSWF6OA?oc=5",
+     "source": "TIKR.com",
+     "published": "2026-12-19T20:35+09:00",
+     "published_utc": "2026-12-19T11:35:18+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Nvidia Faces Chip Rivals as AI Demand Shifts Toward CPUs - Limapagi",
      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zTlJrTkhYalJEMmI0ZFNrNFdhMVhVMGpkSzJ5X1BiQXpCLVRrLU1FZlRid2FOb21WVnFfZEpZU0NveG1hZXRTalpUNlhXV001Z3hjZVVsMUY2WEhpQl81V2R0RGQ?oc=5",
      "source": "Limapagi",
      "published": "2026-12-19T19:58+09:00",
      "published_utc": "2026-12-19T10:58:37+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "AI Chip Demand Expands Beyond Nvidia as CPUs Gain Ground - Demokratis.co.id",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5IUmcyWC1rRGJWSG9nZWdmWWNoSDdFMjJPcHlQVk93T1J3Y01vU1phYTVwVVE3dXdKdWxlekZDalpsc0J4VDZiblRPMlYwNVNxYUJFaXFvZVYzWlNqSC01Mkt6Y1NkeUE?oc=5",
+     "source": "Demokratis.co.id",
+     "published": "2026-12-19T19:38+09:00",
+     "published_utc": "2026-12-19T10:38:50+00:00",
      "lang": "en"
     },
     {
@@ -1054,6 +1078,14 @@
      "published": "2026-12-19T15:30+09:00",
      "published_utc": "2026-12-19T06:30:06+00:00",
      "lang": "en"
+    },
+    {
+     "title": "마이크론 주가 6.2% 하락, 사상 최대 실적에도 왜? 삼성전자·SK하이닉스 전망 - 미디어원",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNKdVJHTEdmUEQ4Q2M1dE52NnNVdnBJTEhHenY5WWtxMVFjRUctcjZUU182OHp0ZGhRbHZabGdKcFhjdGhIaF9xRmhuMjNlcHo1dDdsMHkyVnpnai1pc3JYUWVvUmhGNldNQ3M2WE0tVlZYYmhfZFFiUHAzdGNDWmhyNHc4dFBrX0xoZTJfc3BtOG9q?oc=5",
+     "source": "미디어원",
+     "published": "2026-12-19T14:34+09:00",
+     "published_utc": "2026-12-19T05:34:38+00:00",
+     "lang": "ko"
     },
     {
      "title": "Why does Nvidia matter? It's a pillar of the AI industry, Wall Street and the US economy - Bozeman Daily Chronicle",
@@ -1254,38 +1286,6 @@
      "published": "2026-12-19T01:01+09:00",
      "published_utc": "2026-12-18T16:01:00+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Foxconn helps probe into theft of Nvidia chips - Taipei Times",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5wTGNNMXRFMkg4TkJ4N1hSRlBOT19RaXFnNlNYcTZjQmI5bVAwWVF1Yks1a3ctMWpXeGMtVUxWbXg2bllLYkVQaU5uMTU5Tld0NjVhS2RsS0VoT3B0VzFQVlBFbC11ZERfRDlPRlEzNTN4NG5kYmc?oc=5",
-     "source": "Taipei Times",
-     "published": "2026-12-19T01:00+09:00",
-     "published_utc": "2026-12-18T16:00:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Micron Posts Seventh Consecutive Quarter of Record Revenue - 조선일보",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMFFCZGZzS2U0MFd5OWZyUzRiRlRRRmZfbGhNczRRNy15MXFSTHljS0pENXVybjYtMVNhRDdiRkJXV0Y0T2hhNXRGSTZvQWRvbGNtd21DNXZKaFBEQ1dBa1dMRlliQ3hpbENMTC1jQnU1SW5qb3YyUVhEaGE0TkluZHpIU0c1VHFI?oc=5",
-     "source": "조선일보",
-     "published": "2026-12-19T00:54+09:00",
-     "published_utc": "2026-12-18T15:54:16+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "NVIDIA scandal - Britannica",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5tTE90Z0pMMmJWWGJzcTFwc3JjYlNpQTFfYkN3TTItSmJpMG9PNXhyU19oNUpRckVOS3Z0WUZuYzNTVlhpdERyOTg0R3k1WDNnMnNCN09ON1N4Zk0?oc=5",
-     "source": "Britannica",
-     "published": "2026-12-19T00:48+09:00",
-     "published_utc": "2026-12-18T15:48:27+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Forget Micron: Lam Research Has More Riding on Its $25 Billion New York HBM Site - TIKR.com",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcjdwZG1pZDBBdi1hRUxVOWJZOUdWVHdoTlJHcWcwdkM2c3VZWjYzTnFPcmw4MEIxNEw3alNkU0l5Y3JxcXFydVhXbmplNEgycHNBY1N2QnloVDBiTWJYTEpseEVYcmM0Qm5YSkpXLUxvZEFKYWdMblQ1aEZoRDdHVUhWdHFVcW5yQUVKdW8wRFFyOGFaRFFiTTI2MHJNeENUbnlUaW5HRQ?oc=5",
-     "source": "TIKR.com",
-     "published": "2026-12-19T00:22+09:00",
-     "published_utc": "2026-12-18T15:22:30+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {
@@ -1408,7 +1408,7 @@
      "vs_ma300": "▲",
      "trailing_pe": 25.9,
      "forward_pe": null,
-     "price_to_book": 1.13,
+     "price_to_book": null,
      "revenue_growth_pct": null,
      "eps_growth_pct": null,
      "profit_margin_pct": null,
@@ -1526,8 +1526,8 @@
      "dist_ma300_pct": 26.41,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
-     "trailing_pe": 134.4,
-     "forward_pe": 79.6,
+     "trailing_pe": 137.1,
+     "forward_pe": 80.3,
      "price_to_book": 43.82,
      "revenue_growth_pct": 95.9,
      "eps_growth_pct": 144.4,
@@ -1620,6 +1620,22 @@
    ],
    "raw_news": [
     {
+     "title": "MarketBeat Week In Review - 12/14 - 12/18 - inkl",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBoN2lYTGNxbUt4OU5FMm83TFgtTGhSUUFMVVQxYlpIbXp2OU54akVNaFplS3JveHRQSGhQUURfVVNBUTdCOEVDQ19CRE5USDlac3pqQmtoYkhaQ05DX0lKUEJvLWMwc3JZYXBjUmpNVl8?oc=5",
+     "source": "inkl",
+     "published": "2026-12-19T21:00+09:00",
+     "published_utc": "2026-12-19T12:00:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Palantir: It's Lonely At The Top (NASDAQ:PLTR) - Seeking Alpha",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBpT18ySXVKZ0tqTHpWNW5JZ1IwUGQ5TWVZMkFNbUdyakhVbFoxdGxuSWZBaTllVzRLaVdUZUxESVRUNXdNbFpBSHFhcVlESW1pUFVDZXFFdUVjbV8zbU94dVpycGJSelg0Q1pkdTU2UXpmUkt0cGlDbmVCaw?oc=5",
+     "source": "Seeking Alpha",
+     "published": "2026-12-19T20:58+09:00",
+     "published_utc": "2026-12-19T11:58:15+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Microsoft Speeds up Timeline for Post-quantum Cryptography to 2027 - Briefs Finance",
      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVUlUWkVTdW5CV3Y0SUJDOVMtVzJIRkVLQXV4TmhKNEhwZmFXcnJ6eW51bW9sdnI2SHhycmxuWU1ZdUdKamdEdWNYbDFtaV9IMFBmSUs5cXhVOHo1ZjRySG81U0ROekRNTm5WZzBJWHhrTDJDVV9VcW5ZcEJESjJ6NGtKaVI3anpaLWFUd3g1U0YwZw?oc=5",
      "source": "Briefs Finance",
@@ -1641,6 +1657,22 @@
      "source": "TIKR.com",
      "published": "2026-12-19T18:31+09:00",
      "published_utc": "2026-12-19T09:31:43+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "5 Hot Stocks Going Into 2027: AMD, MU, ANET, PANW, PLTR - Howl.link",
+     "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5yMWZ4OXlGeHh0OVpwNlB3S2ZoZFhKZ1BaR3NGS3FXem1vbFNjMDA3SGJvMDB1QUlGeW9j?oc=5",
+     "source": "Howl.link",
+     "published": "2026-12-19T17:40+09:00",
+     "published_utc": "2026-12-19T08:40:24+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "MSFT,AMD,RXO,AMAL,BUSE,PAYS,CB,HUBB | Stock Prices | Quote Comparison - Yahoo Finance - Yahoo! Finance Canada",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1xbnU1bkxIYlM2dk5xMEdHX0tIaWFkLTQ4RjFVcng0U21RbkRpcTdHbGZZSkoySjJ0SjFjM0NfNkhxSnJuemJxeVhDX2VkZkNwQ3o0aU1OWFdwb3o1bHNqaXphN240OVJJc25ETUZvUVBMdHFoeUlKUnExT2E?oc=5",
+     "source": "Yahoo! Finance Canada",
+     "published": "2026-12-19T17:15+09:00",
+     "published_utc": "2026-12-19T08:15:40+00:00",
      "lang": "en"
     },
     {
@@ -1733,7 +1765,7 @@
     },
     {
      "title": "미국증시 다우지수 '또 급등'..MSFT · 애플 '뛰고' vs 나이키 '뚝' - 초이스경제",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE96YWxQYy1uUGZwNkNxeFBqeXJ4cEVYcVZ1S0pfR3dhWWlUSi00RHN0cFByb2VTMk4zblNia1NBSkwtTVBEWlZUUGplWWVCSldSR21PYlIxX2tELW55NFVHaGRMRGVJMWMxTEM3dVZSOTfSAXNBVV95cUxNWFlBcDM3THdmcm1heGxVR2ZGMXc2bTQwRk1qLVNEY2hDbXNyelBSaTN0elRIb2VXd0ZBUUxMbUZaV3FjWXJaVkhxUWpIU3JiMUFjeW1DbVFSd2JEQUViWUt6TDU3MFpfOHBvanNnVTFyenpn?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1TdGJ4WFBpY1hVVkNnVmdjbFk3SmU1T2VldXZrY0szNVc0R3BMUlQ4U1hlcVZqRVZKTmpoQTIxanVzeUJCd3k4aVFiUEtmWkw0V081dnM4TnRTdFRVeDE2cS1SMTFhWlh1Uk1vZmZzWdIBc0FVX3lxTE1YWUFwMzdMd2ZybWF4bFVHZkYxdzZtNDBGTWotU0RjaENtc3J6UFJpM3R6VEhvZVd3RkFRTExtRlpXcWNZclpWSHFRakhTcmIxQWN5bUNtUVJ3YkRBRWJZS3pMNTcwWl84cG9qc2dVMXJ6emc?oc=5",
      "source": "초이스경제",
      "published": "2026-12-19T08:30+09:00",
      "published_utc": "2026-12-18T23:30:36+00:00",
@@ -1812,6 +1844,14 @@
      "lang": "ko"
     },
     {
+     "title": "MSFT Dec 2026 355.000 call (MSFT261223C00355000) interactive stock chart - Yahoo Finance Australia",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9UMDBRYk9MeEo0ZHNYN09GOUo2RkJxRzdVMDkwY3RZZ0pod1A0TmNONUxrR3ZuSE1zYW9BSFBSYUxPYmV1OGpNVmdQcGZhbFE3Szh5VGlDNDBkMUdUWXJ2RzNOQkNSU2xOTEhkLXBn?oc=5",
+     "source": "Yahoo Finance Australia",
+     "published": "2026-12-19T06:25+09:00",
+     "published_utc": "2026-12-18T21:25:59+00:00",
+     "lang": "en"
+    },
+    {
      "title": "“Where Is the Money?” Meta and Microsoft Need More Cash to Fund the AI Buildout - TIKR.com",
      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVk5UaEc2aDN1YW1Ud0I2U0x6azJFaWxuZTBqdFVzVVhfX2VsMlczQmp1SUU2LXlkY1dnOG9PMllCV1BCZlMycTJmeXgySGo3eWluWHNXSmdFbldwd1ZOLVctOHRHdGdLdktybnRQSDJNakpvQUtTZ3pvWXNNVG9rLTc3S2JPUmxPN2lEaWpfaEMyN0k5NzUzTTVWaVRmaUFub09TQzFFTjJzWi0ySHFZcldRSXJOVG5CLVpvZXFzR0JralNlS3J4S1l5Z2FTQ19BOHo4cWw4T2k3bm8?oc=5",
      "source": "TIKR.com",
@@ -1852,14 +1892,6 @@
      "lang": "en"
     },
     {
-     "title": "New Analyst Forecast: $MSFT Given $650 Price Target - Quiver Quantitative",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOaU44US0wcXBWRGdJNHZYdnVWZTB4cEdhcWxhdWFKaDVBNDQxU1J2UGppenoxRFAzOVNwQTJtU2puZ25FZUNzVGJOWG1xazlmYktuTlBYZGZlU0Y3akRncVB1ejNDRTl4aE1iZXZCbkkyVnJlMWFsYlNpQW9yckttT0U1SUZBVXlpaFhBbnUzemtycFhq?oc=5",
-     "source": "Quiver Quantitative",
-     "published": "2026-12-19T05:20+09:00",
-     "published_utc": "2026-12-18T20:20:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Calculus VCT Allots 1,265,176 Shares for 2026/2027 Tax Year - The Globe and Mail",
      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTjRhS3Z3a2VWWXp1ejV3NW4tTTNqRWlXdG43Y1NtQi15c0NBY2RaQXJQYVdJZjd5Y2g5dkVTbktUc2RuX25venhyTGFhQ0ZsUTExdzJCWEJKaUhNbFpJdzFSV1ZObXVCMy1IaTl6OHJLeHNVMmVkLTVVaDJvNnVXNTZPTFdIelp1ZXVGeGx2ZXA0ZVBYdmxjSi1pUkJEcGhXWnhhN29EWk9uMUowY0tjWklRNDJvOFA3TEF0bHljWVlsblhoaHpLeXJ1akZ2dE56eVROcjYtcw?oc=5",
      "source": "The Globe and Mail",
@@ -1873,38 +1905,6 @@
      "source": "International Business Times",
      "published": "2026-12-19T04:57+09:00",
      "published_utc": "2026-12-18T19:57:53+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "MSFT Maintained by Citigroup, PT Lowered to $650 - GuruFocus",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZ0ZEdmRCelU3amQyOUppMmt6THZpQ2VsUWNEQkRuaFBvaHZGU0NuVlhJaDV6S2RFcXZhM1ZOaU1MQlRkNDhxbGJIb01qUndqUHNNcGRqMlQwYkZIa3NObXhaNDQwcE54TWw2VWVQYTNJRGFmSzRLajJwSnRIaFpOc1pkR1hfUUlnLWR4eTFn?oc=5",
-     "source": "GuruFocus",
-     "published": "2026-12-19T04:48+09:00",
-     "published_utc": "2026-12-18T19:48:01+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Microsoft’s Copilot Reportedly Has 38 Million Paid Seats, and Growth Is Slowing. That’s a Problem for Its AI Payback - TIKR.com",
-     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQbjA3VzZFek9sZGw5R0t3bEhtQ3FQM2FTTnNCSXlrRE1uR3lzWHk0RE1URnRDeWhlbnVtUUd2SDZZWkZpYS1MY3dudVhtby1RNEt4UFVQUFRHd1pqYURKZ1J4ZFVVMWVURWM4ZjQ5YkVYNDhhODdhX2ZfdEZhMndmdW41dXJXbnBNY1hNLVpVMkQyaThwUmhGcDJNUXFlcVQ2d3B6a2pXVVgzNVctRzlZLW5iWUVla2VqR2lzSFhDTXRBZ0czZVRlYzBWTy0tVVp5S0xFTDYyNTJtZkgwbEFqTTZiZENOZw?oc=5",
-     "source": "TIKR.com",
-     "published": "2026-12-19T04:41+09:00",
-     "published_utc": "2026-12-18T19:41:15+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Bank of Nova Scotia Discloses 1.78% Intertek Interest and 1.71% Short Position - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSFpLQjZ5ckg2RkV4QVVmeHlCc3BmV2UySk1pc1d1cEhkamxxandfX0REa1NNZFRkYTVfNkk5S0l5TFdyVnhYZnpVdlJpUlBDZUFKdEZCcXZ0U1R6Y0RiV1pXQ2V5T0txUnBuRUs2T0dHRGs5eTVBcm9HR2NIR3ZINy0zM0lyWjFhc2h6cEtFVUxqclVyTldvTllaNm5oQzcycEZCRG8xLVJDZ1M5cUp6R3R3QTJ3NTh6WEphZ2JSZ2xiTmRDOUNiWkQtTnhrWng2M1hZNUpEdmdIaEVLQzZSRGktVklJcXNtV083WUw5dklXS25h?oc=5",
-     "source": "The Globe and Mail",
-     "published": "2026-12-19T04:35+09:00",
-     "published_utc": "2026-12-18T19:35:58+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Bank of Nova Scotia Discloses 1.09% easyJet Interest and Short Position in Dec. 17 Filing - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPMUR0T25UVk1jVE5zOGNOM3o1X2hSbWxRV3hxQjV4eERjZVUxMVdlMFFpYXB5MnFTNmNJR3FXbVdjVW5TZU4tUFp0MVM0cFFzX1h3UmxfUWZmRldQSUpkeGxWZ1U2d1d1eFpMd0puWFdUNm1YbmVDWkRJMU1XQ3FUUUJBOGdNNXg0UkgxbkNwUjlqalp2dFhLVHBHbzZ5bG12dDhER1FaNWoxMnFVeTZpUENyYUhSOXdkV0RraXN5eDAxVjEtdWxMX0hrYmZwTzVvWUk4SWRmODk1a2VReVhHN0lVR1R5WjhYMkdMQmtZdWtwdFdGMFljVTEwMnJFQTZkUGcw?oc=5",
-     "source": "The Globe and Mail",
-     "published": "2026-12-19T04:35+09:00",
-     "published_utc": "2026-12-18T19:35:58+00:00",
      "lang": "en"
     }
    ],
@@ -1987,7 +1987,7 @@
     "dist_ma300_pct": 1.66,
     "vs_ma150": "▲",
     "vs_ma300": "▲",
-    "trailing_pe": 16.5
+    "trailing_pe": 18.1
    },
    "future": {
     "forward_pe": 18.3,
@@ -2026,7 +2026,7 @@
      "dist_ma300_pct": 1.66,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
-     "trailing_pe": 16.5,
+     "trailing_pe": 18.1,
      "forward_pe": null,
      "price_to_book": null,
      "revenue_growth_pct": null,
@@ -2240,6 +2240,22 @@
    ],
    "raw_news": [
     {
+     "title": "DIS Holds $122.58 Support - Stock Traders Daily",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOM0FaWjlxYXNCeGs2UE5FcmQ2SGZxd1U5d0xOcWF3NThSTDhDYUtiVmF0R3U3ZWFQS2ZReHJhS3NzMVJNQTBNeklZV3BKd2xRbFJRSkFHVEc5STFvQzNTU0FOYkhmQjdnWnNSRHFELTdzdWMzeU9ObUMwaW9VVGhOTzNVRUQwcWNydzZVRE9tMjBaY3BtMXBSa2tibEtDbUlJdWZRS2hxV1pxV3NiRWE3akFyc1lJbTBpWURiUFlOMVpYSjNUOHJiR1dJOUt2QQ?oc=5",
+     "source": "Stock Traders Daily",
+     "published": "2026-12-19T20:56+09:00",
+     "published_utc": "2026-12-19T11:56:02+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Could Fervo Energy Actually Climb 122%? Or Is Roth MKM Totally Wrong? - TIKR.com",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZGRFMXUyZ1ZpY1oxZmhCekVob1B3aDN3Zk9zWl9McnZ6TDhRZTdXYkxTUkFKTVZ4RjNlT05DN2pLSkFLdHpFXzZwWnVVd01ieS1qUkN3c0VQcHJCRENsank5SFBjSDhVd0N4RGFjMEM4aFhYekk2ZWthOHdkUUt3NVlCWHphR2FaTnAxZlhtNUJ3NHhiNXRyaGt1MnFZY2tKbGdIMWJnV2UzWjNJamJRdXJVY0czYzZMMFl1SWVsWVJlV0VCQ3JuT2tHTXZVUQ?oc=5",
+     "source": "TIKR.com",
+     "published": "2026-12-19T20:23+09:00",
+     "published_utc": "2026-12-19T11:23:08+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Skydance (SKYD) Could Be 5% Undervalued On Dividend News - Simply Wall St",
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcTJMTDM3bHpFdlJDdmRYT3VJTm14ZmlSNElTbWllbE9ER3BKS2hOaVdvVVJLNzhVWWF6QktfcDJOZzlLSXBER3BabFh3M3VjTE92WVdBbkNOMDRjSkFSZW1ELW1rNVVtRENCM2hsaHZyeVpwME1KdVItb2QyTHpYVGVvS2RDU3VOZEVKVUYyRWxIT0k4NV9tS1FxZHpWUF9KMWhCUWtJejVRdjZNWklnOV9ySHgxd9IBuwFBVV95cUxNbE5oSlpqaGJLeUlFb3NTbTRaT0tiNlMyWW5namw5cGZCNmdPOWJBRjVnNFVVcjc0ZzFZVW5pRmdOWm1kaHRXRy03SERST2xGbUJkeUNQdHppaS1mN29UWXdlT3lkb2pwLTVUT2xXRXdKQmM4LU1Tc0ktY1RQOU56SW9scFprQlFXT1hVaWowb1pTb2pSdEZNS3hsVnFNM1VUOU1qR0ttRUwwQVpybmZhalc1czdYLUdhNWdj?oc=5",
      "source": "Simply Wall St",
@@ -2248,19 +2264,19 @@
      "lang": "en"
     },
     {
-     "title": "GOOG Stock $278.61: 9% Off Its Low Into Christmas Week - FinanceFeeds",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObC14eC00Qzh1MjRlcVFDN3hiMGJ1MnRYTXpxWTd4VEhYNEtDNUdzel8wVlRycC02dkhCWXh4Y0JaRmhkdV83SElJWGt1dGFHbFhhQlFUZlJ2RzVhSkpVTHgyajRRdjJlR3BJSUVFMzVBcDUxWHhSdFVqNHZIa1VmMHFXNm5wTXBsYktkc2ZadnJpV0oweWg3TjFrTFVFZm9kOVE1dkNBSllrZ3V3cDdwcG96eC15aGpOM0E?oc=5",
-     "source": "FinanceFeeds",
-     "published": "2026-12-19T20:04+09:00",
-     "published_utc": "2026-12-19T11:04:01+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Walt Disney stock wins court approval for Character.AI license - AD HOC NEWS",
      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNN2NVcUZtZlN5Si1TeW10TGRIQlhnOWY3czRGRldSWXlDbFVSUzRkdS15ZllaS2pUSGhtWHJsck5uRkVabVZPNXRDWXlQcVlYOV85TDhmWXhJVzY5YWpZekpWSEpheXVCTnI4NF9KekVnX1kteVR1OTJEMlVKOVJ0Um10MDZmUHlMZDhCWW5KTDlGV2Y3SHJxYmlpWXNVSHFZNGxRd2hSRmR0ZEpNMndaOFM0S2dKMWtlWGZxU215akZWT0U?oc=5",
      "source": "AD HOC NEWS",
      "published": "2026-12-19T19:09+09:00",
      "published_utc": "2026-12-19T10:09:44+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Grace Meng reports Alphabet buys and L3Harris stock sale By Investing.com - Investing.com India",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZGhVNnZtNm9QekJyaE1fNUpOWTBLRGJsSkgtYUVYRkcyMmZSWV95aWNxS0JRYjVQSTVyV053bS16bzVOOTdQN2RfcWF6WE40QkJYTmlmV0hRMGxvSm00RjQ0cU5oSGh1VXY2b0pvS0dkTGRpVnB6MWRlNm1OU1dlOU5vNk9hUEwwRTBSdy0tdlg3T2JVU0ZaSnUyV2pfN1ZGWlN4T3lNWDdaYm9ic2htZFFMUUlQamJI?oc=5",
+     "source": "Investing.com India",
+     "published": "2026-12-19T19:07+09:00",
+     "published_utc": "2026-12-19T10:07:16+00:00",
      "lang": "en"
     },
     {
@@ -2440,14 +2456,6 @@
      "lang": "en"
     },
     {
-     "title": "Alphabet purchases by Grace Meng; L3Harris sale reported - Investing.com Australia",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUkdkM2FNa0h0UVhySG5qTFhGOXBwUW1NR3BqVFpyNFhPZ3BqdVdOcG5TaDlSVGZXLUVIUDhLUGh4Z3ZfOWV2UktLUWZSS2tNZ1k1SzdmenlyVDBJdjRqZGZ5eVZiZjFvd2pxUzJjam5ieENYMnU5dmhWRFh2UTJHcTdRLUpPdmlwR0xFX05Ec0xLOUV1WXIzRE5CT2hzMWNWODVrbFkwWVFHRTVLWVdqSVRjWlVBRlU?oc=5",
-     "source": "Investing.com Australia",
-     "published": "2026-12-19T13:36+09:00",
-     "published_utc": "2026-12-19T04:36:18+00:00",
-     "lang": "en"
-    },
-    {
      "title": "'Dune' and 'Avengers' Open Same Day, IMAX Stock Has Room to Rise Up to 36% - BigGo Finance",
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9sSlJmMXdDa3JydGNEUC1pT1BQbFg2RzV3VjJJT2Ywc1RaMjVjOUlWdy1uczk0NmxuT0dfdHgyeENNWU9JNlVCcVUxcmJ1S1RsZXVOYkN2NUh0RU5ubUxiY3pfUl90SHotNExmMEc0V01mc3dPemc?oc=5",
      "source": "BigGo Finance",
@@ -2472,14 +2480,6 @@
      "lang": "en"
     },
     {
-     "title": "Grace Meng discloses Alphabet purchases, L3Harris sale By Investing.com - Investing.com Australia",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQkhadDBTeEVWSE1CQ2E4ZUN4WWc1YXQ5TUU2VkJHeDlrWmVNam9lcXhiT1ZxZUNXZDN0b2NobV91UmdBSk9HVTZhWXRpRHAwMWR4amNMVWxtVGFhVHVYVFdWZXRFN0F2VWhZWFk5SS1UZmc1ZGhFZnB0VlpHSkUtUGNMNnVvd3FuejBFR2ZzUnRpN1F4UFpaQ1hpU25BU0RNdU5iR2UtdFpXSy1GeS1ZUW1WeV8?oc=5",
-     "source": "Investing.com Australia",
-     "published": "2026-12-19T10:53+09:00",
-     "published_utc": "2026-12-19T01:53:05+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Alphabet (GOOGL) Is Being Sued By Four States Over Advanced AI Development - Yahoo Finance",
      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeHJwNE9MTzZUSGRmcGNCbWlUazhjTVVVY01KV2RSdTR4T2ZrYXdtM2tMRTVoUUNzazFNRllZS2NQZTVWNXIxSlBnbFZyaGt2V3B6d2V2TnFYdVJkaXZyNWNUbk9FOFpLUWowRTY0ZjdnWGZNTFRYSC1OQVVZTmMyNDZkT25adGp5UlB6NWJWT1FCTU91eGRtNHFB?oc=5",
      "source": "Yahoo Finance",
@@ -2488,27 +2488,11 @@
      "lang": "en"
     },
     {
-     "title": "Alphabet purchases by Grace Meng; L3Harris sale reported - Investing.com UK",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbGpRQmRRS0t5cTNlNXhNT1hEOW4yRjg5NEJhZFhrTGh6aVVObEktYzZGYkEwaWl1bmFlSUpMVl9ZSmY3czNhMWVHTlV6RlJHYWNZd25yQXpkWVJZb29aamNzcGhkU1M3RTJ2RU1xMks0RjY5ZHE2anpoZm5jTmhNdG1jM3N3LVc3RVFuLUxfOFl4WXdfaHJCNmNkd0p0ZDJ1dDM2NWVlck5fSFY5d2ZiN09xMkZoWnc?oc=5",
-     "source": "Investing.com UK",
-     "published": "2026-12-19T10:10+09:00",
-     "published_utc": "2026-12-19T01:10:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Tesla Vs. Alphabet: Which Is the Better AI Stock for 2027? - The Motley Fool Canada",
      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOV0dsN0t0X042V2FIQ241bEFEUjJ2dWItS3JzRDBZWDNvb3pEYklNRzZHRjN1OVFfYzlTV1dNdVZ0WTByU3IxSzlaYk93em41T0xkV0FmYzVNcC1QMEY4SnhwcTE2MVRqc1VPdHlQTGFsak5vMGRwNHRzWHBneUtTUTNObTNvYmpZMmowU1IyV28?oc=5",
      "source": "The Motley Fool Canada",
      "published": "2026-12-19T10:00+09:00",
      "published_utc": "2026-12-19T01:00:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQQnNFeWZfaG5IQVQxRUhNZlA3MG4zbWUwWHU3NGRKcDVtd1VsbTlhMVdlSm12YXNBeVpmQTF1YU15VHc5U1lBeVkzY2dZRG9Jb2U2VGl0ZkhMTkxCeEZsbWhXdzBfS3NsbTloa192djVyYzl6bmtjekp3ckdrSEZCSmx1MHo5ckdqbUE1VnRHNHAzOWpxZHZMSUxmeExTVVpWLVBwTDRhNVJDcUtfX0NFWWFPd0pKR3Ffb3l0dGttUHVKMEdZMHdwS3ZxY3VWZ3o4TUNXTHkwbEhJeF9qdHZSVWtKeC1LdmpWbGl2ZUxXaWo4T0dFdWNsZkFYLUhMbjlQZnZSQjFETmJwbC1HbXBYUA?oc=5",
-     "source": "The Globe and Mail",
-     "published": "2026-12-19T08:37+09:00",
-     "published_utc": "2026-12-18T23:37:37+00:00",
      "lang": "en"
     },
     {
@@ -2525,6 +2509,22 @@
      "source": "GuruFocus",
      "published": "2026-12-19T08:02+09:00",
      "published_utc": "2026-12-18T23:02:36+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Meta Platforms (NASDAQ:META) Stock Jumps 1.2% - Here's Why - MarketBeat",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZW81cjZ3d05rNDFGX2FKTmR5VzRvQkhicVNZckRGVkNLUnQ3c1czZ2RLS1dPdUFMMWV0eDR2Rjh4dEdKOGRsajFTSmxIeVVtTmtoWE92YlRyYU5iUkRnVjdONS1lX0JHOVlDeFVZWllvalhQbENkSWU5bnltN1VXVFNidG1mRlRGZWY2WmE4aUYxb3BsSXNaU0hnaWVmWDQ0TW8wVWZwMTBxQ2hrNmQ5Rg?oc=5",
+     "source": "MarketBeat",
+     "published": "2026-12-19T07:33+09:00",
+     "published_utc": "2026-12-18T22:33:35+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "TD: TD prices auto-callable notes linked to Citi, Deere and Disney - Quantisnow",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVDcyTm1IZjZpTkFnVXNFa1FQN3BBdlNhVDVsOVdXUUZPLXZsZGRnaFRyZGZPMUVSWmNYc25nWU0yR1h1R0VXU2NKOGxnb1Y3d3RQWTdLU05oa09PMF9PMlVfOG5YSHpFcUpyeVl1ellMNDhia0xERGJua0xEWDRTOGQ0aWxGOXJkMTNPazRtOA?oc=5",
+     "source": "Quantisnow",
+     "published": "2026-12-19T07:26+09:00",
+     "published_utc": "2026-12-18T22:26:09+00:00",
      "lang": "en"
     }
    ],
@@ -2647,7 +2647,7 @@
      "vs_ma300": "▲",
      "trailing_pe": 24.6,
      "forward_pe": null,
-     "price_to_book": 0.7,
+     "price_to_book": null,
      "revenue_growth_pct": null,
      "eps_growth_pct": null,
      "profit_margin_pct": null,
@@ -2819,6 +2819,14 @@
    ],
    "raw_news": [
     {
+     "title": "Should You Buy Tesla Stock Before Its First Delivery Report of 2027? - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZGRpUUdKNF8tc1psNW9xUGZwVzV3OTE4LXFlTmw1d0t2MlVlYnNib0EtSUR2N0JTRmNiYVUyX0M1SmdlT0tGSDd0Vjc4dXBMd3pUWDBFRHhlbmJJcHdfUC1CVjlFOUsyYXljSDdJMlBOY1UxNXVUQjVWbWF4VjJxT2NjYWtYdkNBMDZWTEJ1RmJmZnNxX1oxQ0Y3QQ?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-19T20:20+09:00",
+     "published_utc": "2026-12-19T11:20:02+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Should You Buy Tesla Stock Before Its First Delivery Report of 2027? - Nasdaq",
      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUEhkeWNOQ211bTdsMjlfc1RnX191NVJtY29zckNsc0lqY1ZMTlhJc0pidmxQbXc3aVpHVC1qSHZoTTBSdzRLMUFaMGhLMFZ2ZnpPNjBRVVUzSHlOMWZnSkRpdzFtLU1XTVZIeTI4bnBmODJTWXo1cEZFc0l5UEMxVmFrSkdFQ2FvcU1RNGY1NE54S1U?oc=5",
      "source": "Nasdaq",
@@ -2827,11 +2835,11 @@
      "lang": "en"
     },
     {
-     "title": "Down 10%, Is This the Ultimate Growth Stock to Buy With $1,000 Before 2027? - AOL.com",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5oMkdDWnd6LURUbVNtUUM0TGQ0V3pWLVRBU0VEeE9uZlZNZm9VT1pzTFNjRVpjS3ZUeDN0dk9LY2RWOG1LY2FGeV9tS21JWHNHNUtVblhEUzdqcUVwNFVXekZhWjM0LUVxS0VFV1NUZFA3VUxYQzVVYUZ5dFZkdw?oc=5",
-     "source": "AOL.com",
+     "title": "Down 10%, Is This the Ultimate Growth Stock to Buy With $1,000 Before 2027? - Nasdaq",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZF9UaFNvWnBpa0FBN1hyQWxjNFVqb2FMZVhoOTJRZEFHenhTdXNoNTBicUlkLVRLcThwakpyU0ZkT1RCMjVkVDFzYVA1TDNxLUpxSGI4WlBpTHhLQkQ3YWZyQlJHcHQybHFrbEp2S0VLb3VGYWFROGxnTG12TGxFcw?oc=5",
+     "source": "Nasdaq",
      "published": "2026-12-19T19:20+09:00",
-     "published_utc": "2026-12-19T10:20:02+00:00",
+     "published_utc": "2026-12-19T10:20:00+00:00",
      "lang": "en"
     },
     {
@@ -2897,6 +2905,14 @@
      "published": "2026-12-19T14:30+09:00",
      "published_utc": "2026-12-19T05:30:00+00:00",
      "lang": "ko"
+    },
+    {
+     "title": "3 Monster Stocks to Hold for the Next 20 Years - AOL.com",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBhS2lsbFVPR2Y1b0ZQOGhpa2N6YmJxeklxSXFlUzZJVGNqSFhZQXNUZTRXSVNEenhOUUNVYmIxVnh0ZUFNYTVIcVpXa21ueHBQVnZCb2otRG9RdWJDVGlXRmQwc09nQnkxTlZMbEt4NmxTWk9xOHNNOFZ3?oc=5",
+     "source": "AOL.com",
+     "published": "2026-12-19T13:50+09:00",
+     "published_utc": "2026-12-19T04:50:00+00:00",
+     "lang": "en"
     },
     {
      "title": "3 Monster Stocks to Hold for the Next 20 Years - The Motley Fool",
@@ -3051,6 +3067,14 @@
      "lang": "en"
     },
     {
+     "title": "Amazon.Com Inc (AMZN) Stock Price and Data - Business Insider",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpemVOOTNqMjU5LXluNW1PakI2Q01ncWRhOGl3enJjQkVrRklTenpSOXg5cmFVWng3NFNoS0hrVk54ZlNQSWZPb0YzUlA5c2paU2J1LWRMaGN0d3FodHB0U0VOSVp5emxh?oc=5",
+     "source": "Business Insider",
+     "published": "2026-12-19T06:15+09:00",
+     "published_utc": "2026-12-18T21:15:01+00:00",
+     "lang": "en"
+    },
+    {
      "title": "[속보]나스닥 1.9%↑…마이크론 급락에도 모든 업종 상승 - 이데일리",
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaVRjX3I1dlE2U1loZnVTVEk1X0c4OC1DakRwajVCTVVCY2QtWGFvMXlUYi0tYVQwR3h3NkR1czBkNExoTDF2VkpKTHNzQVN0UHRvV3lzV3haSTdjTWV6Z01xS1JVMzlpUTNqbzY3QlhFWnhVSEppVy0yckJyY1U2WQ?oc=5",
      "source": "이데일리",
@@ -3075,35 +3099,11 @@
      "lang": "en"
     },
     {
-     "title": "McNeal Elementary students also get STEM kits from Amazon during celebration - WAPT",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMzJrRkd6TDZGS2ZqV0s2OVc2WVY2eUxnVHp3WEJncUZ6REJjOFdjVjNCZDBqM0F6eGltLU40TnNDU0xUaThRN3JtUTFJSGFCNkYzaS04NGEyRml6YmpGUXl0SHFsc1VwYVRjOFhDNnJMd0p5QUJUQ3FMRUxyRHhaeHgtcWJEQQ?oc=5",
-     "source": "WAPT",
-     "published": "2026-12-19T05:41+09:00",
-     "published_utc": "2026-12-18T20:41:34+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "US Retail Sales Unchanged in November as Expected; Core Up 0.7% - JournalArta",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcUU0UXdGdE12cmdLVXIzTG5fdGJoVFhEVTlwcllGV1luZk5uaUthRGZfbVFhVGZYdm9ma0lQeE1KQXZNQzJfQ2t5TFZ4V0pQbHdyOEo4Z3ZVODlHUGxfZ0VaNE5xeFJQLTRrWHJfaUYyb3VhZUhNX0JGa25UMUtjS3prSG80Nk1yZnk4NWxKYjFEZ3VIV09PSGlJSkxSTDNMVjFuN0Z2RkE?oc=5",
-     "source": "JournalArta",
-     "published": "2026-12-19T05:10+09:00",
-     "published_utc": "2026-12-18T20:10:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Should You Buy SpaceX Stock Before Elon Musk's Shares Unlock on June 12, 2027? - Nasdaq",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcGVHckkxTTEwLUdtaEZmZkZmc0haSVd2cVozaHJnNEliQUlZUF9vcnZIWnlrRExqb012cFZNX1ZWRDZNN3g1OGVrRFFkWmR6REV1RmtXUjd0UXNmeXlIZnppSXdnbnNBYWFjeTJ6Y3BOMkRSZkRDTkg5dnBQbHhCZkpuN2lncDRkeENXTkdxRjh4U2hBTGhJRm41d2E3dw?oc=5",
-     "source": "Nasdaq",
-     "published": "2026-12-19T05:05+09:00",
-     "published_utc": "2026-12-18T20:05:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Amazon Stock Rises Again as Investors Bet AI Cloud Growth Will Drive Long-Awaited Breakout - International Business Times",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5fX0J5UTh3RnlGSVo0TjBzeHFOb2tDYmVUYTZrTGI0Ql83LWRTRHlDc0ZXTXhYSkc3N01SSWtOMzFhYjd2bFViUl9XV1BLZXYzZW16ampRR3FiVzIwdEFqaVg5czRjNFE?oc=5",
-     "source": "International Business Times",
-     "published": "2026-12-19T04:53+09:00",
-     "published_utc": "2026-12-18T19:53:35+00:00",
+     "title": "Tesla’s $1 Billion FSD Run Rate Is “Not Going to Move the Needle,” per Gary Black - TIKR.com",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1hVVpNSmJGX1FMUEc1a05hTF91NXJjTHRMSDZEN0RlMXZZbXNzY3R0cHVUOFVNSVhLODlGWEVDYXBlbGlmd0xhYWJvUUxPU0d2aDhULUdpNWV1d1JFYnItczl5OFRkVFZOVGxTX1FBMVZfRERNSE83TA?oc=5",
+     "source": "TIKR.com",
+     "published": "2026-12-19T05:48+09:00",
+     "published_utc": "2026-12-18T20:48:45+00:00",
      "lang": "en"
     }
    ],
@@ -3156,8 +3156,8 @@
      "news_sentiment": 52
     },
     "computed": {
-     "score": 48.3,
-     "fundamental": 31.4,
+     "score": 48.5,
+     "fundamental": 31.9,
      "momentum": 54.1,
      "news_sentiment": 61.2
     },
@@ -3190,7 +3190,7 @@
    },
    "future": {
     "forward_pe": 37.7,
-    "trailing_pe_avg": 46.3,
+    "trailing_pe_avg": 44.1,
     "eps_growth_pct": 0.8,
     "revenue_growth_pct": 5.2,
     "target_upside_pct": 7.3,
@@ -3265,9 +3265,9 @@
      "dist_ma300_pct": 4.39,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
-     "trailing_pe": 46.3,
+     "trailing_pe": 44.1,
      "forward_pe": 37.7,
-     "price_to_book": 9.63,
+     "price_to_book": 9.85,
      "revenue_growth_pct": 5.2,
      "eps_growth_pct": -19.5,
      "profit_margin_pct": 2.8,
@@ -3439,6 +3439,14 @@
    ],
    "raw_news": [
     {
+     "title": "Analysts Offer Insights on Consumer Goods Companies: General Mills (GIS) and Walmart (WMT) - The Globe and Mail",
+     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQSkVXTS1GYjFpSVZJRHVNSnNvdDJ6b3ZjUEZqNHdUU1liQzJXcUhvaUgzV1pYQURXbUZtb2IzRzdwY3daWjFIWWN1MUVaV0Z6UlJ0dWxOMnpvSXJyeXh6SzlvUUJtZXZkekVnaXZ6SDlleGxsOGlqbDhCeEJtNEowa3FjNGprYW0wc2ZOQzhmM05VZjNrSE1heU1oQ1VqZ0xjY2hzU1VzWVJ5MXByMV9Yb01kTGVQTjljQ3FSWVlKLTBmdW9FYllBVFJHWnFPTlQyN1VEY29kcHJ4RXFqVTRidjBxaElKcE1SdC0weWplZ3dULTl3dDZ2LTlB?oc=5",
+     "source": "The Globe and Mail",
+     "published": "2026-12-19T20:36+09:00",
+     "published_utc": "2026-12-19T11:36:29+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Walmart stock: India court pauses Myntra probe until January 25 - AD HOC NEWS",
      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcG0wMXpPRUZ0ZmlaUDdBQS00M1VmQU9ld1BYaFVRLWZfbkt6NUFZVmVremhOdzdBUEVlRFJDeUUyMWtqR20yOUpYN0JkUjhPaTYxNTJZalFSckVZTkVhaWRmR0JhV29vZDFaSkhSdDEzekI2QUM3aVV3cUJMcWstTkhiYWRfbU93c2RQampZT3NHLUx3blRjall5ZDAzWmp6dk54b0xOa3dfbl9qdGVGRDFGQ3FMd3gyWkVWYzNTNkptams?oc=5",
      "source": "AD HOC NEWS",
@@ -3484,6 +3492,14 @@
      "source": "Investing.com",
      "published": "2026-12-19T13:19+09:00",
      "published_utc": "2026-12-19T04:19:36+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Kohl's: Great Valuation As Comp Sales Rebound - Seeking Alpha",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObWI0RDl6UXM0VGVFSEJ1T3pxbURoUUZUeWNQbTBjRE00WjQ5ZGt0bzFHM3ZKc2tOSENTWUx0TUNYQmpJMi03THlmS1I3RUM0U3k5Nk9mR2lyMF9DM2ptRXNkOG5Ubkl6ZlVlckRhN0UxaVZ4NzlQY0RNME85bklUV201RndOQ21DWDZUUg?oc=5",
+     "source": "Seeking Alpha",
+     "published": "2026-12-19T13:03+09:00",
+     "published_utc": "2026-12-19T04:03:14+00:00",
      "lang": "en"
     },
     {
@@ -3708,22 +3724,6 @@
      "source": "The Motley Fool",
      "published": "2026-12-19T01:45+09:00",
      "published_utc": "2026-12-18T16:45:13+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "P&G Draws Twin Upgrades as Citigroup and Piper Sandler Raise Targets - AD HOC NEWS",
-     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNajYwUWJoTmozcXlYYU5LZ2VXSEVtNmFvS2R2cnZvcUN6MktXcGtxZ2tacm16ZERISXhwNUU3M1BQYWlmN296bnItNENPWW9wU01tOHRxelFoMW1uR1ZuRHNTVkFxR0VoNHUxSk1jUVAtbmM1dVEtN0tkRW1tWjM2dG9HeEQ5REtGSG1rdER5UHhMbWNYQl9HNExDMTRHRkVuOGNjdXR3T0lWVm9tQldYd0dOd0wzM2s0SHhDU0hDekJBRWhfUzljQXFYam1DVFpJeGlqckxIbWFMYVQ3?oc=5",
-     "source": "AD HOC NEWS",
-     "published": "2026-12-19T01:33+09:00",
-     "published_utc": "2026-12-18T16:33:23+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "What Could Stall Costco Stock’s Run? - Trefis",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWlZ6LV8zdS1KblRMU1J6OFhwcjNMdGR2VU9nN1JoRXVyQndMaFl0ZlJPZzIzVHk1eXJOS19VQ3Bxdzk0OWpFV3cyNVRYM0xlMUJ6V3Zmc2lfc0xhazlPRkEtTkFvcjg3SEx0czZoajRqTC1OdFB6aTdXTmx6NVprVl9hODNnSk9iRE9rc2ZoUmQxT3BDYXkyZXZTd0g?oc=5",
-     "source": "Trefis",
-     "published": "2026-12-19T00:05+09:00",
-     "published_utc": "2026-12-18T15:05:00+00:00",
      "lang": "en"
     }
    ],
@@ -4018,11 +4018,27 @@
    ],
    "raw_news": [
     {
-     "title": "Column | 3 smart moves to copy from Warren Buffett’s $160 billion will - The Washington Post",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVVpPbWh6cnJHMnJzTGhmQTFEY0gwQ0tENzJpQk5tY3lMSmpUMWdZSW1SUUpvaG9GUDVQY3lLQllxa0tEU0IzMDFjYm11WVlmZ2l4MV9KZFB6ajQ1T2h2dFhTVzhFOVZadDhVM3NNN0pZdE1qRDJLMXphU2JqT2YxbVFDMWlGTkVMMWdIMk9WYXVaMl9zaEhXZ1UtODdQdUJjcV9EVUV4SVJaZkU?oc=5",
-     "source": "The Washington Post",
-     "published": "2026-12-19T20:32+09:00",
-     "published_utc": "2026-12-19T11:32:31+00:00",
+     "title": "Is 2027 Really the Stock Market's Best Year of the Presidential Cycle? Here's What History Says. - The Motley Fool",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbDdzTm5ySEJ6M1RDSnVLTVN0TDR5Z3lqRDh1VzJYNDRUNXo5eGNhYmN4S1FyTmRRRzVNcEk4eXlETTF5VVNRcGl6M3ZsYTB6aFBqR00tbWFheXBhQkhHNUkydXEtaFBTVWlEajVNdFpmU2FuQWh2VUhyV1FrRFpkRkNNZXdOaTJMTktpYzVlc2NhVlhyVW8zNUFXR0YxYzZrLTRYdUFScnRhdTF6OHdscko2eVd2TUc1LWRhajhhcXpKaVg2Z212VGF0M1NHR0pR?oc=5",
+     "source": "The Motley Fool",
+     "published": "2026-12-19T21:00+09:00",
+     "published_utc": "2026-12-19T12:00:02+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "51% of Berkshire Hathaway's $304 Billion Portfolio Is in Just 3 Stocks - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOakhzbE5YTTF6SGVfSFVSeFF0Y2x4TUxjRUdUOHRsTGZJbVdxQUwwczB0VloyeDNXWGlxT1A3RTR5bFN6WVotREpGOG1tNTlhRk9ocVRPYmh0bmszQXJaNTB5YnFXRVJCSHlLYllpNFA4RTFod00yN0JSRnltSDFJUHlNMzBDTmdENk5tQV9PR1M1eW5fR3dhWVFId2hJR1ZH?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-19T20:56+09:00",
+     "published_utc": "2026-12-19T11:56:01+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "51% of Berkshire Hathaway's $304 Billion Portfolio Is in Just 3 Stocks - The Motley Fool",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRlBxZ05XNEVQOWNVbnZ3ODlaMEVaY1A3SGNTZlNyWUVHYTZfZTloUE5RVERQNVlKZnZrY3hERDVERUgwS0d0a1hGU3Awb0FrSVVmQmtPdEpsMlF1ZmNKdzA4WDgzMnhLVXV4MVYyWFJhbEVoNGRuVV9fX2UzOGVOMEdTbmc3MTVUa2ozeXFoVFRsNmc1WVk0NDVKTk16RUdST3ltS2xrR3Z6c3M0cDJsR1I3Vzg?oc=5",
+     "source": "The Motley Fool",
+     "published": "2026-12-19T20:36+09:00",
+     "published_utc": "2026-12-19T11:36:01+00:00",
      "lang": "en"
     },
     {
@@ -4058,9 +4074,9 @@
      "lang": "en"
     },
     {
-     "title": "Charlie Munger Said 'The Mungers Are Different' When Warren Buffett Chose an Index Fund for His Wife. Here's Which Rule Fits a 71-Year-Old Husband With $600,000 in One Stock - 24/7 Wall St.",
-     "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxNcUhtRlZPM1poTkRWeENCTEZsTEg1ZFdwWVFwVTJObjhnMmVhcUtxOHp1ZktwQl9QbWxya0t6WmZsdVJlS1ZrMlBSSHotajlWSHJsOWpXODY3bUo4SkxCMWZiU2hRM0E5N1N2SDJJYjVOWkQ0TU5GMTJsYVZ3SzRqWVRjemxoenNxbkhYV1VfT0lvcGFsTkpJTmdvN2NUbVM1NWhXYXlBaGRsTGRoTkRxRGJWbFJOd0FFSkt3R09POExGdnpVQVIxQVNVb2dSQ1VSanpxN1NqUGhmUTQydnVpVUNmYzM3UFlUNmptbnQ2OS0xMTRHQ2IxazhIOXdZZENiRzJVM1ZULUtUYzE4WEtqblRWWGpPOS02QUVrdmkyckt0dC1mclRJWXpEMWdwUzk0Qm53ckVR?oc=5",
-     "source": "24/7 Wall St.",
+     "title": "Charlie Munger Said ‘The Mungers Are Different’ When Warren Buffett Chose an Index Fund for His Wife. Here’s Which Rule Fits a 71-Year-Old Husband With $600,000 in One Stock - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUTNYUWt3aTJFVGNHbUYtRXZSVmNITllNTzF0OTM2aGMyM1RwSW8tdVM1WF90bV9WaFhpY2I2bFpSaGQ4WTRfdmpobVVZb2t5al9TZV9rdjlwVXVlMHo5TmpXOUI5cmFzb21qUHVYTjhNQXhneDViX3F0cVRsN3B0RFJBblpmM2JBTE9jNEs2Y2tVUHVYNVFhODY1Wk9NSTVkUTIwZw?oc=5",
+     "source": "Yahoo Finance",
      "published": "2026-12-19T19:12+09:00",
      "published_utc": "2026-12-19T10:12:00+00:00",
      "lang": "en"
@@ -4082,6 +4098,14 @@
      "lang": "en"
     },
     {
+     "title": "Column | 3 smart moves to copy from Warren Buffett’s $160 billion will - The Washington Post",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVVpPbWh6cnJHMnJzTGhmQTFEY0gwQ0tENzJpQk5tY3lMSmpUMWdZSW1SUUpvaG9GUDVQY3lLQllxa0tEU0IzMDFjYm11WVlmZ2l4MV9KZFB6ajQ1T2h2dFhTVzhFOVZadDhVM3NNN0pZdE1qRDJLMXphU2JqT2YxbVFDMWlGTkVMMWdIMk9WYXVaMl9zaEhXZ1UtODdQdUJjcV9EVUV4SVJaZkU?oc=5",
+     "source": "The Washington Post",
+     "published": "2026-12-19T19:02+09:00",
+     "published_utc": "2026-12-19T10:02:31+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Bank and Cyclical Stocks Price 46% U.S. Recession Risk, JPMorgan Says - www.tokenpost.com",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9OSkdPMFI4NVF5Vkx2bHJ0RXh4SmJHenhISkhCNDA0aVhjelVXWUhwRm5KWDRDbnd3aW1DWk9Pd0RrRDVsMjAtTXN5SGZYbFVmc3ZTdkZ5bXUxQQ?oc=5",
      "source": "www.tokenpost.com",
@@ -4095,14 +4119,6 @@
      "source": "BigGo Finance",
      "published": "2026-12-19T18:35+09:00",
      "published_utc": "2026-12-19T09:35:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Warren Buffett, legendary investor known as ‘Oracle of Omaha’, dies at 96 - The Sun Malaysia",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVUFUVjFHelc0djlfQUFwOVZGRXcwaDIyS3FBSkVoRG9QNzFYQUxWUE5oLWZVaDV2RGRlOVd5ekJNdWl2UzlseUZPSENFZ2FhTjJQNUtfLXU0c2JJZ0NYSDBJRjJxYXdZa1R3aXZZMnIzUFJUNTNJTE96eWlNZEFrNGxreVJQMkRaWS1SS2s0S016LWVZcVJwTw?oc=5",
-     "source": "The Sun Malaysia",
-     "published": "2026-12-19T18:15+09:00",
-     "published_utc": "2026-12-19T09:15:42+00:00",
      "lang": "en"
     },
     {
@@ -4173,8 +4189,8 @@
      "title": "NetJets' owner Berkshire Hathaway ups Delta Air Lines stake again - Private Jet Card Comparisons",
      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVEtmU3M2RjU0S0Z2QmdDSFZ4Ymlhak0xbTc4SjdxY2pCVDRxY0NqNnk2TzJoM2w1c3Zyc3lVVnJFWXRmMFFWRjd2U0g5UjRoNlNBQ0hlY3M2azE1ZjFRX2Jab25CeVZmU0EtWGd2OU5GZGtvWHd4cmVEZzlwOVVZVk9qd1c2VjJhcHFmNFUzQnl3RTQ1LV83UUt5OTc3dm5lVE8wRkNMNVF4c3R5NEV5bC03UmE?oc=5",
      "source": "Private Jet Card Comparisons",
-     "published": "2026-12-19T15:03+09:00",
-     "published_utc": "2026-12-19T06:03:48+00:00",
+     "published": "2026-12-19T15:04+09:00",
+     "published_utc": "2026-12-19T06:04:12+00:00",
      "lang": "en"
     },
     {
@@ -4282,27 +4298,11 @@
      "lang": "en"
     },
     {
-     "title": "How did Omaha's biggest stocks perform Friday? Here's the Dec. 18 report - Wahoo Newspaper",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPa09jQWlWVERzZmVSeDdCYXFHaGpWUGtLbmo5MkxvMldIWU5jQUJ3TjZXLWlicUxrdk93T2hpWk1fNnFUaTd2XzA4blVldkVPSGJZU2dmcmpqZlY5SUl0dVFIdUc0RHowOWpfeXNLeTV4dlprajlhbUVETVB0RmRsYktHVjUyWmpST0FSUTVPR0FldGkwczJBeTV3OXJBQnFvNUFYREhDUjM3TUw5eXF2M25B?oc=5",
-     "source": "Wahoo Newspaper",
+     "title": "How did Omaha's biggest stocks perform Friday? Here's the Dec. 18 report - Omaha World-Herald",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObzlKM0FIMmZJcEwtTnJzMDdMa2txVm9aWlNua3dqVW9rNDY0bkIyZ0IxWmNsSHVjY3RCZGE0VzF1RXhaNVNxRnRzVk1iTm40amhKVTJDNlh1MDAtZ3E0WldCX2F3TEpRb2JIWmtCNkM5VFJ3cnJGbGt4MmN4d3QwNEZvRm5CamNTNFdvUDRQQUQ?oc=5",
+     "source": "Omaha World-Herald",
      "published": "2026-12-19T09:00+09:00",
      "published_utc": "2026-12-19T00:00:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "How did Omaha's biggest stocks perform Friday? Here's the Dec. 18 report - The Beatrice Daily Sun",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNb0hjYnRvaUN1QkVEb2UwOU01TVBMR3ZqOTRfbldUbV9pZm9PRTMxYkhkQkQ1V1FPblVuOXdVa2tMdTJ1VGxvUzE5d3dOdHd5WlhhQTRuSGM0VHVMeUNFc0Y2cVFrdnNrSVdsNlN0NkJ1RXBxMGg2ZE5wSUoyazAzMmhNSkJpY01pQVhBTXgxSWFYclI0T0tBQk81bHNMZUVPbDNhckVTZXdpT0U?oc=5",
-     "source": "The Beatrice Daily Sun",
-     "published": "2026-12-19T09:00+09:00",
-     "published_utc": "2026-12-19T00:00:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Why D-Wave Quantum Stock Popped Today - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM0s2X3R0QUpxRzg4SDBieG1hMzNieXcydFJ6ejJGdzdjTFk3OVFiWGVSc05jaENvQnlfbW1vaXJDblZER2dZeUxJSUhzejZyRThjTG5WdEd1ZXVxc3ZyMEROVFJlRVExajZvZ240WkJBSEZZWHowMmhLcVdtTElaV3NFN0VhMVBFUW9ubllWNHJaYW5kb2g5MFU0X0pTMWdkd1lPUWxISmhPVzVpbTRZYUVUbHVaQmFqdXVVLXpQVQ?oc=5",
-     "source": "The Globe and Mail",
-     "published": "2026-12-19T08:52+09:00",
-     "published_utc": "2026-12-18T23:52:20+00:00",
      "lang": "en"
     }
    ],
@@ -4425,7 +4425,7 @@
      "vs_ma300": "▲",
      "trailing_pe": 30.4,
      "forward_pe": null,
-     "price_to_book": 1.4,
+     "price_to_book": null,
      "revenue_growth_pct": null,
      "eps_growth_pct": null,
      "profit_margin_pct": null,
@@ -4597,6 +4597,14 @@
    ],
    "raw_news": [
     {
+     "title": "인도 오로빈도 파마, 美 건강보조식품 기업 지분 70% 인수 - 메디컬투데이",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFcU5SSnNzUC1ERUJtYVczUThBOXZFRVVJdGJ3SGU4NXlDZzVuaGhiZFJmYTlvaHpEdHhwcHV3MjBtRF9nUDhjaHhlSVZsNWtLUWZHQkJGVjdRbzQ2YUhIN1M2LU5NMnV2Tm5TUQ?oc=5",
+     "source": "메디컬투데이",
+     "published": "2026-12-19T20:22+09:00",
+     "published_utc": "2026-12-19T11:22:43+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "바이오/헬스케어 - AI를 활용한 신약개발, 플랫폼 - 브런치",
      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBvUEZCVlpGM1MtUHhYV0FJbU1RX245eDVPUEZTYmY5N242eGlxZE40cGhOSk9ZWXVsQkN0djNZSE1TQzZ0REFsNEZzYw?oc=5",
      "source": "브런치",
@@ -4682,6 +4690,14 @@
      "source": "이데일리",
      "published": "2026-12-19T08:26+09:00",
      "published_utc": "2026-12-18T23:26:02+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "정부 주도 의료 AI 전환 시동…강원 '아르고스' 서버 관심 집중 - 메디칼타임즈",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBUX2pLbW1vTTVKZDR3a2lXZTV6UkFXUVpueXJSc2c5YzUwa3ZWbDAwYld3RU5ES2M1VXlPOFUwWUpOZ09XODR4QTg4UXJ0NGx4cFA3Q1JGcS1DS2Uwc3JFTzk3NmwyWjZFTC03bw?oc=5",
+     "source": "메디칼타임즈",
+     "published": "2026-12-19T07:48+09:00",
+     "published_utc": "2026-12-18T22:48:09+00:00",
      "lang": "ko"
     },
     {
@@ -4866,22 +4882,6 @@
      "source": "메디칼타임즈",
      "published": "2026-12-18T16:18+09:00",
      "published_utc": "2026-12-18T07:18:02+00:00",
-     "lang": "ko"
-    },
-    {
-     "title": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세 마감(종합) - 연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zd2YtWU5zUG1DNjdVN1pFcFpnWGtJSllfaVVMbEU5aWZYZFR3OGh1bzFSZG1EekpEQXhFcWlqWGhaZDM2LXE0bEJzVDNPSVRxYk9lNG9feFl2QjDSAWBBVV95cUxPLWhxMS1rbkRNZm1qanBkR0dpaUtwei1HdUNTYm5DV1Q2cWo5bC1KMXJPT1Y2RHlUVFJuYkszNnF1cmtaakVNb2JvV3I0eFp4UEl5ODZ2RGF3ZjBScXdwVks?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-18T16:00+09:00",
-     "published_utc": "2026-12-18T07:00:43+00:00",
-     "lang": "ko"
-    },
-    {
-     "title": "[제약업계 소식] 12월 18일 - 의사신문",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9oQ2o0ZWNRdmR1ZlFmZ3FFaWxuVlRGTGN1VVVOM2pTOUdSLWVsNm45VFJjcEhQS2UwemFLeDJqeXk1bHpGdUpqTV9aTV84ZEs2YjlBdWpRTU1mOTJMcjc5dFRLbW1nSEZTb2E3Zkx1RQ?oc=5",
-     "source": "의사신문",
-     "published": "2026-12-18T16:00+09:00",
-     "published_utc": "2026-12-18T07:00:00+00:00",
      "lang": "ko"
     }
    ],
@@ -5226,11 +5226,35 @@
    ],
    "raw_news": [
     {
+     "title": "Ondas Lands $500M Deal, RTX Bags NATO Contract But Defense Stocks Face Selling Pressure This Week - Stocktwits",
+     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQYUFVM2RZOVVpN09SVEc1SXZhd1JUUWdYU3ZTbUpaU1BpZVdMU2Y4MlVObEhOVkc4TjJGN3Yza2dPaFVaRVlpYlpCUWgtMFV4b1duSWlKS0RSSkVCM08xaEVSTm43UTJVcTVfdE1KWjFhU0MzUzBoTl9IWTFhZHJOU2NJSS1qcExoMTgwSEVfeldBU1hmOXRzNGlvSUllZkRMdmlla3RfTjg3VTR6bUM3RlVjQ1VMdjFkc3JQQ1FFU29lZDdIOVlVU2VfOUFfNmpaeWg2QV91T05tODczdXhWVjhOcXJJNjlIcmI1UmJGTllYUQ?oc=5",
+     "source": "Stocktwits",
+     "published": "2026-12-19T21:00+09:00",
+     "published_utc": "2026-12-19T12:00:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "US Air Force Pays GE Aerospace $44.8M to Speed Up F-15EX Engine Output - The Defense Post",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTHlLSDhsUElxTjI4NXlqSTBZMjFZdWNpS21HLVVaUXZVdzJuQTJXQ0hGZHJZX0lYRnRoWVNwU0FjekdHcDVNc1FqV1FMZk56MWxpYTd0OHdTVVdVU0NqT25YRV9FeEZTUXJ3dXJ0blA0QU5xZDdQVUVLSk9XQXBnUnl2M1prSXVrdmpNZm5jRW5fSDJHX3RoQU90RFBiRzdrbmJKMmtsRm1hc0Y1?oc=5",
+     "source": "The Defense Post",
+     "published": "2026-12-19T20:59+09:00",
+     "published_utc": "2026-12-19T11:59:02+00:00",
+     "lang": "en"
+    },
+    {
      "title": "GE Aerospace (NYSE:GE) Stock Rating Lowered by Weiss Ratings - MarketBeat",
      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNFNvZmQ4WmZIYkppektHSm1WYlgtRDRURm1vZVhyaWNxclRzUmwwdmRqNFJGblQtcEFzQVFZaklBMFVLYnJ2cE5zcXlfQU5wOURyUEc5cjV2aDF0OGI3ZE1WcGZRcFB2b3NFZmRxOEJONWdtT3BHb3JRRWFDMEdZRzNWWWJTZWFlNGlzbnZDQk9tamJlb09IbUFrTDlBdlRteE5UUlpyVVExaUlNd0t3TW55bWNwNHhQMW50Vg?oc=5",
      "source": "MarketBeat",
      "published": "2026-12-19T20:21+09:00",
      "published_utc": "2026-12-19T11:21:57+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "How Defense Contract Wins At Leonardo (BIT:LDO) Have Changed Its Investment Story - Simply Wall St",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSy1CeFZaVlE3cHBqZVpJUWFEbjFSYjYxcWdjYTVIQ0gtblJ4bjFLOHNGZFgwdmpHbE5XaVZ0TC1WV2V1VDlYc0k2Qzd5ZlRrenNsdjB2cll3M25kaDgyZHo5cmRXd3ZaXzV6NEVTU01NVVVRS3c3MndkVjM2ckd6cFo1SEJfUVVmYjM1THhYZzBQai0xTXhkZW9rQzRYRS1tX0RpNjRXVkVmY04tcERyNkdFMXgyVUI2ZFBVc0lDcC1SLWhzcUFSVnZCd2lDUG1j0gHWAUFVX3lxTFA0TUV1QXIxanRSbk1zMnhwVVFNU1hjQ1B0dkhhN0haOWJ4QkVpSGZ5MmtVekpJTFhoT2ZSR0lnSHJTdW01NXpiVWhfX1ZKLUkyNjJlMHFFb20wT3hmSUtCQ1pLZG8xY2ZScmtzNUNEbkNhY1ZDNW5BeXFlZlJMZmhPTFJ2Uk0wWUNVTG1tVTg1T1gya1Y5dVN1ZUlrM0hGMTJpbWpqMnNsUXA5V3lBR1NGOEY5X0R2RTVQNjFuaHJEMUQ3blRKdE5fVEM1RXpoMWItd2c4OGc?oc=5",
+     "source": "Simply Wall St",
+     "published": "2026-12-19T20:10+09:00",
+     "published_utc": "2026-12-19T11:10:38+00:00",
      "lang": "en"
     },
     {
@@ -5450,6 +5474,14 @@
      "lang": "en"
     },
     {
+     "title": "Can RTX's $1.9B Patriot Contract Boost Its European Defense Business? - The Globe and Mail",
+     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbFRJa3Z2RWdEQXU2SkJRMml1MGRrM2NEUXRydHU0X2FXTmdYUUJla2VmMlBDQkx5UDIzR05JdWdLRVViWTdOUmtkQ3k0UG5aUkx4d3huSk5tczRKY2ExLVU3S25zOThIN09sZFlfNHR5ZThTZXBuMGt1d1JmRFdYaXNzSnkxVEJINTN5d2FSb21WQTJ6V21CU1dPdW9yeERTNDFJWmFxTmwwNURtUUxud3ZmWnF5NHNKRHFLWmxhVmx0X1Z3Y181UW9SNWVSdTBrenpqR2lYTi1TRGZiMWtyQTR5WQ?oc=5",
+     "source": "The Globe and Mail",
+     "published": "2026-12-19T01:18+09:00",
+     "published_utc": "2026-12-18T16:18:34+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Watch Nike Slumps on Weak Sales; Mining Cycle Renews Caterpillar Hopes | Stock Movers - Bloomberg",
      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZy1rVDhZRVF6WVRHUy1mU0VZcllDV3pGcmd2d3Y1b040dkV3WXZEa0pMc01IenF6aVZ5Y1h3SHp5YnRCRUJHZ0ZoRTRLU3Aya3V0c2xQVDM0NUNHUmlNRnAxdEFyckFYbV9TbFl0YjRqWTZQeWlHNWlocktIWDF5c3l5dm1iaHBxcG02WUpqSV9rVklsQmZrLVFIcC1IbDRPMTlpTHFyUExSdzk4?oc=5",
      "source": "Bloomberg",
@@ -5479,38 +5511,6 @@
      "source": "Kalkine Media",
      "published": "2026-12-19T00:27+09:00",
      "published_utc": "2026-12-18T15:27:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Defense Startup Anduril Is Raising at Over $105 Billion - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeDZlSTdIWV9HNF9sazBTcHhrM0k2cFhTQUdqU1NlOVhXWlREOHl1dE1oTklDd0dMYnJMMk05Zkx4Wll2cUVvVE5rTEFJelZhd3M1ZHhGWTZGMGREenhoMjNCVUZTblZia1czX3E0eEF4OFQyMGdaaW9CTW5rNkNtbTAyUklTQl9HZXRKZVpYaGl1bHVvdmx6dWYycVYxcHFsaS1j?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-19T00:23+09:00",
-     "published_utc": "2026-12-18T15:23:04+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "GE Vernova, GE Aerospace, and GE HealthCare: One Spinoff Left the Others Behind - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR2VRVkp4QXlFRi1vSmNsYlZKLWlFVXRCOVhTTzhsb3VIWDE0c01ER0N6M3RrRkY2SHg0NS1JM1JUV29Xd1NFanA3cFB6TUtUU1pWUnJfM0h0aE9tcVJ6VDBnaldpMzBxc2U3NHFpd3VQanRNU1NuUXN0Z2E5bmNSVVdRUHVULVNyNlZmNEdEUzY0OUhOV2c?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-19T00:10+09:00",
-     "published_utc": "2026-12-18T15:10:34+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Japan Is Spending Way More on Defense. What That Means for Lockheed Stock. - Barron's",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSmlodC1odVAzMnRoRVVfanQ2djRZS2F0cGZoWDVzS0ZmUExORlZuZUlnb0pUQ2xaX2w2MnBFWG9pSVdEVkw0Z2drN1NsQjhpTzZqbTBUR0d3SDNOTEp5T3Bzcl9KQUJreVFLZXdXS0hwemFXYjc3b2hWWDRWNVV6TnFqZ3ZfUHQ5emVvRHM0NA?oc=5",
-     "source": "Barron's",
-     "published": "2026-12-19T00:05+09:00",
-     "published_utc": "2026-12-18T15:05:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Defense Sector Profit-Taking Softens RBC Bearings (RBC) Stock Price - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON2pkcUptR2xhZDRGWm1zWG9xUWlnVkZLcTFPUHIyclktWFBrR1NueVNZbzFiUU1kZVJ1cHFickYtdzZMd0phbDVhbjhidFo0SjRWcjlfVWVfLUdOQ21acHJILTFDdk5NYTNOU1kyWTYyQ3VFSjI3T2poaUxxVmxrWlA4Z08xT25WcmlXUFNKTDdpZVFwUjdud0JONENRbmFaakVF?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-18T23:42+09:00",
-     "published_utc": "2026-12-18T14:42:53+00:00",
      "lang": "en"
     }
    ],
@@ -5846,6 +5846,14 @@
    ],
    "raw_news": [
     {
+     "title": "Diesel prices respond to falling crude oil values - The Western Producer",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQVlHQWw0TG53YnFQczhlM3lpTjl5WTBvUV9ZSGhVZW1Td281OXktMU9WcHpwYWotT1J3VGxzZTVuekE4aEMwZ1pEczJxanZQNFZjUV9GZVJkWGFsZGNSUzIzYTJhYnZfUkp2cHNyYU1rbWNad1VDT0h6ZVU4bVN2MjZWeWdJdktLMVNN?oc=5",
+     "source": "The Western Producer",
+     "published": "2026-12-19T21:00+09:00",
+     "published_utc": "2026-12-19T12:00:49+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Oil Prices Get Headlines - Oilfield Services Get Spending - Seeking Alpha",
      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMVVYVl9aQXhSUEF1MGRGRFZzRDRSZGVJMzFmV1ZVaGhXZEtCUTJCZU45bzlkbUtIeWdpUG5YTW8wV1dKRmF4a2JyVjVSLU43VTEzT1hfdlB2RGlac0Y5ekpzb0czdG9fQnlrVjNLMl84M09wbGRWSDUyRUtrNVg5SXZpeUtCRjJHZWNmNVh6Z2R2Y0FDaGVqRE5jQTQ?oc=5",
      "source": "Seeking Alpha",
@@ -5894,19 +5902,19 @@
      "lang": "en"
     },
     {
+     "title": "Oil Prices Rise as Iran Targets Ship-to-Ship Transfer Operations in Hormuz - WANA News Agency",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdUF4Q1RkaWlvSXZnU2FiZ3lKcmU4OXJiZE9XMllvSFJzTGo1MEt0NDhXUFhUSzZpUHRNY2ZiTmlvaU03LTBreGVJeWdNVzZZQXFWaThqc0ZmTGxveFVXd1ZsbmhqQ21HeTdxRVoyUElMb0E4SHVZZWt2Z3JrNURlX0RWNEpKTEJLaUNYYnl2T2hpenNRQUh5Y2pR?oc=5",
+     "source": "WANA News Agency",
+     "published": "2026-12-19T16:31+09:00",
+     "published_utc": "2026-12-19T07:31:40+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Oil Prices - 18-12-26 - Armenpress",
      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5xYkhpTXJCLWRNb1dxM1VNRS1pU2VFX3NnTFBhak5tQncySEFYVTl0QVdXNUlzWUN4QkFVQU9zOGNJZlNFWE9rNGk4LUVvREY2N0HSAVdBVV95cUxOTk1pZUJsSDF5d2hHS3luQl9HVjBGNVlMbkhsTlBkVlQ1ZVhxOFlFeHNnbV9Ya000YmFGZkgwS0ZJZ01sd3ZBOVptOS1ybjRhSkE1aVhldTQ?oc=5",
      "source": "Armenpress",
      "published": "2026-12-19T16:16+09:00",
      "published_utc": "2026-12-19T07:16:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Oil Prices Rise as Iran Targets Ship-to-Ship Transfer Operations in Hormuz - WANA News Agency",
-     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdUF4Q1RkaWlvSXZnU2FiZ3lKcmU4OXJiZE9XMllvSFJzTGo1MEt0NDhXUFhUSzZpUHRNY2ZiTmlvaU03LTBreGVJeWdNVzZZQXFWaThqc0ZmTGxveFVXd1ZsbmhqQ21HeTdxRVoyUElMb0E4SHVZZWt2Z3JrNURlX0RWNEpKTEJLaUNYYnl2T2hpenNRQUh5Y2pR?oc=5",
-     "source": "WANA News Agency",
-     "published": "2026-12-19T16:06+09:00",
-     "published_utc": "2026-12-19T07:06:44+00:00",
      "lang": "en"
     },
     {
@@ -5972,6 +5980,14 @@
      "published": "2026-12-19T13:35+09:00",
      "published_utc": "2026-12-19T04:35:00+00:00",
      "lang": "ko"
+    },
+    {
+     "title": "Boqii Holding Limited Announces Departure and Appointment of Directors - Nasdaq",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQ1pVRjM5RFJSQnpsckhHbHdRQmtmSWhWdWk0akRTYmRqa04wVkhDMzlXUEdsNmNxaW1sSTdNak1NaWtlNjJaWU52Rk9IYmtFZVBZN2M4YTlCRFN0N2RxeHd2a2JGdnFQTG5Oc3hPVkJPX2dMdFZaZTVaeExWX01EQTFpZnI4dHhMQVpUc3NpR010VTVTanRVU1VlWUI1UWZn?oc=5",
+     "source": "Nasdaq",
+     "published": "2026-12-19T12:18+09:00",
+     "published_utc": "2026-12-19T03:18:00+00:00",
+     "lang": "en"
     },
     {
      "title": "전국 기름값 31주째 내림세…서울 휘발유 5주 연속 1800원대 - 파이낸셜포스트",
@@ -6110,27 +6126,11 @@
      "lang": "ko"
     },
     {
-     "title": "Qualigen Therapeutics, Inc. reports receipt of Nasdaq minimum bid price notice and files amended preferred stock terms - Nasdaq",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcVl3WnVJR2JFV1ZVU3dtQWFiMW44QXl3YlRQYVc2U2tlakFhNEp6WHJLNUJhNHhzNkNNOUxSRE02aTJyOVl2N05Ud0k0clF4bnpGWmdaYzdBZF9zeEM4MWZ4bi1oV3d4aGthMjgzT0JhcTFPM2R0MGZCUXplT1lyd1NwOElBVHdRcDlUcXIwSTl1YWZ0SXBWNTZGem1zU1d4TlBXN0lOVWVuWkpKUlAtZ3d5VUlhUQ?oc=5",
-     "source": "Nasdaq",
-     "published": "2026-12-19T09:19+09:00",
-     "published_utc": "2026-12-19T00:19:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "전국 주유소 기름값 31주 연속 하락…국제유가 약세 지속 - 산경투데이",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qVWVGOFJzWmJhZ2x5bEFTdC1LWU5UblFCenBxY0dJZmlrQlg0M0taZnl5VVA2cnhsLVJMMTR1c1VjMUtodGlHQkgyanlEcTRqY3lndUx1ckxxX0UxdGlHdm1iTjcwMEttRUkzbEEzMWrSAXRBVV95cUxNT2kxMXBpN01sWWlLbU9vNVFLYXgxSFZldzY2ZTg4RUpuOWVUZkJGZmtWN21pZjItcE5PT1pBZWlUdG5DTC1hTDF5WTU3UTdvaWhZcHl2NVp2bkFmVi1pMXlLdlFHNW04U1RJdVRzZ25Sa2IwbA?oc=5",
      "source": "산경투데이",
      "published": "2026-12-19T09:16+09:00",
      "published_utc": "2026-12-19T00:16:24+00:00",
-     "lang": "ko"
-    },
-    {
-     "title": "오늘의 연료 가격(12월 19일): 세계 유가, 이번 주 상승세 지속 예상. - Vietnam.vn",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRnRUV0wzTTNWOWZmRmJpR2hmUXJGZk1XQm41dXNkYS1lTW1mQjFNeWVLZUtuVGZSTFJVd2xSemFJTmpvVDh1VXltSk1NVVpZLXBHRVc5MGFXZ2lsQnAxOUlmYnVLcHRHVjdlU29JY3ZBM2RMYjFkTEdjS2F1MzV2YW8tMUF2d3RLVmdJenVDNEgtUU5CcmUwQQ?oc=5",
-     "source": "Vietnam.vn",
-     "published": "2026-12-19T08:51+09:00",
-     "published_utc": "2026-12-18T23:51:22+00:00",
      "lang": "ko"
     }
    ],
@@ -6466,6 +6466,14 @@
    ],
    "raw_news": [
     {
+     "title": "Rare Earths to Lithium: India's Critical Minerals Plan Enters Delivery Phase - Industry Odisha",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ05fLUtaUXJHTGVRXzdRSUNxZkg0UjZNOHNzd2VSQjQ1d3hDczBJdHRLVlQ5Q3ZOLXMzd2tWMERkNWVLcGRCV3I0Zk5GdjYyRng4MEtSVElaWER2RzZxQWV4NDlpMVJoZklJTzNWRnU3ckR5WUh4Q3R6bl9GR0FtWG9qMlFwRDlsU0w3OVdSWkdELUhuMC11eXBYV1ZjT09wY2VsZDhsZUhYRFJjNVZZbjlR?oc=5",
+     "source": "Industry Odisha",
+     "published": "2026-12-19T20:00+09:00",
+     "published_utc": "2026-12-19T11:00:05+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Market projections for 2027 copper prices diverge amid volatile fundamentals - BigMint",
      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPV05ERDdkZ1d1Yk80TzVWRGJmNEljUjlRLVFkWTZibVc5RktsVDh3TjhuYkliQ2FaNi1yOVFhMmZHLWVFeVpGak1Kd2g1Nm1nXzNIOUR5TG0xaU5OVlBBb1JmUkpaX2hiNGNOdVhqVUVneXl5bGJNVWwwMGxBLUJ3WjJZSWpFeTBGWnI4VjFEanRETkhWMldGRndNb1ZTb21uZlQwUHRieUV1MS1RLWhOQUZmZkRsbUxLeXNSMWFxdw?oc=5",
      "source": "BigMint",
@@ -6507,10 +6515,10 @@
     },
     {
      "title": "MP Materials Appoints Joseph W. Gorder to Board - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTGRaTVpocHRYaVVfal9MdzN3ZWVyS3hqeTVjN2ZtbGtaWHdkSzlNcVYzcGRhemFqZWFZcjdyTE1JejhfVTgxbHF1UDdJcl9oVVFfbHNpWWMwd0RiQWVMWFh3M2dYalRKYmxHLXVYMGZOODlOOWhZeS1iTDh6R0ZmWVVrd0NxUE1iUG5TTlNZc1Jud1M2bU9BUGdQX1FSc2x6QWJFbnVBazBGTS1fRkFmSXNXbmpDUVVhVFYybjNYR0JrVURBVmJ2eA?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVndvcVhkUE1YZmhlSlR0LWQ1N1pfN1g5d1NQc3NkMEE2ZVFtemw3NmhWcWVwWmk5aHp0eXF2T3BxTWFVZ1FHTm41Y0ROX0ZqaWFnb2JBRTBVRllMeDRzUHRfa2JqRDNwaDAyUEpvcnlXR2FQVVB0Ung5dlpiU29rOGxfdmhrVmkwbTV2NWotczh6N1hrbUNELTRtb2pfQUo5M0NTRE92MVVJYnJ2OWZkdTdGUGVrbTdUVGpjNGFkem54YVdaT3c?oc=5",
      "source": "The Globe and Mail",
-     "published": "2026-12-19T13:39+09:00",
-     "published_utc": "2026-12-19T04:39:33+00:00",
+     "published": "2026-12-19T13:40+09:00",
+     "published_utc": "2026-12-19T04:40:11+00:00",
      "lang": "en"
     },
     {
@@ -6543,14 +6551,6 @@
      "source": "Mining.com",
      "published": "2026-12-19T09:13+09:00",
      "published_utc": "2026-12-19T00:13:18+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Rare Earths to Lithium: India's Critical Minerals Plan Enters Delivery Phase - Industry Odisha",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ05fLUtaUXJHTGVRXzdRSUNxZkg0UjZNOHNzd2VSQjQ1d3hDczBJdHRLVlQ5Q3ZOLXMzd2tWMERkNWVLcGRCV3I0Zk5GdjYyRng4MEtSVElaWER2RzZxQWV4NDlpMVJoZklJTzNWRnU3ckR5WUh4Q3R6bl9GR0FtWG9qMlFwRDlsU0w3OVdSWkdELUhuMC11eXBYV1ZjT09wY2VsZDhsZUhYRFJjNVZZbjlR?oc=5",
-     "source": "Industry Odisha",
-     "published": "2026-12-19T09:00+09:00",
-     "published_utc": "2026-12-19T00:00:05+00:00",
      "lang": "en"
     },
     {
@@ -6604,14 +6604,6 @@
     {
      "title": "Asia gold demand muted as price volatility, seasonal lull weigh on buying - Mining.com",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ2lUWXd2bzZKeG0tVXdzT05oU3gzY3JlZldBNkxPNlpEV0g4NlZhN083NVk3T3RKSDFRMDJpV05JMFZDazB5X3M0TTliU1BMX3R5NmJTQ0s3RXY0WHFMbEtQenF2N3JCRHBtQ2JPcE9fOXBldVNWRU85RmRUc2dvWGtDNkQ5YWR5ZC1hSUZ1bzF0dmpmMU5PSHFkZUhyb0cxVUE?oc=5",
-     "source": "Mining.com",
-     "published": "2026-12-19T06:24+09:00",
-     "published_utc": "2026-12-18T21:24:52+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Iron ore price set for second weekly loss as hot metal output hits nine-month low - Mining.com",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeXg2VHdvZkc5WFNjT21FRnJnSEZXbUxFSmd2ZmM0aHBzU0FKdmt5MXVHYzBoU1IwN1dwNm95X2dVQUJxcERaUnhkMWxiRjVMdW9NTGxfRW5PNF9fQUVtdUxxcEtheFlWVXQ4WGNxbmdqMUR6QXU2Z2RySTdIOWcxWmtETGN6T3ZnSHN2UVRmbDhmbnVUaXBkOG5fTm1WQlhkTldMUTFHV0tvdWVDckE?oc=5",
      "source": "Mining.com",
      "published": "2026-12-19T06:24+09:00",
      "published_utc": "2026-12-18T21:24:52+00:00",
@@ -6752,6 +6744,14 @@
      "published": "2026-12-19T00:11+09:00",
      "published_utc": "2026-12-18T15:11:25+00:00",
      "lang": "en"
+    },
+    {
+     "title": "Inomin signs LOI to acquire US Rare Earth Project - Global Mining Review",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRWZsY1ZtNzZuenRtYzMtdVYzbUNQRmtwYVRCbS1zREhlcG5Fa3YwUUxKMUtSU1FXREpQLTkyS2V6T08tdDk0cTg3NmVPeE5FUHRNcmpSYTFUbVlRTV82bjVEeE8zZTR1VDNaajNuaUt3NzhkQWx5LUFrdjVSaVoxQlJHRERETDBtbEJpWk1PdDl5UkdYSDEyZ1J0Q09neExNZWJJ?oc=5",
+     "source": "Global Mining Review",
+     "published": "2026-12-19T00:10+09:00",
+     "published_utc": "2026-12-18T15:10:02+00:00",
+     "lang": "en"
     }
    ],
    "outlook": {
@@ -6803,8 +6803,8 @@
      "news_sentiment": 48
     },
     "computed": {
-     "score": 49.6,
-     "fundamental": 80.9,
+     "score": 49.5,
+     "fundamental": 80.7,
      "momentum": 17.9,
      "news_sentiment": 50.0
     },
@@ -6913,7 +6913,7 @@
      "vs_ma150": "▲",
      "vs_ma300": "▼",
      "trailing_pe": 22.0,
-     "forward_pe": 20.4,
+     "forward_pe": 20.5,
      "price_to_book": 2.94,
      "revenue_growth_pct": 45.4,
      "eps_growth_pct": 74.5,
@@ -6992,7 +6992,7 @@
      "dist_ma300_pct": -2.5,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
-     "trailing_pe": 14.9,
+     "trailing_pe": 14.8,
      "forward_pe": 18.8,
      "price_to_book": 2.8,
      "revenue_growth_pct": 1.6,
@@ -7086,14 +7086,6 @@
    ],
    "raw_news": [
     {
-     "title": "Form 4 Watermark Utilities: Michelle R. Mortensen (VP Corp Sect, Gov & Assurance) For: 17 December - Investing.com Australia",
-     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNckFaOHBDc1loMFBVV3J5WC1lQTljWU9lZzBOMDlzZnB1TVd2ZEdHVEtkT0YzXzhhNU1RWWVHWHRJZmgtUnVsejJHeENTM0xiR19ZVjRJdnBMbHUwdm42X2xtbzMzZ1lLekdaS0dkcl9YSkRUMEdZdncwVmphYXlXZHA3TGZ2NFhGMTZiaktyN3c5dndXMGEyOW9SXzZvV0NiSEM5R0s2NlV0U1hHUU84M05jSUdpbkhzRGFJNlc5dDJranNWU2p4cjlHMEZ3RUtab05jb21fa3U3cFgtUGhqVVk5TVN2SGs?oc=5",
-     "source": "Investing.com Australia",
-     "published": "2026-12-19T19:16+09:00",
-     "published_utc": "2026-12-19T10:16:06+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Watermark Utilities VP Michelle Mortensen sells $36k in stock By Investing.com - Investing.com South Africa",
      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUUNBVzJWZUlEdWp1c0VpRjNualJsUGNVTDJob1p5TW9meEVKd3BuSy14cmhrdXlkT0hDdGdMTmZ3MDktQ1djSFVmRGtrTUhoYUFhZGhhYy1CX2hUZVoycUlNVjlkYU1yUXF0TWU5Y1VzaWJEcmNmbnRtbVdhT1piczlLNUo1d1VQS0EwVEVYQ1ZyekZlaUpWcFR6ZF9CeHZ2MGtkNEp5OXFnMGQzbURadDE4d3lOUkhmUzFGSlpR?oc=5",
      "source": "Investing.com South Africa",
@@ -7110,11 +7102,27 @@
      "lang": "en"
     },
     {
-     "title": "Watermark Utilities VP Michelle Mortensen sells $36k in stock By Investing.com - Investing.com UK",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObVdvLTVhQm5IcUFmbHhnakNCa3ZUczNxcHVlSVBKLVdKZ0RQSnZEdHpaY0N6eUFHSWJqaXdiTTVLWVFvRGU1OEU4UmJBdDBCRnFCem4weVNkdGVXSVc5STd6bXlSSWtuaTh2R1JWNzc1SklJRzA1R05YemhMTVR4aWxpMExGMXAxNG5SUWZuclFkajRVbWs1TEVrQzB5RXVvNnZiSWcyT3Y3ZFZnLThOX3FBZEZfeFJmM3ZGNUh3?oc=5",
+     "title": "Form 4 Watermark Utilities: Michelle R. Mortensen (VP Corp Sect, Gov & Assurance) For: 17 December - Investing.com UK",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOa19oYTM5bzFGZ2ItbFZiZVVkcDVuZE1hMnB3eWhBSmlTSzhTci1CelZhRmU3ZWRiUzJJUHhHVDhrUnpRZXlMc1BvZmJQX3pVenAtRkZhZ0xlZlpKWFA2NEk5OGpzTWNxWUJOZ0p4SjhkOWJ1cnRCZEtNTWJ2c1pqY3A0YWlFcm9tRngyc0Q3Y0hQa29Oa0ZFLXZ0VkFFMFAwWDFPM1RVbkN6NkZkVFZra2N2Y2ctSGRBcjU3WWJXSlJNQTZrV0QtZ0V2SWt0M0hYd0RiRGZ0UGFCOFpkUlhUVXZFUkZvQlE?oc=5",
      "source": "Investing.com UK",
-     "published": "2026-12-19T19:02+09:00",
-     "published_utc": "2026-12-19T10:02:00+00:00",
+     "published": "2026-12-19T19:06+09:00",
+     "published_utc": "2026-12-19T10:06:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "META_TITLE_SECTORS - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE11aW16ZlBsRzFuLUVfVmZNRHVENGR5OHRJbjJ2T2dRaHdhc0syeXYxeWdoTnZmWmFxbWZhRXJJTVFUbk9YMzJFbFliMFpvcVNJbWt0ZzRhMmNYVTc1SUM2cUNOZjZqQ2NIWURabDgyakE1RlFqbVFZ?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-19T18:34+09:00",
+     "published_utc": "2026-12-19T09:34:50+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Fortis Inc. (FTS.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1vQWpwMGhSVGFjb2xOR01fcGJRTXNSdkZ1bmxiQ3dGbk9jM2FGck5ZMTRJaDhESG9kOGs1NXJMT2dyd2ViOTYzc1RfUHpUUW5HSXhGcA?oc=5",
+     "source": "Yahoo! Finance Canada",
+     "published": "2026-12-19T15:25+09:00",
+     "published_utc": "2026-12-19T06:25:21+00:00",
      "lang": "en"
     },
     {
@@ -7155,14 +7163,6 @@
      "source": "Simply Wall St",
      "published": "2026-12-19T12:19+09:00",
      "published_utc": "2026-12-19T03:19:13+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "ProShares Trust - ProShares Ultra Utilities (ARCA:UPW) Stock Price - Simply Wall St",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1QaTcyX1YwMzNZaUhSckRQdFFFQWZJOW1rV3ZOY3dicUhmSktaZWl3SjVteklBNzJSeE93eG14SUFNem1XZTFpald3?oc=5",
-     "source": "Simply Wall St",
-     "published": "2026-12-19T10:34+09:00",
-     "published_utc": "2026-12-19T01:34:49+00:00",
      "lang": "en"
     },
     {
@@ -7286,6 +7286,14 @@
      "lang": "en"
     },
     {
+     "title": "Why Nuclear ETFs Are Worth Considering for a Promising 2027 - Zacks Investment Research",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQnNCenpDc1hJTVh1U2pEQUVvb1lFRlhzUzhZMWltR3M5ckl5MGlyRV95TlFLWGwtWjRNd1FYTG4wLTB5Vk1BbmNMcy1hTjROVVhHenZSRGtIUWI0NC16VmpjbEJWZTE4S3JCVzN5Y2F2OERPNGlRU0RLRThLd2tZcml2QWY5VHVHUTFqSm1kSUdxMDY5T0JHOG9qbEQwOUctaEE?oc=5",
+     "source": "Zacks Investment Research",
+     "published": "2026-12-19T02:00+09:00",
+     "published_utc": "2026-12-18T17:00:51+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Mizuho’s 2027 Top Natural Gas Utility Picks - Investing.com",
      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORng3UEtmNGdLTmh3SnkxTVdYbzZBTzJEZVl6VExqUTZQZjRzQnl4cE9pQ1A4WmhfUGstR1ZHVkkwX2xRV0NfMnItS2JKS3dTSTN5UDV4U3J1S1ZsaHJ5QmNSb0JXSFZvYkpzUjVuTTJvVnc3Z1BfZFpfcTBDQXFWVVVPdWR3dERnTHFFeG5Kd0tPU3RaOE1ORl84V0R1UXU5?oc=5",
      "source": "Investing.com",
@@ -7363,14 +7371,6 @@
      "source": "The Globe and Mail",
      "published": "2026-12-19T00:16+09:00",
      "published_utc": "2026-12-18T15:16:27+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "These 10 utility stocks are the sector's biggest winners heading into year-end (XLU) - Seeking Alpha",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObkJ2SU5EWVNvUTVYNDBRLVlwT1UwS3NldzRDWnhsR1paZU1FSWZkRGRoUmM4RDhBeEpoYWVWd1VfVVFtVktWQ3AyclVURTB0UnhfTTRVNHRCbV9wSjZpeTlSUy1LcHB1QTZiRUkyUm9DYXppUkgwRzhibkFUcnBKUUJ6NEx3cy14QWd3ZENURFNSalhPaXVtZjQyNGFacE5hY0VTdTlUWTEyRmQxanhObmp1c0JZQQ?oc=5",
-     "source": "Seeking Alpha",
-     "published": "2026-12-19T00:02+09:00",
-     "published_utc": "2026-12-18T15:02:41+00:00",
      "lang": "en"
     }
    ],
@@ -7452,7 +7452,7 @@
     "dist_ma300_pct": 4.9,
     "vs_ma150": "▲",
     "vs_ma300": "▲",
-    "trailing_pe": 30.9
+    "trailing_pe": 29.6
    },
    "future": {
     "forward_pe": null,
@@ -7491,7 +7491,7 @@
      "dist_ma300_pct": 4.9,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
-     "trailing_pe": 30.9,
+     "trailing_pe": 29.6,
      "forward_pe": null,
      "price_to_book": null,
      "revenue_growth_pct": null,
@@ -7533,7 +7533,7 @@
      "vs_ma300": "▲",
      "trailing_pe": 29.2,
      "forward_pe": null,
-     "price_to_book": 1.65,
+     "price_to_book": null,
      "revenue_growth_pct": null,
      "eps_growth_pct": null,
      "profit_margin_pct": null,
@@ -7665,9 +7665,33 @@
    ],
    "raw_news": [
     {
+     "title": "ALPS Active REIT ETF declares quarterly distribution of $0.1784 - TradingView",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQXN1b1lvM3VZS3ZaT0NTV2phdWtIa2V2Tm5FV2lQRHZHYktqclJzNXN0MGwzdnVYYzJNX2hFa1BIdEVMRVVRUkJUdFRJOGFFellEMFZ3aVZ2M2c0SWlFR3VnLS1pR3ZtRjVfYml2RmlHaVdtSFlqWjE1cjBfUEU3YzY2X3EyeUx5REs1ekFIaHNUYW91YjhlSzZ3T3VZbmVFUkQ3Q3lLcnhFSUMxN0ZuOTdNTWtHaFBkSDhnNks2ZkRuaXM?oc=5",
+     "source": "TradingView",
+     "published": "2026-12-19T20:38+09:00",
+     "published_utc": "2026-12-19T11:38:50+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "7 American Towns Where Retirees Are Quietly Buying Houses in Cash - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNmRyZWV6X2JiNnlYeExxYmwyYjlFdWFPY3ZRM3dFclc5cmlabnBaTVJxY0xuZVl5YnZ0emZTVUlVTXR4d3JvTkpTb0dndWJVeWFDYlo5MWEySHJ5bWpIUG4yc01CU1AwbkprYmJwM1J2bXFUYXdUTG5FeVRyLV9reWpmUy1oV3hZT0JfTWFOb29RNmlsd3VJcg?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-19T20:15+09:00",
+     "published_utc": "2026-12-19T11:15:00+00:00",
+     "lang": "en"
+    },
+    {
      "title": "They Checked Into This Las Vegas Hotel To Test Whether Living on the Strip Beats Paying Rent - Realtor.com",
      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONmlFWG45U1RiSzdUeFBnZjJMTHZQNDNCTmhaYzdBLXJKSHB5ejZycDlFcGpTal9kVDVlcXF3RWhHelVqSFZ6RnNsdmd5Z29aZmV2bW5xam9YaHpyWmNMQWdYTnB0SzVDY3BmVkM2R29XV1pTV2h1VWJmVlZLbjZYRFVlVFpIT25ON1hnbmJSSzNaUzg?oc=5",
      "source": "Realtor.com",
+     "published": "2026-12-19T20:04+09:00",
+     "published_utc": "2026-12-19T11:04:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "They Checked Into This Las Vegas Hotel To Test Whether Living on the Strip Beats Paying Rent - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUDl4a05ESDd6azZRVTgxZFgyckVsakxCQzR3Zkp5SmZJMHZMeE9HSzJGaXFibVVXUFV3U2lVUllLTTBWZzJvNHp4TEVkdk9zWUpyazl2UWI0QW5vb2JIVmJnRjBSRndyRTEtSlUyendGcTFMM2MxbTlIblBvcmozSHo5OXIwb1ZEc29HYy1aWl9xN2Fl?oc=5",
+     "source": "Yahoo Finance",
      "published": "2026-12-19T20:04+09:00",
      "published_utc": "2026-12-19T11:04:00+00:00",
      "lang": "en"
@@ -7753,14 +7777,6 @@
      "lang": "en"
     },
     {
-     "title": "How Many Shares of Realty Income Would You Need to Earn $1,000 a Month? - Nasdaq",
-     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTWVZOGNBT3J0ZXBUSm9HUlJRWWZnR2JNZExQWjA3UVBmZnhxQWtfeUFZWU5RQ3h0cXFWVzR3Z0ZnZHVNd3pEVjM1dWc5YllkdHhhUTE1OWhFZ29nZDJha0p1LUpMLUM0WWU2TmhzZUY5UXFoSFpYQmxJSFFHdUQ5OVBTM2d5alJUeFdEek04SXBQdEttSmY4?oc=5",
-     "source": "Nasdaq",
-     "published": "2026-12-19T17:50+09:00",
-     "published_utc": "2026-12-19T08:50:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "How Many Shares of Realty Income Would You Need to Earn $1,000 a Month? - The Motley Fool",
      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRDNfYkNEbkNkd1lWaTBYTC10aW1lQWctbGZNNUNHVWV4M05oY3N6SE5JdVRDSlRlOUhzWWZVZmhxUmRpSHM2SV9DWVdoRDdQa2w4akFteVlqTXAzRjhWZFdpOXIxZE1nRlJnelNxTVc0YjcyLTJ5VDE4bHdxT1ppaWlOdC1GVWdpMXN4Xzh0QklWMGRVcXFmRHRIUk03anBwakNhcUZaNGJiOXoyaVUta2Y4NlRPeVdTSTNUUFdCZjc1T2JIekYxQmNDS2Ewclg3SXdVYw?oc=5",
      "source": "The Motley Fool",
@@ -7774,14 +7790,6 @@
      "source": "NerdWallet",
      "published": "2026-12-19T16:55+09:00",
      "published_utc": "2026-12-19T07:55:09+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "‘My monthly bill is going up £1.2k’: millions face mortgage shock in 2027 - The Times",
-     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZ3JqdWlqZGR3eGozOFZOZ004LVZ4b2pmNW5TbkNXeDhMNTRnc3ZYUVZRQnBaZDFuRFZIUHlqOWVTQ1p1Q1kxa1R2SmItUFNMMm9IV0tEd1BjcllEQk4wQTZEamNhbEZrbjk4R0l6N0F1X1M1WjRhMjN0LXRPWTdRRGo2MFVpRm1wUGNYZ016LWJobWZVazcwZlNKc2ZNR29MNFQyd0ZB?oc=5",
-     "source": "The Times",
-     "published": "2026-12-19T15:00+09:00",
-     "published_utc": "2026-12-19T06:00:00+00:00",
      "lang": "en"
     },
     {
@@ -7943,14 +7951,6 @@
      "published": "2026-12-19T09:15+09:00",
      "published_utc": "2026-12-19T00:15:00+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Pending Home Sales Fall 16.2%, Redfin Says - The Mortgage Reports",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTnhoalFXQjAtU1JteUdZekI0bTJoZE95WDBveGROSTVPMmJiQ04wTkJqRHFkRWxJWENaWTRBa3dfXzN3dENEMmdfbkgwMjROQ09oc25tN0lmMklHakZocmZJUGtwbWJuejRUdnlKc2lkYkNGZGM3UVY4a0VfcU9WVTAydjdBTlpZbEh3Zm5FR3Fpdw?oc=5",
-     "source": "The Mortgage Reports",
-     "published": "2026-12-19T09:03+09:00",
-     "published_utc": "2026-12-19T00:03:03+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {
@@ -8004,7 +8004,7 @@
     "computed": {
      "score": 40.9,
      "fundamental": 71.4,
-     "momentum": 12.8,
+     "momentum": 12.7,
      "news_sentiment": 38.1
     },
     "ai": {
@@ -8018,18 +8018,18 @@
     }
    },
    "past": {
-    "return_1y_pct": -35.36,
-    "return_6m_pct": -25.07,
-    "return_1m_pct": -20.4,
+    "return_1y_pct": -35.49,
+    "return_6m_pct": -25.23,
+    "return_1m_pct": -20.56,
     "high_52w": 86602.91,
     "low_52w": 43018.34,
-    "drawdown_52w_pct": -45.47
+    "drawdown_52w_pct": -45.59
    },
    "present": {
-    "price": 47221.95,
-    "rsi14": 38.4,
-    "dist_ma150_pct": -33.34,
-    "dist_ma300_pct": -32.85,
+    "price": 47124.65,
+    "rsi14": 38.1,
+    "dist_ma150_pct": -33.48,
+    "dist_ma300_pct": -32.99,
     "vs_ma150": "▼",
     "vs_ma300": "▼",
     "trailing_pe": null
@@ -8091,24 +8091,24 @@
     {
      "symbol": "BTC-USD",
      "name": "Bitcoin USD",
-     "price": 47221.95,
+     "price": 47124.65,
      "unit": "",
      "date": "2026-12-19",
-     "change_1d_pct": 3.32,
-     "change_5d_pct": 3.34,
-     "change_1m_pct": -20.4,
-     "change_6m_pct": -25.07,
-     "change_1y_pct": -35.36,
+     "change_1d_pct": 3.11,
+     "change_5d_pct": 3.12,
+     "change_1m_pct": -20.56,
+     "change_6m_pct": -25.23,
+     "change_1y_pct": -35.49,
      "high_52w": 86602.91,
      "low_52w": 43018.34,
-     "drawdown_52w_pct": -45.47,
-     "rsi14": 38.4,
-     "ma50": 60220.85,
-     "ma150": 70838.3,
-     "ma200": 68898.88,
-     "ma300": 70326.93,
-     "dist_ma150_pct": -33.34,
-     "dist_ma300_pct": -32.85,
+     "drawdown_52w_pct": -45.59,
+     "rsi14": 38.1,
+     "ma50": 60218.91,
+     "ma150": 70837.66,
+     "ma200": 68898.4,
+     "ma300": 70326.6,
+     "dist_ma150_pct": -33.48,
+     "dist_ma300_pct": -32.99,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
      "trailing_pe": null,
@@ -8125,7 +8125,7 @@
      "analysts": null,
      "dividend_yield_pct": null,
      "beta": null,
-     "market_cap": 949974204416,
+     "market_cap": 948233830400,
      "quote_type": "CRYPTOCURRENCY"
     },
     {
@@ -8357,6 +8357,14 @@
      "lang": "en"
     },
     {
+     "title": "비트코인 프라이버시 결함…위치 $0.35에 노출 가능 - BeInCrypto",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pZHdYWlJkXzExMEl3V2NtQ3VtdkNLdVZsVGJhQnRvTWJmdkhlZ3dpRkZVcFpVODdZVm5xUEhOV0RNMmdIRTNqaTFBUDZBSHJkTVFGaHVGVE4yWGhvQnFFZnZTS3Q3LWVHQW9YZXExNng?oc=5",
+     "source": "BeInCrypto",
+     "published": "2026-12-19T05:28+09:00",
+     "published_utc": "2026-12-18T20:28:41+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "마이클 세일러, 사토시 비트코인 동결 반대 이유 - BeInCrypto",
      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE90N0djeTRWUGdUSkk5bHc1SGx2Q0J1empGUnk4Qk43YVdvYzZkdXhvVk5PNWoyT0hFNkN0ZmNsdkdUbVNqZTJ3Y3R3b2dDUy1LYWpsSXZieFh4ZjBHcXVyTVlwamZsVEV0TzhZR3ZnOA?oc=5",
      "source": "BeInCrypto",
@@ -8563,14 +8571,6 @@
      "published": "2026-12-18T22:19+09:00",
      "published_utc": "2026-12-18T13:19:17+00:00",
      "lang": "ko"
-    },
-    {
-     "title": "비트코인 6000만원 하회 - 이코노미블록",
-     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE92OGRQbUdBT0dadVlKY3loWnpsdjBwUkpzc3NlbW1xM2NvZW00X1dqTGZVc1FocllXSWxnOWlxNzE4WnFMQ25mNENxUzM?oc=5",
-     "source": "이코노미블록",
-     "published": "2026-12-18T22:17+09:00",
-     "published_utc": "2026-12-18T13:17:00+00:00",
-     "lang": "ko"
     }
    ],
    "outlook": {
@@ -8759,7 +8759,7 @@
      "change_1m_pct": -9.55,
      "change_6m_pct": -47.65,
      "change_1y_pct": 66.8,
-     "high_52w": 355930.22,
+     "high_52w": 355930.19,
      "low_52w": 100241.12,
      "drawdown_52w_pct": -49.96,
      "rsi14": 42.7,
@@ -8800,7 +8800,7 @@
      "change_6m_pct": -50.46,
      "change_1y_pct": 116.9,
      "high_52w": 2862937.5,
-     "low_52w": 518776.66,
+     "low_52w": 518776.59,
      "drawdown_52w_pct": -57.21,
      "rsi14": 50.4,
      "ma50": 1237794.17,
@@ -8992,6 +8992,14 @@
      "published": "2026-12-19T11:02+09:00",
      "published_utc": "2026-12-19T02:02:15+00:00",
      "lang": "ko"
+    },
+    {
+     "title": "Foreign investor outflows from S. Korea extends to 3rd month - BizzBuzz",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMFp1dmZtbkZmejJUUzlKeFdjM3NEcHJJbWlNRGRhZG44N1RVQUJMelpkM0haYlRrTjd4TVdJVG5uRFEweW5VMEhPeDVnWWlobDRTQlRFT0NnRDFfSWZqZVo5cE5OT1ZLcGRQcVcxS1B1QlVKLUI3RDhhUmJlTWpGSUVlS2NRV0dhRGI5WHFZOTNUZ3h0N2VtNDhOUXJMcE92Tk5VMTBaMDBub0ttSnUtSkUtZTDSAboBQVVfeXFMTV9jZlhoQ01HUDBZS1p1ZFBzVmprbk1ZV3VoQ3Fxb1lCZ3ltZ29xeGJsY19wVExZaVcxVDZmZDNKOW1MUDRYZUVNdDMwVnlleUMtWmxZbDhIQW43N2VseGJyR2NfUFVQTHhvekpDRlFFODNfSm5GNm1ldkM0eDZCOG1DWjgzQ2pKOUtYb1R5YXZ1U2t3T2J1MWw4bXNuR3BKblFtbjN1X0RRSkQ3SVJIcHgtRFJKczl5U09B?oc=5",
+     "source": "BizzBuzz",
+     "published": "2026-12-19T09:14+09:00",
+     "published_utc": "2026-12-19T00:14:44+00:00",
+     "lang": "en"
     },
     {
      "title": "[This Week in the Stock Market?] South Korean Stocks Rebound, but Foreign Investors Sell 11 Trillion Won - 파이낸셜뉴스",
@@ -9191,14 +9199,6 @@
      "source": "뉴스1",
      "published": "2026-12-18T16:23+09:00",
      "published_utc": "2026-12-18T07:23:48+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "S. Korean won strengthens against U.S. dollar - Yonhap News Agency",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3eDJRV2xwZzd5enRTMTEyOTdRc0E1T0lmakMtZG5hdHF1S3JHalJreElEaWU5aVExN3NyVFhWWnliSTBGWjR1cjUyMDdPR3hJTS02NTBQYTdhQQ?oc=5",
-     "source": "Yonhap News Agency",
-     "published": "2026-12-18T16:22+09:00",
-     "published_utc": "2026-12-18T07:22:52+00:00",
      "lang": "en"
     }
    ],
