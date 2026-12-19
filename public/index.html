@@ -87,7 +87,9 @@
   .scard .wsc{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1}
   .scard .wsc small{font-size:11px;color:var(--tx3);font-weight:600}
   .scard .wlbl{font-size:11.5px;color:var(--tx2);font-weight:700;margin-top:-2px}
-  .scard .sline{font-size:11.5px;color:var(--tx2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
+  .scard .sline{display:flex;flex-direction:column;gap:2px;min-height:32px;min-width:0}
+  .scard .sline .stone{font-size:11px;font-weight:800;color:var(--tx);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scard .sline .sbody{font-size:11.5px;color:var(--tx2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .scard .foot{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:var(--tx3);flex-wrap:wrap}
   .chg{font-weight:800}
   .chg.up{color:var(--up)} .chg.down{color:var(--down)} .chg.flat{color:var(--tx2)}
@@ -114,7 +116,9 @@
   .whead .wscore{text-align:right;flex:0 0 auto}
   .whead .wscore b{font-size:32px;letter-spacing:-1px;line-height:1}
   .whead .wscore small{display:block;font-size:11px;color:var(--tx3)}
-  .wsum{margin-top:10px;font-size:14px;line-height:1.55;color:var(--tx)}
+  .wsum{margin-top:10px;display:flex;flex-direction:column;gap:3px}
+  .wsum .wtone{font-size:14.5px;font-weight:800;line-height:1.4;color:var(--tx);letter-spacing:-.1px}
+  .wsum .wbody{font-size:14px;line-height:1.6;color:var(--tx)}
   .srcbadge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2)}
   .srcbadge.ai{color:#9fd8ff;border-color:#35587a;background:rgba(78,155,255,.08)}
   .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -132,6 +136,8 @@
   .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2);margin-bottom:4px}
   .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
   svg.chart{display:block;width:100%;height:auto;touch-action:pan-y}
+  .chartnote{margin-top:6px;font-size:11.5px;line-height:1.55;color:var(--tx3)}
+  .chartnote b{color:var(--tx2);font-weight:700}
   .ctip{
     position:absolute;pointer-events:none;background:#0d141d;border:1px solid var(--line2);border-radius:9px;
     padding:6px 8px;font-size:11.5px;line-height:1.5;color:var(--tx);box-shadow:0 8px 24px rgba(0,0,0,.45);
@@ -250,6 +256,14 @@
   function impactClass(imp){
     return "b-imp-" + String(imp || "").replace(/[\s→\/]+/g, "");
   }
+  // 날씨 요약("☀️ 맑음(회복 초입) — 본문…")을 기상표현(tone)과 본문(body)으로 분리
+  function splitWeatherSummary(s){
+    var str = String(s == null ? "" : s).trim();
+    var m = str.match(/^(.*?)\s+[—–]\s+(.*)$/);
+    if(m) return {tone: m[1].trim(), body: m[2].trim()};
+    return {tone: "", body: str};
+  }
+  function stripEmoji(s){ return String(s || "").replace(/^\S+\s+/, ""); }
   var TIER_COLORS = ["#3b6fe0","#4e9bff","#3ddc97","#ffc857","#ff5c6c"];
 
   function gaugeHtml(score, tier, big){
@@ -319,7 +333,10 @@
       h += '<div class="top"><span>' + esc(s.icon) + '</span><span class="nm">' + esc(s.name) + '</span></div>';
       h += '<div class="wrow"><span class="wemo">' + esc(w.emoji) + '</span><div><div class="wsc" style="color:' + scoreColor(w.score) + '">' + Math.round(w.score) + '<small> /100</small></div><div class="wlbl">' + esc(w.label.replace(w.emoji, "").trim()) + '</div></div></div>';
       h += gaugeHtml(w.score, w.tier, false);
-      h += '<div class="sline">' + esc((w.summary || "").replace(/^[^\s—]+\s/, "")) + '</div>';
+      var sm = splitWeatherSummary(w.summary);
+      h += '<div class="sline">' +
+           (sm.tone ? '<div class="stone">' + esc(stripEmoji(sm.tone)) + '</div>' : '') +
+           (sm.body ? '<div class="sbody">' + esc(sm.body) + '</div>' : '') + '</div>';
       var a = s.assets.filter(function(x){ return x.symbol === s.primary; })[0] || pm;
       h += '<div class="foot"><span>' + esc(s.primary) + '</span><span class="chg ' + clsOf(a.change_1d_pct) + '">' + (a.price != null ? fmt(a.price) + (a.unit || "") + " " : "") + pct(a.change_1d_pct) + '</span></div>';
       h += '</button>';
@@ -348,7 +365,12 @@
          '<div class="wlbl">' + esc(w.label.replace(w.emoji, "").trim()) + ' · <span class="srcbadge ' + (w.source === "ai" ? "ai" : "") + '">' + (w.source === "ai" ? "🤖 AI 해석 보정" : "자동 계산") + '</span></div>' +
          '</div><div class="wscore"><b style="color:' + scoreColor(w.score) + '">' + Math.round(w.score) + '</b><small>온도 / 100</small></div></div>';
     h += '<div style="margin-top:10px">' + gaugeHtml(w.score, w.tier, true) + '<div class="gticks"><span>0 ⛈️ 극단 공포</span><span>20</span><span>40 🌧️</span><span>60 ⛅</span><span>80 ☀️</span><span>100 🔥 과열</span></div></div>';
-    if(w.summary) h += '<div class="wsum">' + esc(w.summary) + '</div>';
+    if(w.summary){
+      var wsm = splitWeatherSummary(w.summary);
+      h += '<div class="wsum">' +
+           (wsm.tone ? '<div class="wtone">' + esc(wsm.tone) + '</div>' : '') +
+           (wsm.body ? '<div class="wbody">' + esc(wsm.body) + '</div>' : '') + '</div>';
+    }
     h += '<div class="small dim" style="margin-top:6px">' + esc(s.desc || "") + '</div>';
     var bd = w.breakdown || {};
     var bars = [["펀더멘탈", bd.fundamental, "#4e9bff"], ["수급·모멘텀", bd.momentum, "#3ddc97"], ["뉴스 심리", bd.news_sentiment, "#ffc857"]];
@@ -361,16 +383,17 @@
     if(s.ai_updated_at) h += '<div class="small dim" style="margin-top:8px">AI 해석 갱신: ' + esc(s.ai_updated_at.slice(0,16).replace("T"," ")) + ' KST</div>';
     h += '</section>';
 
-    // 2) 과거·현재·미래 그래프
+    // 2) 펀더멘털 추적 그래프 (과거~현재 + 향후 3개월 예상)
     var ch = CHARTS && CHARTS[s.id];
     h += '<section class="card">';
-    h += '<h2>📈 과거·현재·미래 펀더멘탈 추적 <span class="small dim" style="font-weight:600">' + esc(s.primary) + ' · 1년 추이 + 150일·300일 이동평균선</span></h2>';
+    h += '<h2>📈 펀더멘털 추적 <span class="small dim" style="font-weight:600">' + esc(s.primary) + ' · 1년 추이 + 150일·300일선 · 향후 3개월 예상</span></h2>';
     h += '<div class="chartctl" id="ctl">' +
          '<button class="rbtn' + (state.range === 252 ? " active" : "") + '" data-r="252">1년</button>' +
          '<button class="rbtn' + (state.range === 126 ? " active" : "") + '" data-r="126">6개월</button>' +
          '<button class="rbtn' + (state.range === 63 ? " active" : "") + '" data-r="63">3개월</button>' +
-         '<span class="legend" style="margin-left:auto"><span><i style="background:#4e9bff"></i>종가</span><span><i style="background:#ffc857"></i>150일선</span><span><i style="background:#a78bfa"></i>300일선</span></span></div>';
+         '<span class="legend" style="margin-left:auto"><span><i style="background:#4e9bff"></i>종가</span><span><i style="background:#ffc857"></i>150일선</span><span><i style="background:#a78bfa"></i>300일선</span><span><i style="background:#7aa1d3;opacity:.9"></i>예상</span></span></div>';
     h += '<div class="chartbox" id="chartbox"></div>';
+    h += '<div class="chartnote" id="futnote"></div>';
     h += '<div class="ppf" style="margin-top:12px">';
     // 과거
     h += '<div class="pc"><h3>🕘 과거 <span class="tag">최근 1년 실적</span></h3>' + kv("1년 수익률", pct(s.past.return_1y_pct), clsOf(s.past.return_1y_pct)) +
@@ -472,6 +495,17 @@
   }
 
   /* ---------------- SVG 차트 ---------------- */
+  var FUT_DAYS = 60;             // 향후 예상 구간: 60거래일(약 3개월)
+  var FUT_COLOR = "#7aa1d3";     // #4e9bff(종가선)의 HSL 채도를 50%로 낮춘 색 — 현재의 반 채도
+  function addBizDays(iso, count){
+    var d = new Date(iso + "T00:00:00Z"), out = [];
+    while(out.length < count){
+      d.setUTCDate(d.getUTCDate() + 1);
+      var wd = d.getUTCDay();
+      if(wd !== 0 && wd !== 6) out.push(d.toISOString().slice(0, 10));
+    }
+    return out;
+  }
   function drawChart(sector, ch, rangeN){
     var box = $("chartbox");
     var W = Math.max(300, Math.min(820, box.clientWidth || 340));
@@ -480,23 +514,80 @@
     var n = Math.min(rangeN, n0);
     var start = n0 - n;
     var dates = ch.dates.slice(start), close = ch.close.slice(start), m150 = ch.ma150.slice(start), m300 = ch.ma300.slice(start);
+    var HN = n;
+    while(HN > 1 && close[HN - 1] == null) HN--;
+    var F = FUT_DAYS, N = HN + F;
+    var C0 = close[HN - 1];
+
+    /* ---- 미래 예상 투영: 섹터 데이터만으로 산출 ----
+       · 목표가 여력이 있는 섹터: 애널리스트 12개월 목표가 여력을 3개월(60거래일/252거래일) 비례로 환산
+       · 없는 섹터(거시·리츠 등 ETF·지수): 기상 점수(50 기준) + 최근 3개월 추세(감쇠 50%)로 추정 */
+    var fu = (sector && sector.future) || {};
+    var tu = num(fu.target_upside_pct);
+    var wscore = sector && sector.weather ? num(sector.weather.score) : null;
+    var drift3m = 0, basisTip = "", basisNote = "";
+    if(tu != null){
+      drift3m = (tu / 100) * (F / 252);
+      basisTip = "목표가 여력 " + pct(tu, 1) + " × 3/12";
+      basisNote = "애널리스트 12개월 목표가 여력 <b>" + pct(tu, 1) + "</b>을 3개월 비례로 환산(" + pct(drift3m * 100, 1) + ")했고";
+    } else {
+      var scoreDrift = wscore == null ? 0 : ((wscore - 50) / 50) * 0.10;
+      var m = Math.min(63, HN), sx = 0, sy = 0, sxy = 0, sxx = 0, cnt = 0;
+      for(var k = HN - m; k < HN; k++){
+        if(close[k] == null || close[k] <= 0) continue;
+        var yy = Math.log(close[k]), xx = k - (HN - m);
+        sx += xx; sy += yy; sxy += xx * yy; sxx += xx * xx; cnt++;
+      }
+      var slope = 0;
+      if(cnt > 2){ var den = cnt * sxx - sx * sx; if(den > 0) slope = (cnt * sxy - sx * sy) / den; }
+      drift3m = Math.exp(0.5 * scoreDrift + 0.25 * slope * F) - 1;
+      basisTip = "기상 점수 " + (wscore == null ? "—" : Math.round(wscore)) + " · 최근 추세";
+      basisNote = "애널리스트 목표가 데이터가 없어 기상 점수 <b>" + (wscore == null ? "—" : Math.round(wscore)) + "</b>와 최근 3개월 추세로 추정(" + pct(drift3m * 100, 1) + ")했고";
+    }
+    var E = C0 * (1 + drift3m);
+
+    // 일간 로그수익률 표준편차(최근 1년 전체 시계열 기준, 표시 범위와 무관하게 동일) → 향후 ±1σ 밴드(원뿔)
+    var rets = [], fullClose = ch.close;
+    for(var i = 1; i < fullClose.length; i++){
+      if(fullClose[i] != null && fullClose[i - 1] != null && fullClose[i] > 0 && fullClose[i - 1] > 0) rets.push(Math.log(fullClose[i] / fullClose[i - 1]));
+    }
+    var sdD = 0;
+    if(rets.length > 2){
+      var mu = rets.reduce(function(a, b){ return a + b; }, 0) / rets.length;
+      var vr = rets.reduce(function(a, b){ return a + (b - mu) * (b - mu); }, 0) / (rets.length - 1);
+      sdD = Math.sqrt(vr);
+    }
+    var fDates = addBizDays(dates[HN - 1], F);
+    var futP = [C0], futHi = [C0], futLo = [C0];
+    for(var j = 1; j <= F; j++){
+      var u = j / F;
+      var shape = 1 - Math.pow(1 - u, 1.18); // 완만하게 감속하며 목표로 수렴
+      var lp = Math.log(C0) + Math.log(E / C0) * shape;
+      var band = sdD * Math.sqrt(j);
+      futP.push(Math.exp(lp));
+      futHi.push(Math.exp(lp + band));
+      futLo.push(Math.exp(lp - band));
+    }
+    var sigEnd = sdD * Math.sqrt(F) * 100;
+
     var vals = [];
-    for(var i = 0; i < n; i++){
+    for(var i = 0; i < HN; i++){
       if(close[i] != null) vals.push(close[i]);
       if(m150[i] != null) vals.push(m150[i]);
       if(m300[i] != null) vals.push(m300[i]);
     }
+    for(var j = 1; j <= F; j++){ vals.push(futHi[j]); vals.push(futLo[j]); }
     var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
     if(vmin === vmax){ vmin *= 0.98; vmax *= 1.02; }
     var pad = (vmax - vmin) * 0.06; vmin -= pad; vmax += pad;
     var padL = 42, padR = 8, padT = 10, padB = 22;
     var iw = W - padL - padR, ih = H - padT - padB;
-    function X(i){ return padL + (n === 1 ? iw / 2 : i * iw / (n - 1)); }
+    function X(i){ return padL + (N === 1 ? iw / 2 : i * iw / (N - 1)); }
     function Y(v){ return padT + (vmax - v) / (vmax - vmin) * ih; }
 
     function pathOf(arr){
       var d = "", pen = false;
-      for(var i = 0; i < n; i++){
+      for(var i = 0; i < HN; i++){
         if(arr[i] == null){ pen = false; continue; }
         d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(arr[i]).toFixed(1) + " ";
         pen = true;
@@ -504,10 +595,22 @@
       return d.trim();
     }
     var lineD = pathOf(close), d150 = pathOf(m150), d300 = pathOf(m300);
-    var areaD = lineD + " L" + X(n - 1).toFixed(1) + " " + (padT + ih) + " L" + X(0).toFixed(1) + " " + (padT + ih) + " Z";
+    var xNow = X(HN - 1);
+    var areaD = lineD + " L" + xNow.toFixed(1) + " " + (padT + ih) + " L" + X(0).toFixed(1) + " " + (padT + ih) + " Z";
+    // 미래 투영선 + ±1σ 원뿔
+    var futD = "M" + xNow.toFixed(1) + " " + Y(C0).toFixed(1);
+    for(var j = 1; j <= F; j++) futD += " L" + X(HN - 1 + j).toFixed(1) + " " + Y(futP[j]).toFixed(1);
+    var coneD = "";
+    for(var j = 0; j <= F; j++) coneD += (j === 0 ? "M" : "L") + X(HN - 1 + j).toFixed(1) + " " + Y(futHi[j]).toFixed(1) + " ";
+    for(var j = F; j >= 0; j--) coneD += "L" + X(HN - 1 + j).toFixed(1) + " " + Y(futLo[j]).toFixed(1) + " ";
+    coneD += "Z";
 
-    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(sector.name) + ' 1년 가격 추이와 150일·300일 이동평균선">';
-    svg += '<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e9bff" stop-opacity=".28"/><stop offset="100%" stop-color="#4e9bff" stop-opacity="0"/></linearGradient></defs>';
+    var zoneW = X(N - 1) - xNow;
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(sector.name) + ' 가격 추이와 150일·300일 이동평균선, 향후 3개월 예상 구간">';
+    svg += '<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e9bff" stop-opacity=".28"/><stop offset="100%" stop-color="#4e9bff" stop-opacity="0"/></linearGradient>' +
+           '<linearGradient id="gF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7aa1d3" stop-opacity=".10"/><stop offset="100%" stop-color="#7aa1d3" stop-opacity=".04"/></linearGradient></defs>';
+    // 미래 예상 구간 배경 음영
+    svg += '<rect class="futzone" x="' + xNow.toFixed(1) + '" y="' + padT + '" width="' + zoneW.toFixed(1) + '" height="' + ih + '" fill="url(#gF)" rx="2"/>';
     // 가로 그리드 4개
     for(var g = 0; g <= 4; g++){
       var gv = vmax - (vmax - vmin) * g / 4;
@@ -515,35 +618,55 @@
       svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>';
       svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6b7888">' + fmt(gv, gv >= 1000 ? 0 : (gv >= 100 ? 0 : 1)) + '</text>';
     }
-    // x축 라벨 4개
-    var tickN = Math.min(4, n);
-    for(var t = 0; t < tickN; t++){
-      var idx = Math.round(t * (n - 1) / (tickN - 1 || 1));
-      var anchor = t === 0 ? "start" : t === tickN - 1 ? "end" : "middle";
+    // 현재(오늘) 경계선
+    svg += '<line x1="' + xNow.toFixed(1) + '" y1="' + padT + '" x2="' + xNow.toFixed(1) + '" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 3"/>';
+    // x축 라벨: 과거 3개 + 현재 + 예상 종료일
+    for(var t = 0; t < 3; t++){
+      var idx = Math.round(t * (HN - 1) / 3);
+      var anchor = t === 0 ? "start" : "middle";
       svg += '<text x="' + X(idx).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anchor + '" font-size="10" fill="#6b7888">' + esc(dates[idx].slice(2, 7).replace("-", ".")) + '</text>';
     }
+    svg += '<text x="' + (xNow - 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="#9aa7b6">현재</text>';
+    svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="' + FUT_COLOR + '">' + esc(fDates[F - 1].slice(2, 7).replace("-", ".")) + '</text>';
+    // 예상 구간 라벨 (구간 우상단)
+    var zl = zoneW >= 74 ? "예상 (3개월)" : "예상";
+    svg += '<text x="' + (W - padR - 3) + '" y="' + (padT + 11) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + FUT_COLOR + '" stroke="#0b0f14" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + zl + '</text>';
     svg += '<path d="' + areaD + '" fill="url(#gA)"/>';
     if(d300) svg += '<path d="' + d300 + '" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
     if(d150) svg += '<path d="' + d150 + '" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
     svg += '<path d="' + lineD + '" fill="none" stroke="#4e9bff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
-    var lastI = n - 1;
-    while(lastI > 0 && close[lastI] == null) lastI--;
-    svg += '<circle cx="' + X(lastI).toFixed(1) + '" cy="' + Y(close[lastI]).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.5"/>';
+    // 미래 예상: ±1σ 음영 원뿔 + 반 채도 투영선
+    svg += '<path class="futcone" d="' + coneD + '" fill="' + FUT_COLOR + '" fill-opacity=".13"/>';
+    svg += '<path class="futline" d="' + futD + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity=".9"/>';
+    svg += '<circle cx="' + xNow.toFixed(1) + '" cy="' + Y(C0).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.5"/>';
     svg += '<line id="cx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
     svg += '<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
     svg += '</svg><div class="ctip" id="ctip"></div>';
 
     box.innerHTML = svg;
+    var fn = $("futnote");
+    if(fn) fn.innerHTML = '🔮 오른쪽 음영 구간은 <b>향후 약 3개월(60거래일) 예상</b> 투영입니다. ' + basisNote +
+      ', 최근 1년 일간 변동성으로 <b>±1σ 범위(약 ±' + sigEnd.toFixed(1) + '%)</b>를 함께 표시했습니다. 예상치는 참고용이며 실제와 다를 수 있습니다.';
+
     var svgEl = box.querySelector("svg"), hit = box.querySelector("#hit"), cx = box.querySelector("#cx"), tip = box.querySelector("#ctip");
     function show(ev){
       var r = svgEl.getBoundingClientRect();
       var px = (ev.clientX - r.left) * (W / r.width);
-      var idx = Math.round((px - padL) / iw * (n - 1));
-      idx = Math.max(0, Math.min(n - 1, idx));
+      var idx = Math.round((px - padL) / iw * (N - 1));
+      idx = Math.max(0, Math.min(N - 1, idx));
       cx.setAttribute("x1", X(idx)); cx.setAttribute("x2", X(idx)); cx.style.display = "";
-      var html = '<b>' + esc(dates[idx]) + '</b><br>종가 <b>' + fmt(close[idx]) + '</b>';
-      if(m150[idx] != null) html += '<br><span style="color:#ffc857">150일선 ' + fmt(m150[idx]) + '</span>';
-      if(m300[idx] != null) html += '<br><span style="color:#a78bfa">300일선 ' + fmt(m300[idx]) + '</span>';
+      var html;
+      if(idx <= HN - 1){
+        html = '<b>' + esc(dates[idx]) + '</b><br>종가 <b>' + fmt(close[idx]) + '</b>';
+        if(m150[idx] != null) html += '<br><span style="color:#ffc857">150일선 ' + fmt(m150[idx]) + '</span>';
+        if(m300[idx] != null) html += '<br><span style="color:#a78bfa">300일선 ' + fmt(m300[idx]) + '</span>';
+      } else {
+        var fj = idx - (HN - 1);
+        html = '<b>' + esc(fDates[fj - 1]) + ' <span style="color:' + FUT_COLOR + '">(예상)</span></b>' +
+               '<br>예상 종가 <b style="color:#b9cdea">' + fmt(futP[fj]) + '</b>' +
+               '<br><span style="color:#9aa7b6">±1σ 범위 ' + fmt(futLo[fj]) + ' ~ ' + fmt(futHi[fj]) + '</span>' +
+               '<br><span style="color:#6b7888">근거: ' + esc(basisTip) + '</span>';
+      }
       tip.innerHTML = html; tip.style.display = "block";
       var left = X(idx) * (r.width / W) + 12;
       if(left + tip.offsetWidth > r.width - 4) left = X(idx) * (r.width / W) - tip.offsetWidth - 12;
