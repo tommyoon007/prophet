@@ -1,1 +1,52 @@
+name: 🔮 예언자 일일 데이터·뉴스 자동 갱신
 
+on:
+  schedule:
+    - cron: '30 22 * * *'
+    - cron: '30 9 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: c535b3712d48ece07ab1b67d33b8ffe4
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+      - name: 데이터 갱신
+        run: python scripts/update_data.py
+      - name: 변경 커밋
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/sectors.json data/charts.json public/data/sectors.json public/data/charts.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(data): 🔮 예언자 데이터 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+            git push
+          fi
+      - name: Cloudflare Pages 배포
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CF_PROJECT: prophet
+        run: |
+          python scripts/deploy_pages.py "chore(data): 🔮 예언자 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
