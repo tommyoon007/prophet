@@ -1,9 +1,9 @@
-# 🌦️ 미래 뉴스 (Future News)
+# 🔮 예언자 (Prophet)
 
-마치 기상예보처럼 세계의 모든 뉴스를 취합해 **15개 글로벌 섹터**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
+마치 예언자처럼 세계의 모든 뉴스를 취합해 **15개 글로벌 섹터**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
 
-- **라이브**: https://future-news-bu8.pages.dev
-- **저장소**: https://github.com/tommyoon007/future-news
+- **라이브**: https://prophet-383.pages.dev
+- **저장소**: https://github.com/tommyoon007/prophet
 - **구성**: 정적 PWA(`public/` — Cloudflare Pages) + Python 데이터 파이프라인(`scripts/update_data.py`) + GitHub Actions 하루 2회 자동 갱신(`.github/workflows/daily-update.yml`)
 
 ## 15개 섹터 (GICS 11개 + 거시 + 반도체·AI + 크립토 + 한국)
@@ -28,7 +28,7 @@
 
 ## 화면 구성
 
-- **🗺️ 전체 요약 (전 섹터 기상판)**: 15개 섹터의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("future-news:sector")`에 저장되어 새로고침 후에도 유지됩니다.
+- **🗺️ 전체 요약 (전 섹터 기상판)**: 15개 섹터의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("prophet:sector")`에 저장되어 새로고침 후에도 유지됩니다.
 - **섹터 상세 4단 구성**
   1. **오늘의 기상예보**: 0~100 온도 + 5단계 게이지(⛈️ 0~20 태풍/극단 공포 → 🌧️ 21~40 흐림/불안 → ⛅ 41~60 구름조금/중립 → ☀️ 61~80 맑음/강세 → 🔥 81~100 폭염/과열 주의) + 펀더멘탈/수급·모멘텀/뉴스 심리 3개 서브 점수.
   2. **과거·현재·미래 펀더멘탈 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(터치/호버 툴팁, 1년/6개월/3개월), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드.
@@ -106,7 +106,7 @@ python -m http.server -d public 8080   # http://localhost:8080
 CLOUDFLARE_API_TOKEN=... python3 scripts/deploy_pages.py "커밋 메시지"
 ```
 
-- Cloudflare Pages 프로젝트 `future-news` → 실제 주소 **https://future-news-bu8.pages.dev** (`future-news.pages.dev`는 pages.dev 전역에서 이미 사용 중이라 `-bu8` 서브도메인이 자동 배정됨)
+- Cloudflare Pages 프로젝트 `prophet` → 실제 주소 **https://prophet-383.pages.dev** (`prophet.pages.dev`는 pages.dev 전역에서 이미 사용 중이라 `-383` 서브도메인이 자동 배정됨)
 - GitHub Actions `.github/workflows/daily-update.yml`이 매일 07:30·18:30 KST에 데이터 갱신 → 커밋 → (저장소 시크릿 `CLOUDFLARE_API_TOKEN`이 있으면) Pages 자동 배포.
 
 ## 출처·면책

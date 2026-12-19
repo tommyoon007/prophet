@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""미래 뉴스 — Cloudflare Pages direct-upload 배포 스크립트.
+"""🔮 예언자 (Prophet) — Cloudflare Pages direct-upload 배포 스크립트.
 
 Usage:
   CLOUDFLARE_API_TOKEN=... python3 scripts/deploy_pages.py ["커밋 메시지"]
 
-public/ 폴더 전체를 future-news Pages 프로젝트에 업로드한다.
+public/ 폴더 전체를 prophet Pages 프로젝트에 업로드한다.
 (derivatives-radar 와 같은 3-step direct upload: blake3 자산 키 → upload-token JWT → multipart deployment)
 """
 import base64, json, mimetypes, os, sys, urllib.request, urllib.error, uuid
@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "public"
 TOKEN = os.environ["CLOUDFLARE_API_TOKEN"]
 ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "c535b3712d48ece07ab1b67d33b8ffe4")
-PROJECT = os.environ.get("CF_PROJECT", "future-news")
+PROJECT = os.environ.get("CF_PROJECT", "prophet")
 BRANCH = os.environ.get("BRANCH", "main")
 API = "https://api.cloudflare.com/client/v4"
-MSG = sys.argv[1] if len(sys.argv) > 1 else "deploy: 미래 뉴스"
+MSG = sys.argv[1] if len(sys.argv) > 1 else "deploy: 🔮 예언자"
 
 
 def req(method, url, data=None, ctype="application/json", auth=None, raw_body=False):

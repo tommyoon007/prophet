@@ -1,4 +1,4 @@
-/* 미래 뉴스 — 최소 Service Worker (앱 설치 조건 충족용, 데이터는 항상 네트워크 우선) */
+/* 🔮 예언자 — 최소 Service Worker (앱 설치 조건 충족용, 데이터는 항상 네트워크 우선) */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function (e) {

@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0b0f14" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="미래 뉴스" />
+<meta name="apple-mobile-web-app-title" content="🔮 예언자" />
 <link rel="manifest" href="/manifest.json" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/icon-192.png" />
-<title>🌦️ 미래 뉴스 · 글로벌 섹터 기상예보</title>
+<title>🔮 예언자 · 글로벌 섹터 기상예보</title>
 <style>
   :root{
     --bg:#0b0f14; --bg2:#0f151d; --card:#141b24; --card2:#18212c;
@@ -205,7 +205,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>🌦️ 미래 뉴스</h1>
+      <h1>🔮 예언자</h1>
       <span class="sub">글로벌 15개 섹터 기상예보 레이더 · 과거·현재·미래 펀더멘탈</span>
     </div>
     <div class="stamp" id="stamp"><span class="dot load"></span><span>데이터 불러오는 중…</span></div>
@@ -219,7 +219,7 @@
 (function(){
   "use strict";
   var DATA = null, CHARTS = null;
-  var STORE_KEY = "future-news:sector";
+  var STORE_KEY = "prophet:sector";
   var state = { sel: null, range: 252 };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -572,7 +572,7 @@
         if(b && b.getAttribute("data-id")) select(b.getAttribute("data-id"));
       });
       setStamp(true, '실시간 데이터 · 갱신 <b>' + esc(m.updated_at_kst || m.updated_at) + '</b> · 시세 기준일 ' + esc(m.data_asof || "—") + ' · 시세는 15~20분 지연될 수 있음');
-      $("foot").innerHTML = '📊 데이터 출처: ' + esc((m.sources || []).join(" / ")) + '<br>⚠️ ' + esc(m.disclaimer || "") + '<br>🌦️ 미래 뉴스 · 글로벌 ' + (m.sector_count || 15) + '개 섹터 · 매일 자동 갱신';
+      $("foot").innerHTML = '📊 데이터 출처: ' + esc((m.sources || []).join(" / ")) + '<br>⚠️ ' + esc(m.disclaimer || "") + '<br>🔮 예언자 · 글로벌 ' + (m.sector_count || 15) + '개 섹터 · 매일 자동 갱신';
       var saved = null;
       try { saved = localStorage.getItem(STORE_KEY); } catch(e){}
       if(!saved || (saved !== "overview" && !findSector(saved))) saved = "overview";

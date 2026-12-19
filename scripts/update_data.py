@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""🌦️ 미래 뉴스 — 데이터 갱신 스크립트 (시간당·하루 2회 GitHub Actions에서 실행)
+"""🔮 예언자 (Prophet) — 데이터 갱신 스크립트 (시간당·하루 2회 GitHub Actions에서 실행)
 
 하는 일
   1) 15개 글로벌 섹터의 시세·기술지표·밸류에이션·애널리스트 전망을 Yahoo Finance(yfinance)에서 새로 계산
@@ -663,7 +663,7 @@ def main():
     now = dt.datetime.now(KST)
     doc = dict(
         meta=dict(
-            app="미래 뉴스", version="1.0",
+            app="🔮 예언자", version="1.0",
             updated_at=now.isoformat(timespec="seconds"),
             updated_at_kst=now.strftime("%Y-%m-%d %H:%M KST"),
             data_asof=next((a.get("date") for a in sectors_out if a["id"] == "macro" for a in a["assets"] if a["symbol"] == "SPY"), None),
