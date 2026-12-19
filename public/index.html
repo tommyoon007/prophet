@@ -146,21 +146,36 @@
   .bar .bt i{display:block;height:100%;border-radius:4px}
 
   /* 차트 */
-  .chartbox{position:relative}
+  .chartbox{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
   .chartctl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
   .rbtn{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--tx2);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
   .rbtn.active{background:var(--blue);border-color:var(--blue);color:#04101f}
   .legend{display:flex;gap:4px 7px;flex-wrap:wrap;font-size:11px;color:var(--tx2);margin-bottom:4px}
   .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
-  svg.chart{display:block;width:100%;height:auto;touch-action:pan-y}
+  svg.chart{display:block;width:100%;height:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .chartbox text{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .chartbox #cx,.chartbox #mk{pointer-events:none}
+  .chartbox #hit{cursor:crosshair}
   .chartnote{margin-top:6px;font-size:11.5px;line-height:1.55;color:var(--tx3)}
   .chartnote b{color:var(--tx2);font-weight:700}
-  .ctip{
-    position:absolute;pointer-events:none;background:#0d141d;border:1px solid var(--line2);border-radius:9px;
-    padding:6px 8px;font-size:11.5px;line-height:1.5;color:var(--tx);box-shadow:0 8px 24px rgba(0,0,0,.45);
-    white-space:nowrap;display:none;z-index:5;
+  /* 그래프 아래 고정 판독 바 (터치/클릭 지점 고정) */
+  .cbar{
+    margin-top:8px;background:#0d141d;border:1px solid var(--line2);border-radius:10px;
+    padding:8px 10px;font-size:12px;line-height:1.55;color:var(--tx);min-height:46px;
+    display:flex;flex-direction:column;justify-content:center;gap:1px;
   }
-  .ctip b{font-weight:800}
+  .cbar.hint{color:var(--tx3);font-size:11.5px;text-align:center;border-style:dashed;background:rgba(255,255,255,.02)}
+  .cbar .cbhead{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;margin-bottom:2px}
+  .cbar .cbdate{font-weight:800;font-size:12.5px;letter-spacing:-.1px}
+  .cbar .cbtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
+  .cbar .cbtag.lock{color:#8ef0c4;border-color:#1f6a49;background:rgba(61,220,151,.08)}
+  .cbar .cbtag.prev{color:#8fc1ff;border-color:#2c4d76;background:rgba(78,155,255,.08)}
+  .cbar .cbclose{margin-left:auto;appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--tx);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .cbar .cbrow{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:baseline}
+  .cbar .cbv{font-weight:800;white-space:nowrap}
+  .cbar .cbm{color:var(--tx2);font-size:11.5px}
+  .cbar .cbnote{color:#8fc1ff;font-size:11px}
+  .cbar .cbbasis{color:var(--tx3);font-size:11px}
 
   .ppf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media(max-width:719px){ .ppf{grid-template-columns:1fr} }
@@ -243,7 +258,7 @@
   "use strict";
   var DATA = null, CHARTS = null;
   var STORE_KEY = "prophet:sector";
-  var state = { sel: null, range: 252 };
+  var state = { sel: null, range: 252, lock: null };
 
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){
@@ -853,8 +868,9 @@
     });
     svg += '<circle cx="' + xNow.toFixed(1) + '" cy="' + Y(C0).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.5"/>';
     svg += '<line id="cx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
+    svg += '<g id="mk"></g>';
     svg += '<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
-    svg += '</svg><div class="ctip" id="ctip"></div>';
+    svg += '</svg><div class="cbar hint" id="cbar">👆 그래프를 터치하면 해당 위치에 점과 수치가 고정됩니다</div>';
 
     box.innerHTML = svg;
     var fn = $("futnote");
@@ -873,37 +889,148 @@
 
     var tipCtx1 = maCtx.length ? maCtx.join(" · ") : "";
     var tipCtx2 = crashScore != null ? ("🛡️ 크래시 " + Math.round(crashScore) + "/100" + (crashLabel ? " " + crashLabel : "") + " · 모멘텀 " + (mom > 0.15 ? "지속" : mom < -0.15 ? "약화" : "중립")) : "";
-    var svgEl = box.querySelector("svg"), hit = box.querySelector("#hit"), cx = box.querySelector("#cx"), tip = box.querySelector("#ctip");
-    function show(ev){
+    var svgEl = box.querySelector("svg"), hit = box.querySelector("#hit"), cx = box.querySelector("#cx"), mkG = box.querySelector("#mk"), bar = box.querySelector("#cbar");
+    if(!svgEl || !hit || !cx || !mkG || !bar) return;
+    // 롱프레스 텍스트 선택·"Google 검색" 팝업 차단
+    box.oncontextmenu = function(e){ e.preventDefault(); return false; };
+    box.onselectstart = function(e){ e.preventDefault(); return false; };
+    svgEl.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+
+    // 이전 잠금 복원 (같은 섹터·같은 범위에서만). 섹터/범위가 바뀌면 자동 해제.
+    var lockIdx = null;
+    if(state.lock && state.lock.sector === sector.id && state.lock.range === rangeN){
+      lockIdx = Math.max(0, Math.min(N - 1, state.lock.idx));
+    } else if(state.lock){
+      state.lock = null;
+    }
+    var hoverIdx = null, dragId = null, dragIdx = null;
+
+    function idxFromEvent(ev){
       var r = svgEl.getBoundingClientRect();
+      if(!r.width) return 0;
       var px = (ev.clientX - r.left) * (W / r.width);
-      var idx = Math.round((px - padL) / iw * (N - 1));
-      idx = Math.max(0, Math.min(N - 1, idx));
-      cx.setAttribute("x1", X(idx)); cx.setAttribute("x2", X(idx)); cx.style.display = "";
-      var html;
+      var raw = (px - padL) / iw * (N - 1);
+      return Math.max(0, Math.min(N - 1, Math.round(raw)));
+    }
+    function renderMarker(idx, locked){
+      if(idx == null){
+        cx.style.display = "none";
+        mkG.innerHTML = "";
+        return;
+      }
+      var x = X(idx), xs = x.toFixed(1);
+      cx.setAttribute("x1", xs); cx.setAttribute("x2", xs);
+      cx.setAttribute("stroke", locked ? "rgba(255,255,255,.62)" : "rgba(255,255,255,.36)");
+      cx.setAttribute("stroke-dasharray", locked ? "5 2" : "3 3");
+      cx.style.display = "";
+      var rad = locked ? 4.4 : 3.4, sw = locked ? 1.6 : 1.2;
+      var m = "";
       if(idx <= HN - 1){
-        html = '<b>' + esc(dates[idx]) + '</b><br>종가 <b>' + fmt(close[idx]) + '</b>';
-        if(m150[idx] != null) html += '<br><span style="color:#ffc857">150일선 ' + fmt(m150[idx]) + '</span>';
-        if(m300[idx] != null) html += '<br><span style="color:#a78bfa">300일선 ' + fmt(m300[idx]) + '</span>';
+        if(close[idx] != null){
+          m += '<circle cx="' + xs + '" cy="' + Y(close[idx]).toFixed(1) + '" r="' + rad + '" fill="#4e9bff" stroke="#0b0f14" stroke-width="' + sw + '"/>';
+        }
       } else {
         var fj = idx - (HN - 1);
-        html = '<b>' + esc(fDates[fj - 1]) + ' <span style="color:' + FUT_COLOR + '">(예상)</span></b>' +
-               '<br><span style="color:' + FUT_BULL + '">강세 ' + fmt(futBull[fj]) + ' (' + pct((futBull[fj] / C0 - 1) * 100, 1) + ')</span>' +
-               '<br><span style="color:' + FUT_COLOR + '">기본 ' + fmt(futBase[fj]) + ' (' + pct((futBase[fj] / C0 - 1) * 100, 1) + ')</span>' +
-               '<br><span style="color:' + FUT_BEAR + '">약세 ' + fmt(futBear[fj]) + ' (' + pct((futBear[fj] / C0 - 1) * 100, 1) + ')</span>' +
-               (tipCtx1 ? '<br><span style="color:#9aa7b6">' + esc(tipCtx1) + '</span>' : '') +
-               (tipCtx2 ? '<br><span style="color:#8fc1ff">' + esc(tipCtx2) + '</span>' : '') +
-               '<br><span style="color:#6b7888">근거: ' + esc(basisTip) + '</span>';
+        m += '<circle cx="' + xs + '" cy="' + Y(futBull[fj]).toFixed(1) + '" r="' + rad + '" fill="' + FUT_BULL + '" stroke="#0b0f14" stroke-width="' + sw + '"/>';
+        m += '<circle cx="' + xs + '" cy="' + Y(futBase[fj]).toFixed(1) + '" r="' + rad + '" fill="' + FUT_COLOR + '" stroke="#0b0f14" stroke-width="' + sw + '"/>';
+        m += '<circle cx="' + xs + '" cy="' + Y(futBear[fj]).toFixed(1) + '" r="' + rad + '" fill="' + FUT_BEAR + '" stroke="#0b0f14" stroke-width="' + sw + '"/>';
       }
-      tip.innerHTML = html; tip.style.display = "block";
-      var left = X(idx) * (r.width / W) + 12;
-      if(left + tip.offsetWidth > r.width - 4) left = X(idx) * (r.width / W) - tip.offsetWidth - 12;
-      tip.style.left = Math.max(0, left) + "px";
-      tip.style.top = "8px";
+      mkG.innerHTML = m;
     }
-    hit.addEventListener("pointermove", show);
-    hit.addEventListener("pointerdown", show);
-    hit.addEventListener("pointerleave", function(){ cx.style.display = "none"; tip.style.display = "none"; });
+    function renderBar(idx, locked){
+      if(idx == null){
+        bar.className = "cbar hint";
+        bar.innerHTML = "👆 그래프를 터치하면 해당 위치에 점과 수치가 고정됩니다";
+        return;
+      }
+      bar.className = "cbar";
+      var tag = locked ? '<span class="cbtag lock">📍 고정</span>' : '<span class="cbtag prev">👁 미리보기</span>';
+      var closeBtn = locked ? '<button type="button" class="cbclose" id="cbclear" aria-label="고정 해제">해제 ✕</button>' : "";
+      var h = '<div class="cbhead">';
+      if(idx <= HN - 1){
+        var ago = HN - 1 - idx;
+        h += '<span class="cbdate">' + esc(dates[idx]) + '</span>' +
+             '<span class="cbtag">' + (ago === 0 ? "현재" : "과거 · " + ago + "거래일 전") + '</span>' + tag + closeBtn + '</div>';
+        h += '<div class="cbrow">';
+        h += '<span class="cbv" style="color:#4e9bff">종가 ' + fmt(close[idx]) + '</span>';
+        if(idx > 0 && close[idx] != null && close[idx - 1] != null && close[idx - 1] > 0){
+          var dchg = (close[idx] / close[idx - 1] - 1) * 100;
+          h += '<span class="cbv ' + clsOf(dchg) + '">전일 대비 ' + pct(dchg, 2) + '</span>';
+        }
+        h += '</div><div class="cbrow">';
+        if(m150[idx] != null) h += '<span class="cbm" style="color:#ffc857">150일선 ' + fmt(m150[idx]) + (close[idx] != null && m150[idx] > 0 ? ' (' + pct((close[idx] / m150[idx] - 1) * 100, 1) + ')' : '') + '</span>';
+        if(m300[idx] != null) h += '<span class="cbm" style="color:#a78bfa">300일선 ' + fmt(m300[idx]) + (close[idx] != null && m300[idx] > 0 ? ' (' + pct((close[idx] / m300[idx] - 1) * 100, 1) + ')' : '') + '</span>';
+        if(m150[idx] == null && m300[idx] == null) h += '<span class="cbm">이 구간에는 150·300일선 값이 없습니다</span>';
+        h += '</div>';
+      } else {
+        var fj = idx - (HN - 1);
+        h += '<span class="cbdate">' + esc(fDates[fj - 1]) + '</span>' +
+             '<span class="cbtag" style="color:' + FUT_COLOR + '">예상 · ' + fj + '거래일 후</span>' + tag + closeBtn + '</div>';
+        h += '<div class="cbrow">' +
+             '<span class="cbv" style="color:' + FUT_BULL + '">강세 ' + fmt(futBull[fj]) + ' (' + pct((futBull[fj] / C0 - 1) * 100, 1) + ')</span>' +
+             '<span class="cbv" style="color:' + FUT_COLOR + '">기본 ' + fmt(futBase[fj]) + ' (' + pct((futBase[fj] / C0 - 1) * 100, 1) + ')</span>' +
+             '<span class="cbv" style="color:' + FUT_BEAR + '">약세 ' + fmt(futBear[fj]) + ' (' + pct((futBear[fj] / C0 - 1) * 100, 1) + ')</span>' +
+             '</div>';
+        h += '<div class="cbrow">' +
+             (tipCtx1 ? '<span class="cbm">MA ' + esc(tipCtx1) + '</span>' : '<span class="cbm">MA 근접 보정 없음</span>') +
+             (tipCtx2 ? '<span class="cbnote">' + esc(tipCtx2) + '</span>' : '') + '</div>';
+        if(basisTip) h += '<div class="cbrow"><span class="cbbasis">근거: ' + esc(basisTip) + '</span></div>';
+      }
+      bar.innerHTML = h;
+      var cb = bar.querySelector("#cbclear");
+      if(cb) cb.addEventListener("click", function(){ setLock(null); });
+    }
+    function refresh(){
+      if(dragId != null && dragIdx != null){ renderMarker(dragIdx, false); renderBar(dragIdx, false); }
+      else if(lockIdx != null){ renderMarker(lockIdx, true); renderBar(lockIdx, true); }
+      else if(hoverIdx != null){ renderMarker(hoverIdx, false); renderBar(hoverIdx, false); }
+      else { renderMarker(null); renderBar(null); }
+    }
+    function setLock(idx){
+      lockIdx = idx;
+      state.lock = (idx == null) ? null : {sector: sector.id, range: rangeN, idx: idx};
+      refresh();
+    }
+    hit.addEventListener("pointerdown", function(ev){
+      if(ev.pointerType === "mouse" && ev.button !== 0) return;
+      ev.preventDefault();
+      dragId = ev.pointerId;
+      dragIdx = idxFromEvent(ev);
+      try { hit.setPointerCapture(ev.pointerId); } catch(e){}
+      refresh();
+    });
+    hit.addEventListener("pointermove", function(ev){
+      if(dragId != null && ev.pointerId === dragId){
+        var di = idxFromEvent(ev);
+        if(di !== dragIdx){ dragIdx = di; refresh(); }
+        return;
+      }
+      if(ev.pointerType === "mouse" && lockIdx == null && dragId == null){
+        var hi = idxFromEvent(ev);
+        if(hi !== hoverIdx){ hoverIdx = hi; refresh(); }
+      }
+    });
+    function endDrag(ev){
+      if(dragId == null || ev.pointerId !== dragId) return;
+      var upIdx = idxFromEvent(ev);
+      dragId = null; dragIdx = null;
+      try { if(hit.releasePointerCapture) hit.releasePointerCapture(ev.pointerId); } catch(e){}
+      if(ev.pointerType === "mouse") hoverIdx = null;
+      // 같은 지점을 다시 탭하면 잠금 해제, 다른 지점이면 그 위치로 이동
+      setLock(lockIdx != null && upIdx === lockIdx ? null : upIdx);
+    }
+    hit.addEventListener("pointerup", endDrag);
+    hit.addEventListener("pointercancel", function(ev){
+      if(dragId == null || ev.pointerId !== dragId) return;
+      dragId = null; dragIdx = null;
+      refresh();
+    });
+    hit.addEventListener("pointerleave", function(ev){
+      if(ev.pointerType === "mouse" && dragId == null && lockIdx == null && hoverIdx != null){
+        hoverIdx = null; refresh();
+      }
+    });
+    refresh();
   }
 
   /* ---------------- 로딩 ---------------- */
@@ -936,7 +1063,7 @@
   window.addEventListener("resize", function(){
     if(state.sel && state.sel !== "overview" && DATA){
       var s = findSector(state.sel), ch = CHARTS && CHARTS[state.sel];
-      if(s && ch && !document.querySelector("#chartbox .ctip[style*='block']")) drawChart(s, ch, state.range);
+      if(s && ch) drawChart(s, ch, state.range);
     }
   });
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }
