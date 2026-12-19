@@ -851,15 +851,15 @@
     svg += '<path class="futband futband-bull" d="' + bandBull + '" fill="url(#gBull)"/>';
     svg += '<path class="futband futband-bear" d="' + bandBear + '" fill="url(#gBear)"/>';
     // 과거 이동평균선 + 미래 구간 점선 연장
-    if(p300) svg += '<path class="futma" d="' + p300 + '" fill="none" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="1.5 3" opacity=".38"/>';
-    if(p150) svg += '<path class="futma" d="' + p150 + '" fill="none" stroke="#ffc857" stroke-width="1.1" stroke-dasharray="1.5 3" opacity=".38"/>';
-    if(d300) svg += '<path d="' + d300 + '" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
-    if(d150) svg += '<path d="' + d150 + '" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
-    svg += '<path d="' + lineD + '" fill="none" stroke="#4e9bff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(p300) svg += '<path class="futma" d="' + p300 + '" fill="none" stroke="#a78bfa" stroke-width="0.9" stroke-dasharray="1.5 3" opacity=".38"/>';
+    if(p150) svg += '<path class="futma" d="' + p150 + '" fill="none" stroke="#ffc857" stroke-width="0.9" stroke-dasharray="1.5 3" opacity=".38"/>';
+    if(d300) svg += '<path d="' + d300 + '" fill="none" stroke="#a78bfa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(d150) svg += '<path d="' + d150 + '" fill="none" stroke="#ffc857" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>';
+    svg += '<path d="' + lineD + '" fill="none" stroke="#4e9bff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>';
     // 미래 3갈래 시나리오 경로(반 채도): 강세 실선 / 기본 점선 / 약세 실선
-    svg += '<path class="futline futbull" d="' + dBull + '" fill="none" stroke="' + FUT_BULL + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
-    svg += '<path class="futline futbear" d="' + dBear + '" fill="none" stroke="' + FUT_BEAR + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
-    svg += '<path class="futline futbase" d="' + dBase + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity=".68"/>';
+    svg += '<path class="futline futbull" d="' + dBull + '" fill="none" stroke="' + FUT_BULL + '" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
+    svg += '<path class="futline futbear" d="' + dBear + '" fill="none" stroke="' + FUT_BEAR + '" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
+    svg += '<path class="futline futbase" d="' + dBase + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity=".68"/>';
     // 종료점 도트 + 오른쪽 끝 태그(강세/기본/약세 %, 겹침 방지)
     tagItems.forEach(function(t){
       svg += '<circle cx="' + xEnd.toFixed(1) + '" cy="' + t.y0.toFixed(1) + '" r="2.4" fill="' + t.color + '" opacity=".88"/>';
@@ -868,7 +868,7 @@
       }
       svg += '<text class="futtag" data-key="' + t.name + '" x="' + (xEnd + 5).toFixed(1) + '" y="' + (t.ty + 3.2).toFixed(1) + '" font-size="9.3" font-weight="700" fill="' + t.color + '" stroke="#0b0f14" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">' + esc(t.text) + '</text>';
     });
-    svg += '<circle cx="' + xNow.toFixed(1) + '" cy="' + Y(C0).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.5"/>';
+    svg += '<circle cx="' + xNow.toFixed(1) + '" cy="' + Y(C0).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.4"/>';
     svg += '<line id="cx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
     svg += '<g id="mk"></g>';
     svg += '<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
@@ -925,7 +925,7 @@
       cx.setAttribute("stroke", locked ? "rgba(255,255,255,.62)" : "rgba(255,255,255,.36)");
       cx.setAttribute("stroke-dasharray", locked ? "5 2" : "3 3");
       cx.style.display = "";
-      var rad = locked ? 4.4 : 3.4, sw = locked ? 1.6 : 1.2;
+      var rad = locked ? 3.6 : 3.2, sw = locked ? 1.5 : 1.2;
       var m = "";
       if(idx <= HN - 1){
         if(close[idx] != null){
