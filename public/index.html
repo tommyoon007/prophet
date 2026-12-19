@@ -72,6 +72,23 @@
   .ovhero .sumline{font-size:13.5px;color:var(--tx);margin-top:8px}
   .ovhero .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .pill{font-size:11.5px;padding:4px 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--tx2)}
+  /* 🛡️ 크래시 레이더 연동 스트립 */
+  .crashstrip{margin-top:10px;padding:10px 12px;border-radius:13px;border:1px solid var(--line2);background:linear-gradient(160deg,#151f2b 0%,#101720 80%);display:flex;flex-direction:column;gap:7px;min-width:0}
+  .crashstrip .cstop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+  .crashstrip .cstit{font-size:12.5px;font-weight:800;color:var(--tx);letter-spacing:-.1px}
+  .crashstrip .csscore{font-size:20px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .crashstrip .csscore small{font-size:10.5px;color:var(--tx3);font-weight:600;margin-left:1px}
+  .crashstrip .csbadge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+  .crashstrip .csdate{font-size:11px;color:var(--tx3);margin-left:auto}
+  .crashstrip .csbar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+  .crashstrip .csbar i{display:block;height:100%;border-radius:4px}
+  .crashstrip .csmetrics{display:flex;flex-wrap:wrap;gap:5px 6px}
+  .crashstrip .csm{font-size:11px;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+  .crashstrip .csm b{color:var(--tx);font-weight:800}
+  .crashstrip .csnote{font-size:11px;color:var(--tx3);line-height:1.5}
+  .crashline{margin-top:8px;font-size:11.5px;color:var(--tx2);line-height:1.55;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+  .crashline b{color:var(--tx)}
+  .crashline b.up{color:var(--up)} .crashline b.down{color:var(--down)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   @media(max-width:339px){ .grid{grid-template-columns:1fr} }
   .scard{
@@ -277,6 +294,37 @@
     if(score <= 20) return "#3b6fe0"; if(score <= 40) return "#4e9bff";
     if(score <= 60) return "#3ddc97"; if(score <= 80) return "#ffc857"; return "#ff5c6c";
   }
+  function pp(v, d){
+    if(v == null || isNaN(v)) return "—";
+    var n = Number(v);
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d == null ? 1 : d) + "p";
+  }
+  function crashColor(score){
+    if(score == null) return "#6b7888";
+    if(score >= 62) return "#ff5c6c"; if(score >= 48) return "#ffc857";
+    if(score >= 34) return "#ffd98a"; if(score >= 20) return "#38d6c4"; return "#3ddc97";
+  }
+  function crashPill(k, v){
+    return '<span class="csm">' + esc(k) + ' <b>' + esc(v) + '</b></span>';
+  }
+  function crashStripHtml(){
+    var c = DATA && DATA.crash_radar;
+    if(!c || c.score == null) return "";
+    var col = crashColor(c.score);
+    var g = c.groups || {};
+    var h = '<div class="crashstrip" id="crashstrip">';
+    h += '<div class="cstop"><span class="cstit">🛡️ 크래시 레이더 연동</span>' +
+         '<span class="csscore" style="color:' + col + '">' + Math.round(c.score) + '<small>/100</small></span>' +
+         '<span class="csbadge" style="color:' + col + ';border-color:' + col + '66">' + esc(c.band_label || c.status_text || "") + '</span>' +
+         '<span class="csdate">기준일 ' + esc(c.latest_observation || "—") + (c.live === false ? ' · 이전값' : '') + '</span></div>';
+    h += '<div class="csbar"><i style="width:' + Math.max(0, Math.min(100, c.score)) + '%;background:' + col + '"></i></div>';
+    h += '<div class="csmetrics">' + crashPill("VIX", fmt(c.vix, 1)) + crashPill("VVIX", fmt(c.vvix, 1)) +
+         crashPill("HY OAS", fmt(c.hy_oas, 2) + "%") + crashPill("HYG", fmt(c.hyg, 2)) +
+         (c.yield_spread_10y2y != null ? crashPill("10Y−2Y", (c.yield_spread_10y2y > 0 ? "+" : "") + fmt(c.yield_spread_10y2y, 2) + "%p") : '') + '</div>';
+    h += '<div class="csnote">신용 ' + fmt(g.credit, 0) + ' · 시장 ' + fmt(g.market, 0) + ' · 금융 ' + fmt(g.financial, 0) + ' · 경기 ' + fmt(g.recession, 0) +
+         ' — 미국 증시 폭락 위험지수(0~100)가 높을수록 예언자의 3개월 미래 곡선과 기상 온도에 거시 리스크 드래그가 비례해 반영됩니다.</div>';
+    return h + '</div>';
+  }
   function findSector(id){
     if(!DATA) return null;
     for(var i = 0; i < DATA.sectors.length; i++) if(DATA.sectors[i].id === id) return DATA.sectors[i];
@@ -324,7 +372,9 @@
     h += '</div>';
     h += '<div class="pills">';
     for(var t = 0; t < 5; t++) if(counts[t]) h += '<span class="pill" style="border-color:' + TIER_COLORS[t] + '55;color:' + TIER_COLORS[t] + '">' + tierNames[t] + " " + counts[t] + '</span>';
-    h += '</div></section>';
+    h += '</div>';
+    h += crashStripHtml();
+    h += '</section>';
 
     h += '<div class="grid" id="grid">';
     ss.forEach(function(s){
@@ -345,6 +395,8 @@
     h += '<section class="card" style="margin-top:12px"><h2>🧭 이 지도 읽는 법</h2>' +
          '<div class="small muted" style="line-height:1.7">각 섹터의 <b>온도(0~100)</b>는 펀더멘탈(밸류·이익 성장·목표가) 35% + 수급·모멘텀(150/300일선·RSI·수익률) 35% + 뉴스 심리(호재/악재 해석 가중) 30%로 계산하고, 피클 AI가 맥락을 반영해 보정합니다. ' +
          '<b>날씨</b>는 ⛈️ 태풍(0~20) → 🌧️ 흐림(21~40) → ⛅ 구름조금(41~60) → ☀️ 맑음(61~80) → 🔥 폭염/과열(81~100) 순서입니다. ' +
+         '<b>🛡️ 크래시 레이더</b>는 미국 증시 폭락 조기경보(market-crash-alert)의 위험지수(0~100)로, 높아질수록 섹터별 민감도(β)만큼 온도와 3개월 기대가 낮아집니다. ' +
+         '미래 3개월 곡선은 월가 목표가의 낙관 편향을 보정하고 기상 톤·6개월 추세·150일선 역풍을 반영해 산출합니다. ' +
          '섹터를 누르면 과거·현재·미래 펀더멘탈 그래프, 세계 뉴스의 미묘한 호재·악재 해석, 1~3개월 전망이 열립니다.</div></section>';
     $("view").innerHTML = h;
     Array.prototype.forEach.call($("view").querySelectorAll("[data-id]"), function(el){
@@ -380,6 +432,12 @@
       h += '<div class="bar"><div class="bl"><span>' + b[0] + '</span><span>' + (v == null ? "—" : v) + '</span></div><div class="bt"><i style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, v))) + '%;background:' + b[2] + '"></i></div></div>';
     });
     h += '</div>';
+    var calw = s.future && s.future.calibrated;
+    var crw = DATA.crash_radar;
+    if(calw && crw && crw.score != null){
+      h += '<div class="crashline">🛡️ <b>크래시 레이더 ' + Math.round(crw.score) + '/100 ' + esc(crw.band_label || crw.status_text || "") + '</b> → 거시 리스크 보정 <b>' + pp(w.crash_adjust, 1) + '</b> 온도 · <b>' + pp(calw.risk_drag_pct, 1) + '</b>/년 드래그 (β ' + fmt(calw.risk_beta, 2) + ') · 3개월 기대 <b class="' + clsOf(calw.expected_3m_pct) + '">' + pct(calw.expected_3m_pct, 2) + ' (' + esc(calw.direction || "보합") + ')</b></div>';
+    }
+    if(s.id === "macro" && crw) h += crashStripHtml();
     if(s.ai_updated_at) h += '<div class="small dim" style="margin-top:8px">AI 해석 갱신: ' + esc(s.ai_updated_at.slice(0,16).replace("T"," ")) + ' KST</div>';
     h += '</section>';
 
@@ -416,10 +474,16 @@
       h += kv("선행 PER", fu.forward_pe == null ? "—" : fu.forward_pe.toFixed(1) + "배") +
            kv("EPS 성장 전망", fu.eps_growth_pct == null ? "—" : pct(fu.eps_growth_pct, 0), clsOf(fu.eps_growth_pct)) +
            kv("매출 성장", fu.revenue_growth_pct == null ? "—" : pct(fu.revenue_growth_pct, 0), clsOf(fu.revenue_growth_pct)) +
-           kv("목표가 여력", fu.target_upside_pct == null ? "—" : pct(fu.target_upside_pct, 1), clsOf(fu.target_upside_pct)) +
+           kv("목표가 여력(월가 원계)", fu.target_upside_pct == null ? "—" : pct(fu.target_upside_pct, 1), clsOf(fu.target_upside_pct)) +
            kv("트레일링 PER 중간값", fu.trailing_pe_avg == null ? "—" : fu.trailing_pe_avg.toFixed(1) + "배");
     } else {
       h += '<div class="small muted">이 섹터는 ETF·지수·원자재 중심이라 개별 종목 애널리스트 전망(EPS·목표가) 데이터가 제한적입니다. 아래 종목 카드와 뉴스·전망으로 판단하세요.</div>';
+    }
+    if(fu.calibrated){
+      var fc = fu.calibrated;
+      h += kv("보정 3개월 기대", pct(fc.expected_3m_pct, 2) + " · " + (fc.direction || "보합"), clsOf(fc.expected_3m_pct)) +
+           kv("보정 12개월 기대", pct(fc.expected_12m_pct, 1) + (fc.analyst_12m_pct != null ? " (목표가 보정 " + pct(fc.analyst_12m_pct, 1) + "/년)" : ""), clsOf(fc.expected_12m_pct)) +
+           kv("크래시 리스크 드래그", pp(fc.risk_drag_pct, 1) + " /년 (β " + fmt(fc.risk_beta, 2) + ")", "down");
     }
     h += (s.notes && s.notes.future ? '<div class="note">' + esc(s.notes.future) + '</div>' : '') + '</div>';
     h += '</div></section>';
@@ -519,14 +583,25 @@
     var F = FUT_DAYS, N = HN + F;
     var C0 = close[HN - 1];
 
-    /* ---- 미래 예상 투영: 섹터 데이터만으로 산출 ----
-       · 목표가 여력이 있는 섹터: 애널리스트 12개월 목표가 여력을 3개월(60거래일/252거래일) 비례로 환산
-       · 없는 섹터(거시·리츠 등 ETF·지수): 기상 점수(50 기준) + 최근 3개월 추세(감쇠 50%)로 추정 */
+    /* ---- 미래 예상 투영: 보정값(future.calibrated.expected_3m_pct) 우선 ----
+       · 목표가 여력 → 낙관 편향 보정(포화 상한 ±14%/년·신뢰도) + 기상 톤 + 6개월 추세 + 150일선 역풍 + 크래시 레이더 리스크 드래그
+       · 보정값이 없는 예전 데이터는 기존 공식(목표가 3/12 환산 또는 기상 점수·최근 추세)으로 폴백 */
     var fu = (sector && sector.future) || {};
     var tu = num(fu.target_upside_pct);
     var wscore = sector && sector.weather ? num(sector.weather.score) : null;
     var drift3m = 0, basisTip = "", basisNote = "";
-    if(tu != null){
+    var cal = fu.calibrated || null;
+    if(cal && cal.expected_3m_pct != null){
+      drift3m = cal.expected_3m_pct / 100;
+      basisTip = "보정 3개월 기대 " + pct(cal.expected_3m_pct, 1) + (cal.crash_score != null ? " · 크래시 " + fmt(cal.crash_score, 0) + "/100" : "");
+      basisNote = (cal.analyst_12m_pct != null
+        ? "월가 목표가 여력 <b>" + pct(tu, 1) + "</b>에 낙관 편향 보정(포화 상한 ±14%/년·신뢰도 → <b>" + pct(cal.analyst_12m_pct, 1) + "/년</b>)을 적용하고, "
+        : "애널리스트 목표가가 없어 기상 톤·최근 추세로 추정했고, ") +
+        "기상 톤 " + pp(cal.tone_12m_pct, 1) + "·6개월 추세 " + pp(cal.trend_12m_pct, 1) +
+        (cal.trend_drag_pct ? "·150일선 역풍 " + pp(cal.trend_drag_pct, 1) : "") +
+        (cal.crash_score != null ? "·크래시 레이더 " + fmt(cal.crash_score, 0) + "/100 리스크 드래그 " + pp(cal.risk_drag_pct, 1) + "(β " + fmt(cal.risk_beta, 2) + ")" : "") +
+        "를 반영해 <b>3개월 기대 " + pct(cal.expected_3m_pct, 1) + "</b>로 보정했고";
+    } else if(tu != null){
       drift3m = (tu / 100) * (F / 252);
       basisTip = "목표가 여력 " + pct(tu, 1) + " × 3/12";
       basisNote = "애널리스트 12개월 목표가 여력 <b>" + pct(tu, 1) + "</b>을 3개월 비례로 환산(" + pct(drift3m * 100, 1) + ")했고";

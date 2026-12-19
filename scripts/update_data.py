@@ -45,6 +45,9 @@ from pathlib import Path
 
 import yfinance as yf
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from crash_radar import CALIB as CRASH_CALIB, SECTOR_RISK_BETA, calibrate_future, fetch_crash_radar  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PUBLIC_DATA = ROOT / "public" / "data"
@@ -544,6 +547,7 @@ def main():
 
     prev_path = DATA / "sectors.json"
     prev = {}
+    prev_doc = {}
     if prev_path.exists():
         try:
             prev_doc = json.loads(prev_path.read_text(encoding="utf-8"))
@@ -561,6 +565,16 @@ def main():
     all_syms = [s for sec in SECTORS for s in sec["tickers"]]
     mk = Market()
     mk.load(all_syms)
+
+    print("[1.5/3] 🛡️ 크래시 레이더(market-crash-alert) 불러오는 중...")
+    crash_radar = fetch_crash_radar(prev_doc.get("crash_radar"))
+    if crash_radar:
+        print(f"  · 크래시 위험지수 {crash_radar['score']}/100 · {crash_radar.get('band_label')} "
+              f"(신용 {crash_radar['groups'].get('credit')} · 시장 {crash_radar['groups'].get('market')}) · "
+              f"VIX {crash_radar.get('vix')} · VVIX {crash_radar.get('vvix')} · HYG {crash_radar.get('hyg')} "
+              f"· 기준일 {crash_radar.get('latest_observation')}" + (" · 이전값(오프라인)" if not crash_radar.get("live") else ""))
+    else:
+        print("  · 크래시 레이더 없음 — 애널리스트 낙관 편향 보정만 적용")
 
     print("[2/3] 섹터 지표·날씨 계산...")
     sectors_out = []
@@ -638,11 +652,22 @@ def main():
             summary = ""
         tier = weather_tier(eff_score)
 
+        # --- 🛡️ 크래시 레이더 + 낙관 편향 보정 ------------------------------
+        base_score = eff_score
+        beta = SECTOR_RISK_BETA.get(sid, 1.0)
+        cal, penalty = calibrate_future(future, base_score, pm, crash_radar, beta)
+        future["calibrated"] = cal
+        crash_adjust = round(-penalty, 2) if crash_radar else 0.0
+        eff_score = round(clamp(base_score + crash_adjust, 0, 100), 1)
+        tier = weather_tier(eff_score)
+
         sector_doc = dict(
             id=sid, name=sec["name"], icon=sec["icon"], desc=sec["desc"],
             primary=sec["primary"], tickers=sec["tickers"],
             weather=dict(
-                score=eff_score, source=source, tier=tier["tier"], emoji=tier["emoji"],
+                score=eff_score, base_score=safe_round(base_score, 1),
+                crash_adjust=crash_adjust,
+                source=source, tier=tier["tier"], emoji=tier["emoji"],
                 label=tier["emoji"] + " " + tier["label"],
                 summary=summary,
                 breakdown=bd,
@@ -658,7 +683,8 @@ def main():
             ai_updated_at=ai_updated,
         )
         sectors_out.append(sector_doc)
-        print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} ({source}) | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}")
+        print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p) ({source}) | "
+              f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}")
 
     now = dt.datetime.now(KST)
     doc = dict(
@@ -668,10 +694,19 @@ def main():
             updated_at_kst=now.strftime("%Y-%m-%d %H:%M KST"),
             data_asof=next((a.get("date") for a in sectors_out if a["id"] == "macro" for a in a["assets"] if a["symbol"] == "SPY"), None),
             sources=["Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
-                     "Google News RSS — 세계 뉴스 헤드라인"],
+                     "Google News RSS — 세계 뉴스 헤드라인",
+                     "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
+            calibration=dict(
+                note="3개월(60거래일) 미래 곡선은 월가 목표가 여력의 낙관 편향을 포화 상한(±14%/년)·신뢰도 보정으로 줄이고, "
+                     "섹터 기상 톤·6개월 추세·150일선 역풍·크래시 레이더 거시 리스크 드래그를 반영합니다. "
+                     "크래시 위험지수가 높아질수록 전 섹터의 3개월 기대와 기상 온도가 비례해 낮아집니다.",
+                params=CRASH_CALIB,
+                risk_beta=SECTOR_RISK_BETA,
+            ),
             sector_count=len(sectors_out),
         ),
+        crash_radar=crash_radar,
         sectors=sectors_out,
     )
     prev_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

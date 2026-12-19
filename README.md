@@ -35,6 +35,36 @@
   3. **세계 뉴스 취합 & 미묘한 호재·악재 해석**: 표면 라벨(호재/악재/중립) → **미묘한 속뜻**(실질 호재, 미묘한 호재, 표면 악재→선반영/중립, 표면 호재→단기 과열 주의, 미묘한 악재, 실질 악재)과 한국어 해설, 출처·KST 시각·원문 링크. 접었다 펼 수 있는 RSS 원문 헤드라인(`raw_news`)도 함께 표시.
   4. **미래 1~3개월 기상 전망**: 요약 + 상승 촉매 / 리스크 / 지켜볼 레벨.
 
+## 🛡️ 크래시 레이더 연동 & 미래 곡선 낙관 편향 보정
+
+`scripts/update_data.py`는 매 실행마다 **market-crash-alert**(`https://tommyoon007.github.io/market-crash-alert/data.json`)의 최신 위험지수(0~100)를 불러와 `data/sectors.json`의 `crash_radar`에 요약을 저장합니다. `scripts/crash_radar.py`는 market-crash-alert `app.js`의 위험지수 계산식(지표 19개·그룹 4개·수준 55%+백분위 45%·모멘텀 보정)을 순수 Python으로 옮긴 포트로, quickjs 없이 GitHub Actions에서도 동일한 점수를 계산합니다. 호출 실패 시 로컬 사본 → 이전 `crash_radar` 순으로 폴백합니다.
+
+```jsonc
+"crash_radar": {
+  "score": 30, "status": "safe", "status_text": "낮음", "band_label": "관심",
+  "groups": {"credit": 57, "market": 14, "financial": 12, "recession": 21},
+  "vix": 17.39, "vvix": 87.58, "hy_oas": 3.71, "hyg": 76.26, "hyg_chg20": -0.51,
+  "yield_spread_10y2y": 0.17, "yield_spread_10y3m": 0.56, "sp500_200ma_gap": -1.06,
+  "latest_observation": "2026-12-18", "updated_at": "2026-12-19T01:31:37+00:00", "live": true, "stale": false
+}
+```
+
+### 3개월(60거래일) 미래 곡선 보정식 (`future.calibrated`)
+
+기존에는 월가 애널리스트 12개월 목표가 여력을 그대로 3개월로 환산(`목표가 여력 × 3/12`)해 거의 모든 섹터가 가파르게 상승했습니다. 이를 아래처럼 보정합니다(모든 계수는 `scripts/crash_radar.py`의 `CALIB`·`SECTOR_RISK_BETA`에 공개).
+
+1. **낙관 편향 보정**: 원계 목표가 여력 `tu` → `14% × tanh(tu / 42) × 신뢰도`, 신뢰도 = `0.45 + 0.55 × clamp(기상점수/60, 0, 1)` (상한 ±14%/년, 기상이 나쁜 섹터는 목표가 신뢰도를 깎음)
+2. **기상 톤**: `(기상점수 − 50) / 50 × 7%`
+3. **6개월 추세**: `clamp(6개월 수익률, ±30%) × 0.18`
+4. **150일선 역풍**: 150일선 아래 −10%~−40% 구간에서 최대 `−4%`
+5. **크래시 리스크 드래그**: `macro_stress = 0.65×총점 + 0.20×신용 + 0.15×시장`, `stress = clamp((macro_stress − 25)/65, 0, 1)` → `−(stress^1.15) × 20% × β` (섹터 민감도 β: 크립토 1.6 · 한국·반도체 1.35 · 방어주 0.45~0.65)
+6. **12개월 기대** = `0.45×목표가보정 + 0.25×기상톤 + 0.18×추세 + 0.12×기준선(5%) + 150일선역풍 + 크래시드래그` (목표가 없는 거시·리츠는 기상톤 0.35·추세 0.30·기준선 0.35)
+7. **3개월 기대** = `(1 + 12개월 기대)^(60/252) − 1` → `future.calibrated.expected_3m_pct`로 저장하고 차트 투영선·툴팁·미래 카드에 표시
+
+같은 스트레스로 **기상 온도**도 `−(stress^1.15) × 10점 × β`만큼 가볍게 감점합니다(`weather.base_score`·`weather.crash_adjust`에 근거 보존, `weather.score`가 보정 후 값). 크래시 위험지수가 30(관심)일 때는 −0.4~−1.4점, 48(주의)이면 −1.7~−6.1점, 62 이상이면 방어주까지 −3점 이상 감점되며 3개월 곡선이 보합·하향으로 돌아섭니다.
+
+화면에는 전체 요약 히어로와 🌍 거시·글로벌 상세 상단에 **🛡️ 크래시 레이더 연동** 스트립(점수·등급·VIX·VVIX·HY OAS·HYG·10Y−2Y·그룹 점수)이 표시되고, 모든 섹터 상세의 기상 카드에 보정 요약 한 줄이 붙습니다.
+
 ## 데이터 파이프라인
 
 ```
@@ -48,6 +78,7 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 - `data/sectors.json` — 화면이 읽는 **단일 진실 원천**. 섹터별 시세·지표·날씨·뉴스 해석·원문 헤드라인·전망.
 - `data/charts.json` — 섹터별 대표 지표 1년 차트 시계열(`dates, close, ma150, ma300`). 2년치 일봉에서 150/300일선을 계산해 최근 252거래일만 저장.
 - `data/ai_overlay.json` — **Pickle AI(일일 업그레이드)가 편집하는 파일**. 섹터별 `weather_ai`, `notes`, `news`, `outlook`. `update_data.py`가 실행될 때 `sectors.json`의 해당 필드보다 우선 적용된다.
+- `scripts/crash_radar.py` — market-crash-alert 위험지수 순수 Python 포트 + 낙관 편향/크래시 리스크 보정 모델(`CALIB`, `SECTOR_RISK_BETA`).
 - `public/` — PWA 정적 파일(`index.html`, `manifest.json`, `sw.js`, 아이콘, `data/` 사본). Cloudflare Pages direct upload 대상.
 
 ### `data/sectors.json` 섹터 스키마
