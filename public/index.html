@@ -150,7 +150,7 @@
   .chartctl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
   .rbtn{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--tx2);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
   .rbtn.active{background:var(--blue);border-color:var(--blue);color:#04101f}
-  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2);margin-bottom:4px}
+  .legend{display:flex;gap:4px 7px;flex-wrap:wrap;font-size:11px;color:var(--tx2);margin-bottom:4px}
   .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
   svg.chart{display:block;width:100%;height:auto;touch-action:pan-y}
   .chartnote{margin-top:6px;font-size:11.5px;line-height:1.55;color:var(--tx3)}
@@ -260,8 +260,10 @@
   }
   function pct(v, d){
     if(v == null || isNaN(v)) return "—";
-    var n = Number(v);
-    return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d == null ? 1 : d) + "%";
+    var dd = d == null ? 1 : d;
+    var r = Number(Number(v).toFixed(dd));
+    if(r === 0) return (0).toFixed(dd) + "%";
+    return (r > 0 ? "+" : "−") + Math.abs(r).toFixed(dd) + "%";
   }
   function clsOf(v){ if(v == null) return "flat"; return v > 0 ? "up" : v < 0 ? "down" : "flat"; }
   function kstShort(iso){
@@ -449,7 +451,7 @@
          '<button class="rbtn' + (state.range === 252 ? " active" : "") + '" data-r="252">1년</button>' +
          '<button class="rbtn' + (state.range === 126 ? " active" : "") + '" data-r="126">6개월</button>' +
          '<button class="rbtn' + (state.range === 63 ? " active" : "") + '" data-r="63">3개월</button>' +
-         '<span class="legend" style="margin-left:auto"><span><i style="background:#4e9bff"></i>종가</span><span><i style="background:#ffc857"></i>150일선</span><span><i style="background:#a78bfa"></i>300일선</span><span><i style="background:#7aa1d3;opacity:.9"></i>예상</span></span></div>';
+         '<span class="legend" style="margin-left:auto"><span><i style="background:#4e9bff"></i>종가</span><span><i style="background:#ffc857"></i>150일선</span><span><i style="background:#a78bfa"></i>300일선</span><span><i style="background:#2f9e62;opacity:.8"></i>강세</span><span><i style="background:#7aa1d3;opacity:.85"></i>기본</span><span><i style="background:#d9534f;opacity:.8"></i>약세</span></span></div>';
     h += '<div class="chartbox" id="chartbox"></div>';
     h += '<div class="chartnote" id="futnote"></div>';
     h += '<div class="ppf" style="margin-top:12px">';
@@ -560,7 +562,12 @@
 
   /* ---------------- SVG 차트 ---------------- */
   var FUT_DAYS = 60;             // 향후 예상 구간: 60거래일(약 3개월)
-  var FUT_COLOR = "#7aa1d3";     // #4e9bff(종가선)의 HSL 채도를 50%로 낮춘 색 — 현재의 반 채도
+  var FUT_COLOR = "#7aa1d3";     // 기본 경로 — #4e9bff(종가선)의 HSL 채도를 50%로 낮춘 색(현재의 반 채도)
+  var FUT_BULL = "#2f9e62";      // 강세 경로 — 소프트 그린
+  var FUT_BEAR = "#d9534f";      // 약세 경로 — 소프트 레드
+  var MA_NEAR_PCT = 8;           // 150·300일선 근접(저항·지지) 판정 범위 %
+  var FUT_SIGMA_K = 0.85;        // 강세/약세 끝값 밴드 = ±0.85σ(60거래일)
+  function clampN(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function addBizDays(iso, count){
     var d = new Date(iso + "T00:00:00Z"), out = [];
     while(out.length < count){
@@ -621,7 +628,7 @@
     }
     var E = C0 * (1 + drift3m);
 
-    // 일간 로그수익률 표준편차(최근 1년 전체 시계열 기준, 표시 범위와 무관하게 동일) → 향후 ±1σ 밴드(원뿔)
+    // 일간 로그수익률 표준편차(최근 1년 전체 시계열 기준, 표시 범위와 무관하게 동일) → 60거래일 σ·±0.85σ 밴드
     var rets = [], fullClose = ch.close;
     for(var i = 1; i < fullClose.length; i++){
       if(fullClose[i] != null && fullClose[i - 1] != null && fullClose[i] > 0 && fullClose[i - 1] > 0) rets.push(Math.log(fullClose[i] / fullClose[i - 1]));
@@ -632,18 +639,99 @@
       var vr = rets.reduce(function(a, b){ return a + (b - mu) * (b - mu); }, 0) / (rets.length - 1);
       sdD = Math.sqrt(vr);
     }
+    var sigEnd = sdD * Math.sqrt(F);   // 60거래일 로그 변동성(σ)
+    var sigBand = FUT_SIGMA_K * sigEnd; // 강세/약세 경로 끝값 = 기본 끝값 × exp(±0.85σ)
+
+    /* ---- 3갈래 시나리오 곡률 입력값 ----
+       · 모멘텀: 최근 1개월 수익률·RSI → 초기 추세 지속/평균회귀 파동
+       · 150·300일선: 현재가 아래 8% 이내 저항이면 접근 시 멈춤·눌림, 위 8% 이내 지지면 가벼운 되돌림 테스트 후 반등
+       · 크래시 레이더 스트레스: 중기 소화·눌림(기본)과 추가 하방 눌림(약세)에 반영
+       모든 보정은 u=0·u=1에서 0이 되어, 기본 끝값은 보정 3개월 기대에 정확히 고정된다. */
+    var rsi = sector && sector.present ? num(sector.present.rsi14) : null;
+    var m1 = sector && sector.past ? num(sector.past.return_1m_pct) : null;
+    var mom = clampN((m1 == null ? 0 : m1) / 10, -1, 1) * 0.6 + clampN(((rsi == null ? 50 : rsi) - 50) / 25, -1, 1) * 0.4;
+    mom = clampN(mom, -1, 1);
+    var crashScore = (cal && cal.crash_score != null) ? num(cal.crash_score) : (DATA && DATA.crash_radar ? num(DATA.crash_radar.score) : null);
+    var crashLabel = (DATA && DATA.crash_radar) ? (DATA.crash_radar.band_label || DATA.crash_radar.status_text || "") : "";
+    var stress = crashScore == null ? 0 : clampN((crashScore - 20) / 55, 0, 1);
+    var ma150Now = null, ma300Now = null;
+    for(var mi = HN - 1; mi >= 0; mi--){ if(m150[mi] != null){ ma150Now = m150[mi]; break; } }
+    for(var mj = HN - 1; mj >= 0; mj--){ if(m300[mj] != null){ ma300Now = m300[mj]; break; } }
+    var L = Math.log(E / C0);
+    var pTilt = 1.22 - 0.22 * mom;
+    function gTrend(u){ return 1 - Math.pow(1 - u, pTilt); }
+    function waveImpulse(u){ return Math.sin(2 * Math.PI * u) * Math.exp(-1.3 * u); } // 양끝 0: 초기 임펄스→중기 소화→후기 수렴
+    function gaussAt(u, u0, w){ var z = (u - u0) / w; return Math.exp(-z * z); }
+    function adjGauss(u, u0, w){ // 양끝 0으로 보정한 가우시안(끝값 고정용)
+      var g0 = gaussAt(0, u0, w), g1 = gaussAt(1, u0, w);
+      return gaussAt(u, u0, w) - g0 * (1 - u) - g1 * u;
+    }
+    var waveCoef = 0.19 * Math.tanh(1.8 * mom + 0.35);
+    var maBumps = [], maCtx = [];
+    function addMaScenario(label, maNow){
+      if(maNow == null || !(maNow > 0)) return;
+      var dist = (C0 / maNow - 1) * 100; // 현재가가 MA 대비 %
+      if(dist <= 0 && dist >= -MA_NEAR_PCT){
+        // 위쪽 저항: 현재가가 MA 아래 8% 이내 → 접근하면 멈춤·눌림 뒤 재상승
+        var gap = Math.log(maNow / C0);
+        var u0, strength;
+        if(L > 0.0005 && gap / L > 0.10 && gap / L < 0.85){
+          u0 = clampN(gap / L, 0.12, 0.82); strength = 1.0;
+        } else {
+          u0 = clampN(0.20 + (gap / 0.0833) * 0.26, 0.20, 0.46);
+          strength = clampN(1 - (gap / 0.0833) * 0.55, 0.45, 1.0);
+        }
+        maBumps.push({strength: strength, u0: u0, w: 0.13});
+        maCtx.push(label + "일선 저항(" + pct(dist, 1) + ")");
+      } else if(dist > 0 && dist <= MA_NEAR_PCT){
+        // 아래쪽 지지: MA가 지지선 → 가볍게 되돌림 테스트 후 반등
+        var gapB = Math.log(C0 / maNow);
+        var u0s = clampN(0.22 + (gapB / 0.0833) * 0.20, 0.22, 0.42);
+        var strS = clampN(1 - (gapB / 0.0833) * 0.5, 0.5, 1.0);
+        maBumps.push({strength: strS, u0: u0s, w: 0.145});
+        maCtx.push(label + "일선 지지(" + pct(dist, 1) + ")");
+      }
+    }
+    addMaScenario("150", ma150Now);
+    addMaScenario("300", ma300Now);
+    function baseLogAt(j){
+      var u = j / F;
+      var lp = Math.log(C0) + L * u + L * (gTrend(u) - u) + sigEnd * waveCoef * waveImpulse(u);
+      var maAdj = 0;
+      for(var b = 0; b < maBumps.length; b++) maAdj += -maBumps[b].strength * adjGauss(u, maBumps[b].u0, maBumps[b].w);
+      maAdj = clampN(maAdj, -0.55, 0.05);
+      lp += sigEnd * 0.18 * maAdj;
+      lp += sigEnd * (-(0.04 + 0.13 * stress) * adjGauss(u, 0.55, 0.19)); // 크래시 스트레스 중기 소화·눌림
+      return lp;
+    }
     var fDates = addBizDays(dates[HN - 1], F);
-    var futP = [C0], futHi = [C0], futLo = [C0];
+    var futBase = [C0], futBull = [C0], futBear = [C0];
     for(var j = 1; j <= F; j++){
       var u = j / F;
-      var shape = 1 - Math.pow(1 - u, 1.18); // 완만하게 감속하며 목표로 수렴
-      var lp = Math.log(C0) + Math.log(E / C0) * shape;
-      var band = sdD * Math.sqrt(j);
-      futP.push(Math.exp(lp));
-      futHi.push(Math.exp(lp + band));
-      futLo.push(Math.exp(lp - band));
+      var lpB = (j === F) ? Math.log(E) : baseLogAt(j);
+      var band = FUT_SIGMA_K * sigEnd * Math.sqrt(u) * (1 - Math.exp(-j / 5)); // C0에서 부드럽게 벌어지는 ±0.85σ 원뿔
+      var bulgeBull = sigEnd * 0.06 * (0.55 + 0.45 * mom) * Math.sin(Math.PI * u); // 강세: 초중반 탄력(돌파 가속) 곡선
+      var dipBear = sigEnd * (0.04 + 0.10 * stress) * Math.sin(Math.PI * u);        // 약세: 크래시 스트레스 중기 추가 눌림
+      futBase.push(Math.exp(lpB));
+      futBull.push(Math.exp(lpB + band + bulgeBull));
+      futBear.push(Math.exp(lpB - band - dipBear));
     }
-    var sigEnd = sdD * Math.sqrt(F) * 100;
+    var endBullPct = (futBull[F] / C0 - 1) * 100;
+    var endBasePct = (futBase[F] / C0 - 1) * 100;
+    var endBearPct = (futBear[F] / C0 - 1) * 100;
+
+    // 150·300일선 미래 구간 연장(최근 20거래일 기울기, 일 ±0.06%로 외삽 제한) — 저항/지지 상호작용을 시각화
+    function projectMa(arr, nowVal){
+      if(nowVal == null) return null;
+      var back = Math.min(20, HN - 1), prevIdx = -1, prev = null;
+      for(var i = HN - 1 - back; i >= 0; i--){ if(arr[i] != null){ prev = arr[i]; prevIdx = i; break; } }
+      var slope = (prev != null && prevIdx >= 0 && prevIdx < HN - 1) ? (nowVal - prev) / (HN - 1 - prevIdx) : 0;
+      slope = clampN(slope, -nowVal * 0.0006, nowVal * 0.0006);
+      var out = [nowVal];
+      for(var k = 1; k <= F; k++) out.push(nowVal + slope * k);
+      return out;
+    }
+    var proj150 = projectMa(m150, ma150Now), proj300 = projectMa(m300, ma300Now);
 
     var vals = [];
     for(var i = 0; i < HN; i++){
@@ -651,11 +739,13 @@
       if(m150[i] != null) vals.push(m150[i]);
       if(m300[i] != null) vals.push(m300[i]);
     }
-    for(var j = 1; j <= F; j++){ vals.push(futHi[j]); vals.push(futLo[j]); }
+    for(var j = 1; j <= F; j++){ vals.push(futBull[j]); vals.push(futBase[j]); vals.push(futBear[j]); }
+    if(proj150) for(var k = 0; k <= F; k++) vals.push(proj150[k]);
+    if(proj300) for(var k = 0; k <= F; k++) vals.push(proj300[k]);
     var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
     if(vmin === vmax){ vmin *= 0.98; vmax *= 1.02; }
     var pad = (vmax - vmin) * 0.06; vmin -= pad; vmax += pad;
-    var padL = 42, padR = 8, padT = 10, padB = 22;
+    var padL = 42, padR = 58, padT = 10, padB = 22;
     var iw = W - padL - padR, ih = H - padT - padB;
     function X(i){ return padL + (N === 1 ? iw / 2 : i * iw / (N - 1)); }
     function Y(v){ return padT + (vmax - v) / (vmax - vmin) * ih; }
@@ -670,20 +760,53 @@
       return d.trim();
     }
     var lineD = pathOf(close), d150 = pathOf(m150), d300 = pathOf(m300);
-    var xNow = X(HN - 1);
+    var xNow = X(HN - 1), xEnd = X(N - 1);
     var areaD = lineD + " L" + xNow.toFixed(1) + " " + (padT + ih) + " L" + X(0).toFixed(1) + " " + (padT + ih) + " Z";
-    // 미래 투영선 + ±1σ 원뿔
-    var futD = "M" + xNow.toFixed(1) + " " + Y(C0).toFixed(1);
-    for(var j = 1; j <= F; j++) futD += " L" + X(HN - 1 + j).toFixed(1) + " " + Y(futP[j]).toFixed(1);
-    var coneD = "";
-    for(var j = 0; j <= F; j++) coneD += (j === 0 ? "M" : "L") + X(HN - 1 + j).toFixed(1) + " " + Y(futHi[j]).toFixed(1) + " ";
-    for(var j = F; j >= 0; j--) coneD += "L" + X(HN - 1 + j).toFixed(1) + " " + Y(futLo[j]).toFixed(1) + " ";
-    coneD += "Z";
+    function futPath(arr){
+      var d = "M" + xNow.toFixed(1) + " " + Y(arr[0]).toFixed(1);
+      for(var j = 1; j <= F; j++) d += "L" + X(HN - 1 + j).toFixed(1) + " " + Y(arr[j]).toFixed(1);
+      return d;
+    }
+    function bandPath(top, bottom){
+      var d = "";
+      for(var j = 0; j <= F; j++) d += (j === 0 ? "M" : "L") + X(HN - 1 + j).toFixed(1) + " " + Y(top[j]).toFixed(1) + " ";
+      for(var j = F; j >= 0; j--) d += "L" + X(HN - 1 + j).toFixed(1) + " " + Y(bottom[j]).toFixed(1) + " ";
+      return d + "Z";
+    }
+    var dBull = futPath(futBull), dBase = futPath(futBase), dBear = futPath(futBear);
+    var bandBull = bandPath(futBull, futBase), bandBear = bandPath(futBase, futBear);
+    var p150 = proj150 ? futPath(proj150) : "", p300 = proj300 ? futPath(proj300) : "";
+    var zoneW = xEnd - xNow;
 
-    var zoneW = X(N - 1) - xNow;
-    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(sector.name) + ' 가격 추이와 150일·300일 이동평균선, 향후 3개월 예상 구간">';
+    // 오른쪽 끝 태그(강세/기본/약세) — 겹침 방지 최소 간격 배치
+    var tagItems = [
+      {name: "강세", val: futBull[F], pctv: endBullPct, color: FUT_BULL},
+      {name: "기본", val: futBase[F], pctv: endBasePct, color: FUT_COLOR},
+      {name: "약세", val: futBear[F], pctv: endBearPct, color: FUT_BEAR}
+    ];
+    tagItems.forEach(function(t){
+      t.text = t.name + " " + pct(t.pctv, 1);
+      t.y0 = Y(t.val);
+      t.ty = t.y0;
+    });
+    tagItems.sort(function(a, b){ return a.y0 - b.y0; });
+    var TAG_GAP = 12.5;
+    for(var ti = 1; ti < tagItems.length; ti++) if(tagItems[ti].ty < tagItems[ti - 1].ty + TAG_GAP) tagItems[ti].ty = tagItems[ti - 1].ty + TAG_GAP;
+    var tagTopY = padT + 7, tagBotY = padT + ih - 2;
+    if(tagItems[tagItems.length - 1].ty > tagBotY){
+      tagItems[tagItems.length - 1].ty = tagBotY;
+      for(var ti = tagItems.length - 2; ti >= 0; ti--) if(tagItems[ti].ty > tagItems[ti + 1].ty - TAG_GAP) tagItems[ti].ty = tagItems[ti + 1].ty - TAG_GAP;
+    }
+    if(tagItems[0].ty < tagTopY){
+      tagItems[0].ty = tagTopY;
+      for(var ti = 1; ti < tagItems.length; ti++) if(tagItems[ti].ty < tagItems[ti - 1].ty + TAG_GAP) tagItems[ti].ty = tagItems[ti - 1].ty + TAG_GAP;
+    }
+
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(sector.name) + ' 가격 추이와 150일·300일 이동평균선, 향후 3개월 강세·기본·약세 3갈래 예상 구간">';
     svg += '<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e9bff" stop-opacity=".28"/><stop offset="100%" stop-color="#4e9bff" stop-opacity="0"/></linearGradient>' +
-           '<linearGradient id="gF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7aa1d3" stop-opacity=".10"/><stop offset="100%" stop-color="#7aa1d3" stop-opacity=".04"/></linearGradient></defs>';
+           '<linearGradient id="gF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7aa1d3" stop-opacity=".08"/><stop offset="100%" stop-color="#7aa1d3" stop-opacity=".03"/></linearGradient>' +
+           '<linearGradient id="gBull" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2f9e62" stop-opacity=".04"/><stop offset="100%" stop-color="#2f9e62" stop-opacity=".20"/></linearGradient>' +
+           '<linearGradient id="gBear" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d9534f" stop-opacity=".04"/><stop offset="100%" stop-color="#d9534f" stop-opacity=".20"/></linearGradient></defs>';
     // 미래 예상 구간 배경 음영
     svg += '<rect class="futzone" x="' + xNow.toFixed(1) + '" y="' + padT + '" width="' + zoneW.toFixed(1) + '" height="' + ih + '" fill="url(#gF)" rx="2"/>';
     // 가로 그리드 4개
@@ -702,17 +825,32 @@
       svg += '<text x="' + X(idx).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anchor + '" font-size="10" fill="#6b7888">' + esc(dates[idx].slice(2, 7).replace("-", ".")) + '</text>';
     }
     svg += '<text x="' + (xNow - 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="#9aa7b6">현재</text>';
-    svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="' + FUT_COLOR + '">' + esc(fDates[F - 1].slice(2, 7).replace("-", ".")) + '</text>';
+    svg += '<text x="' + xEnd.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="' + FUT_COLOR + '">' + esc(fDates[F - 1].slice(2, 7).replace("-", ".")) + '</text>';
     // 예상 구간 라벨 (구간 우상단)
     var zl = zoneW >= 74 ? "예상 (3개월)" : "예상";
-    svg += '<text x="' + (W - padR - 3) + '" y="' + (padT + 11) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + FUT_COLOR + '" stroke="#0b0f14" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + zl + '</text>';
+    svg += '<text x="' + (xNow + 3).toFixed(1) + '" y="' + (padT + 11) + '" text-anchor="start" font-size="9.5" font-weight="700" fill="' + FUT_COLOR + '" stroke="#0b0f14" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + zl + '</text>';
     svg += '<path d="' + areaD + '" fill="url(#gA)"/>';
+    // 미래 3갈래 음영 밴드: 강세–기본(소프트 그린) / 기본–약세(소프트 레드)
+    svg += '<path class="futband futband-bull" d="' + bandBull + '" fill="url(#gBull)"/>';
+    svg += '<path class="futband futband-bear" d="' + bandBear + '" fill="url(#gBear)"/>';
+    // 과거 이동평균선 + 미래 구간 점선 연장
+    if(p300) svg += '<path class="futma" d="' + p300 + '" fill="none" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="1.5 3" opacity=".38"/>';
+    if(p150) svg += '<path class="futma" d="' + p150 + '" fill="none" stroke="#ffc857" stroke-width="1.1" stroke-dasharray="1.5 3" opacity=".38"/>';
     if(d300) svg += '<path d="' + d300 + '" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
     if(d150) svg += '<path d="' + d150 + '" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
     svg += '<path d="' + lineD + '" fill="none" stroke="#4e9bff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
-    // 미래 예상: ±1σ 음영 원뿔 + 반 채도 투영선
-    svg += '<path class="futcone" d="' + coneD + '" fill="' + FUT_COLOR + '" fill-opacity=".13"/>';
-    svg += '<path class="futline" d="' + futD + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity=".9"/>';
+    // 미래 3갈래 시나리오 경로(반 채도): 강세 실선 / 기본 점선 / 약세 실선
+    svg += '<path class="futline futbull" d="' + dBull + '" fill="none" stroke="' + FUT_BULL + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
+    svg += '<path class="futline futbear" d="' + dBear + '" fill="none" stroke="' + FUT_BEAR + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>';
+    svg += '<path class="futline futbase" d="' + dBase + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity=".68"/>';
+    // 종료점 도트 + 오른쪽 끝 태그(강세/기본/약세 %, 겹침 방지)
+    tagItems.forEach(function(t){
+      svg += '<circle cx="' + xEnd.toFixed(1) + '" cy="' + t.y0.toFixed(1) + '" r="2.4" fill="' + t.color + '" opacity=".88"/>';
+      if(Math.abs(t.ty - t.y0) > 0.6){
+        svg += '<line x1="' + xEnd.toFixed(1) + '" y1="' + t.y0.toFixed(1) + '" x2="' + (xEnd + 3.5).toFixed(1) + '" y2="' + t.ty.toFixed(1) + '" stroke="' + t.color + '" stroke-width=".8" opacity=".45"/>';
+      }
+      svg += '<text class="futtag" data-key="' + t.name + '" x="' + (xEnd + 5).toFixed(1) + '" y="' + (t.ty + 3.2).toFixed(1) + '" font-size="9.3" font-weight="700" fill="' + t.color + '" stroke="#0b0f14" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">' + esc(t.text) + '</text>';
+    });
     svg += '<circle cx="' + xNow.toFixed(1) + '" cy="' + Y(C0).toFixed(1) + '" r="3.6" fill="#4e9bff" stroke="#0b0f14" stroke-width="1.5"/>';
     svg += '<line id="cx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
     svg += '<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
@@ -720,9 +858,21 @@
 
     box.innerHTML = svg;
     var fn = $("futnote");
-    if(fn) fn.innerHTML = '🔮 오른쪽 음영 구간은 <b>향후 약 3개월(60거래일) 예상</b> 투영입니다. ' + basisNote +
-      ', 최근 1년 일간 변동성으로 <b>±1σ 범위(약 ±' + sigEnd.toFixed(1) + '%)</b>를 함께 표시했습니다. 예상치는 참고용이며 실제와 다를 수 있습니다.';
+    if(fn){
+      var maText = maCtx.length
+        ? esc(maCtx.join(" · ")) + " 구간에서 멈춤·눌림을 반영했고, "
+        : "150·300일선이 8% 밖이라 이동평균 근접 보정은 생략했고, ";
+      var crashText = crashScore != null
+        ? "크래시 레이더 <b>" + Math.round(crashScore) + "/100" + (crashLabel ? " " + esc(crashLabel) : "") + "</b> 스트레스"
+        : "거시 스트레스";
+      fn.innerHTML = '🔮 오른쪽 음영 구간은 <b>향후 약 3개월(60거래일) 3갈래 예상 시나리오</b>입니다. ' + basisNote +
+        '. 기본 경로(점선)는 보정 3개월 기대 <b>' + pct(drift3m * 100, 2) + '</b>에 수렴하며, ' + maText + crashText +
+        '와 최근 1년 변동성 <b>±0.85σ(약 ±' + (sigBand * 100).toFixed(1) + '%)</b>로 강세 <b style="color:' + FUT_BULL + '">' + pct(endBullPct, 1) +
+        '</b> / 약세 <b style="color:' + FUT_BEAR + '">' + pct(endBearPct, 1) + '</b> 경로를 그렸습니다. 예상치는 참고용입니다.';
+    }
 
+    var tipCtx1 = maCtx.length ? maCtx.join(" · ") : "";
+    var tipCtx2 = crashScore != null ? ("🛡️ 크래시 " + Math.round(crashScore) + "/100" + (crashLabel ? " " + crashLabel : "") + " · 모멘텀 " + (mom > 0.15 ? "지속" : mom < -0.15 ? "약화" : "중립")) : "";
     var svgEl = box.querySelector("svg"), hit = box.querySelector("#hit"), cx = box.querySelector("#cx"), tip = box.querySelector("#ctip");
     function show(ev){
       var r = svgEl.getBoundingClientRect();
@@ -738,8 +888,11 @@
       } else {
         var fj = idx - (HN - 1);
         html = '<b>' + esc(fDates[fj - 1]) + ' <span style="color:' + FUT_COLOR + '">(예상)</span></b>' +
-               '<br>예상 종가 <b style="color:#b9cdea">' + fmt(futP[fj]) + '</b>' +
-               '<br><span style="color:#9aa7b6">±1σ 범위 ' + fmt(futLo[fj]) + ' ~ ' + fmt(futHi[fj]) + '</span>' +
+               '<br><span style="color:' + FUT_BULL + '">강세 ' + fmt(futBull[fj]) + ' (' + pct((futBull[fj] / C0 - 1) * 100, 1) + ')</span>' +
+               '<br><span style="color:' + FUT_COLOR + '">기본 ' + fmt(futBase[fj]) + ' (' + pct((futBase[fj] / C0 - 1) * 100, 1) + ')</span>' +
+               '<br><span style="color:' + FUT_BEAR + '">약세 ' + fmt(futBear[fj]) + ' (' + pct((futBear[fj] / C0 - 1) * 100, 1) + ')</span>' +
+               (tipCtx1 ? '<br><span style="color:#9aa7b6">' + esc(tipCtx1) + '</span>' : '') +
+               (tipCtx2 ? '<br><span style="color:#8fc1ff">' + esc(tipCtx2) + '</span>' : '') +
                '<br><span style="color:#6b7888">근거: ' + esc(basisTip) + '</span>';
       }
       tip.innerHTML = html; tip.style.display = "block";
