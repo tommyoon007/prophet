@@ -248,6 +248,20 @@
   .loadmsg{padding:40px 0;text-align:center;color:var(--tx2);font-size:13.5px}
   .btn{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--tx);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
   .backbtn{display:inline-flex;align-items:center;gap:4px;margin-bottom:8px}
+  /* 📰↔📈 뉴스 vs 주가 괴리 신호 — 바닥 매집 의심 / 고점 물량 소화 주의 */
+  .divbox{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:12.5px;line-height:1.55;color:var(--tx2);word-break:keep-all}
+  .divbox.accumulation{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+  .divbox.distribution{border-color:rgba(255,159,90,.45);background:rgba(255,159,90,.08)}
+  .divbox .dv-t{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px;margin-right:6px;color:var(--tx)}
+  .divbox.accumulation .dv-t{color:#3ddc97}
+  .divbox.distribution .dv-t{color:#ff9f5a}
+  .divbox b{color:var(--tx);font-weight:800}
+  .divbox .dv-sub{display:block;margin-top:3px;font-size:11px;color:var(--tx3);line-height:1.5}
+  .divbadge{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;border:1px solid;margin-left:4px;vertical-align:middle;white-space:nowrap;letter-spacing:-.1px}
+  .divbadge.acc{color:#3ddc97;border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.12)}
+  .divbadge.dis{color:#ff9f5a;border-color:rgba(255,159,90,.45);background:rgba(255,159,90,.12)}
+  .pill.div-acc{color:#3ddc97;border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+  .pill.div-dis{color:#ff9f5a;border-color:rgba(255,159,90,.45);background:rgba(255,159,90,.08)}
 </style>
 </head>
 <body>
@@ -387,6 +401,18 @@
     h += '<div class="smnote">💡 무료 스마트머니 근사치 — SEC Form 4 내부자 시장 매수(P)·매도(S, 최근 30일) · 대표 ETF/종목 20일 달러 자금 흐름(Chaikin Money Flow) · yfinance 최근 분기 EPS 서프라이즈 · 애널리스트 등급/목표가 변경(최근 30일, 기록이 없으면 최신 30일 창).</div>';
     return h;
   }
+  function divergenceHtml(dv){
+    if(!dv || !dv.flag) return "";
+    var acc = dv.flag === "accumulation";
+    var title = acc ? "🟢 바닥 매집 의심" : "🔴 고점 물량 소화 주의";
+    var bits = [];
+    bits.push("뉴스 심리 <b>" + (dv.newsScore == null ? "—" : fmt(dv.newsScore, 0)) + "</b>/100");
+    if(dv.price5dPct != null) bits.push("5일 <b class=\"" + clsOf(dv.price5dPct) + "\">" + pct(dv.price5dPct, 1) + "</b>");
+    if(dv.price20dPct != null) bits.push("1개월 <b class=\"" + clsOf(dv.price20dPct) + "\">" + pct(dv.price20dPct, 1) + "</b>");
+    if(dv.strength != null) bits.push("강도 <b>" + fmt(dv.strength, 0) + "</b>");
+    return '<div class="divbox ' + esc(dv.flag) + '"><span class="dv-t">' + title + '</span>' + esc(dv.note || "") +
+      '<span class="dv-sub">📰↔📈 ' + bits.join(" · ") + ' · 규칙: 뉴스 악재+주가 버팀=매집 의심 / 뉴스 호재+주가 둔화=물량 소화</span></div>';
+  }
   function findSector(id){
     if(!DATA) return null;
     for(var i = 0; i < DATA.sectors.length; i++) if(DATA.sectors[i].id === id) return DATA.sectors[i];
@@ -436,13 +462,26 @@
     for(var t = 0; t < 5; t++) if(counts[t]) h += '<span class="pill" style="border-color:' + TIER_COLORS[t] + '55;color:' + TIER_COLORS[t] + '">' + tierNames[t] + " " + counts[t] + '</span>';
     h += '</div>';
     h += crashStripHtml();
+    var dsum = DATA.divergence_summary;
+    if(dsum){
+      var dps = [];
+      (dsum.accumulation || []).forEach(function(x){
+        dps.push('<span class="pill div-acc">🟢 바닥 매집 의심 · ' + esc((x.icon || "") + " " + (x.name || x.id)) + (x.strength != null ? ' ' + fmt(x.strength, 0) : '') + '</span>');
+      });
+      (dsum.distribution || []).forEach(function(x){
+        dps.push('<span class="pill div-dis">🔴 고점 물량 소화 · ' + esc((x.icon || "") + " " + (x.name || x.id)) + (x.strength != null ? ' ' + fmt(x.strength, 0) : '') + '</span>');
+      });
+      if(dps.length) h += '<div class="pills" title="' + esc(dsum.rule || "") + '">' + dps.join('') + '</div>';
+    }
     h += '</section>';
 
     h += '<div class="grid" id="grid">';
     ss.forEach(function(s){
       var w = s.weather, pm = s.assets[0] || {};
+      var dvg = s.divergence && s.divergence.flag;
       h += '<button class="scard" data-id="' + esc(s.id) + '">';
-      h += '<div class="top"><span>' + esc(s.icon) + '</span><span class="nm">' + esc(s.name) + '</span></div>';
+      h += '<div class="top"><span>' + esc(s.icon) + '</span><span class="nm">' + esc(s.name) + '</span>' +
+           (dvg ? '<span class="divbadge ' + (dvg === "accumulation" ? "acc" : "dis") + '">' + (dvg === "accumulation" ? "매집?" : "물량?") + '</span>' : '') + '</div>';
       h += '<div class="wrow"><span class="wemo">' + esc(w.emoji) + '</span><div><div class="wsc" style="color:' + scoreColor(w.score) + '">' + Math.round(w.score) + '<small> /100</small></div><div class="wlbl">' + esc(w.label.replace(w.emoji, "").trim()) + '</div></div></div>';
       h += gaugeHtml(w.score, w.tier, false);
       var sm = splitWeatherSummary(w.summary);
@@ -495,6 +534,7 @@
     });
     h += '</div>';
     h += smartMoneyHtml(s.smart_money);
+    h += divergenceHtml(s.divergence);
     var calw = s.future && s.future.calibrated;
     var crw = DATA.crash_radar;
     if(calw && crw && crw.score != null){

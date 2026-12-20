@@ -36,6 +36,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -557,6 +558,69 @@ def plausible_pe(v, lo=5.0, hi=250.0):
     return v is not None and lo <= v <= hi
 
 
+# ---------------------------------------------------------------------------
+# 뉴스 vs 주가 괴리 신호 (2026-12-20)
+#   뉴스 심리(AI 해석 뉴스 impact 가중 평균, 0~100)와 대표 ETF·종목의 5거래일·1개월 수익률을 비교한다.
+#   · 바닥 매집 의심(accumulation): 뉴스 ≤ 42(악재 우위)인데 주가가 버팀(5일 ≥ −0.5%·1개월 ≥ −2%)
+#   · 고점 물량 소화 주의(distribution): 뉴스 ≥ 58(호재 우위)인데 주가가 둔화(5일 ≤ +0.5%·1개월 ≤ +2%)
+# ---------------------------------------------------------------------------
+NEWS_IMPACT_WEIGHTS = {
+    "실질 호재": 2.0, "미묘한 호재": 1.2, "표면 악재 → 선반영/중립": 0.6,
+    "중립": 0.0, "표면 호재 → 단기 과열 주의": -0.4,
+    "미묘한 악재": -1.2, "실질 악재": -2.0,
+}
+DIVERGENCE_RULE = (
+    "뉴스 심리(0~100, AI 해석 뉴스 impact 가중 평균: 실질 호재 +2 ~ 실질 악재 −2)와 주가 모멘텀(대표 ETF·종목의 5거래일·1개월 수익률)을 비교합니다. "
+    "뉴스 42 이하(악재 우위)인데 5일 −0.5% 이상· 1개월 −2% 이상으로 버티면 '바닥 매집 의심', "
+    "뉴스 58 이상(호재 우위)인데 5일 +0.5% 이하· 1개월 +2% 이하로 둔화하면 '고점 물량 소화 주의'입니다."
+)
+
+
+def news_sentiment_of(news):
+    """AI 해석 뉴스의 impact 가중 평균 → 0~100 (compute_weather 와 같은 가중치). 해석 뉴스가 없으면 None."""
+    tot = 0.0
+    n = 0
+    for item in (news or []):
+        if not isinstance(item, dict):
+            continue
+        w = NEWS_IMPACT_WEIGHTS.get(item.get("impact"))
+        if w is None:
+            continue
+        tot += w
+        n += 1
+    if not n:
+        return None
+    return clamp(50 + 50 * (tot / (2.0 * n)), 5, 95)
+
+
+def compute_divergence(news_score, r5, r20):
+    """뉴스 vs 주가 괴리 신호. flag: 'accumulation' | 'distribution' | None."""
+    if news_score is None:
+        return None
+    out = {
+        "flag": None, "label": None, "strength": None,
+        "newsScore": safe_round(news_score, 1),
+        "price5dPct": safe_round(r5, 2) if r5 is not None else None,
+        "price20dPct": safe_round(r20, 2) if r20 is not None else None,
+        "note": None,
+    }
+    if r5 is None or r20 is None:
+        return out
+    if news_score <= 42 and r5 >= -0.5 and r20 >= -2.0:
+        strength = clamp((42 - news_score) / 30 * 60 + clamp(r5 + 0.5, 0, 3) / 3 * 20 + clamp(r20 + 2, 0, 5) / 5 * 20, 0, 100)
+        out.update(
+            flag="accumulation", label="바닥 매집 의심", strength=round(strength, 1),
+            note=f"악재 속 주가 버팀 — 뉴스 심리 {news_score:.0f}점인데 주가 5일 {r5:+.1f}%·1개월 {r20:+.1f}% (세력 매집 의심)",
+        )
+    elif news_score >= 58 and r5 <= 0.5 and r20 <= 2.0:
+        strength = clamp((news_score - 58) / 30 * 60 + clamp(0.5 - r5, 0, 3) / 3 * 20 + clamp(2 - r20, 0, 5) / 5 * 20, 0, 100)
+        out.update(
+            flag="distribution", label="고점 물량 소화 주의", strength=round(strength, 1),
+            note=f"호재 속 주가 둔화 — 뉴스 심리 {news_score:.0f}점인데 주가 5일 {r5:+.1f}%·1개월 {r20:+.1f}% (물량 소화·분산 의심)",
+        )
+    return out
+
+
 def compute_weather(sector, assets, primary_metrics, prev_news):
     """0~100 시장 온도(0=극단 공포, 100=과열). 계산식은 투명하게 breakdown으로 노출."""
     pm = primary_metrics or {}
@@ -613,11 +677,7 @@ def compute_weather(sector, assets, primary_metrics, prev_news):
     fund = clamp(fund, 0, 100)
 
     # ---- 뉴스 심리 (0~100): AI 해석 뉴스의 impact 가중 평균 ------------
-    weights = {
-        "실질 호재": 2.0, "미묘한 호재": 1.2, "표면 악재 → 선반영/중립": 0.6,
-        "중립": 0.0, "표면 호재 → 단기 과열 주의": -0.4,
-        "미묘한 악재": -1.2, "실질 악재": -2.0,
-    }
+    weights = NEWS_IMPACT_WEIGHTS
     news_score = 50.0
     n = 0
     tot = 0.0
@@ -743,7 +803,21 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         if sm_snap:
             cur["smart_money"] = sm_snap
         secs[sid] = cur
+        div = s.get("divergence") or {}
+        if div.get("flag"):
+            cur["divergence"] = {
+                "flag": div.get("flag"), "label": div.get("label"), "strength": div.get("strength"),
+                "newsScore": div.get("newsScore"), "price5dPct": div.get("price5dPct"),
+                "price20dPct": div.get("price20dPct"),
+            }
     sm_all = doc.get("smart_money") or {}
+    ds = doc.get("divergence_summary") or {}
+    if ds:
+        entry["divergence"] = {
+            "accumulation": [x.get("id") for x in ds.get("accumulation") or []],
+            "distribution": [x.get("id") for x in ds.get("distribution") or []],
+            "counts": ds.get("counts") or {},
+        }
     if sm_all.get("etf_flows"):
         entry["etf_flows"] = {
             sym: {k: f.get(k) for k in ("flow_20d_usd_b", "flow_ratio_20d_pct", "volume_ratio_20d", "direction", "as_of")}
@@ -752,6 +826,21 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     hist.sort(key=lambda e: str((e or {}).get("data_asof") or ""))
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     return verb
+
+
+def stage_history_for_action():
+    """GitHub Actions 에서는 forecast_history.json 을 인덱스에 올려 둔다.
+    워크플로의 기존 `git add data/sectors.json data/charts.json public/data/sectors.json public/data/charts.json`
+    → commit → push 단계가 이 파일들도 함께 커밋하게 한다(워크플로 파일은 건드리지 않는다)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(
+            ["git", "add", "data/forecast_history.json", "public/data/forecast_history.json"],
+            cwd=str(ROOT), check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+    except Exception as e:  # noqa: BLE001
+        print("  ! forecast_history.json git add 건너뜀:", str(e)[:120])
 
 
 def main():
@@ -818,6 +907,7 @@ def main():
     print("[2/3] 섹터 지표·날씨 계산...")
     sectors_out = []
     charts_out = {}
+    div_rows = {"accumulation": [], "distribution": []}
     for sec in SECTORS:
         sid = sec["id"]
         old = prev.get(sid, {})
@@ -894,6 +984,12 @@ def main():
             summary = ""
         tier = weather_tier(eff_score)
 
+        # --- 📰↔📈 뉴스 vs 주가 괴리 신호 — AI 해석 뉴스 심리(현재 오버레이 반영) vs 대표 ETF·종목 5일·1개월 수익률 ---
+        news_score = news_sentiment_of(news)
+        div = compute_divergence(news_score, pm.get("change_5d_pct"), pm.get("change_1m_pct"))
+        if div and div.get("flag"):
+            div_rows[div["flag"]].append(dict(id=sid, name=sec["name"], icon=sec["icon"], primary=sec["primary"], **div))
+
         # --- 🛡️ 크래시 레이더 + 낙관 편향 보정 ------------------------------
         base_score = eff_score
         beta = SECTOR_RISK_BETA.get(sid, 1.0)
@@ -931,13 +1027,15 @@ def main():
             outlook=outlook,
             ai_updated_at=ai_updated,
             smart_money=smart_sectors.get(sid),
+            divergence=div,
         )
         if cross_block is not None:
             sector_doc["cross"] = cross_block
             sector_doc["cross_summary"] = cross_block.get("summary")
         sectors_out.append(sector_doc)
         print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p) ({source}) | "
-              f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}")
+              f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}"
+              + (f" | 괴리: {div['label']}({div['strength']})" if div and div.get("flag") else ""))
 
     now = dt.datetime.now(KST)
     doc = dict(
@@ -980,6 +1078,15 @@ def main():
                  "섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · "
                  "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경. 28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
         ),
+        divergence_summary=dict(
+            updated_at=now.isoformat(timespec="seconds"),
+            rule=DIVERGENCE_RULE,
+            accumulation=div_rows["accumulation"],
+            distribution=div_rows["distribution"],
+            counts={k: len(v) for k, v in div_rows.items()},
+            note="뉴스 vs 주가 괴리 신호 — 바닥 매집 의심(악재 속 주가 버팀) / 고점 물량 소화 주의(호재 속 주가 둔화). "
+                 "각 섹터의 divergence 필드와 forecast_history.json 스냅샷에도 기록됩니다.",
+        ),
         sectors=sectors_out,
     )
     prev_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -995,6 +1102,7 @@ def main():
     (PUBLIC_DATA / "sectors.json").write_text(prev_path.read_text(encoding="utf-8"), encoding="utf-8")
     (PUBLIC_DATA / "charts.json").write_text((DATA / "charts.json").read_text(encoding="utf-8"), encoding="utf-8")
     (PUBLIC_DATA / "forecast_history.json").write_text((DATA / "forecast_history.json").read_text(encoding="utf-8"), encoding="utf-8")
+    stage_history_for_action()
     print(f"[3/3] 저장 완료: data/sectors.json ({prev_path.stat().st_size/1024:.0f} KB), "
           f"data/charts.json ({(DATA/'charts.json').stat().st_size/1024:.0f} KB), "
           f"data/forecast_history.json ({(DATA/'forecast_history.json').stat().st_size/1024:.1f} KB) — {time.time()-t0:.1f}s")

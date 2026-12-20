@@ -58,6 +58,7 @@
 - **섹터 상세 4단 구성**
   1. **오늘의 기상예보**: 0~100 온도 + 5단계 게이지(⛈️ 0~20 태풍/극단 공포 → 🌧️ 21~40 흐림/불안 → ⛅ 41~60 구름조금/중립 → ☀️ 61~80 맑음/강세 → 🔥 81~100 폭염/과열 주의) + 펀더멘탈/수급·모멘텀/뉴스 심리 3개 서브 점수.
   2. **펀더멘털 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(**터치·클릭 고정 마커 + 차트 아래 고정 판독 바**: 누른 지점에 세로 십자선·점 마커가 잠금되고, 같은 자리를 다시 누르거나 `해제 ✕`로 풀림. 데스크톱 호버는 미리보기. 롱프레스 텍스트 선택·Google 검색 팝업 차단, 1년/6개월/3개월) + **향후 약 3개월(60거래일) 3갈래(강세·기본·약세) 굴곡 예상 구간**(소프트 그린/레드 음영 밴드, 기본 점선, 오른쪽 끝 `강세 +X%`·`기본 +Y%`·`약세 −Z%` 태그, 축 라벨 `현재`/`예상`, 미래 구간 150/300일선 점선 연장), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드. 미래 예상은 `future.calibrated.expected_3m_pct`를 사용하며(없으면 목표가 여력 3/12 환산 → 기상 점수·최근 3개월 추세 폴백), 아래 굴곡·시나리오 식으로 강세/기본/약세 세 경로를 그립니다.
+  2-1. **기상 카드 아래 스마트머니 칩 + 뉴스/주가 괴리 박스**: 괴리 신호가 있으면 `🟢 바닥 매집 의심` 또는 `🔴 고점 물량 소화 주의` 박스가 붙습니다(뉴스 심리·5일·1개월·강도).
   3. **세계 뉴스 취합 & 미묘한 호재·악재 해석**: 표면 라벨(호재/악재/중립) → **미묘한 속뜻**(실질 호재, 미묘한 호재, 표면 악재→선반영/중립, 표면 호재→단기 과열 주의, 미묘한 악재, 실질 악재)과 한국어 해설, 출처·KST 시각·원문 링크. 접었다 펼 수 있는 RSS 원문 헤드라인(`raw_news`)도 함께 표시.
   4. **미래 1~3개월 기상 전망**: 요약 + 상승 촉매 / 리스크 / 지켜볼 레벨.
 
@@ -116,6 +117,20 @@
 | `stock-radar/data/radar.json` | 보유 29종목의 150일·300일·150주·300주선 위/아래·지지 테스트(선 위 0~+3%) 비율, 평균 RSI | `sectors.json` → `macro.cross`(+`cross_summary`), 최상위 `cross_indicators.stock_radar` |
 
 `data/forecast_history.json`(일일 기준점 스냅샷, `data_asof` 별 1건)은 `update_data.py`가 직접 기록·병합하며, 각 항목의 `cross`에 `mnav`·`stock_radar` 요약과 `crash_score`가, 섹터별 `expected_3m_pct`·`expected_12m_pct`·`direction`이 함께 남습니다(기존 `recorded_at`·`base/bull/bear` 키는 보존). `public/data/forecast_history.json` 사본도 같이 갱신됩니다. 기존 `ai_overlay.json` 우선 적용과 3갈래 그래프 로직은 바뀌지 않았습니다.
+
+## 📰↔📈 뉴스 vs 주가 괴리 신호 (2026-12-20)
+
+`scripts/update_data.py`가 매 실행마다 섹터별로 **AI 해석 뉴스의 심리 점수**(0~100 — `news[].impact` 가중 평균, 실질 호재 +2 ~ 실질 악재 −2)와 **대표 ETF·종목의 최근 5거래일·1개월 수익률**을 비교해 괴리 신호를 기록합니다.
+
+| 신호 | 조건 | 의미 |
+|---|---|---|
+| 🟢 **바닥 매집 의심** (`accumulation`) | 뉴스 심리 **≤ 42**(악재 우위) + 5일 수익률 **≥ −0.5%** · 1개월 **≥ −2%**(버팀) | 악재가 쏟아지는데 주가가 안 빠짐 → 세력 매집 가능성 |
+| 🔴 **고점 물량 소화 주의** (`distribution`) | 뉴스 심리 **≥ 58**(호재 우위) + 5일 **≤ +0.5%** · 1개월 **≤ +2%**(둔화) | 호재에도 주가가 못 오름 → 물량 소화·분산 가능성 |
+
+- **저장 위치**: `sectors.json` 섹터별 `divergence {flag, label, strength, newsScore, price5dPct, price20dPct, note}` + 최상위 `divergence_summary {rule, accumulation[], distribution[], counts}` · `forecast_history.json` 섹터 스냅샷 `sectors[id].divergence` + 일자별 `divergence {accumulation[], distribution[], counts}`.
+- **해석 뉴스가 없는 섹터**(AI 오버레이 `news` 미작성)는 `newsScore=null`로 괴리 판정을 하지 않습니다(임의 추정 금지).
+- **화면**: 전체 요약 히어로에 괴리 알약(🟢 바닥 매집 의심 · 🔴 고점 물량 소화 · 강도), 섹터 카드 제목에 작은 배지(`매집?`/`물량?`), 섹터 상세 기상 카드 아래 `divbox`(근거: 뉴스 심리·5일·1개월·강도).
+- `scripts/update_data.py`는 GitHub Actions(`GITHUB_ACTIONS=true`)에서 `data/forecast_history.json`·`public/data/forecast_history.json`을 `git add` 해 둔다 — 워크플로의 기존 `git add data/sectors.json data/charts.json public/data/sectors.json public/data/charts.json` → commit → push 단계가 이 파일들도 함께 커밋해 일별 스냅샷이 누적되게 한다(워크플로 파일 변경 없음).
 
 ## 데이터 파이프라인
 

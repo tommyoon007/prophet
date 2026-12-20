@@ -25,6 +25,14 @@
           },
           "earnings": null,
           "analyst": null
+        },
+        "divergence": {
+          "flag": "accumulation",
+          "label": "바닥 매집 의심",
+          "strength": 67.3,
+          "newsScore": 22.2,
+          "price5dPct": 3.47,
+          "price20dPct": -0.06
         }
       },
       "energy": {
@@ -165,8 +173,8 @@
         "base_3m_pct": null,
         "bull_3m_pct": null,
         "bear_3m_pct": null,
-        "expected_3m_pct": -0.59,
-        "expected_12m_pct": -2.47,
+        "expected_3m_pct": -0.6,
+        "expected_12m_pct": -2.5,
         "direction": "하향",
         "smart_money": {
           "insider": {
@@ -310,9 +318,9 @@
       },
       "transportation": {
         "price": 78.38,
-        "weather_score": 42.6,
+        "weather_score": 42.7,
         "expected_3m_pct": 0.08,
-        "expected_12m_pct": 0.35,
+        "expected_12m_pct": 0.36,
         "direction": "보합",
         "smart_money": {
           "insider": {
@@ -716,6 +724,14 @@
             "window_end": "2026-11-09",
             "window_fallback": true
           }
+        },
+        "divergence": {
+          "flag": "distribution",
+          "label": "고점 물량 소화 주의",
+          "strength": 46.4,
+          "newsScore": 69.4,
+          "price5dPct": -0.79,
+          "price20dPct": -1.73
         }
       },
       "banks": {
@@ -1085,6 +1101,14 @@
             "window_end": "2026-11-05",
             "window_fallback": true
           }
+        },
+        "divergence": {
+          "flag": "accumulation",
+          "label": "바닥 매집 의심",
+          "strength": 37.2,
+          "newsScore": 37.8,
+          "price5dPct": 1.68,
+          "price20dPct": 1.56
         }
       },
       "realestate-mgmt": {
@@ -1168,11 +1192,11 @@
             "above": true
           }
         },
-        "mstr_mnav": 0.6909,
+        "mstr_mnav": 0.6949,
         "mstr_mnav_date": "2026-12-20",
         "btc_holdings": 853500,
         "adso": 469.36,
-        "fdso": 443.749
+        "fdso": 303.986
       },
       "stock_radar": {
         "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 4 · 300일선 위 11/29(38%)·지지테스트 0 · 150주선 위 16/26(62%)·지지테스트 1 · 300주선 위 19/24(79%)·지지테스트 0 · 평균 RSI 47.8",
@@ -1383,6 +1407,19 @@
         "volume_ratio_20d": 1.13,
         "direction": "중립",
         "as_of": "2026-12-18"
+      }
+    },
+    "divergence": {
+      "accumulation": [
+        "reits",
+        "macro"
+      ],
+      "distribution": [
+        "pharma-biotech"
+      ],
+      "counts": {
+        "accumulation": 2,
+        "distribution": 1
       }
     }
   }
