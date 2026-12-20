@@ -1,34 +1,60 @@
 # 🔮 예언자 (Prophet)
 
-마치 예언자처럼 세계의 모든 뉴스를 취합해 **15개 글로벌 섹터**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
+마치 예언자처럼 세계의 모든 뉴스를 취합해 **국제 표준 GICS 25개 산업군 + 거시·크립토·한국 = 28개 산업군**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
 
 - **라이브**: https://prophet-383.pages.dev
 - **저장소**: https://github.com/tommyoon007/prophet
 - **구성**: 정적 PWA(`public/` — Cloudflare Pages) + Python 데이터 파이프라인(`scripts/update_data.py`) + GitHub Actions 하루 2회 자동 갱신(`.github/workflows/daily-update.yml`)
 
-## 15개 섹터 (GICS 11개 + 거시 + 반도체·AI + 크립토 + 한국)
+## 28개 산업군 (GICS 25개 Industry Group + 거시·글로벌 + 크립토·디지털자산 + 한국 증시)
 
-| # | 섹터 | id | 대표 지표(차트) | 구성 종목 |
+| # | 산업군 | id | 대표 지표(차트) | 구성 종목 |
 |---|------|----|------|-----------|
-| 1 | 🌍 거시·글로벌 | `macro` | SPY | SPY, ^TNX, CL=F, ^VIX, DX-Y.NYB |
-| 2 | 🧠 반도체·AI | `semi-ai` | SMH | SMH, NVDA, AVGO, TSM |
-| 3 | 💻 IT·소프트웨어 | `tech` | XLK | XLK, MSFT, AAPL, PLTR |
-| 4 | 📡 미디어·통신 | `comm` | XLC | XLC, META, GOOGL, DIS |
-| 5 | 🛍️ 경기소비재 | `cons-disc` | XLY | XLY, AMZN, TSLA |
-| 6 | 🛒 필수소비재 | `cons-stap` | XLP | XLP, WMT, COST, PG |
-| 7 | 🏦 금융·은행 | `finance` | XLF | XLF, JPM, BRK-B |
-| 8 | 🧬 헬스케어·바이오 | `healthcare` | XLV | XLV, LLY, UNH |
-| 9 | 🏗️ 산업재·방산 | `industrial` | XLI | XLI, ITA, CAT, GE |
-| 10 | 🛢️ 에너지·원유 | `energy` | XLE | XLE, XOM, OXY, CL=F |
-| 11 | ⛏️ 소재·핵심광물 | `materials` | XLB | XLB, REMX, MP, FCX |
-| 12 | ⚡ 유틸리티·전력 | `utilities` | XLU | XLU, CEG, VST, NEE |
-| 13 | 🏢 부동산·리츠 | `realestate` | XLRE | XLRE, VNQ, MORT |
-| 14 | 🪙 비트코인·크립토 | `crypto` | BTC-USD | IBIT, BTC-USD, MSTR, COIN |
-| 15 | 🇰🇷 한국 증시 | `korea` | ^KS11 | ^KS11, ^KQ11, 005930.KS, 000660.KS |
+| 1 | 🛢️ 에너지 | `energy` | XLE | XLE, XOM, CVX, OXY |
+| 2 | ⛏️ 소재 | `materials` | XLB | XLB, LIN, FCX, NEM |
+| 3 | 🏗️ 자본재·방산 | `capital-goods` | XLI | XLI, ITA, CAT, GE, RTX |
+| 4 | 🧾 사업서비스 | `comm-services` | ADP | ADP, PAYX, CTAS, RSG |
+| 5 | 🚚 운송·물류 | `transportation` | IYT | IYT, UNP, DAL, UPS |
+| 6 | 🚗 자동차·부품 | `autos` | TSLA | TSLA, GM, F, APTV |
+| 7 | 👟 내구재·의류 | `durables-apparel` | XLY | XLY, NKE, LULU, DHI |
+| 8 | 🍽️ 소비자서비스 | `consumer-services` | MCD | MCD, SBUX, BKNG, WYNN |
+| 9 | 🛍️ 유통·소매 | `disc-retail` | XRT | XRT, AMZN, HD, TJX |
+| 10 | 🛒 필수소매 | `staples-retail` | WMT | WMT, COST, KR, TGT |
+| 11 | 🥤 식음료·담배 | `food-bev` | KO | KO, PEP, PM, MO |
+| 12 | 🧴 가정·개인용품 | `household` | PG | PG, CL, KMB, EL |
+| 13 | 🩺 의료기기·서비스 | `health-equip` | IHI | IHI, ISRG, ABT, UNH |
+| 14 | 🧬 제약·바이오 | `pharma-biotech` | XLV | XLV, LLY, JNJ, MRK |
+| 15 | 🏦 은행 | `banks` | KBE | KBE, JPM, BAC, WFC |
+| 16 | 💳 금융서비스 | `financial-services` | XLF | XLF, BRK-B, V, MA, GS |
+| 17 | ☂️ 보험 | `insurance` | IAK | IAK, PRU, AIG, MET, PGR |
+| 18 | 💻 소프트웨어 | `software` | IGV | IGV, MSFT, ORCL, CRM, PLTR |
+| 19 | 📱 기술하드웨어 | `tech-hardware` | AAPL | AAPL, ANET, CSCO, DELL |
+| 20 | 🧠 반도체·장비 | `semiconductors` | SMH | SMH, SOXX, NVDA, AVGO, TSM |
+| 21 | 📡 통신 | `telecom` | IYZ | IYZ, T, VZ, TMUS |
+| 22 | 🎬 미디어·엔터 | `media` | XLC | XLC, META, GOOGL, DIS, NFLX |
+| 23 | ⚡ 유틸리티·전력 | `utilities` | XLU | XLU, CEG, VST, NEE |
+| 24 | 🏢 리츠(REITs) | `reits` | XLRE | XLRE, VNQ, AMT, PLD |
+| 25 | 🏘️ 부동산관리·개발 | `realestate-mgmt` | CBRE | CBRE, CSGP, JLL, HHH |
+| 26 | 🌍 거시·글로벌 | `macro` | SPY | SPY, ^TNX, CL=F, ^VIX, DX-Y.NYB |
+| 27 | 🪙 크립토·디지털자산 | `crypto` | BTC-USD | IBIT, BTC-USD, MSTR, COIN |
+| 28 | 🇰🇷 한국 증시 | `korea` | ^KS11 | ^KS11, ^KQ11, 005930.KS, 000660.KS |
+
+## 💰 무료 스마트머니 지표 (`scripts/smart_money.py`)
+
+매 실행마다 완전 무료 공개 데이터로 수급·실적 지표를 새로 수집해 각 섹터의 `smart_money` 필드와 `data/forecast_history.json` 스냅샷에 저장합니다. 외부 API 실패는 모두 건너뛰고 본체 수집은 계속됩니다.
+
+| 지표 | 출처 | 내용 |
+|---|---|---|
+| SEC Form 4 내부자 매수/매도 | SEC EDGAR (`data.sec.gov/submissions/CIK*.json` + 원문 XML, User-Agent 연락처·요청 간 0.12초 간격) | 최근 30일 미국 상장 개별주 임원의 시장 매수(P)·매도(S) 건수·주식 수, 순매수/순매도 판정 (RSU 지급 A·원천징수 F·옵션 행사 M 등 제외) |
+| ETF·대표종목 자금 흐름 근사치 | Yahoo Finance 일봉 고가·저가·종가·거래량 | 20일 Chaikin Money Flow 누적 달러 자금 흐름(`flow_20d_usd_b`), 유입/유출 비율(`flow_ratio_20d_pct`), 거래량 비율(`volume_ratio_20d`), 20일 가격 변화. 섹터에 ETF가 있으면 ETF 우선(암호화폐는 IBIT), 주요 ETF(XLK·XLF·XLE·XLV·XLI·ITA·SOXX·IBIT 등 22개)는 `smart_money.etf_flows`에도 별도 저장 |
+| 실적 서프라이즈율 | yfinance `earnings_history` | 종목별 최근 분기 EPS 서프라이즈(%), 최근 4분기 평균·비트 수. 섹터 평균은 이상치(±100%)를 완화(윈저라이즈) |
+| 애널리스트 목표가·등급 변화 | yfinance `upgrades_downgrades`, `analyst_price_targets` | 최근 30일 등급 상향/하향 건수, 목표가 상향/하향·평균 변화율(%), 컨센서스 목표가 여력. 30일 내 기록이 없으면 '가장 최신 기록 기준 30일 창'으로 폴백하고 `window_fallback=true`로 표시 |
+
+각 섹터 상세 상단(기상 카드)에는 `🏛️ 내부자`, `💵 ETF 자금`, `📊 실적`, `🎯 애널` 4개 칩이 작은 지표 줄(`.smrow`, flex-wrap)로 표시됩니다. `scripts/update_data.py` 는 `collect_smart_money()` 를 호출해 `smart_money.tickers` 에 종목별 축약본도 저장하므로 `quant-investing` 이 종목 교차 컨텍스트(`crossContext`)에 그대로 씁니다.
 
 ## 화면 구성
 
-- **🗺️ 전체 요약 (전 섹터 기상판)**: 15개 섹터의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("prophet:sector")`에 저장되어 새로고침 후에도 유지됩니다.
+- **🗺️ 전체 요약 (전 섹터 기상판)**: 28개 산업군의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("prophet:sector")`에 저장되어 새로고침 후에도 유지됩니다.
 - **섹터 상세 4단 구성**
   1. **오늘의 기상예보**: 0~100 온도 + 5단계 게이지(⛈️ 0~20 태풍/극단 공포 → 🌧️ 21~40 흐림/불안 → ⛅ 41~60 구름조금/중립 → ☀️ 61~80 맑음/강세 → 🔥 81~100 폭염/과열 주의) + 펀더멘탈/수급·모멘텀/뉴스 심리 3개 서브 점수.
   2. **펀더멘털 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(**터치·클릭 고정 마커 + 차트 아래 고정 판독 바**: 누른 지점에 세로 십자선·점 마커가 잠금되고, 같은 자리를 다시 누르거나 `해제 ✕`로 풀림. 데스크톱 호버는 미리보기. 롱프레스 텍스트 선택·Google 검색 팝업 차단, 1년/6개월/3개월) + **향후 약 3개월(60거래일) 3갈래(강세·기본·약세) 굴곡 예상 구간**(소프트 그린/레드 음영 밴드, 기본 점선, 오른쪽 끝 `강세 +X%`·`기본 +Y%`·`약세 −Z%` 태그, 축 라벨 `현재`/`예상`, 미래 구간 150/300일선 점선 연장), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드. 미래 예상은 `future.calibrated.expected_3m_pct`를 사용하며(없으면 목표가 여력 3/12 환산 → 기상 점수·최근 3개월 추세 폴백), 아래 굴곡·시나리오 식으로 강세/기본/약세 세 경로를 그립니다.
@@ -113,7 +139,8 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 
 ```jsonc
 {
-  "id": "semi-ai", "name": "반도체·AI", "icon": "🧠", "primary": "SMH", "tickers": ["SMH","NVDA","AVGO","TSM"],
+  "id": "semiconductors", "name": "반도체·장비", "icon": "🧠", "primary": "SMH", "tickers": ["SMH","SOXX","NVDA","AVGO","TSM"],
+  "smart_money": {"insider": {...}, "flow": {...}, "earnings": {...}, "analyst": {...}, "tickers": {...}},
   "weather": {
     "score": 62, "source": "ai", "tier": 4, "emoji": "☀️", "label": "☀️ 맑음/강세",
     "summary": "☀️ 맑음(회복 초입) — …",

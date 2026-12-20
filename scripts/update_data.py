@@ -2,10 +2,11 @@
 """🔮 예언자 (Prophet) — 데이터 갱신 스크립트 (시간당·하루 2회 GitHub Actions에서 실행)
 
 하는 일
-  1) 15개 글로벌 섹터의 시세·기술지표·밸류에이션·애널리스트 전망을 Yahoo Finance(yfinance)에서 새로 계산
+  1) 28개 산업군(GICS 25 + 거시·크립토·한국)의 시세·기술지표·밸류에이션·애널리스트 전망을 Yahoo Finance(yfinance)에서 새로 계산
   2) 섹터별 세계 뉴스 헤드라인을 Google News RSS에서 새로 수집 (raw_news)
   3) AI(피클)가 작성한 해석 필드(weather.ai, news, outlook)는 기존 data/sectors.json 에서 그대로 보존
-  4) data/sectors.json 과 data/charts.json(차트 시계열)을 갱신하고 public/data/ 로 복사
+  4) smart_money.py — SEC Form 4 내부자 · ETF 자금흐름 근사 · 실적 서프라이즈/애널리스트 목표가 변경
+  5) data/sectors.json · data/charts.json(차트 시계열) · data/forecast_history.json 를 갱신하고 public/data/ 로 복사
 
 출력 스키마 요약 (data/sectors.json)
   meta
@@ -37,6 +38,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -48,6 +50,7 @@ import yfinance as yf
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crash_radar import CALIB as CRASH_CALIB, SECTOR_RISK_BETA, calibrate_future, fetch_crash_radar  # noqa: E402
 from cross_sources import fetch_cross_sources  # noqa: E402
+from smart_money import KEY_ETF_FLOWS, collect_smart_money  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -57,98 +60,157 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 # ---------------------------------------------------------------------------
-# 15개 글로벌 섹터 (GICS 11개 + 거시 + 반도체·AI + 크립토 + 한국)
+# 28개 산업군 = GICS 25개 Industry Group + 거시·글로벌 + 크립토·디지털자산 + 한국 증시
 # ---------------------------------------------------------------------------
 SECTORS = [
+    # ---- GICS 25개 산업군 (Industry Group, 2023 GICS) ----
+    dict(id="energy", name="에너지", icon="🛢️",
+         desc="엑슨모빌·셰브론·원유 — GICS Energy (원유·가스·정제·장비)",
+         primary="XLE", tickers=["XLE", "XOM", "CVX", "OXY"],
+         queries=[("en", "oil prices OPEC crude when:3d"),
+                  ("en", "Exxon Chevron stock when:3d"),
+                  ("ko", "국제유가 when:2d")]),
+    dict(id="materials", name="소재", icon="⛏️",
+         desc="화학·구리·금·희토류 — GICS Materials (원자재·포장재)",
+         primary="XLB", tickers=["XLB", "LIN", "FCX", "NEM"],
+         queries=[("en", "copper gold chemicals stocks when:3d"),
+                  ("en", "rare earth materials when:3d"),
+                  ("ko", "구리 희토류 화학 when:2d")]),
+    dict(id="capital-goods", name="자본재·방산", icon="🏗️",
+         desc="항공우주·방산·기계·전기장비 — GICS Capital Goods",
+         primary="XLI", tickers=["XLI", "ITA", "CAT", "GE", "RTX"],
+         queries=[("en", "Caterpillar GE Aerospace defense stocks when:3d"),
+                  ("en", "aerospace defense orders when:3d"),
+                  ("ko", "방산 항공우주 기계 when:2d")]),
+    dict(id="comm-services", name="사업서비스", icon="🧾",
+         desc="인적자원·컨설팅·환경·보안 서비스 — GICS Commercial & Professional Services",
+         primary="ADP", tickers=["ADP", "PAYX", "CTAS", "RSG"],
+         queries=[("en", "ADP Paychex Cintas earnings when:3d"),
+                  ("en", "business services jobs payroll when:3d")]),
+    dict(id="transportation", name="운송·물류", icon="🚚",
+         desc="철도·항공·트럭·택배 — GICS Transportation",
+         primary="IYT", tickers=["IYT", "UNP", "DAL", "UPS"],
+         queries=[("en", "Union Pacific freight stocks when:3d"),
+                  ("en", "airlines stocks when:3d")]),
+    dict(id="autos", name="자동차·부품", icon="🚗",
+         desc="테슬라·GM·포드·부품 — GICS Automobiles & Components",
+         primary="TSLA", tickers=["TSLA", "GM", "F", "APTV"],
+         queries=[("en", "Tesla GM Ford auto sales when:3d"),
+                  ("en", "EV auto parts tariffs when:3d"),
+                  ("ko", "테슬라 자동차 when:2d")]),
+    dict(id="durables-apparel", name="내구재·의류", icon="👟",
+         desc="가정용품·주택건설·의류·럭셔리 — GICS Consumer Durables & Apparel",
+         primary="XLY", tickers=["XLY", "NKE", "LULU", "DHI"],
+         queries=[("en", "Nike Lululemon stock when:3d"),
+                  ("en", "apparel retail earnings when:3d"),
+                  ("en", "homebuilder stocks when:3d")]),
+    dict(id="consumer-services", name="소비자서비스", icon="🍽️",
+         desc="외식·호텔·여행·레저 — GICS Consumer Services",
+         primary="MCD", tickers=["MCD", "SBUX", "BKNG", "WYNN"],
+         queries=[("en", "McDonald's Starbucks Booking travel when:3d"),
+                  ("en", "restaurants hotels casinos when:3d")]),
+    dict(id="disc-retail", name="유통·소매", icon="🛍️",
+         desc="아마존·홈디포·TJX — GICS Consumer Discretionary Distribution & Retail",
+         primary="XRT", tickers=["XRT", "AMZN", "HD", "TJX"],
+         queries=[("en", "Amazon Home Depot retail sales when:3d"),
+                  ("en", "US retail sales consumer spending when:3d"),
+                  ("ko", "아마존 유통 소비 when:2d")]),
+    dict(id="staples-retail", name="필수소매", icon="🛒",
+         desc="월마트·코스트코·식료품 유통 — GICS Consumer Staples Distribution & Retail",
+         primary="WMT", tickers=["WMT", "COST", "KR", "TGT"],
+         queries=[("en", "Walmart Costco Kroger Target earnings when:3d"),
+                  ("en", "grocery retail food distribution when:3d")]),
+    dict(id="food-bev", name="식음료·담배", icon="🥤",
+         desc="코카콜라·펩시·담배 — GICS Food, Beverage & Tobacco",
+         primary="KO", tickers=["KO", "PEP", "PM", "MO"],
+         queries=[("en", "Coca-Cola Pepsi Philip Morris Altria when:3d"),
+                  ("en", "food beverage tobacco prices when:3d")]),
+    dict(id="household", name="가정·개인용품", icon="🧴",
+         desc="P&G·콜게이트·킴벌리 — GICS Household & Personal Products",
+         primary="PG", tickers=["PG", "CL", "KMB", "EL"],
+         queries=[("en", "Procter Gamble Colgate Kimberly-Clark when:3d"),
+                  ("en", "household personal products demand when:3d")]),
+    dict(id="health-equip", name="의료기기·서비스", icon="🩺",
+         desc="의료기기·건강보험·병원·진단 — GICS Health Care Equipment & Services",
+         primary="IHI", tickers=["IHI", "ISRG", "ABT", "UNH"],
+         queries=[("en", "medical devices stocks when:3d"),
+                  ("en", "UnitedHealth insurers when:3d"),
+                  ("en", "healthcare FDA when:3d")]),
+    dict(id="pharma-biotech", name="제약·바이오", icon="🧬",
+         desc="릴리·존슨앤존슨·바이오 — GICS Pharmaceuticals, Biotechnology & Life Sciences",
+         primary="XLV", tickers=["XLV", "LLY", "JNJ", "MRK"],
+         queries=[("en", "Eli Lilly Johnson Johnson Merck FDA biotech when:3d"),
+                  ("en", "drug prices pharma clinical trial when:3d"),
+                  ("ko", "제약 바이오 임상 when:2d")]),
+    dict(id="banks", name="은행", icon="🏦",
+         desc="JPMorgan·뱅크오브아메리카·웰스파고 — GICS Banks",
+         primary="KBE", tickers=["KBE", "JPM", "BAC", "WFC"],
+         queries=[("en", "JPMorgan Bank of America bank earnings when:3d"),
+                  ("en", "US banks yields credit when:3d"),
+                  ("ko", "미국 은행주 금리 when:2d")]),
+    dict(id="financial-services", name="금융서비스", icon="💳",
+         desc="버크셔·비자·마스터카드·골드만 — GICS Financial Services",
+         primary="XLF", tickers=["XLF", "BRK-B", "V", "MA", "GS"],
+         queries=[("en", "Berkshire Visa Mastercard Goldman Sachs when:3d"),
+                  ("en", "capital markets asset managers credit cards when:3d")]),
+    dict(id="insurance", name="보험", icon="☂️",
+         desc="손해·생명·재보험 — GICS Insurance",
+         primary="IAK", tickers=["IAK", "PRU", "AIG", "MET", "PGR"],
+         queries=[("en", "Progressive AIG MetLife Prudential insurance when:3d"),
+                  ("en", "insurers catastrophe claims when:3d")]),
+    dict(id="software", name="소프트웨어", icon="💻",
+         desc="마이크로소프트·오라클·팔란티어 — GICS Software & Services",
+         primary="IGV", tickers=["IGV", "MSFT", "ORCL", "CRM", "PLTR"],
+         queries=[("en", "Microsoft Oracle Salesforce Palantir stock when:3d"),
+                  ("en", "cloud software AI spending when:3d"),
+                  ("ko", "마이크로소프트 소프트웨어 when:2d")]),
+    dict(id="tech-hardware", name="기술하드웨어", icon="📱",
+         desc="애플·시스코·아리스타·PC — GICS Technology Hardware & Equipment",
+         primary="AAPL", tickers=["AAPL", "ANET", "CSCO", "DELL"],
+         queries=[("en", "Apple Cisco Arista Dell hardware when:3d"),
+                  ("en", "smartphone PC networking equipment when:3d"),
+                  ("ko", "애플 아이폰 when:2d")]),
+    dict(id="semiconductors", name="반도체·장비", icon="🧠",
+         desc="엔비디아·브로드컴·TSMC·HBM — GICS Semiconductors & Semiconductor Equipment",
+         primary="SMH", tickers=["SMH", "SOXX", "NVDA", "AVGO", "TSM"],
+         queries=[("en", "semiconductor AI chips Nvidia Broadcom when:2d"),
+                  ("en", "Micron HBM memory when:3d"),
+                  ("ko", "반도체 HBM 삼성전자 SK하이닉스 when:2d")]),
+    dict(id="telecom", name="통신", icon="📡",
+         desc="AT&T·버라이즌·T모바일 — GICS Telecommunication Services",
+         primary="IYZ", tickers=["IYZ", "T", "VZ", "TMUS"],
+         queries=[("en", "telecom stocks when:3d"),
+                  ("en", "5G wireless stocks when:3d")]),
+    dict(id="media", name="미디어·엔터", icon="🎬",
+         desc="메타·알파벳·디즈니·넷플릭스 — GICS Media & Entertainment",
+         primary="XLC", tickers=["XLC", "META", "GOOGL", "DIS", "NFLX"],
+         queries=[("en", "Meta Alphabet Disney Netflix when:3d"),
+                  ("en", "streaming advertising media stocks when:3d"),
+                  ("ko", "메타 알파벳 디즈니 when:2d")]),
+    dict(id="utilities", name="유틸리티·전력", icon="⚡",
+         desc="전력·원전·재생에너지 — GICS Utilities",
+         primary="XLU", tickers=["XLU", "CEG", "VST", "NEE"],
+         queries=[("en", "utilities stocks nuclear power Constellation Vistra when:3d"),
+                  ("en", "electricity demand data center power when:3d"),
+                  ("ko", "전력 원전 유틸리티 when:2d")]),
+    dict(id="reits", name="리츠(REITs)", icon="🏢",
+         desc="상업·주거·산업용 리츠 — GICS Equity Real Estate Investment Trusts (REITs)",
+         primary="XLRE", tickers=["XLRE", "VNQ", "AMT", "PLD"],
+         queries=[("en", "REIT stocks American Tower Prologis when:3d"),
+                  ("en", "commercial real estate REIT yields when:3d")]),
+    dict(id="realestate-mgmt", name="부동산관리·개발", icon="🏘️",
+         desc="부동산 서비스·개발 — GICS Real Estate Management & Development",
+         primary="CBRE", tickers=["CBRE", "CSGP", "JLL", "HHH"],
+         queries=[("en", "CBRE CoStar JLL real estate services when:3d"),
+                  ("en", "real estate development property market when:3d")]),
+    # ---- 기존 핵심 3개 축 ----
     dict(id="macro", name="거시·글로벌", icon="🌍",
          desc="S&P500·금리·유가·변동성·달러 — 전 시장의 날씨를 정하는 상공 기류",
          primary="SPY", tickers=["SPY", "^TNX", "CL=F", "^VIX", "DX-Y.NYB"],
          queries=[("en", "Federal Reserve stocks inflation yields when:2d"),
                   ("ko", "미국 증시 연준 금리 when:2d")]),
-    dict(id="semi-ai", name="반도체·AI", icon="🧠",
-         desc="AI 가속기·HBM·파운드리 — 사이클의 진폭이 가장 큰 뇌우 지대",
-         primary="SMH", tickers=["SMH", "NVDA", "AVGO", "TSM"],
-         queries=[("en", "semiconductor AI chips Nvidia when:2d"),
-                  ("ko", "반도체 HBM 삼성전자 SK하이닉스 when:2d"),
-                  ("en", "Micron HBM memory when:3d")]),
-    dict(id="tech", name="IT·소프트웨어", icon="💻",
-         desc="빅테크 플랫폼·클라우드·소프트웨어",
-         primary="XLK", tickers=["XLK", "MSFT", "AAPL", "PLTR"],
-         queries=[("en", "Apple Microsoft Palantir tech stocks when:2d"),
-                  ("ko", "애플 마이크로소프트 빅테크 when:2d"),
-                  ("en", "Microsoft stock when:3d"),
-                  ("en", "Palantir stock when:3d")]),
-    dict(id="comm", name="미디어·통신", icon="📡",
-         desc="메타·알파벳·월트디즈니 — 광고와 스트리밍의 하늘",
-         primary="XLC", tickers=["XLC", "META", "GOOGL", "DIS"],
-         queries=[("en", "Meta stock when:3d"),
-                  ("en", "Alphabet Google stock when:3d"),
-                  ("en", "Disney stock when:3d"),
-                  ("en", "media stocks streaming when:3d"),
-                  ("ko", "메타 알파벳 디즈니 when:2d")]),
-    dict(id="cons-disc", name="경기소비재", icon="🛍️",
-         desc="아마존·테슬라·임의소비재 — 소비심리에 민감한 자외선 지수",
-         primary="XLY", tickers=["XLY", "AMZN", "TSLA"],
-         queries=[("en", "Tesla stock when:3d"),
-                  ("en", "Amazon stock when:3d"),
-                  ("en", "US retail sales consumer spending when:3d"),
-                  ("ko", "테슬라 아마존 when:2d")]),
-    dict(id="cons-stap", name="필수소비재", icon="🛒",
-         desc="월마트·코스트코·P&G — 경기와 무관하게 밥상에 오르는 방어주",
-         primary="XLP", tickers=["XLP", "WMT", "COST", "PG"],
-         queries=[("en", "Walmart stock when:3d"),
-                  ("en", "Costco earnings when:3d"),
-                  ("en", "Procter Gamble stock when:3d"),
-                  ("en", "consumer staples stock when:3d")]),
-    dict(id="finance", name="금융·은행", icon="🏦",
-         desc="JPMorgan·버크셔 — 금리와 신용 사이클의 바로미터",
-         primary="XLF", tickers=["XLF", "JPM", "BRK-B"],
-         queries=[("en", "JPMorgan bank stocks yields when:3d"),
-                  ("en", "Berkshire Hathaway when:3d"),
-                  ("ko", "미국 은행주 금리 when:2d")]),
-    dict(id="healthcare", name="헬스케어·바이오", icon="🧬",
-         desc="릴리·유나이티드헬스 — FDA와 임상 데이터의 변덕스러운 날씨",
-         primary="XLV", tickers=["XLV", "LLY", "UNH"],
-         queries=[("en", "healthcare biotech pharma FDA stocks when:2d"),
-                  ("en", "Eli Lilly UnitedHealth stock when:3d"),
-                  ("ko", "헬스케어 바이오 제약 when:2d")]),
-    dict(id="industrial", name="산업재·방산", icon="🏗️",
-         desc="캐터필러·GE·방산 — 제조업 경기와 지정학의 풍향계",
-         primary="XLI", tickers=["XLI", "ITA", "CAT", "GE"],
-         queries=[("en", "Caterpillar stock when:3d"),
-                  ("en", "GE Aerospace when:3d"),
-                  ("en", "defense stocks when:3d"),
-                  ("ko", "방산 산업재 when:2d")]),
-    dict(id="energy", name="에너지·원유", icon="🛢️",
-         desc="엑슨모빌·옥시덴탈·원유 — 유가와 OPEC의 기압골",
-         primary="XLE", tickers=["XLE", "XOM", "OXY", "CL=F"],
-         queries=[("en", "oil prices when:3d"),
-                  ("en", "OPEC crude oil when:3d"),
-                  ("en", "Exxon Chevron stock when:3d"),
-                  ("ko", "국제유가 when:2d")]),
-    dict(id="materials", name="소재·핵심광물", icon="⛏️",
-         desc="구리·희토류·화학 — 실물 경기와 자원안보의 지층",
-         primary="XLB", tickers=["XLB", "REMX", "MP", "FCX"],
-         queries=[("en", "copper prices when:3d"),
-                  ("en", "rare earth when:3d"),
-                  ("en", "MP Materials when:3d"),
-                  ("ko", "희토류 구리 when:2d")]),
-    dict(id="utilities", name="유틸리티·전력", icon="⚡",
-         desc="전력·원전·재생에너지 — AI 데이터센터 전력수요의 번개",
-         primary="XLU", tickers=["XLU", "CEG", "VST", "NEE"],
-         queries=[("en", "utilities stocks when:3d"),
-                  ("en", "nuclear power stocks when:3d"),
-                  ("en", "Constellation Vistra power when:3d"),
-                  ("ko", "전력 원전 유틸리티 when:2d")]),
-    dict(id="realestate", name="부동산·리츠", icon="🏢",
-         desc="리츠·모기지 — 장기금리에 가장 민감한 습도계",
-         primary="XLRE", tickers=["XLRE", "VNQ", "MORT"],
-         queries=[("en", "REIT stocks when:3d"),
-                  ("en", "mortgage rates when:3d"),
-                  ("en", "real estate stocks when:3d"),
-                  ("ko", "미국 리츠 모기지 금리 when:2d")]),
-    dict(id="crypto", name="비트코인·크립토", icon="🪙",
-         desc="BTC·마이크로스트래티지·코인베이스 — 난기류가 일상인 성층권",
+    dict(id="crypto", name="크립토·디지털자산", icon="🪙",
+         desc="BTC·IBIT·마이크로스트래티지·코인베이스 — 난기류가 일상인 성층권",
          primary="BTC-USD", tickers=["IBIT", "BTC-USD", "MSTR", "COIN"],
          queries=[("en", "bitcoin crypto Strategy MicroStrategy when:2d"),
                   ("ko", "비트코인 크립토 when:2d")]),
@@ -158,6 +220,20 @@ SECTORS = [
          queries=[("ko", "코스피 코스닥 외국인 when:2d"),
                   ("en", "KOSPI Korean stocks won when:2d")]),
 ]
+
+# 기존 15개 광역 섹터의 AI 오버레이(뉴스 해석·예상)를 가까운 새 GICS 산업군에 재사용
+LEGACY_OVERLAY_MAP = {
+    "semiconductors": "semi-ai",
+    "software": "tech",
+    "media": "comm",
+    "disc-retail": "cons-disc",
+    "staples-retail": "cons-stap",
+    "banks": "finance",
+    "pharma-biotech": "healthcare",
+    "capital-goods": "industrial",
+    "reits": "realestate",
+    # energy · materials · utilities · macro · crypto · korea 는 id 동일
+}
 
 # 섹터별 '과거·현재·미래' 해석 문구(숫자는 스크립트가 채운다). AI가 갱신할 수 있다.
 NOTES = {
@@ -268,10 +344,22 @@ def rss_fetch(query, lang):
 def fetch_raw_news(sector):
     items, seen = [], set()
     for lang, q in sector["queries"]:
-        try:
-            batch = rss_fetch(q, lang)
-        except Exception as e:  # noqa: BLE001
-            print(f"  ! RSS 실패 {sector['id']} [{q}]: {e}", file=sys.stderr)
+        batch = None
+        for attempt in range(3):
+            try:
+                batch = rss_fetch(q, lang)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 2:
+                    time.sleep(4 * (attempt + 1))  # Google News 일시 제한 — 백오프 후 재시도
+                    continue
+                print(f"  ! RSS 실패 {sector['id']} [{q}]: {e}", file=sys.stderr)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! RSS 실패 {sector['id']} [{q}]: {e}", file=sys.stderr)
+                break
+        if not batch:
+            time.sleep(0.6)
             continue
         for it in batch:
             key = re.sub(r"[^a-z0-9가-힣]", "", it["title"].lower())[:80]
@@ -279,7 +367,7 @@ def fetch_raw_news(sector):
                 continue
             seen.add(key)
             items.append(it)
-        time.sleep(0.3)
+        time.sleep(0.6)
     items.sort(key=lambda x: x["_ts"], reverse=True)
     out = []
     for it in items[:NEWS_LIMIT]:
@@ -307,7 +395,7 @@ class Market:
         except Exception as e:  # noqa: BLE001
             print("  ! 배치 실패:", e)
         for sym in uniq:
-            closes, dates = [], []
+            closes, dates, volumes, highs, lows = [], [], [], [], []
             try:
                 if frames is None or len(frames) == 0:
                     raise ValueError("empty")
@@ -324,18 +412,32 @@ class Market:
                     s = sub["Close"].dropna()
                     closes = [float(x) for x in s.values]
                     dates = [d.strftime("%Y-%m-%d") for d in s.index]
+                    # 거래량·고가·저가 — 돈의 흐름(Chaikin Money Flow) 근사치용
+                    if "Volume" in sub:
+                        volumes = [float(x) if x == x else 0.0 for x in sub["Volume"].reindex(s.index).fillna(0).values]
+                    if "High" in sub:
+                        highs = [float(x) if x == x else None for x in sub["High"].reindex(s.index).values]
+                    if "Low" in sub:
+                        lows = [float(x) if x == x else None for x in sub["Low"].reindex(s.index).values]
             except Exception:  # noqa: BLE001
-                closes, dates = [], []
+                closes, dates, volumes, highs, lows = [], [], [], [], []
             if len(closes) < 30:
                 try:
                     h = yf.Ticker(sym).history(period="2y", interval="1d", auto_adjust=True)
                     if len(h):
-                        closes = [float(x) for x in h["Close"].dropna().values]
-                        dates = [d.strftime("%Y-%m-%d") for d in h.index]
+                        hc = h["Close"].dropna()
+                        closes = [float(x) for x in hc.values]
+                        dates = [d.strftime("%Y-%m-%d") for d in hc.index]
+                        volumes = ([float(x) if x == x else 0.0 for x in h["Volume"].reindex(hc.index).fillna(0).values]
+                                   if "Volume" in h else [])
+                        highs = ([float(x) if x == x else None for x in h["High"].reindex(hc.index).values]
+                                 if "High" in h else [])
+                        lows = ([float(x) if x == x else None for x in h["Low"].reindex(hc.index).values]
+                                if "Low" in h else [])
                 except Exception as e:  # noqa: BLE001
                     print(f"  ! {sym} 히스토리 실패: {e}")
             if closes:
-                self.hist[sym] = dict(dates=dates, closes=closes)
+                self.hist[sym] = dict(dates=dates, closes=closes, volumes=volumes, highs=highs, lows=lows)
             else:
                 print(f"  ! {sym} 히스토리 없음")
 
@@ -563,10 +665,39 @@ def _compact_radar(r: dict | None) -> dict | None:
     }
 
 
+def _compact_smart_money(sm: dict | None) -> dict | None:
+    """forecast_history 스냅샷용 스마트머니 요약(섹터별)."""
+    if not sm:
+        return None
+    ins = sm.get("insider") or {}
+    fl = sm.get("flow") or {}
+    ea = sm.get("earnings") or {}
+    an = sm.get("analyst") or {}
+    return {
+        "insider": ({"buys": ins.get("buy_count"), "sells": ins.get("sell_count"),
+                     "buy_sell_ratio": ins.get("buy_sell_ratio"), "net_shares": ins.get("net_shares"),
+                     "verdict": ins.get("verdict")} if ins.get("available") else None),
+        "flow": ({"symbol": fl.get("symbol"), "flow_20d_usd_b": fl.get("flow_20d_usd_b"),
+                  "flow_ratio_20d_pct": fl.get("flow_ratio_20d_pct"),
+                  "volume_ratio_20d": fl.get("volume_ratio_20d"),
+                  "price_20d_pct": fl.get("price_20d_pct"), "direction": fl.get("direction")}
+                 if fl else None),
+        "earnings": ({"avg_surprise_pct": ea.get("avg_surprise_pct"), "beat_count": ea.get("beat_count"),
+                      "total": ea.get("total"), "beat_ratio_pct": ea.get("beat_ratio_pct")}
+                     if ea.get("available") else None),
+        "analyst": ({"actions": an.get("actions"), "up": an.get("up"), "down": an.get("down"),
+                     "pt_raises": an.get("pt_raises"), "pt_lowers": an.get("pt_lowers"),
+                     "target_change_pct": an.get("target_change_pct"),
+                     "window_start": an.get("window_start"), "window_end": an.get("window_end"),
+                     "window_fallback": an.get("window_fallback")}
+                    if an.get("available") else None),
+    }
+
+
 def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     """data/forecast_history.json — data_asof 별 일일 기준점 스냅샷 1건을 기록·병합한다.
     기존 스냅샷의 필드(recorded_at·base/bull/bear 등)는 보존하고, 교차 지표(cross)와
-    보정 기대수익률(expected_3m_pct 등)을 채워 넣는다."""
+    보정 기대수익률(expected_3m_pct 등), 스마트머니(smart_money) 요약을 채워 넣는다."""
     path = DATA / "forecast_history.json"
     hist = []
     if path.exists():
@@ -595,6 +726,10 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         entry["crash_risk"] = crash.get("score")
     entry["cross"] = cross
     secs = entry.setdefault("sectors", {})
+    current_ids = {s.get("id") for s in (doc.get("sectors") or []) if s.get("id")}
+    # 같은 기준일 스냅샷을 28개 산업군 체계로 다시 쓸 때는 예전 15개 광역 id 를 걷어낸다
+    for old_id in [k for k in list(secs) if k not in current_ids]:
+        secs.pop(old_id, None)
     for s in doc.get("sectors") or []:
         sid = s.get("id")
         cal = (s.get("future") or {}).get("calibrated") or {}
@@ -604,7 +739,16 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         cur["expected_3m_pct"] = cal.get("expected_3m_pct")
         cur["expected_12m_pct"] = cal.get("expected_12m_pct")
         cur["direction"] = cal.get("direction")
+        sm_snap = _compact_smart_money(s.get("smart_money"))
+        if sm_snap:
+            cur["smart_money"] = sm_snap
         secs[sid] = cur
+    sm_all = doc.get("smart_money") or {}
+    if sm_all.get("etf_flows"):
+        entry["etf_flows"] = {
+            sym: {k: f.get(k) for k in ("flow_20d_usd_b", "flow_ratio_20d_pct", "volume_ratio_20d", "direction", "as_of")}
+            for sym, f in sm_all["etf_flows"].items()
+        }
     hist.sort(key=lambda e: str((e or {}).get("data_asof") or ""))
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     return verb
@@ -633,6 +777,8 @@ def main():
             print("  ! ai_overlay.json 읽기 실패(무시):", e)
 
     all_syms = [s for sec in SECTORS for s in sec["tickers"]]
+    # 주요 ETF 자금 흐름 근사치 계산용 — 섹터 바스켓에 없는 대표 ETF 도 시세·거래량을 받아 둔다
+    all_syms += [s for s in KEY_ETF_FLOWS if s not in all_syms]
     mk = Market()
     mk.load(all_syms)
 
@@ -660,6 +806,14 @@ def main():
         mnav_cross, radar_cross = None, None
     mnav_cross = cross_src.get("mnav")
     radar_cross = cross_src.get("stock_radar")
+
+    print("[1.7/3] 💰 스마트머니(SEC Form 4 내부자 · ETF 자금흐름 · 실적/애널리스트) 수집...")
+    smart_money_doc = None
+    try:
+        smart_money_doc = collect_smart_money(mk, SECTORS)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 스마트머니 수집 실패(무시): {str(e)[:160]}", flush=True)
+    smart_sectors = (smart_money_doc or {}).get("sectors") or {}
 
     print("[2/3] 섹터 지표·날씨 계산...")
     sectors_out = []
@@ -711,6 +865,9 @@ def main():
         # --- 뉴스: AI 해석 보존 + 원문 갱신 --------------------------------
         raw_news = fetch_raw_news(sec)
         ov = (overlay.get("sectors") or {}).get(sid) or {}
+        if not ov and sid in LEGACY_OVERLAY_MAP:
+            # 새 GICS 산업군 id 에 아직 AI 오버레이가 없으면 가까운 기존 광역 섹터 해석을 재사용
+            ov = (overlay.get("sectors") or {}).get(LEGACY_OVERLAY_MAP[sid]) or {}
         if ov:
             # data/ai_overlay.json (AI 일일 업그레이드가 편집하는 파일) 이 우선
             news = ov.get("news") or old_news
@@ -773,6 +930,7 @@ def main():
             raw_news=raw_news,
             outlook=outlook,
             ai_updated_at=ai_updated,
+            smart_money=smart_sectors.get(sid),
         )
         if cross_block is not None:
             sector_doc["cross"] = cross_block
@@ -792,7 +950,10 @@ def main():
                      "Google News RSS — 세계 뉴스 헤드라인",
                      "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
                      "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
-                     "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)"],
+                     "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
+                     "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
+                     "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
+                     "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
             calibration=dict(
                 note="3개월(60거래일) 미래 곡선은 월가 목표가 여력의 낙관 편향을 포화 상한(±14%/년)·신뢰도 보정으로 줄이고, "
@@ -809,6 +970,15 @@ def main():
             mnav=mnav_cross, stock_radar=radar_cross,
             errors=cross_src.get("errors") or [],
             note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
+        ),
+        smart_money=dict(
+            updated_at=(smart_money_doc or {}).get("updated_at"),
+            window_days=(smart_money_doc or {}).get("window_days"),
+            etf_flows=(smart_money_doc or {}).get("etf_flows") or {},
+            errors=(smart_money_doc or {}).get("errors") or [],
+            note="무료 공개 데이터 근사치 — SEC EDGAR Form 4(내부자 시장 매수 P·매도 S, 최근 30일) · "
+                 "섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · "
+                 "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경. 28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
         ),
         sectors=sectors_out,
     )

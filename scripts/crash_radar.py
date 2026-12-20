@@ -392,10 +392,21 @@ def fetch_crash_radar(prev=None, timeout=25):
 # ---------------------------------------------------------------------------
 # 섹터별 크래시 위험 민감도(베타): 크립토·한국·반도체가 가장 민감, 방어주가 가장 둔감
 SECTOR_RISK_BETA = {
-    "macro": 0.90, "semi-ai": 1.35, "tech": 1.15, "comm": 0.95, "cons-disc": 1.25,
+    # GICS 25개 산업군
+    "energy": 0.85, "materials": 1.10, "capital-goods": 1.00, "comm-services": 0.95,
+    "transportation": 1.05, "autos": 1.25, "durables-apparel": 1.15,
+    "consumer-services": 1.05, "disc-retail": 1.20, "staples-retail": 0.50,
+    "food-bev": 0.45, "household": 0.45, "health-equip": 0.65,
+    "pharma-biotech": 0.60, "banks": 1.20, "financial-services": 1.15,
+    "insurance": 0.95, "software": 1.20, "tech-hardware": 1.10,
+    "semiconductors": 1.35, "telecom": 0.70, "media": 1.05,
+    "utilities": 0.60, "reits": 1.10, "realestate-mgmt": 1.25,
+    # 거시·크립토·한국 3개 축
+    "macro": 0.90, "crypto": 1.60, "korea": 1.35,
+    # 구 15개 체계 호환
+    "semi-ai": 1.35, "tech": 1.15, "comm": 0.95, "cons-disc": 1.25,
     "cons-stap": 0.45, "finance": 1.15, "healthcare": 0.65, "industrial": 1.00,
-    "energy": 0.85, "materials": 1.10, "utilities": 0.60, "realestate": 1.15,
-    "crypto": 1.60, "korea": 1.35,
+    "realestate": 1.15,
 }
 
 CALIB = dict(

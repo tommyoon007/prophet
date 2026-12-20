@@ -56,7 +56,8 @@
   .tab.active{background:linear-gradient(180deg,#1e2a38,#16202b);color:var(--tx);border-color:#3d5a7a;box-shadow:0 4px 14px rgba(0,0,0,.35)}
   .tab.overview{flex:1 1 auto;justify-content:center;border-color:#2f4a68;background:linear-gradient(180deg,#172434,#121a24)}
   .tab.overview.active{background:linear-gradient(180deg,#24405f,#172b42);border-color:#4d7fb3}
-  @media(max-width:379px){ .tab{padding:7px 7px;font-size:12px} .tabs{gap:5px} }
+  @media(max-width:479px){ .tab{padding:6px 8px;font-size:11.5px;gap:3px} .tab .ti{font-size:12px} .tabs{gap:5px 4px;margin:10px 0 12px} }
+  @media(max-width:379px){ .tab{padding:6px 7px;font-size:11px} .tabs{gap:4px} }
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
   .card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -144,6 +145,14 @@
   .bar .bl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tx2);font-weight:700;margin-bottom:5px}
   .bar .bt{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
   .bar .bt i{display:block;height:100%;border-radius:4px}
+
+  /* 💰 스마트머니 지표 줄 (SEC 내부자 · ETF 자금흐름 · 실적 서프라이즈 · 애널리스트) */
+  .smrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .smchip{font-size:11.5px;line-height:1.35;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx2);white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .smchip b{color:var(--tx);font-weight:800}
+  .smchip.up b,.smchip.up{color:var(--up)}
+  .smchip.down b,.smchip.down{color:var(--down)}
+  .smnote{margin-top:5px;font-size:10.5px;line-height:1.45;color:var(--tx3)}
 
   /* 차트 */
   .chartbox{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
@@ -246,7 +255,7 @@
   <header>
     <div class="brand">
       <h1>🔮 예언자</h1>
-      <span class="sub">글로벌 15개 섹터 기상예보 레이더 · 과거·현재·미래 펀더멘탈</span>
+      <span class="sub">GICS 25개 산업군 + 거시·크립토·한국 = 28개 기상예보 레이더 · 과거·현재·미래 펀더멘탈</span>
     </div>
     <div class="stamp" id="stamp"><span class="dot load"></span><span>데이터 불러오는 중…</span></div>
   </header>
@@ -344,6 +353,40 @@
          ' — 미국 증시 폭락 위험지수(0~100)가 높을수록 예언자의 3개월 미래 곡선과 기상 온도에 거시 리스크 드래그가 비례해 반영됩니다.</div>';
     return h + '</div>';
   }
+  function fmtUsdB(v){
+    if(v == null || isNaN(v)) return "—";
+    var n = Number(v);
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + "$" + Math.abs(n).toFixed(2) + "B";
+  }
+  function smartMoneyHtml(sm){
+    if(!sm) return "";
+    var h = '<div class="smrow">';
+    var ins = sm.insider, fl = sm.flow, ea = sm.earnings, an = sm.analyst;
+    if(ins){
+      var itone = ins.tone === "buy" ? " up" : ins.tone === "sell" ? " down" : "";
+      var itxt = ins.verdict === "거래 없음" ? "거래 없음" :
+        "매수 " + ins.buy_count + " · 매도 " + ins.sell_count + " (" + ins.verdict + ")";
+      h += '<span class="smchip' + itone + '" title="' + esc(ins.summary || "") + '">🏛️ <b>내부자</b> ' + esc(itxt) + '</span>';
+    }
+    if(fl){
+      var ftone = fl.tone === "buy" ? " up" : fl.tone === "sell" ? " down" : "";
+      var ftxt = fmtUsdB(fl.flow_20d_usd_b) + " (" + (fl.direction || "") + " " + pct(fl.flow_ratio_20d_pct, 1) + ")";
+      h += '<span class="smchip' + ftone + '" title="' + esc(fl.summary || "") + '">💵 <b>' + esc(fl.symbol || "자금") + '</b> ' + esc(ftxt) + '</span>';
+    }
+    if(ea){
+      var etone = (ea.avg_surprise_pct || 0) > 0 ? " up" : (ea.avg_surprise_pct || 0) < 0 ? " down" : "";
+      h += '<span class="smchip' + etone + '" title="' + esc(ea.summary || "") + '">📊 <b>실적</b> 서프라이즈 ' + pct(ea.avg_surprise_pct, 1) + ' · 비트 ' + ea.beat_count + '/' + ea.total + '</span>';
+    }
+    if(an){
+      var atone = (an.target_change_pct || 0) > 0 ? " up" : (an.target_change_pct || 0) < 0 ? " down" : "";
+      var atxt = (an.window_fallback ? "최신 " : "") + (an.window_days || 30) + "일 상향 " + (an.up || 0) + " · 하향 " + (an.down || 0);
+      if(an.target_change_pct != null) atxt += " · 목표가 " + pct(an.target_change_pct, 2);
+      h += '<span class="smchip' + atone + '" title="' + esc(an.summary || "") + '">🎯 <b>애널</b> ' + esc(atxt) + '</span>';
+    }
+    h += '</div>';
+    h += '<div class="smnote">💡 무료 스마트머니 근사치 — SEC Form 4 내부자 시장 매수(P)·매도(S, 최근 30일) · 대표 ETF/종목 20일 달러 자금 흐름(Chaikin Money Flow) · yfinance 최근 분기 EPS 서프라이즈 · 애널리스트 등급/목표가 변경(최근 30일, 기록이 없으면 최신 30일 창).</div>';
+    return h;
+  }
   function findSector(id){
     if(!DATA) return null;
     for(var i = 0; i < DATA.sectors.length; i++) if(DATA.sectors[i].id === id) return DATA.sectors[i];
@@ -384,7 +427,7 @@
     h += '<div class="kicker">오늘의 세계 시장 기상 지도 · ' + esc(DATA.meta.updated_at_kst || "") + '</div>';
     h += '<div class="big"><div class="avg" style="color:' + scoreColor(avg) + '">' + avg.toFixed(0) + '<small> / 100 평균 온도</small></div>';
     h += '<div><div style="font-size:14px;font-weight:800">' + (avg >= 61 ? "☀️ 대체로 맑음" : avg >= 41 ? "⛅ 구름조금, 섹터별 온도차" : avg >= 21 ? "🌧️ 흐림, 방어적 분위기" : "⛈️ 태풍권") + '</div>';
-    h += '<div class="small muted">15개 글로벌 섹터 · 0(극단 공포) ~ 100(과열) · 탭하면 상세 예보</div></div></div>';
+    h += '<div class="small muted">' + DATA.sectors.length + '개 산업군(GICS 25 + 거시·크립토·한국) · 0(극단 공포) ~ 100(과열) · 탭하면 상세 예보</div></div></div>';
     h += '<div class="pills">';
     h += '<span class="pill">🔥 더운 곳: ' + hot.map(function(s){ return s.icon + " " + esc(s.name) + " " + s.weather.score; }).join(" · ") + '</span>';
     h += '<span class="pill">🧊 찬 곳: ' + cold.map(function(s){ return s.icon + " " + esc(s.name) + " " + s.weather.score; }).join(" · ") + '</span>';
@@ -451,6 +494,7 @@
       h += '<div class="bar"><div class="bl"><span>' + b[0] + '</span><span>' + (v == null ? "—" : v) + '</span></div><div class="bt"><i style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, v))) + '%;background:' + b[2] + '"></i></div></div>';
     });
     h += '</div>';
+    h += smartMoneyHtml(s.smart_money);
     var calw = s.future && s.future.calibrated;
     var crw = DATA.crash_radar;
     if(calw && crw && crw.score != null){

@@ -1,7 +1,7 @@
 {
   "name": "🔮 예언자",
   "short_name": "🔮 예언자",
-  "description": "글로벌 15개 섹터 기상예보 레이더 — 과거·현재·미래 펀더멘탈, 뉴스 호재·악재 해석",
+  "description": "GICS 25개 산업군 + 거시·크립토·한국 = 28개 산업군 기상예보 레이더 — 과거·현재·미래 펀더멘탈, 내부자·ETF 자금·실적·뉴스 호재·악재 해석",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/",
@@ -12,8 +12,23 @@
   "background_color": "#0b0f14",
   "theme_color": "#0b0f14",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
