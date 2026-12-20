@@ -47,6 +47,7 @@ import yfinance as yf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crash_radar import CALIB as CRASH_CALIB, SECTOR_RISK_BETA, calibrate_future, fetch_crash_radar  # noqa: E402
+from cross_sources import fetch_cross_sources  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -540,6 +541,75 @@ def sector_aggregate(assets, primary_metrics, prev_news):
                 news_sentiment=w["news_sentiment"])
 
 
+def _compact_mnav(m: dict | None) -> dict | None:
+    if not m:
+        return None
+    return {
+        "summary": m.get("summary"), "mvrv_z": m.get("mvrv_z"), "mvrv_date": m.get("mvrv_date"),
+        "btc_price": m.get("btc_price"), "realized_price": m.get("realized_price"),
+        "key_weekly": m.get("key_weekly"), "mstr_mnav": m.get("mstr_mnav"),
+        "mstr_mnav_date": m.get("mstr_mnav_date"), "btc_holdings": m.get("btc_holdings"),
+        "adso": m.get("adso"), "fdso": m.get("fdso"),
+    }
+
+
+def _compact_radar(r: dict | None) -> dict | None:
+    if not r:
+        return None
+    return {
+        "summary": r.get("summary"), "count": r.get("count"),
+        "generated_at_kst": r.get("generated_at_kst"), "lines": r.get("lines"),
+        "near_support_total": r.get("near_support_total"), "avg_rsi": r.get("avg_rsi"),
+    }
+
+
+def update_forecast_history(doc: dict, now: dt.datetime) -> str:
+    """data/forecast_history.json — data_asof 별 일일 기준점 스냅샷 1건을 기록·병합한다.
+    기존 스냅샷의 필드(recorded_at·base/bull/bear 등)는 보존하고, 교차 지표(cross)와
+    보정 기대수익률(expected_3m_pct 등)을 채워 넣는다."""
+    path = DATA / "forecast_history.json"
+    hist = []
+    if path.exists():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                hist = loaded
+        except Exception:  # noqa: BLE001
+            hist = []
+    asof = (doc.get("meta") or {}).get("data_asof")
+    crash = doc.get("crash_radar") or {}
+    cx = doc.get("cross_indicators") or {}
+    cross = {
+        "mnav": _compact_mnav(cx.get("mnav")),
+        "stock_radar": _compact_radar(cx.get("stock_radar")),
+        "crash_score": crash.get("score"),
+    }
+    entry = next((e for e in hist if isinstance(e, dict) and e.get("data_asof") == asof), None)
+    verb = "병합"
+    if entry is None:
+        entry = {"recorded_at": now.isoformat(timespec="seconds"), "data_asof": asof,
+                 "crash_risk": crash.get("score"), "sectors": {}}
+        hist.append(entry)
+        verb = "신규"
+    if entry.get("crash_risk") is None:
+        entry["crash_risk"] = crash.get("score")
+    entry["cross"] = cross
+    secs = entry.setdefault("sectors", {})
+    for s in doc.get("sectors") or []:
+        sid = s.get("id")
+        cal = (s.get("future") or {}).get("calibrated") or {}
+        cur = secs.get(sid) or {}
+        cur.setdefault("price", (s.get("present") or {}).get("price"))
+        cur["weather_score"] = (s.get("weather") or {}).get("score")
+        cur["expected_3m_pct"] = cal.get("expected_3m_pct")
+        cur["expected_12m_pct"] = cal.get("expected_12m_pct")
+        cur["direction"] = cal.get("direction")
+        secs[sid] = cur
+    hist.sort(key=lambda e: str((e or {}).get("data_asof") or ""))
+    path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    return verb
+
+
 def main():
     t0 = time.time()
     DATA.mkdir(parents=True, exist_ok=True)
@@ -575,6 +645,21 @@ def main():
               f"· 기준일 {crash_radar.get('latest_observation')}" + (" · 이전값(오프라인)" if not crash_radar.get("live") else ""))
     else:
         print("  · 크래시 레이더 없음 — 애널리스트 낙관 편향 보정만 적용")
+
+    print("[1.6/3] 🔗 교차 지표(mnav · stock-radar) 불러오는 중...")
+    cross_src = {"mnav": None, "stock_radar": None, "errors": []}
+    try:
+        cross_src = fetch_cross_sources()
+        mnav_cross, radar_cross = cross_src.get("mnav"), cross_src.get("stock_radar")
+        print("  · mnav: " + (mnav_cross["summary"] if mnav_cross else "없음"))
+        print("  · stock-radar: " + (radar_cross["summary"] if radar_cross else "없음"))
+        if cross_src.get("errors"):
+            print("  · 교차 지표 경고: " + ", ".join(cross_src["errors"]))
+    except Exception as e:  # noqa: BLE001
+        print(f"  · 교차 지표 실패(무시): {str(e)[:120]}")
+        mnav_cross, radar_cross = None, None
+    mnav_cross = cross_src.get("mnav")
+    radar_cross = cross_src.get("stock_radar")
 
     print("[2/3] 섹터 지표·날씨 계산...")
     sectors_out = []
@@ -661,6 +746,13 @@ def main():
         eff_score = round(clamp(base_score + crash_adjust, 0, 100), 1)
         tier = weather_tier(eff_score)
 
+        # 🔗 교차 지표 — crypto 섹터에는 mnav(MVRV Z·주봉선·mNAV), macro 섹터에는 stock-radar(보유 29종목 이평선)
+        cross_block = None
+        if sid == "crypto" and mnav_cross:
+            cross_block = dict(mnav_cross)
+        elif sid == "macro" and radar_cross:
+            cross_block = dict(radar_cross)
+
         sector_doc = dict(
             id=sid, name=sec["name"], icon=sec["icon"], desc=sec["desc"],
             primary=sec["primary"], tickers=sec["tickers"],
@@ -682,6 +774,9 @@ def main():
             outlook=outlook,
             ai_updated_at=ai_updated,
         )
+        if cross_block is not None:
+            sector_doc["cross"] = cross_block
+            sector_doc["cross_summary"] = cross_block.get("summary")
         sectors_out.append(sector_doc)
         print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p) ({source}) | "
               f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}")
@@ -695,7 +790,9 @@ def main():
             data_asof=next((a.get("date") for a in sectors_out if a["id"] == "macro" for a in a["assets"] if a["symbol"] == "SPY"), None),
             sources=["Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
                      "Google News RSS — 세계 뉴스 헤드라인",
-                     "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차"],
+                     "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
+                     "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
+                     "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
             calibration=dict(
                 note="3개월(60거래일) 미래 곡선은 월가 목표가 여력의 낙관 편향을 포화 상한(±14%/년)·신뢰도 보정으로 줄이고, "
@@ -707,16 +804,30 @@ def main():
             sector_count=len(sectors_out),
         ),
         crash_radar=crash_radar,
+        cross_indicators=dict(
+            updated_at=now.isoformat(timespec="seconds"),
+            mnav=mnav_cross, stock_radar=radar_cross,
+            errors=cross_src.get("errors") or [],
+            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
+        ),
         sectors=sectors_out,
     )
     prev_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 🗂️ 일일 기준점 스냅샷 (data_asof 별 1건, 기존 항목은 보존하며 교차 지표를 병합)
+    try:
+        hist_written = update_forecast_history(doc, now)
+        print(f"  · forecast_history.json {hist_written} (기준일 {doc['meta'].get('data_asof')})")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! forecast_history.json 갱신 실패(무시): {e}")
     (DATA / "charts.json").write_text(json.dumps(dict(updated_at=now.isoformat(timespec="seconds"), charts=charts_out),
                                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Pages 정적 배포용 사본
     (PUBLIC_DATA / "sectors.json").write_text(prev_path.read_text(encoding="utf-8"), encoding="utf-8")
     (PUBLIC_DATA / "charts.json").write_text((DATA / "charts.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (PUBLIC_DATA / "forecast_history.json").write_text((DATA / "forecast_history.json").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"[3/3] 저장 완료: data/sectors.json ({prev_path.stat().st_size/1024:.0f} KB), "
-          f"data/charts.json ({(DATA/'charts.json').stat().st_size/1024:.0f} KB) — {time.time()-t0:.1f}s")
+          f"data/charts.json ({(DATA/'charts.json').stat().st_size/1024:.0f} KB), "
+          f"data/forecast_history.json ({(DATA/'forecast_history.json').stat().st_size/1024:.1f} KB) — {time.time()-t0:.1f}s")
 
 
 if __name__ == "__main__":

@@ -80,6 +80,17 @@
 - **터치 마커·하단 고정 판독 바 (v6)**: 그래프를 탭/클릭(또는 드래그)하면 그 x위치에 세로 십자선과 점 마커가 **잠금**됩니다 — 과거 날짜는 파란 점(종가) 1개, 미래 예상일은 강세(초록)·기본(뮤트 블루)·약세(레드) 3색 점. 차트 바로 아래 고정 판독 바(`#cbar`, 차트를 가리지 않음)에 날짜/거래일 전·후, 종가·전일 대비·150/300일선 이격(과거) 또는 강세/기본/약세 예상가(%)·MA 컨텍스트·크래시 레이더 한 줄·보정 근거(미래)를 표시합니다. 다른 지점을 탭하면 마커가 이동하고, 같은 지점을 다시 탭하거나 `해제 ✕` 버튼을 누르면 해제되며, 섹터·기간(1년/6개월/3개월)을 바꾸면 자동 해제됩니다. 아무것도 잠그지 않았을 때(초기 로드·섹터/기간 전환·`해제 ✕`·같은 지점 재탭·호버 이탈 후)는 하단 바가 최신 실제 데이터 포인트(`📍 현재 (기본)`)를 기본값으로 표시합니다 — 날짜·종가·전일 대비·150/300일선 값과 이격, 해제 버튼 없음, 작은 안내 `· 그래프 터치 시 해당 위치 고정`, 십자선 없이 기존 `현재` 도트만 유지. 데스크톱에서는 호버로 미리보기를 띄우며 클릭으로 잠급니다(잠금 중에는 호버가 잠금을 덮지 않음). `.chartbox`·SVG·SVG `<text>`에 `user-select:none; -webkit-touch-callout:none; touch-action:pan-y;`와 텍스트 `pointer-events:none`, `contextmenu`·`selectstart`·`pointerdown` 차단을 적용해 모바일 Chrome 롱프레스 텍스트 선택·"Google 검색" 팝업을 막습니다. 위젯 상태는 `state.lock = {sector, range, idx}`로만 유지하며 창 크기 변경(리사이즈) 시 같은 잠금을 복원해 다시 그립니다.
 - 과거 실선(종가 `#4e9bff`, 150일선 `#ffc857`, 300일선 `#a78bfa`)과 구분되도록 미래 3경로는 반 채도·낮은 불투명도로 그립니다.
 
+## 🔗 교차 지표 연동 (mnav · stock-radar)
+
+`scripts/cross_sources.py`가 매 실행마다 다른 공개 앱의 JSON을 안전하게 읽어옵니다(실패 시 로컬 사본 → None, 본체 수집은 계속).
+
+| 출처 | 읽는 것 | 어디에 기록되나 |
+|---|---|---|
+| `mnav/data.json`·`mnav/ma.json`·`mnav/history.json` | BTC MVRV Z-Score·실현가격, 주봉선(150·300·480·500·524주 등) 현재가 위치, MSTR mNAV·BTC 보유량 | `sectors.json` → `crypto.cross`(+`cross_summary`), 최상위 `cross_indicators.mnav` |
+| `stock-radar/data/radar.json` | 보유 29종목의 150일·300일·150주·300주선 위/아래·지지 테스트(선 위 0~+3%) 비율, 평균 RSI | `sectors.json` → `macro.cross`(+`cross_summary`), 최상위 `cross_indicators.stock_radar` |
+
+`data/forecast_history.json`(일일 기준점 스냅샷, `data_asof` 별 1건)은 `update_data.py`가 직접 기록·병합하며, 각 항목의 `cross`에 `mnav`·`stock_radar` 요약과 `crash_score`가, 섹터별 `expected_3m_pct`·`expected_12m_pct`·`direction`이 함께 남습니다(기존 `recorded_at`·`base/bull/bear` 키는 보존). `public/data/forecast_history.json` 사본도 같이 갱신됩니다. 기존 `ai_overlay.json` 우선 적용과 3갈래 그래프 로직은 바뀌지 않았습니다.
+
 ## 데이터 파이프라인
 
 ```
@@ -94,6 +105,8 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 - `data/charts.json` — 섹터별 대표 지표 1년 차트 시계열(`dates, close, ma150, ma300`). 2년치 일봉에서 150/300일선을 계산해 최근 252거래일만 저장.
 - `data/ai_overlay.json` — **Pickle AI(일일 업그레이드)가 편집하는 파일**. 섹터별 `weather_ai`, `notes`, `news`, `outlook`. `update_data.py`가 실행될 때 `sectors.json`의 해당 필드보다 우선 적용된다.
 - `scripts/crash_radar.py` — market-crash-alert 위험지수 순수 Python 포트 + 낙관 편향/크래시 리스크 보정 모델(`CALIB`, `SECTOR_RISK_BETA`).
+- `scripts/cross_sources.py` — mnav·stock-radar 공개 JSON 교차 지표 수집·요약(crypto·macro 섹터 `cross`).
+- `data/forecast_history.json` — `data_asof` 별 일일 기준점 스냅샷(섹터 날씨·기대수익률·교차 지표).
 - `public/` — PWA 정적 파일(`index.html`, `manifest.json`, `sw.js`, 아이콘, `data/` 사본). Cloudflare Pages direct upload 대상.
 
 ### `data/sectors.json` 섹터 스키마

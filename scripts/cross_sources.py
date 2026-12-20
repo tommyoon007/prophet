@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""🔗 예언자 교차 지표 소스 — mnav(마이크로스트래티지·BTC) · stock-radar(보유 29종목 이평선)
+
+기존 crash_radar.py(market-crash-alert 위험지수) 연동에 더해, 다른 공개 앱의 JSON을 안전하게 읽어온다.
+실패해도 예외를 던지지 않고 None(또는 빈 요약)을 돌려줘 예언자 본체 수집·그래프가 멈추지 않게 한다.
+
+  - mnav/data.json · mnav/ma.json · mnav/history.json
+      BTC MVRV Z-Score·실현가격, 주봉 이동평균(150·300·480·500·524주 등) 현재가 위치, MSTR mNAV
+  - stock-radar/data/radar.json
+      보유 29종목의 150일·300일·150주·300주선 위/아래·지지 테스트 비율
+
+사용: update_data.py 가 매 실행(fetch_cross_sources)에서 읽고
+  - sectors.json 의 crypto 섹터(cross)·macro 섹터(cross) 및 최상위 cross_indicators
+  - data/forecast_history.json 일일 기준점 스냅샷의 cross 필드
+에 기록한다. 기존 ai_overlay.json · 3갈래 미래 곡선 로직은 건드리지 않는다.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import urllib.request
+from pathlib import Path
+
+KST = dt.timezone(dt.timedelta(hours=9))
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+MNAV_DATA_URL = "https://tommyoon007.github.io/mnav/data.json"
+MNAV_MA_URL = "https://tommyoon007.github.io/mnav/ma.json"
+MNAV_HISTORY_URL = "https://tommyoon007.github.io/mnav/history.json"
+STOCK_RADAR_URL = "https://tommyoon007.github.io/stock-radar/data/radar.json"
+TIMEOUT = 20
+
+# 로컬 레포 사본(오프라인 폴백) — prophet/ 옆 형제 디렉터리
+_SIBLING_FALLBACK = {
+    MNAV_DATA_URL: ("mnav", "data.json"),
+    MNAV_MA_URL: ("mnav", "ma.json"),
+    MNAV_HISTORY_URL: ("mnav", "history.json"),
+    STOCK_RADAR_URL: ("stock-radar", "data", "radar.json"),
+}
+
+# 예언자 crypto 섹터와 무관한 주봉선까지 모두 남기되 요약에는 핵심 4개를 쓴다
+KEY_WEEKLY = ("150", "300", "480", "500", "524")
+NEAR_SUPPORT_PCT = 3.0  # 현재가가 선 위 0~+3% 안이면 '지지 테스트' 중으로 본다
+
+
+def _fetch_json(url: str, timeout: int = TIMEOUT):
+    """공개 JSON 조회 — 실패 시 로컬 형제 레포 사본 → None."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json",
+                                                    "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"  · 교차 지표 fetch 실패 {url} ({str(e)[:100]}) — 로컬 사본 시도", flush=True)
+    fb = _SIBLING_FALLBACK.get(url)
+    if fb:
+        p = Path(__file__).resolve().parent.parent.parent.joinpath(*fb)
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                return None
+    return None
+
+
+def _r(v, n=2):
+    try:
+        if v is None:
+            return None
+        f = float(v)
+        if f != f or f in (float("inf"), float("-inf")):
+            return None
+        return round(f, n)
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------------------
+# mnav — BTC MVRV Z-Score · 주봉선 상태 · MSTR mNAV
+# ---------------------------------------------------------------------------
+def build_mnav_cross(data: dict | None, ma: dict | None, hist: list | None) -> dict | None:
+    if not isinstance(ma, dict) and not isinstance(data, dict):
+        return None
+    out: dict = {"source": "mnav", "data_url": MNAV_DATA_URL, "ma_url": MNAV_MA_URL,
+                 "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds")}
+    if isinstance(data, dict):
+        out.update({
+            "updated_at": data.get("updatedAt"), "as_of": data.get("asOf"),
+            "btc_holdings": data.get("btcHoldings"), "adso": data.get("adso"), "fdso": data.get("fdso"),
+            "usd_reserve_b": data.get("usdReserveUsdB"), "debt_b": data.get("debtUsdB"),
+            "preferred_b": data.get("preferredUsdB"), "capital_source": data.get("source"),
+        })
+    if isinstance(ma, dict):
+        out["ma_updated_at"] = ma.get("updatedAt")
+        mv = ma.get("mvrvZ") or {}
+        out["mvrv_z"] = _r(mv.get("zScore"), 3)
+        out["mvrv_date"] = mv.get("date")
+        out["mvrv_btc_close"] = _r(mv.get("btcClose"), 2)
+        out["realized_price"] = _r(mv.get("realizedPrice"), 2)
+        out["mvrv_slope"] = mv.get("slope")
+        out["mvrv_source"] = mv.get("source")
+        sym = (ma.get("symbols") or {}).get("BTC-USD") or {}
+        price = sym.get("lastPrice")
+        out["btc_price"] = _r(price, 2)
+        out["btc_last_daily"] = sym.get("lastDailyDate")
+        out["btc_last_weekly"] = sym.get("lastWeeklyDate")
+        weekly = {}
+        for period, cell in (sym.get("weekly") or {}).items():
+            if not isinstance(cell, dict) or not cell.get("available"):
+                continue
+            prev_sum, closed = cell.get("prevSum"), cell.get("closedSma")
+            try:
+                p = float(period)
+                sma = (float(prev_sum) + float(price)) / p if (prev_sum is not None and price is not None) else closed
+            except (TypeError, ValueError):
+                sma = closed
+            dist = ((float(price) / float(sma) - 1.0) * 100.0) if (price is not None and sma) else None
+            weekly[str(period)] = {
+                "sma": _r(sma, 2), "closed_sma": _r(closed, 2),
+                "dist_pct": _r(dist, 2), "above": (dist is not None and dist >= 0),
+            }
+        out["weekly_lines"] = weekly
+        out["key_weekly"] = {k: weekly[k] for k in KEY_WEEKLY if k in weekly}
+    if isinstance(hist, list) and hist:
+        last = hist[-1] if isinstance(hist[-1], dict) else None
+        if last:
+            out["mstr_mnav"] = _r(last.get("mnav"), 4)
+            out["mstr_mnav_date"] = last.get("date")
+            out["mstr_price"] = _r(last.get("mstr"), 2)
+            out["btc_per_share"] = last.get("btcPerShare")
+    out["summary"] = _mnav_summary(out)
+    return out
+
+
+def _mnav_summary(m: dict) -> str:
+    bits = []
+    if m.get("btc_price") is not None:
+        bits.append(f"BTC ${m['btc_price']:,.0f}")
+    if m.get("mvrv_z") is not None:
+        bits.append(f"MVRV Z {m['mvrv_z']:+.2f}" + (f" ({m['mvrv_date'][5:]})" if m.get("mvrv_date") else ""))
+    kw = m.get("key_weekly") or {}
+    for k in ("150", "480"):
+        c = kw.get(k)
+        if c and c.get("dist_pct") is not None:
+            bits.append(f"{k}주선 {c['dist_pct']:+.1f}% {'위' if c['above'] else '아래'}")
+    if m.get("mstr_mnav") is not None:
+        bits.append(f"MSTR mNAV {m['mstr_mnav']:.2f}")
+    return " · ".join(bits)
+
+
+# ---------------------------------------------------------------------------
+# stock-radar — 보유 29종목 이평선 위치·지지 테스트 비율
+# ---------------------------------------------------------------------------
+_LINES = (("d150", "150일선"), ("d300", "300일선"), ("w150", "150주선"), ("w300", "300주선"))
+
+
+def build_radar_cross(radar: dict | None) -> dict | None:
+    if not isinstance(radar, dict):
+        return None
+    tickers = radar.get("tickers") or {}
+    if not isinstance(tickers, dict) or not tickers:
+        return None
+    total = len(tickers)
+    lines: dict[str, dict] = {}
+    near: list[dict] = []
+    rsi_vals = []
+    for key, label in _LINES:
+        dists = []
+        above = near_n = broken = 0
+        for tk, row in tickers.items():
+            if not isinstance(row, dict):
+                continue
+            ln = (row.get("lines") or {}).get(key) or {}
+            d = ln.get("dist")
+            try:
+                d = float(d)
+            except (TypeError, ValueError):
+                continue
+            dists.append(d)
+            if d >= 0:
+                above += 1
+                if d <= NEAR_SUPPORT_PCT:
+                    near_n += 1
+                    near.append({"ticker": tk, "line": key, "line_name": label, "dist_pct": _r(d, 2)})
+            else:
+                broken += 1
+        n = len(dists)
+        lines[key] = {
+            "label": label, "n": n,
+            "above": above, "above_pct": _r(above / n * 100, 1) if n else None,
+            "near_support": near_n, "near_support_pct": _r(near_n / n * 100, 1) if n else None,
+            "broken": broken, "broken_pct": _r(broken / n * 100, 1) if n else None,
+            "avg_dist_pct": _r(sum(dists) / n, 2) if n else None,
+        }
+    for tk, row in tickers.items():
+        if isinstance(row, dict) and row.get("rsi14") is not None:
+            try:
+                rsi_vals.append(float(row["rsi14"]))
+            except (TypeError, ValueError):
+                pass
+    near.sort(key=lambda x: (x["line"], x["dist_pct"]))
+    out = {
+        "source": "stock-radar", "url": STOCK_RADAR_URL,
+        "generated_at": radar.get("generated_at"), "generated_at_kst": radar.get("generated_at_kst"),
+        "count": radar.get("count") or total,
+        "lines": lines,
+        "near_support": near[:20],
+        "near_support_total": len(near),
+        "avg_rsi": _r(sum(rsi_vals) / len(rsi_vals), 1) if rsi_vals else None,
+        "rsi_overbought": sum(1 for v in rsi_vals if v >= 70),
+        "rsi_oversold": sum(1 for v in rsi_vals if v <= 30),
+        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+    }
+    out["summary"] = _radar_summary(out)
+    return out
+
+
+def _radar_summary(r: dict) -> str:
+    ln = r.get("lines") or {}
+    bits = [f"보유 {r.get('count')}종목"]
+    for key in ("d150", "d300", "w150", "w300"):
+        c = ln.get(key) or {}
+        if c.get("n"):
+            bits.append(f"{c['label']} 위 {c['above']}/{c['n']}({c['above_pct']:.0f}%)·지지테스트 {c['near_support']}")
+    if r.get("avg_rsi") is not None:
+        bits.append(f"평균 RSI {r['avg_rsi']}")
+    return " · ".join(bits)
+
+
+def fetch_cross_sources() -> dict:
+    """mnav·stock-radar 공개 JSON을 읽어 {'mnav': ..., 'stock_radar': ..., 'errors': [...]} 로 돌려준다."""
+    errors: list[str] = []
+    mnav_data = _fetch_json(MNAV_DATA_URL)
+    mnav_ma = _fetch_json(MNAV_MA_URL)
+    mnav_hist = _fetch_json(MNAV_HISTORY_URL)
+    radar = _fetch_json(STOCK_RADAR_URL)
+    if mnav_data is None and mnav_ma is None:
+        errors.append("mnav 조회 실패")
+    if radar is None:
+        errors.append("stock-radar 조회 실패")
+    mnav = build_mnav_cross(mnav_data, mnav_ma, mnav_hist if isinstance(mnav_hist, list) else None)
+    rad = build_radar_cross(radar if isinstance(radar, dict) else None)
+    return {"mnav": mnav, "stock_radar": rad, "errors": errors}
