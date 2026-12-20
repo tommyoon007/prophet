@@ -2,8 +2,8 @@
  "meta": {
   "app": "🔮 예언자",
   "version": "1.0",
-  "updated_at": "2026-12-20T20:11:09+09:00",
-  "updated_at_kst": "2026-12-20 20:11 KST",
+  "updated_at": "2026-12-20T20:24:17+09:00",
+  "updated_at_kst": "2026-12-20 20:24 KST",
   "data_asof": "2026-12-18",
   "sources": [
    "Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
@@ -11,6 +11,7 @@
    "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
    "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
    "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
+   "Pickle 미니앱 4종 — 🔌 반도체 현물가 추세(semiconductors 온도 보정·cross) · 📡 이평선 레이더 · 🗂️ 종목 뉴스 급증 · 📈 증시 브리핑 심리 (macro cross · miniapp_signals.json)",
    "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
    "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
    "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)"
@@ -113,17 +114,17 @@
   "obs_age_days": 2,
   "updated_at": "2026-12-19T16:29:44+00:00",
   "updated_at_kst": "2026-12-20 01:29 KST",
-  "fetched_at": "2026-12-20T20:08:52+09:00",
+  "fetched_at": "2026-12-20T20:22:05+09:00",
   "live": true,
   "stale": false
  },
  "cross_indicators": {
-  "updated_at": "2026-12-20T20:11:09+09:00",
+  "updated_at": "2026-12-20T20:24:17+09:00",
   "mnav": {
    "source": "mnav",
    "data_url": "https://tommyoon007.github.io/mnav/data.json",
    "ma_url": "https://tommyoon007.github.io/mnav/ma.json",
-   "fetched_at": "2026-12-20T20:08:53+09:00",
+   "fetched_at": "2026-12-20T20:22:06+09:00",
    "updated_at": null,
    "as_of": "2026-12-20",
    "btc_holdings": 853500,
@@ -403,14 +404,127 @@
    "avg_rsi": 47.8,
    "rsi_overbought": 0,
    "rsi_oversold": 1,
-   "fetched_at": "2026-12-20T20:08:53+09:00",
+   "fetched_at": "2026-12-20T20:22:06+09:00",
    "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 4 · 300일선 위 11/29(38%)·지지테스트 0 · 150주선 위 16/26(62%)·지지테스트 1 · 300주선 위 19/24(79%)·지지테스트 0 · 평균 RSI 47.8"
   },
+  "miniapp": {
+   "source": "pickle-miniapps",
+   "url": "https://prophet-383.pages.dev/data/miniapp_signals.json",
+   "updated_at": "2026-12-20T20:21:15+09:00",
+   "updated_at_kst": "2026-12-20 20:21 KST",
+   "semiconductor": {
+    "asof": "2026-12-18",
+    "signal": "하락",
+    "score": -1.0,
+    "signals": {
+     "dram5_spot": "하락",
+     "dram4_spot": "하락",
+     "nand512_spot": "하락"
+    },
+    "contracts": {
+     "dram5_contract": {
+      "label": "DDR5 16Gb (2Gx8) 고정거래",
+      "date": "2026-11",
+      "price": 51.0,
+      "mom_pct": 2.0,
+      "prev_mom_pct": 4.17,
+      "trend": "상승",
+      "phase": "둔화"
+     },
+     "dram4_contract": {
+      "label": "PC용 DDR4 8Gb 고정거래가",
+      "date": "2026-11",
+      "price": 28.0,
+      "mom_pct": 1.82,
+      "prev_mom_pct": 5.77,
+      "trend": "상승",
+      "phase": "둔화"
+     },
+     "nand128_contract": {
+      "label": "128Gb MLC 고정거래가",
+      "date": "2026-11",
+      "price": 28.17,
+      "mom_pct": -7.97,
+      "prev_mom_pct": 0.0,
+      "trend": "하락",
+      "phase": "하락 전환"
+     }
+    },
+    "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환)"
+   },
+   "market_briefing": {
+    "asof": "2026-12-19",
+    "tone": "긍정",
+    "tone_score": 1.93,
+    "index_avg_pct": 1.33,
+    "vix_chg_pct": -14.08,
+    "mood_vs_flow": "브리핑 신중론 vs 실제 지수 강세",
+    "macro_flow_direction": "유입",
+    "summary": "미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$)"
+   },
+   "moving_average_radar": {
+    "data_date": "2026-12-17",
+    "count": 29,
+    "extra_count": 7,
+    "counts_tickers": {
+     "d150": {
+      "S": 0,
+      "H": 4,
+      "B": 18,
+      "U": 7,
+      "-": 0
+     },
+     "d300": {
+      "S": 1,
+      "H": 0,
+      "B": 17,
+      "U": 11,
+      "-": 0
+     },
+     "w150": {
+      "S": 1,
+      "H": 1,
+      "B": 9,
+      "U": 15,
+      "-": 3
+     },
+     "w300": {
+      "S": 0,
+      "H": 0,
+      "B": 5,
+      "U": 19,
+      "-": 5
+     }
+    },
+    "summary": "이평선 레이더(2026-12-17) 보유 29종목 — 150일선 상승근접 0·하락근접 4·이탈 18·유지 7 / 300일선 상승근접 1·하락근접 0·이탈 17·유지 11 · 지수·추가 7종목 보강"
+   },
+   "news_surge": {
+    "asof": "2026-12-20",
+    "count": 3,
+    "recent_surges": [
+     {
+      "ticker": "DIS",
+      "date": "2026-12-19",
+      "flag": "악재 급증",
+      "n": 10
+     },
+     {
+      "ticker": "MSTR",
+      "date": "2026-12-17",
+      "flag": "악재 급증",
+      "n": 12
+     }
+    ],
+    "summary": "종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목"
+   },
+   "fetched_at": "2026-12-20T20:22:06+09:00",
+   "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$) | 종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목"
+  },
   "errors": [],
-  "note": "다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar. forecast_history.json 일일 스냅샷에도 함께 기록됩니다."
+  "note": "다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. forecast_history.json 일일 스냅샷에도 함께 기록됩니다."
  },
  "smart_money": {
-  "updated_at": "2026-12-20T11:10:01+00:00",
+  "updated_at": "2026-12-20T11:23:14+00:00",
   "window_days": 30,
   "etf_flows": {
    "XLK": {
@@ -704,7 +818,7 @@
   "note": "무료 공개 데이터 근사치 — SEC EDGAR Form 4(내부자 시장 매수 P·매도 S, 최근 30일) · 섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경. 28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다."
  },
  "divergence_summary": {
-  "updated_at": "2026-12-20T20:11:09+09:00",
+  "updated_at": "2026-12-20T20:24:17+09:00",
   "rule": "뉴스 심리(0~100, AI 해석 뉴스 impact 가중 평균: 실질 호재 +2 ~ 실질 악재 −2)와 주가 모멘텀(대표 ETF·종목의 5거래일·1개월 수익률)을 비교합니다. 뉴스 42 이하(악재 우위)인데 5일 −0.5% 이상· 1개월 −2% 이상으로 버티면 '바닥 매집 의심', 뉴스 58 이상(호재 우위)인데 5일 +0.5% 이하· 1개월 +2% 이하로 둔화하면 '고점 물량 소화 주의'입니다.",
   "accumulation": [
    {
@@ -772,6 +886,8 @@
     "score": 65.8,
     "base_score": 66.6,
     "crash_adjust": -0.79,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 4,
     "emoji": "☀️",
@@ -1178,6 +1294,14 @@
      "lang": "ko"
     },
     {
+     "title": "이란 휴전 협상 신호에 주요지수 상승…국제유가는 하락 [뉴욕증시 브리핑] - TradingView",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhWHhUajZ3ZS10aHFrVEZzNmUtalpydmZzNzdlS2FwX21hSEVkSFRybVJldlhTZVZVMVg3X1duNXhsdmxHTi1jX1VhQjU3UGcyQm4wSFdEQnBEbUFqQ0JfYlgtcHpYN0p0?oc=5",
+     "source": "TradingView",
+     "published": "2026-12-20T11:56+09:00",
+     "published_utc": "2026-12-20T02:56:51+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "기름값 7개월 넘게 내리막... 국제유가 하락에 추가 인하 기대 - 시장경제신문",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1jdWR2NDJjdlN2enE1cld3R2J1NTdhTDF0MC1MR3Yzd2JrOVRkQWxpVkZnaGoxb00zNWh5eF9KOTllaWNXRWxzYko3eFZpUzgzYUxlVVY2cHJWYi01ZS1kdGhJSVprdW1IcW1RVE51OVU?oc=5",
      "source": "시장경제신문",
@@ -1368,14 +1492,6 @@
      "published": "2026-12-19T14:37+09:00",
      "published_utc": "2026-12-19T05:37:17+00:00",
      "lang": "ko"
-    },
-    {
-     "title": "World August Oil Production Drops - Seeking Alpha",
-     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5EVnFtdXJvNGxFeVRmTGt5dVNFeWdYdmJjRUdxcURxakNCWmdSamFodEJuSWl0TXhWY0VQdVhCZFlBZ2l2ZjRWa1BZQ0ZTeGd1SWxsTnY0V2JqdjFILXlBVkNPQ1htT1NGVnR5VzBCNVFiVEZtc1NDd2lUbnZjclE?oc=5",
-     "source": "Seeking Alpha",
-     "published": "2026-12-19T14:35+09:00",
-     "published_utc": "2026-12-19T05:35:00+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {
@@ -1588,6 +1704,8 @@
     "score": 42.5,
     "base_score": 43.5,
     "crash_adjust": -1.02,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -2002,14 +2120,6 @@
      "lang": "en"
     },
     {
-     "title": "MP, CRML, USAR Stocks In Focus: China Reportedly Blocks Some Rare Earth Shipments To US - Stocktwits",
-     "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPXzE1VDNiLUhlVGNJMVRRa25yZU1Lc0IyMlo5SVRkRlNaaHlOSlRoZWlmUHpoUHJ0QnFnbWZJZmxzY3lSY0pzWDk5elMtb2lZSXBnTk5xM29TU2llVzJfZTlSekJfamF0Z3JmZTlsMzcyX2tielJPbHF6NnpuMnloWEp5ck1zSGdmRkpMZHJtNWJRaEViaUpZZVc0SVllZVNBcFVQb21sS3VnQ20zU21PZ2VDVURzRXE3QkdoRVdvS2FHZ1BzdERvSl8yNl9WMHM1YzgzMkdacVNFN0piTFROTGlB?oc=5",
-     "source": "Stocktwits",
-     "published": "2026-12-20T01:45+09:00",
-     "published_utc": "2026-12-19T16:45:32+00:00",
-     "lang": "en"
-    },
-    {
      "title": "MP Materials: Buy Rare Earth Weakness (Rating Upgrade) (NYSE:MP) - Seeking Alpha",
      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQWVJWnhRYWZFODljODFkakRIRTZ2Qlh0NFFpdFlYUGdzY29ZVEpSUDl0NUpaTmFDX0QyV2UwUTlsU3NGdGdoYkVtT2VxcWJZbzhZby1FTHdjNmc1ejdhMVdVSHNUa2RIeHRQMldYZzhRU2F3OFdXN2hoTEJPVE00ZGNRTF8tMlp3ZFhxVGN3?oc=5",
      "source": "Seeking Alpha",
@@ -2151,6 +2261,14 @@
      "source": "The Motley Fool",
      "published": "2026-12-19T00:45+09:00",
      "published_utc": "2026-12-18T15:45:01+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Namibia Critical Metals Announces Amendments to Earn-In Agreement and Interim Funding Agreement - FinancialContent",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNU3ZZSFBrb3JYeEk4X0xwYUNGTnlGUTdPZ05PS08tUDhYUjF0U1J4RkJhU19VaDdsNVpZb2VydVZ5X2hKOUxqOGFWZDNDem91YUlfeWpRZlhhY054SVp6el9WWWRjU3JkWnVVTWYxdDBCWE9ZM2RTcHpRY2VwOXFPMTk5TlA1VnVjazlENzMxeGNSem94cE5TV0U5UkRnTndSZTc4NmU2UlRHOThLcjJKZVZlZGpTLXktU1Q4S0FXMC02Znh0cFdPdXBKX3hHcjZ3OUpTeDlueWMtaDZnby1NMGYyTk9EeDJDVEthSVM2MlFZSVhPdEkzdw?oc=5",
+     "source": "FinancialContent",
+     "published": "2026-12-19T00:33+09:00",
+     "published_utc": "2026-12-18T15:33:00+00:00",
      "lang": "en"
     },
     {
@@ -2406,6 +2524,8 @@
     "score": 52.1,
     "base_score": 53.0,
     "crash_adjust": -0.92,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -2764,6 +2884,22 @@
    ],
    "raw_news": [
     {
+     "title": "Bombardier Defense Announces Order Of Six Global 8000 Aircraft - Aero-News Network",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQWxzTmo0el9xZEo1eFE5ZWdMcVNId0tXRmV5MjhBUjRVWlJHWWpsWWRaVUZRb2g2TWQteG1iYVpBSFljM0RkNnBOWU1MWXdxaEhyX0FvQVBmUlNPa1hnRk9iTFZTbUF6NHV0TFp4SlJDR3hPRDdia2VaODVoYTBBVWFzUzV6ZF9kX1F2UGNzT0d1ZkVOcFFN?oc=5",
+     "source": "Aero-News Network",
+     "published": "2026-12-20T19:59+09:00",
+     "published_utc": "2026-12-20T10:59:53+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "DIU Awards Hermeus $921M Contract for High-Speed Aircraft Work - Israel Defense",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TTXRUMXVBNW4yS2ZwbmlHZU51bjcta0VwQkVremJ3V3JmVG5VTk81S0NEcEJGUnFSWTNfaGZMblljQU83Sm5GNjh0RVdadWZnY1hxOFNQMHU?oc=5",
+     "source": "Israel Defense",
+     "published": "2026-12-20T19:00+09:00",
+     "published_utc": "2026-12-20T10:00:27+00:00",
+     "lang": "en"
+    },
+    {
      "title": "[경제인칼럼] 대한민국 수출 1조 달러 달성과 경남 수출의 과제- 주동필(한국무역협회 경남지역본부장) - 경남신문",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1fbXZXeXFyYmx4QUViMkk2cHNIbzBGTHVfTGFvQmF4VS1pR0k4TW9TSklXU2x1OE93WXhDQnJ2YjNjbVdrSFJjWENNRVJnajNJMDk2MEN5RVFmZw?oc=5",
      "source": "경남신문",
@@ -2796,27 +2932,11 @@
      "lang": "ko"
     },
     {
-     "title": "Singapore unveils first F-35 stealth fighter under $4 billion plan to replace aging F-16 fleet - Army Recognition",
-     "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQa2dSZ0tQOWxvbUxYeUp5UjM4bk93UmRBOTgxNFIwNUFGRkZsYXZSaEhFU1hCN0ZxcGlJREVNOEN5aGhlSndRLVB5OTl1c0k0akY2RGJjNXV4cjlkdlktbUdvaE1BWTZOOG5TWllWcXpJRmZHekt3NDdyMmZZZHJ0RTB1czk0dEtVZWkxTkRPT3ZyaHVoMm5iMDhXVFNGbUVBU2tvT1BDYUhaOWhrQk9xRTFBMTFNQVNrOEdPTmVPdWZva2RZOGR2SzhsMjl6YXFPS0dhT0FGMTRJck1aNVlJeDl5NFc?oc=5",
-     "source": "Army Recognition",
-     "published": "2026-12-20T04:56+09:00",
-     "published_utc": "2026-12-19T19:56:10+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Boeing and Airbus Can’t Build Planes Without These Dividend Growers. Retirees Should Look at Them for 2027 - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQMVAySmRhRE5sbzRmblYyV0xrR1VzSnB2UjBVVU5zY0FWZkF2eGF0RkhEdDBnSW9nV2NyQXRleWxrelFpX2xSWjl1bWV1YkxjNDZGSkE4VUF6b3pWQ2dhZ3JUZktaVEQxdTZ2ZmJNNXgwSG5FazF2QWVxbERkb2FPSUtPLTlfNGN0UUZHQTB0N0R2Q1FSa293N2ItOXV1Xy1GZHdMTFJ6REFlMzBZWllNc2Q0aGJ0ZnBSMUVkOFhJXzZWNnJUQmlLUFRvekw2Y25TUXhaNDE3SFk5ZF9meEh1Q19XSnYwTVVPcS1UNGJrOVNHSzByZkRuRFphSnNRbnBQRW1nMnlSM1pRREJjajl5YmJoZ1k2dw?oc=5",
-     "source": "The Globe and Mail",
-     "published": "2026-12-20T04:21+09:00",
-     "published_utc": "2026-12-19T19:21:07+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Ghana Navy Ranks in Order: Officers and Ratings Explained - Envanter Medya",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBMa3A5bVVienhFeUlPY19wY1RxTkJMQVV3WFdXOUdqSmNrZlFZT0FvQk54Q1NpRm5BZUU4ZUxWcWxpWXVCTFVBbDJ3aXFMTWJ4bUNTbHZPb3lMcEh6Q05QVVZMcWRwQQ?oc=5",
-     "source": "Envanter Medya",
-     "published": "2026-12-20T03:30+09:00",
-     "published_utc": "2026-12-19T18:30:00+00:00",
+     "title": "Boeing (BA) Lands 20 Freighter Order That Adds A New Blue Chip Customer - Simply Wall St",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxON1ZSOFJTUGRpbmVNN0RTZHFzR0tXMk0wOURBRlkwbDNCZExtNGwzRHNpRG1RSW4tTW80NThic29mZ0FhUVAyUUlEVF9KMVo0ZGljcnZJbDRzNXRRZkp1ZG0tOWljQVlBZUJZelU1YnMxWmR3SlFPZDNnNmhObE54cWJNbmlNOG41WG9BTnJfVUdnZnN2N0JNeW5XMC14RExxOUVGRlZEblBMdXYwYlVJZ0F1SHkwVGtKdUdNbGxSRnRrSS1Q0gHKAUFVX3lxTFB0ZjRQV3ItVTdXbWlfSHhSNk5YOGFVUm1tVGVVOS1mZlpMbFN6dkphRjFzMTUyelNsdkpYR010QzRMeW5RbnIxOW85OVQzUmJJTm1SRmNPMWV0SmVRa1A4WENqbXRlUVhTLVhFbTYyMHYwVTNLczdLZjdvb01md3pIU2RWbGVvZjRBVEttQWdfVi1wdUUxNksxdHJvSlRKa2pTTG1qZ0NycHRLanFZT3dMOGlHQlhkbEJydzJDM0RvYnEyS1RLYW1nbXc?oc=5",
+     "source": "Simply Wall St",
+     "published": "2026-12-20T10:08+09:00",
+     "published_utc": "2026-12-20T01:08:46+00:00",
      "lang": "en"
     },
     {
@@ -2836,14 +2956,6 @@
      "lang": "en"
     },
     {
-     "title": "Fire contained at a major aviation and defense company in eastern France - KSL News",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWFpHTE5RNTVrNU0zMnV1ZGY4V0NzUzBXV1R0eEFzdXRXcUc5OFlIUUdZbTl2blBHNG5VdmNZMk5YTWFOSVN4VU05RjdmVDRYLURsMHoxd1J6WEFSdFdqNXVCR0tad2piV2JRY2RNRllfbG9zZTQyem5TTnQzNmJxeHlLRENpVmJvZE9JWGVJVW82dWhlaTVmdVIzcEd0NDl1Nk5YZXVDSTlPS2FEcmc?oc=5",
-     "source": "KSL News",
-     "published": "2026-12-19T20:13+09:00",
-     "published_utc": "2026-12-19T11:13:33+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Aerospace, Defence, Semiconductors and Space: How Is Rossell Tech Expanding Beyond Its Core Business? - Trade Brains",
      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOWVJENTJqY0NEM2hranpJRDhvX2RJbFM2VTZtQmVaSzloRm1uUFhVR2VRelhYc0dvLWNxX2RBdmJlQXJJOVNSR3dpeEoxaEx6SlRtVXZ3WUhxNS1XTHhVZ0l0NGVaWnRvdk9ZaFhBQ0J6WW5IemJwNE1HYm9iYU1uNHJ3anpZT0xoV244d3NUdEsxazVjUTNVNEt2RXBHMWthTndDYUFjODM1eE9xQVB2amV3UzRheWdLaGFZcWVkVTdqdU5mbTFQUWFMOG4xczFSbXdta3hTeGVRazhi?oc=5",
      "source": "Trade Brains",
@@ -2852,19 +2964,11 @@
      "lang": "en"
     },
     {
-     "title": "Raymond schedules Oct 3 EGM for ₹214.71 crore warrant issue - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQUFncHQtUDRPRjAzYUk1Q0NJaWEtaUV5LWdkTXdvZjBFNGxQZTd3N3V3R1RYaU85dnZna3dFRk9oZW41Ymw5Z3R0MHJTaGsta2lZOXBQT1o5bEJFYmE3a09RSU9rX21oTnpyLU1FRnpjZVlNYWpENXRQRE1rSWhLeTFRYkdnSXo0dXlFY3FncG5XWHlRT1JlaThYaGFkakJycFRxWHd0dWJQUXpRdkkw?oc=5",
-     "source": "scanx.trade",
-     "published": "2026-12-19T11:38+09:00",
-     "published_utc": "2026-12-19T02:38:40+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Trans Troops Say Pentagon's Birth-Sex Demand Defies Order - Law360",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdXlkZy1TSTRrQ19TYWVwZXhVY2hIUjlWVHZseDRYeUdLVnpKNmFBakJaNGtZY0tZTWVKNnhXc2xoZmxvX25NMkNpV25Wb3RjeFFVSXRMX2NhbU9Kbk1lWFhqTnQtaHh3U1FoZkpUVTZvOFVXcFJRUEhLbl95bXQ0OXQtb21JaTVpeUtlT2NuNUdHRlhwcDZFR0ZDTHFud9IBVkFVX3lxTE9WUHZwcElRbTdnaThMNTBQN2d6NUtnNVNaNV9XR2t4STdkdDE0T3UzemZVWktnM0JsOVVyVXBmeURhc0hzbmpramRqQjJmTzZtX1lEZ3RR?oc=5",
-     "source": "Law360",
-     "published": "2026-12-19T11:30+09:00",
-     "published_utc": "2026-12-19T02:30:31+00:00",
+     "title": "Lohia Aerospace Systems Signs a Joint Manufacturing Agreement with Massivit to Bring Advanced Digital Tooling Technology to India - Chennai Patrika",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxPX2VDckRyU29zQ00zMmtneGE1TThjd2Q5alRqSjlGZnl0eV82dk53b1paNnVYc0VCck9raDJ5MUhXNFo0TFgzQVBtRjQ3dlI4d1l5YjJwOHd3cHJTbHVjdXA5TmxrVnhvNFY5WXpXTXBkZld0NmVObXBLRXBaZEEybkp0OGdULURRWjZoRWVGMUhOSktrMUZicndwbGlPYzJXNUVwN1NXelpienhaUFdlVzZtYTZfU3dINVpuUEtvMjF1MmpiZGFGZXN6SUE4c3laTmkyVnRwdm1BVDlsbENEQlpQcTZyaDBnQVRqZTJBRU81a3pVcTNoMUtYSUczekxsaWtLLXgzTFB0dnprNGhRNEM1dlpiZHFwU3J2ejNRVXA4dzJMa1pLbjdyWkx1clFPeWZMN252NEhKWVU5WGRnY2gzbElNMUFrMTJnbF9hRzZQb3dqLTI3MXRjamhaNWNxZlJEN3dPdmtCb1hkSHRYLTN5MzZKU0lhUFJoSkJHcnNnenhMd2Z1VVp0MmR4cHZUYUVrbzZDT2FQRFdGVTRz?oc=5",
+     "source": "Chennai Patrika",
+     "published": "2026-12-19T16:44+09:00",
+     "published_utc": "2026-12-19T07:44:00+00:00",
      "lang": "en"
     },
     {
@@ -2908,11 +3012,19 @@
      "lang": "en"
     },
     {
-     "title": "Babcock and Leonardo team up on M-346 offer for RAF - Defensehere",
-     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWUx5QWxGRW1YdEI2WkVVRkU4azk4ajFEQlQzcGxUVGUwT3JmTE5fYTZ0WUFSdmVhTlpPRy0yajZyRkx3bEx1My1ram5iZW8yVmZyQmRnYVluN0luajV1QTg2RkhqS1Fqcnlsb1pxVC04RmlyamdxcHloNHpOcVNvSURyVmhWcXVfVFdBNQ?oc=5",
-     "source": "Defensehere",
-     "published": "2026-12-19T04:00+09:00",
-     "published_utc": "2026-12-18T19:00:04+00:00",
+     "title": "Denmark Signs Contract For Eurosam Air And Missile Defense Systems - Aviation Week",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMEVaZnl5TGNBNkN2Wm5OUVJ2dktVbXVsQWlyeGphNjRiZlVtMk83aXBJZjBUazZsYW03bTh0MEV1ckVEQm9fcXJTU2hlUmZEc2Y2VXQ3VkhtWE44QkIwMjdLalNzakJmMkktcF9oV1ZVNlhPdHBma3liSDRxaTlZZlJNUjNLM3pKUVQ0akEtSElaMFY1Q0w2dVotdEJ1TkZXc0RVMTh0WVg5M2FBNWltckE3R3hLZw?oc=5",
+     "source": "Aviation Week",
+     "published": "2026-12-19T04:57+09:00",
+     "published_utc": "2026-12-18T19:57:51+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Axiscades Engineering Technologies secures Rs 1.2 crore order from Global Aircraft OEM - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMFlid2RZZTZNQURvdmJzSFdRaENVYXdsb2RhaERqYUtHaDk0Y3UwRld6YTZzRmp1OFlCQXg2T0VwaEFpUGZ2djdTYXZQZzlmWDJHNTRDdTdDVnlGa1ZrNjBvZld0T2lMbVFBV1RUZV9vX0M0eVdfVnVWc2hKNkZ4Y3J5ZzZrZDcxTVdXRG5RVVEwdHBWbEJ3MU9OVHNPR2JlcjZFXzhfcmh3dW5iWm5vR3piT3pwWlk0OHRVRkc0dm0?oc=5",
+     "source": "scanx.trade",
+     "published": "2026-12-19T03:55+09:00",
+     "published_utc": "2026-12-18T18:55:44+00:00",
      "lang": "en"
     },
     {
@@ -2929,6 +3041,22 @@
      "source": "3Druck.com",
      "published": "2026-12-19T03:46+09:00",
      "published_utc": "2026-12-18T18:46:26+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Metallus: 3 Key Takeaways for Long-Term Investors - Nasdaq",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYTNFalBSSGZSb1IxUXBzOVJwb09MYmJQczltNzlPbnBuVkFwT2l3b3FYMWFLbEdDN2ZtNDhJNlhGU2ZCTVpVMGEySVlKODBwQlZpaEhTR1NHb0ZtR3Z6WHNObm5VRUJWZWhsZlU4cmRNTkVQbnpNY1dkSWlLbTZyakJn?oc=5",
+     "source": "Nasdaq",
+     "published": "2026-12-19T03:40+09:00",
+     "published_utc": "2026-12-18T18:40:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Brazil to expand Gripen E/F fighter fleet by 44% with top-up order - FlightGlobal",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVEpwWWF1ajJYZzdDR212aGdDazRKR3pQVGExamhQSzIxV2x5YjFURmhLTEhKdUlSRDZNRFNWRk9UUllEM2pxMUhxVHRLU1hwV2RRQzhJcmoyQkVSQzZuajVSZ3E4SXhvUS10TDNHcHB0TXdkMDdIQzh5Y1BiampfRkJPMGh6eldvb2VRSlBnVzJObEw0WXdPdnFLc051NWs0ZjZYRV9oN3BsSlNNeTdlNQ?oc=5",
+     "source": "FlightGlobal",
+     "published": "2026-12-19T03:32+09:00",
+     "published_utc": "2026-12-18T18:32:36+00:00",
      "lang": "en"
     },
     {
@@ -2956,35 +3084,11 @@
      "lang": "en"
     },
     {
-     "title": "Aerospace Buyers Lock In Multi-Year Mill Slots Amid Tight Supply - Mexico Business News",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNV3NqSXpFZmtiT1BjOFI5aVVmb1RtR2tGZEJISkNRbFVLMEpmN3Flb0E4Q2JZV3UtSjgtU0pfWXJnMGcwczEyVUFkNDQ3OUJ1OENzM0h5MFRPMTd5T29XMlFoYXFmTDRxelZnMW9aMFppckc5ZlJnYXJPR1YyT0t3c3FabnN6aHgwT3VzY3UtV3JyUkRwTlNFd2JlTEtuS28ybGxXZDhnVFpFQQ?oc=5",
-     "source": "Mexico Business News",
-     "published": "2026-12-19T01:29+09:00",
-     "published_utc": "2026-12-18T16:29:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Aeroengine OEMs Expand Mexico Hubs for Next-Gen Propulsion - Mexico Business News",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZFBjTlA4bTRYejZhYWhleXJqQnpYNTdDQUhPT0FBbTN4eTU0UkxKYUNQV1FUZGx0Mk91UG8wZTRrYkc2VkdTbWFoalBNU1g4M0RPbjRnVGZFU0p2cVRqR2RFSmhhXzZpbVNkaDdOa0NsYkRZN2pEOFEwbWJ3dUlFZzVXOEFlRFQ3YXVQazJQWVdldzFuZ2dKNjJVdm85dw?oc=5",
-     "source": "Mexico Business News",
-     "published": "2026-12-19T01:03+09:00",
-     "published_utc": "2026-12-18T16:03:47+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Brazil Orders 16 More Gripen E: Saab Deal Grows Fleet to 52 - MiGFlug",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOczhxczJXcHFkb1U5TTR6V0ZDU2xoNHdwc1dCQ1JhSWhmY2l5U1F0X1ZVSDMtMzIxQlYxSExxTVZnbHItaDI2YjBMWG1wNy1mN242S0JLdE45X2oyUFNBV1l0UjNCRFAya0IxeGJVanhaN2pTRHR5Z19IUS1LSUlNbF9FdUtya2EyX1JQOWNVakJuUDUwZXlubTdQbHZib1VVbnc?oc=5",
      "source": "MiGFlug",
      "published": "2026-12-19T00:35+09:00",
      "published_utc": "2026-12-18T15:35:39+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "ICYMI: Drone Dominance’s Elite Eight - Tectonic Defense",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLdzdmN0JSUmdOZWJzR29yTFFRZXl1ZkFXSUxWTHBKeFZoaHdhd05ZSU9qODM5ZklaZUlORkxwNFpxOEtCdTJOUEZMdzlHLVUzRllQM1ZyU0pBX0VUcWFrc2FZc0pwZy1MM3FJNVZYNmlBd2t4VFE?oc=5",
-     "source": "Tectonic Defense",
-     "published": "2026-12-19T00:26+09:00",
-     "published_utc": "2026-12-18T15:26:01+00:00",
      "lang": "en"
     },
     {
@@ -3004,14 +3108,6 @@
      "lang": "en"
     },
     {
-     "title": "Brazil to buy 16 more Gripens in $2.1B deal - Breaking Defense",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMHhhVkNCQ09LNXdjVUcyWXZKTkxxbGtjaE81VGRhbVR4UXNTMUFmTHlhR0RoOXRJRVZNU1dsci1mTmF2U0RzUGl3TWMzWE1idnFRLTUtbnZwa2owY1RwaTBlU1JIM015NUhILXlldUU0cEhJMTF6N3pPb2xRVnlGeDZlY19wZw?oc=5",
-     "source": "Breaking Defense",
-     "published": "2026-12-18T23:20+09:00",
-     "published_utc": "2026-12-18T14:20:24+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Saab says Brazil has ordered 16 more Gripen E fighters worth SEK 22.6 billion, taking fleet to 52 - Defence Industry Europe",
      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRTBIU1lndVc4OVZJUU9Mb29zWjJrdTd6bjk2Znc2UlNtcHJPN21Kd1BOM0tUZzVDNVBFYjVlLW1rd3pLS1VuZjk3amw0SFJfY0duYjlBRlRKajFrYWVVY21iOFdabDhOM0NZY3JWbTUzdFdXeTIweTRWNWtvSEh1RFhsN3BlcG5rNWt3YUMtVUhrZ3dmVmpMZ19neXBTVU1SN05vQ1QyLTZSNUVhVVd6ZzJBWU02S0ZpZnNGZEc1RnRiVFk?oc=5",
      "source": "Defence Industry Europe",
@@ -3028,6 +3124,22 @@
      "lang": "en"
     },
     {
+     "title": "Hypersonix signs DIU contract to build second DART AE hypersonic aircraft - VoxelMatters",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeWJoSk15aTNnQXdMLXItc0RjQzBFRmhHOG95WVF6VWZTbnYtYmphZWtuYUVHbEEzdWZaQWE1YzNRVmI1eEdJVTlyYTQ2LTU1TnBHMHJqLWYweFh1S0xSdnU3YUJkTXZRbjFWdEN2WHJiSVdyaGJPd3p1WG1ka2Qzb1Y3OWRaYnJXSEtvQkZ5Tk1VNkloVll2eExvZHJ6NlhXaFpOeG5R0gGrAUFVX3lxTE13QXZUY212VHlUSnVzZHBIeWJNeWxRMGI4QU5GWDdweUV3bU90VU91R2w2cXV2d1UxNHhoWGRXdnZIcUlhNzFwUG1idzk0OVJJVTJXVGZOZVFOTk81NVNLWHotd01sWFVrNW9JSjI2dk1FZnlrTl9ibEdvWEpyVm1BYTN3eHJLbGFFWVFxdHM4b21qOWgtWnk3d21CU1R5VzVQd1A5OW5jUjlrYw?oc=5",
+     "source": "VoxelMatters",
+     "published": "2026-12-18T23:01+09:00",
+     "published_utc": "2026-12-18T14:01:52+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Contract for space-based missile detection satellites - AVIONEWS",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZ0hZMDZjNmpNc0NJdm16T3c4THQtRU9Fb3BQV3ozVENjR0hFcDVjNXdiMVAzSUIxcnRZWTJtWlJqRFRYQ3lsckNmS184emhkY2phV1Uyb202MjlBYlJubUx3bXp4MjliQ3Q0Ml9xdjZadUZ2YjU0TUd6WUxXRG0xVVB3SS03X1dybU9tNVhfdEg4X3drWnhWWjhhSQ?oc=5",
+     "source": "AVIONEWS",
+     "published": "2026-12-18T23:00+09:00",
+     "published_utc": "2026-12-18T14:00:00+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Raytheon taps GM Defense to make Tomahawk cruise missile parts - MLQ.ai",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNc0xEMW1uTVFGaE5DSVkta1hqSFdEOHVmNzlOR2U1eE1HTGprVUlIRTBHNnlyUmxGM21VLWhELTVxNVU3anBJWTdLMy1SYndJdUhOVWYxSF9fUVEwTEZ5UnJFb3NaU0U1U3NENXVHN0gyMnB1cnhWeS1paTNvWTZUQjYzNGlhMFRWTWIxSTlfakdEZGVpSmZzWTZESjhrb0RTcFE?oc=5",
      "source": "MLQ.ai",
@@ -3036,20 +3148,28 @@
      "lang": "en"
     },
     {
-     "title": "Saab signs Brazil deal for 16 more Gripen jets worth $2.2 billion - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFotSWlGQi1COEh5VTA1Zl9BTUxhUGg1ZVhoRWo0Qno5TmhNYjZiLTV2ajNDTWR1YVE5Q1FYSHNWWmtuMG91TnhjM0ROYVpoamNEQUlNcnA5X1VKMEttdlhweXBpVnZjS0xJLURzM3MwYS1oSHp2ZENRRnJqOE5tS1JYVUNEVlRBT2diMndIaGNHTDMtWEx2RWNBbnVkWjdTR1BPSU1rNFRVdnJzd3NwTGhuM0NrdEJZWHNHM0xOYw?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-18T21:57+09:00",
-     "published_utc": "2026-12-18T12:57:23+00:00",
+     "title": "News | RTX's Raytheon awards GM Defense contract for Tomahawk components - RTX Corporation",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWkh1cHFFRWR2TUt0SkNiU3RiOFFmMmtaUldsYUtUS2VMX0lYalcteG5EbGx3dDR2YmxMc0RjZEplUUVmU28tS213M0I2eXpnLUJ4MjVnX0txSnV3SjU1dVZnVGFZd1g2aHJGajZMU2ZnYnp6cFM4WElyeV9tbS0zb0swNWJRSnFjSFdaMWR4aU1uWlZjQ3JKSGNzcmVGazIySDA4ZWxQbTRsdzZnalJ1UUpR?oc=5",
+     "source": "RTX Corporation",
+     "published": "2026-12-18T22:20+09:00",
+     "published_utc": "2026-12-18T13:20:16+00:00",
      "lang": "en"
     },
     {
-     "title": "[인터뷰] \"쉬고 싶지 않다\" 손한국 청장, 경남기업 살리기 2년 9개월 - 한스경제",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1KbHJCYUR4OFZFZHF6TmZ6c1o1NHhIekFHMFNleGxmY3pKR1BJZ0tmaVA5bzZ5YXBYelkwR0g3U0V5cFd2dUQ0d2MzcVpSeXVtaTlWOUtzdENpZG93SkhSMWVMd0IyMVE4bDNBeg?oc=5",
-     "source": "한스경제",
-     "published": "2026-12-18T20:49+09:00",
-     "published_utc": "2026-12-18T11:49:42+00:00",
-     "lang": "ko"
+     "title": "Army awards $5.38 billion contract to support Redstone Arsenal's Prototype Integration Facility - 256 Today",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdUY2ZzlNM0Fvb1dkdEo1Q1BiWjBUNTJpNExyT0RiY0RGRi0xYV9IN0NBeUtKT2tvdEpaNmlaeF9uMmJWUWFWWVVVTUFxZWIzb0xUOTd5enBYeUZkZDJBcmc3NG91TGtkeEtNZHUzTVZsREctY2VrNWNKdWtFQVUzdkl2VkJqVUpOcEJXRHlwVzdlRkxOMFlYcGFxRG1uSnFKVEJPeFphNVdQVDF1TWJ3SWMyR01MQQ?oc=5",
+     "source": "256 Today",
+     "published": "2026-12-18T22:00+09:00",
+     "published_utc": "2026-12-18T13:00:05+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Raytheon Awards GM Defense a Tomahawk Subcontract - StockTitan",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNc19pY1JQcGVqRGtBMlBLZi04dEFwaXItaGFzX1I5c2RrTllvdjc3ODVSWUxnUk5WTUwwVFZ1N3NHYjRLaC1FTWVRTDhjbF9CWXRmUzhucFBoSEFiaDRJdG5LTWY5UzB5UGRES1ozZlVsclg1SXltUjE2TEx4Vmp5VFhyMWdUOFBHclVOOEFQdlZuVDRTT00yX3M3MFlBcHd5STV5bUtfUTRuZFZ6?oc=5",
+     "source": "StockTitan",
+     "published": "2026-12-18T22:00+09:00",
+     "published_utc": "2026-12-18T13:00:00+00:00",
+     "lang": "en"
     }
    ],
    "outlook": {
@@ -3262,6 +3382,8 @@
     "score": 54.2,
     "base_score": 55.1,
     "crash_adjust": -0.88,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -3985,6 +4107,8 @@
     "score": 42.7,
     "base_score": 43.7,
     "crash_adjust": -0.97,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -4345,11 +4469,27 @@
      "lang": "en"
     },
     {
+     "title": "American Airlines Group Inc (AAL) Stock Price, Quote, News & History - Benzinga",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBDS3dHNF9PWDZOWHgza0JKbXE3SndmMmk0TFNlVWFKTjE3ZVJBRXNTNTVKU3RaVlRVTTJmbkVoa2VaUzQ0bFlfY0hB?oc=5",
+     "source": "Benzinga",
+     "published": "2026-12-19T09:59+09:00",
+     "published_utc": "2026-12-19T00:59:00+00:00",
+     "lang": "en"
+    },
+    {
      "title": "American Airlines says fuel costs rise over $1B heading into Q4 - scanx.trade",
      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVmRwd3pIRnpIdElZMGN6Z0JPRDNXRFE0LThPNEdwSzZNRVFCdmVTM2NIdzZwTmNDZ3NuQ04yUVZLRjF1STdoMGtPSVlQVnl6a290YWVVRVJENDUzLXE2MWptc29mNVVDZm9CUmVtb0Z1RUowSnczTjN1WG4xMTg1b0M1Qk1ZeThNRWlDWncwOFY0UVViWEJlV1Z1TTFxQm5FWm9MX0R6bHVaSkFkMXZJaDZpSms?oc=5",
      "source": "scanx.trade",
      "published": "2026-12-19T09:52+09:00",
      "published_utc": "2026-12-19T00:52:23+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Alaska Air Group Inc (ALK) Stock Price, Quote, News & History - Benzinga",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE44Y2piek1DWUl6LS12WEZIaUNaM3Z0aXpzNlRMNWwtZ29Rd0wxVGttZnl6S3oxZkFBeC1La1d5eE9ZV0pjUXAtLUtn?oc=5",
+     "source": "Benzinga",
+     "published": "2026-12-19T09:11+09:00",
+     "published_utc": "2026-12-19T00:11:00+00:00",
      "lang": "en"
     },
     {
@@ -4478,22 +4618,6 @@
      "source": "StockTitan",
      "published": "2026-12-19T02:49+09:00",
      "published_utc": "2026-12-18T17:49:52+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Airlines Shift Seats Toward Premium Cabins as Coach Shrinks - Briefs Finance",
-     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVnNtbTU0LWhVcHpLdWFMWVpfYXJkTWdLVVV4dmU2S25HUTRwNjdpSm81aVpKQjhzaXFvRWRHV3phblFWR3hocEEwSWNQby1wM05FMFZ5TnhSZTN3TWVTdTNpamF2aVpCU0tXRDNGVGNNSDA0X2RYVFZxamcwZThfYktiaE1pR01yY3RSUmNhbko?oc=5",
-     "source": "Briefs Finance",
-     "published": "2026-12-19T01:55+09:00",
-     "published_utc": "2026-12-18T16:55:00+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "After an entire market exit, American Airlines has more bad news for loyal customers - TheStreet",
-     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNc1FjVWtVZW5qcGNvM1dWMVNRWVFSdTlJWFFPVWR2N0IwZ24xdnBFRnAzTDZJYWdMaUFxd2oyd3JMMHVkZ21Dem5ZR25lVVBnank0RXJ6WlE2MEE1ZnFEdGh0M1dfb3Q1Q21yaUlqb1J2NmltS3BJV0o1dVV2bmF5SW5aS1FocFFORXNNdFVpSXRIbDNWWDh3MEYtNjRCNEpodHh1Nk5OT3EzdGNqZTF1RUEteS1BZFJPTzNXbmJwc3A4czV1UFVZbVZPMjVhdmR1bmJaRkM4ZElWbnE2Z3hfNEZFa2Qwc2g3clFEaHNhRmx3YUJuVHh3SFMzMTFMTVBFZ1RWdQ?oc=5",
-     "source": "TheStreet",
-     "published": "2026-12-19T01:17+09:00",
-     "published_utc": "2026-12-18T16:17:00+00:00",
      "lang": "en"
     }
    ],
@@ -4678,6 +4802,8 @@
     "score": 50.9,
     "base_score": 52.1,
     "crash_adjust": -1.16,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -4918,14 +5044,6 @@
      "lang": "ko"
     },
     {
-     "title": "META_TITLE_SECTORS - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-20T19:16+09:00",
-     "published_utc": "2026-12-20T10:16:01+00:00",
-     "lang": "en"
-    },
-    {
      "title": "자동차 전문 견적, 가격비교 NO.1 플랫폼 - 다나와 자동차",
      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwS1FtZl9ycDVTSDUtNDhiMVNnODVxX1ZldExNdE90WHljVHBKdDJPbWZucnZLazN0dFBXbnhmUnBkd3VYU3dydWp3YmU?oc=5",
      "source": "다나와 자동차",
@@ -5102,14 +5220,6 @@
      "lang": "ko"
     },
     {
-     "title": "GM Still Leads The US In Sales. But EV Demand Is Slipping - Motor1.com",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1MQm1tSXU0QXFadHlPMGdZQ3hGVHNqUVFxNm43a3hrZHBRRHZzWW1oMWNHSVo1LTVqQWd0eEluUWU5TVNaZC1zNjUtWnRXWEdaSUoxV01RMmZxeE1LMEZ2ajl5cEUxUThxeDNuWm85Z0I?oc=5",
-     "source": "Motor1.com",
-     "published": "2026-12-20T10:48+09:00",
-     "published_utc": "2026-12-20T01:48:09+00:00",
-     "lang": "en"
-    },
-    {
      "title": "현대차 \"첨단 원격 진단 확대, 고객 차량 정비 편의성 개선\"...테슬라는? - 초이스경제",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SZVBmZVV4Q29KdGxaZkhCRmlPMTFUNzVRdFd0cGFlNjljN2MydDQ0bjFHMnFRZnF0NGJaTHhsYUZrNXV4RW9PbGJHamtsV0pfQzNiZmphWkh3QU9BRUJmbmNaQkNhdUtqVkU3cy1Jd3M?oc=5",
      "source": "초이스경제",
@@ -5187,6 +5297,22 @@
      "source": "헤럴드경제",
      "published": "2026-12-20T08:33+09:00",
      "published_utc": "2026-12-19T23:33:07+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "테슬라 ‘실패작’ 사이버트럭, 중고가 21% 급등… ‘안 팔려서 귀해졌다’ - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWnd3S3lvQTN3VUhieUoxMlVEWXNmajlvZVo2U29nM1F2RGMxeUNFay1nU0xyU3pCSmlyQ3JFNng2ZVZLQTYzTEZ2aEZaZ3hTZFhickxRMlppZ3RteFMxdW1YaEwtMXJWaG5JNUhHUV9lbVdyeXFIcWJKdFBuaGN0QjdyU1NDNVdqV1Q5Ql9zMGhjN05wTUtKVmNSSm9lZ9IBsgFBVV95cUxPenZfdkxydVFKQURWcTRCaFVnalJPVzNwOE1nSE1wTTVHVDUzaUtFLVNuU09qcUZvbUJMbWozY3dYUzFjeHNJQ2NrSjhKVkQtS09lemw1eTRpSTJvWTRGWUtZakszVXgyWWpTMEE5a3lvZjV4VDNPZmx1ek5Ha0hsdlhUVjh3UVJBRUthTjZpd3g5YWdyaWVKZWZXb0tiWmRUZzd3VWI5elBVWFdlTFR1Rmhn?oc=5",
+     "source": "Chosunbiz",
+     "published": "2026-12-20T08:33+09:00",
+     "published_utc": "2026-12-19T23:33:00+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "테슬라 감독형 자율주행 EU 승인 임박…국내 중국산 적용은 별도 인증 - 서울경제TV",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42cGlsWVB5QjdqM0duOWdXc2UzSWd0SlR3NmQ1ZkphVWphdlFNNEFScm9kNjdpRlg3ZHhBRW1HTFUxQkxDb3k2REFhT2ZsSmtyTjk4YXBHcUdxdUlXanlhb3hPTW0?oc=5",
+     "source": "서울경제TV",
+     "published": "2026-12-20T08:00+09:00",
+     "published_utc": "2026-12-19T23:00:05+00:00",
      "lang": "ko"
     }
    ],
@@ -5402,6 +5528,8 @@
     "score": 34.8,
     "base_score": 35.9,
     "crash_adjust": -1.06,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 2,
     "emoji": "🌧️",
@@ -5658,6 +5786,14 @@
      "lang": "en"
     },
     {
+     "title": "Lennar Fourth-Quarter Profit, Revenue Fall on Weak Housing Market - WSJ",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbGxtLXFKOHBRNmxTUTRiMmoyNDE1d1ZoYkc0MWIzZDY0SWl1Y0xNU0pscENUU1Y4aHlkNHQ3Y3UyS1djdktTV2pIUnRMZWNLbWY1bm16U1FORWhwVUx2V2c4WHExSTlwZVJmdHg5VVJwbDA5S3dLdTRrV203YnVZSmhBMXdod3VjUE1TSk9RWXA0NDRMUjVLbWtIdTk3T2tLS0YwRzZndy1GUEwtOVluWQ?oc=5",
+     "source": "WSJ",
+     "published": "2026-12-20T04:40+09:00",
+     "published_utc": "2026-12-19T19:40:04+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Still shopping for gifts? These Super Saturday deals will arrive in time - NBC News",
      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTXhwdnBpeFNKSXBUWHk3TFRKdFlsRlplNHJwN3VTZUlNRVlEakIyZDE2dEMxR3l5Snp1UFdKUFZjYjFpc2VFQzVKbGV0VFpDVUU1LWFPXzhablB4SUNzbHZWUENaNmc3aUdMbHlXVWp4UXUweWQ5akxhOEYxU2tqTGRB?oc=5",
      "source": "NBC News",
@@ -5683,7 +5819,7 @@
     },
     {
      "title": "Three Sectors Of The Market I Am Avoiding And One I Am Buying - Seeking Alpha",
-     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVlVvdlhMcHlMQVIyWUNyeEoxNVZ3ZVgxTXotNXNFRjN1Vm40b2xub3padXRKMElhTl9RZ0JOVFZadUJ5bFhxb1hmS3dPaE1ndTU2MURwY3ZhSmIzTXIxQTQ5bWV5dF80ZHZiZEFnbHA3NGJZcE55RnB2XzE1am0yWjZYdWFxalh3T3Y4ai10Rk02clV5WXFKdmpB?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZVJ1cFlGbGhpaDI2THNlTWRycEZaYlg1dkR0ZXVqMzVJaDFSLTR0NlI5ZmVUX1dGWERQVVlqa21fY3hxMFpBWlFKbGlwMjRsTC1mMG42OXY1cUJNcDhQeGc3cFUzazVuRUVKRnNvcjJ3b2pRVllOcnJYYmtGdC1kWWx2NFlkQXpkRkFZcXJiOEFHYzZ0dlBVRmNXMmZFbEttMWw3M3ptR2pxU1d4UlJyUHFQeFlFRFp6V1dNRzlmcko1SHM?oc=5",
      "source": "Seeking Alpha",
      "published": "2026-12-19T23:19+09:00",
      "published_utc": "2026-12-19T14:19:00+00:00",
@@ -5904,14 +6040,6 @@
      "published": "2026-12-19T00:37+09:00",
      "published_utc": "2026-12-18T15:37:42+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Toll Brothers gains 1.62% as discounted land plans focus attention on cash flow - JournalArta",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZllqOURNY1Z5Um9lMEdkLU5GamxMUmJoWHU5WGQ0MzlRdGdvM3Z0NXFSMUt0ZExYV3pvdHN6ODU3djZBNlBpcG9BM19GSHcyV2xPOTdGdGRVajVxcjJFZ0o1eC1pNnVBR2NWbG94SU9TdDlOb0FmUmJZckIxRFIxZ2d4dDVFQ2NmVmItRlA4bXBBaEMxVFZoN1E0bjJBWVhrR2NEVGVGN3A3TlpGTkZEYzFkYUI5MVQt?oc=5",
-     "source": "JournalArta",
-     "published": "2026-12-18T23:52+09:00",
-     "published_utc": "2026-12-18T14:52:00+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {},
@@ -6095,6 +6223,8 @@
     "score": 46.1,
     "base_score": 47.1,
     "crash_adjust": -0.97,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -6819,6 +6949,8 @@
     "score": 38.8,
     "base_score": 39.9,
     "crash_adjust": -1.11,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 2,
     "emoji": "🌧️",
@@ -7233,6 +7365,14 @@
      "lang": "en"
     },
     {
+     "title": "Rank the top five largest US retailers by 2025 US retail sales (per NRF's 2026 Top 100 Retailers list) - Front Office Sports",
+     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNcmZOM01TaGM1UXllbG13X2dMRWw5MzBDR2xhVVN5UzVobFdYY2tqMGtDMUhMQ2k1N0YtZzhUQnl6aW5nVklyeWJqU0dkYXpEMXBLS0hHaXUxeEhaVHI0RFItOWUtdVp6d3YzakRWZ2lfY2RBMl9pZXRWNjR3TkFOazdueGZ2NlpOYXhUMDQ5OGlSWjhTM2xaUXhyUFV4V0tpdHZLcGNGa0ttZUZfdDdia003RkFEOEw2SWZfMElRSjlWQVlSV2pINU40bVRyTUlFZ2E5b1dtdnoxcjRYcXpv?oc=5",
+     "source": "Front Office Sports",
+     "published": "2026-12-19T16:59+09:00",
+     "published_utc": "2026-12-19T07:59:21+00:00",
+     "lang": "en"
+    },
+    {
      "title": "The Weekly Bottom Line: Consumers Stay Merry as Central Banks Stay Wary - Action Forex",
      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTnBTRmlHNGNnWXloTk9xU0FIMjFSYzJtb0laUTVjeU1YY3lDZEdtdElCZlY4YjVKY1l6U0s3RzA5V3J3VDFScGFSNzFfckRRWWlkLS1UU09IWmQwYUZ5TUJSLW1ZcGRXeEJVWUtaZ2c3Z3o3VTUzYkRySkh0ZmNBeXZoS2tsUkN1bERFQl9iR0lSOXRrR0s4OFhnR1pyX2cxRm1qZS00emFDZE9idFdYS2FDbEJMWmRaclJrVE9HWTA2Q2NDSmI0blVYRHNnRmFZY0N2YWF6UQ?oc=5",
      "source": "Action Forex",
@@ -7337,9 +7477,9 @@
      "lang": "en"
     },
     {
-     "title": "L’Oréal, P&G Expand Their Beauty Offerings With Latest Acquisitions - Bloomberg.com",
+     "title": "L’Oréal, P&G Expand Their Beauty Offerings With Latest Acquisitions - Bloomberg",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNOTRCbGVBSnppZ0JhajhaNHFSTWdFSVJGVmlaNmRTSWk4bVYwTE1lRjZMelpRR0hfRWlQaGVKbG5MMkVldVdSXzBDNlBOYmtCSzRwc3QtQi0wdzdzRG9aSElXWGlYS3BmUEl6MTl0SmNyankwYmJ6V2lseXJWZm9ubVoxMkcxNDJ6bmVGTEJ4bnNNY2RjRl9TSDRlTFQ5aFJjOGJtdFVNck5DUDhsRWNtaFRPZ2JOUWZDYjFERExmMGhwUQ?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "published": "2026-12-18T23:31+09:00",
      "published_utc": "2026-12-18T14:31:33+00:00",
      "lang": "en"
@@ -7414,14 +7554,6 @@
      "source": "PYMNTS.com",
      "published": "2026-12-18T18:07+09:00",
      "published_utc": "2026-12-18T09:07:20+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Pound recovers from post-BoE losses on positive retail sales data - TorFX News",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbVFxWUNndUROdzlKb1F0aXk4ZWUzRmkxLTVOODItcFpVMGFhTW9jMDRVR1h1NkQ2SkN1cElEX3k0eHQxendDRlU5MjUtamxhaTh3T21UZGdWbGJSMlJMSWtrYzhTODFUY3N4VDZrR0xaTmxnSUpTZ2RKd0k3MTU2c2FBczBRRmd6YTlwNDF4ZFFBaU5KUnBSd2ViQXphN0tDZ2RHTUpFU08?oc=5",
-     "source": "TorFX News",
-     "published": "2026-12-18T17:27+09:00",
-     "published_utc": "2026-12-18T08:27:03+00:00",
      "lang": "en"
     }
    ],
@@ -7638,6 +7770,8 @@
     "score": 48.1,
     "base_score": 48.6,
     "crash_adjust": -0.46,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -8020,6 +8154,14 @@
      "lang": "en"
     },
     {
+     "title": "🏭 Lancaster, PA Manufacturing Jobs With Multiple Openings - NewsBreak: Local News & Alerts",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOEpiS2Ewd0V0TFlEVE9ma0Z1SlFLbGRWQXdMczB2Z3NfclIwenR2bHRJeXN4YWlDLXBVQWNjc0xqT1BsSS1JeUFfcjR5a0g3VzZGSUFDcUY3SDU0YTYzN2UweHpfSHZNR1BuZVBtelFHaHAwWlRId0VRS3k5NDkzNFdVU21tVFZRSW80dDg4S19tTFZIQ3dqeUpMQlBfeUNDWjMzOHVpOGhuOEtoNnFOUEJmRk9HbjV3NFljVHVtOWpib0QxTEZhRw?oc=5",
+     "source": "NewsBreak: Local News & Alerts",
+     "published": "2026-12-19T15:46+09:00",
+     "published_utc": "2026-12-19T06:46:35+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Top 10 Best Wholesale Businesses In India In 2027 - Inventiva",
      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMjNXaWNNSmFFSDFlZ2pjNE1ncFNoajZVOUZKMU40cWJ6UURvRm9EVGxBVTBPM2JualhDSmZfbmxjYXU3LThCNjFzY3BVZWI0bnIzMDFIZjB2MFZmMG83ckRhSXlldWw2RmU1Z3FHQ3cxX0VuclAxWm9sVWJhejdNbm5RYXVKQW1RNjJSeW93?oc=5",
      "source": "Inventiva",
@@ -8180,22 +8322,6 @@
      "lang": "en"
     },
     {
-     "title": "From Indian farms to dinner tables worldwide: How basmati rice is becoming a global favourite - The Economic Times",
-     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOYkk3dDlkcGs2TVhGSlBSSW1rNS02UjNsRU5mbktQWEN2MWxpVEFHUEZRRXpScFB1Z0E4Y1hGVHpEVE1vTlpsSzZwM1VBYUZMS3RJcDlVX3hsemF2NUxWcWd3RERxV1lmYzhZdTNPZktxdEZLRHQteHMwU19BbktLQlpxY2ViTFBod1hoVWpMN1EtWnZ4RVEzRVZmdHVBdDR0bDlua0ZHRnUyTE5FTmhseVJQRm1Vcl93bTVieTQ5LWl2MjdpSFNVc3Izb3VfczRMakdwTEFNaTQxS0g1TzdaRk5jNXVCTGdQZEdYaU1JRGZCMnJGVmQ5RGpReU93QjhO0gGGAkFVX3lxTFBHbXNxT2tLaXdBQldvakl0OHBiNVBTa3VsOTZmTzE4a2s2QUFxTlUtQ2N3ZV9vMDhWNjZGNGpCRWtQMUhUN0xCUHRuNFNEdl91RGNyTVJNeW1XTWNmWEQ0RG5fd043eXUycUVXOE9NbHhXMlVqdEFQbnJhY0wxQzRJbTJLRjdEWTM0d0tNYmZrN180aEdVTDVKWFREWUxyMGhyVThsRjZadGdXcXdZbEphaDQ5R2xYVDdORHdLem5jaEJFNWx4bnFXWEI0QU9neDhjMGE0aDNvZEgtZ3hGaGY1b29keE5DS1pIOHlzemh3NUlCd1ZkeUtRR0tyYlFyMVJlc1RESlE?oc=5",
-     "source": "The Economic Times",
-     "published": "2026-12-18T19:54+09:00",
-     "published_utc": "2026-12-18T10:54:08+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Food recalls in Kansas you may have missed: Fudge, granola, cereals and veggies - Wichita Eagle",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE51Z3lVS3lXcjU2MG5hQWJWVlVTQm1KWEVsbjlVMnJUdXRWeDNVaGhtbEhGdHNSSTV5SVJyTWp1U1B1ZXRzYUxJQUdWdzREUkFwVmRCYlNfdGVZN285eFpfZnQ4RDdyN21OQmI4ZHhob9IBb0FVX3lxTFBxMlhRVVdjdmF1UnpEX2w4empWMEk1eGlDVVdHLVJvQ3NLTkpoanVfRkMwTEpNWXc1SndGVzRtS29Ib3dhajdJSnJkQVlqMDV5dWcwSGNsZWVyWGZxTmsyRDV1dmtNLWpRUjRmYjV2NA?oc=5",
-     "source": "Wichita Eagle",
-     "published": "2026-12-18T18:58+09:00",
-     "published_utc": "2026-12-18T09:58:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Port Huron's Mid City Nutrition offers more than a free meal - Times Herald",
      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxObHlsWUdLQzJISzdGSHg5bTFDNVhic1FSNWhGS3VqTkZjUWhKZVVHNjhKRDVQUzhyc1Y4REp2YUVSemJwaTdFeXNBWVg3MC1WMUJGOHp6bVpER01IajFXUnRaRlNjTEJrcm5vMW1Fd1A4ellyQ1ExVjR1MWdjVFVMUHhxQzBlZXF4VV8tY2ZWaHNJMzhsVVB2czBQdkt6NE5ucjU5SmhfakI4ajFsN1VXdW9jdDhSdEZPamF6ZzFOOUszOVlKY1dZYzhoR1FrQWwzWTExTXNvR1ViSXN2a3BwMmxCRnBjQlpFai1GRA?oc=5",
      "source": "Times Herald",
@@ -8241,6 +8367,14 @@
      "source": "Richmond BizSense",
      "published": "2026-12-18T16:04+09:00",
      "published_utc": "2026-12-18T07:04:40+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Crippling Woolworths cyber hack fuels Christmas food supply fears in regional Australia - News24",
+     "link": "https://news.google.com/rss/articles/CBMi8AJBVV95cUxQbF9sWndmc3Q0WEhiVjdNaW0yVHBwVjMwZ2E2cTc3bnM2cjJDeW5kWHQxb05rX0VTUTNnSGZwckFJRUZ0YmdpaVpTa2lwcEZBYkpXUXpxS0ZYalh4MExLeFdPTjIxOWx3SFNyZy0yMVc3WWRTWWtwMTFFWmFqSGdSTzhwX1lmXzExdEh6bENRY0JCUkNBSmJLb3Nwa1YzZXlfamt0eWhyYzhDMDFWR0luN1B4dWNFcnlOY1N3ZGVlN0JBT3dGdTgxY3o0cFB3UTVlQW1PZjRxLWtzdkw4YVZDNlB1cEhFWUVxMm1pZzR3T1E4bVVkQTIxRUxRcXB4TWpqTTRSQUxEZTZTd2ZBWlJkT21SOHRrTWZKV3VmV2U5Y1U1aXV1cGZscllHOERGcTJvSWMydl9QOW9jQkVrelJ5U2wtSnBKQnhJeHVWdWJmX01RbXl1ZEczekRWU0xFVnpPaUFzZG5hTWNLZnc0U3oyVdIB9gJBVV95cUxPMWxoV2hQWm9nVjJjVlhwa3dGcm5MTG5OWnRERS1rWmo0V3U2eWtING9QNGx5ZWtZMk9xdVlGUmo4T0NXQlIzdkp4M3NrOGczRkY4Q1hvNnR4NWdXTVFndHdicTFGRmZfX2pOQmtpUDNaWUluM3NWUy1EcG9saldwa3lObTJLQkd5dkEzTEZKTUxCcHRqN0d4UWhYT2ZrRlBQeW5uY3JuMWlza2c4Z3ZIYUFhT1RzUVZ5dXhsSzdPSi0zcGJFZGNjRGtXbHBfYVVvMUhLV0NabEc4NE0zaU1GbnNZbXliMFlKb2NvTzBvaUVDYy10dkRWM3padTk1RWprczB0b3RtbEpaSzBkRkREU3dhS0xIUzJTS181akRoOHRiNUJvTVF3SjhWWUZuQWo2T3BidnZzSWhEbTFka1NHdGg5dDNhRVViVV8tTlhoaEljRFVoY09jaE9MVy04cHFGakI3ck8zUFVsSXRCdWdvbVVzcW5FQQ?oc=5",
+     "source": "News24",
+     "published": "2026-12-18T16:03+09:00",
+     "published_utc": "2026-12-18T07:03:04+00:00",
      "lang": "en"
     }
    ],
@@ -8487,6 +8621,8 @@
     "score": 55.1,
     "base_score": 55.5,
     "crash_adjust": -0.42,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -8710,6 +8846,14 @@
    ],
    "news": [],
    "raw_news": [
+    {
+     "title": "Hershey (HSY) Could Be 49% Below Fair Value Following Cocoa Supply Risks - Simply Wall St",
+     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPOFFPLW5VN3RKbFJLZlo3N1BYd0hFSmZBbHdreGVrd0VxZ1FFRFZEeV9nWlZJWGJ1cUgtNVYzQkM4dkNxUks0YjVZcXpjaUl1c1pBdnRkUzZNRFowN0ZiR2VSU3FhWm5wNTNpZEV3OXloU3V4bDVXaEJNbmV4eHRQUW13WHE5NHFCcXJDNEMyaE1SaTgySmZkd2pyb2pCNXZRTDhWbDBRT01rMUNDSjVCdmdXbXAtTm9MSG9KX3dseTdidms0SjM1R05lTXI3YlpGdFHSAdcBQVVfeXFMUHZpTmYwdFN1dWtHSllQeUVBOXFMaGFaSjFUR195dnJWcWFncnBicjYtcmRqSk5kWER3eVdtRHJBRGl1M0x2SjJpSmJnQUhPa3E4TG1PMm5rRnBMS1BDY0tzMXpLdWFaSHJFMktfeUpnY3BueC1WMEFtanh3VjFTSDZGdWJKcFoyb1JucFFfR0MxMjdDeTBsXzNKb19pVjQ4a21OSnM2TnF4SDV5aE5JTDl1bjlMMW9sTWpEMlVpUmFNOTRpVVktbE1sR1AxanE2ZFVLSlN0MWc?oc=5",
+     "source": "Simply Wall St",
+     "published": "2026-12-20T20:08+09:00",
+     "published_utc": "2026-12-20T11:08:47+00:00",
+     "lang": "en"
+    },
     {
      "title": "VP Amran: Indonesia's Rice Reserves Top 4 Million Tons Under Prabowo - Tempo.co English",
      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPaGlyblVaelRnb3hiMjlkSndVem1SVkZBSFF2YnJsV0o3Y3MtRVdXLW9xaWtTWnp6N0V2cF9uS0tSNGxMZkxpMDlKOWN6LUQ3RmNib19MQUFNVno5VUFwdXZkSDg3R3VUaEl3c05MRzA3N3B3ckdjU1NfaTVvUGxPX2dMUHQ1d0VmT2s0eEFteFZGeDVHSkxlSlZBeE5vanI4aElJc2s4ZFl5VjR5a3F3SEFGWkpzWkp0ek5UZVZnRFh3d2VEUWtZc0Z1dDAtTnRXcWVuWndOdHZ5R0g3SEw0?oc=5",
@@ -8989,14 +9133,6 @@
      "published": "2026-12-18T17:37+09:00",
      "published_utc": "2026-12-18T08:37:52+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Egypt’s annual headline inflation hits 16.5% in May: CAPMAS - آراب فاينانس",
-     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE14Um5femlZSk9Na1BIQlZOSTAtWDk4XzkxcFNtdG1BaDBCY2N0cmNGd19aQnhMQzF4TjY3aC1GSGY0cHJJd2pyQWprckpOWE1rZGtr?oc=5",
-     "source": "آراب فاينانس",
-     "published": "2026-12-18T17:31+09:00",
-     "published_utc": "2026-12-18T08:31:06+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {},
@@ -9210,6 +9346,8 @@
     "score": 59.0,
     "base_score": 59.4,
     "crash_adjust": -0.42,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -9434,6 +9572,38 @@
    "news": [],
    "raw_news": [
     {
+     "title": "Apple Peeler Market Demand Edges Higher by 2035 as Home Cooking and Food Preparation Sustain Sales - IndexBox",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWXpFQS1aS1BZcENtalJ6UjdFM20yU2ExZHRXTGVpZVRaVDFtTzNEaG5UNEtiWVc3cy1OYm90aVR0c1dJS3R5eFV1ZjFuZnBxMEpiV3BLSWZiWXZQOENoRnFFRHJrd18xemtjcXpwaXZrWi16YUttd3JFeWpJTC1Xd1d3WnVZZGpvUjNWTU9FUVhqWlcxQVdjMnpXbnJ4VjVsb19IYkFpd21FNE91Q3Y4WHg3djFERURMZjhBNjB1S3ZzYmZTNDgw?oc=5",
+     "source": "IndexBox",
+     "published": "2026-12-20T20:06+09:00",
+     "published_utc": "2026-12-20T11:06:29+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "World Compact Portable Projector - Market Analysis, Forecast, Size, Trends and Insights - IndexBox",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ3VlN2ZCb1I0RVlpbG1ZcWF2ZExKcE5Pc2xhd1lkZGJsX2J4cFdFTXBSeG9KVjlITWpmTXBFZlJMMWd0cFhIN2xuR2dibjB5SlJQTkIxMWMwUWplQ2prbEVFTUE5TWJyMUhUa3U2ODJYNjAzYlNVbmIwR2RNd2trdEF3TklNT2huZnE1QkVPdEpaZGhOd0Nqd2k2Z1lYNW5PaDFxMHd1b29wemtDMGFuR1lTZmxVeUdBZV9uU0JSTExPZw?oc=5",
+     "source": "IndexBox",
+     "published": "2026-12-20T20:01+09:00",
+     "published_utc": "2026-12-20T11:01:32+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Grounded Wire Stripper Market Forecast Points Higher by 2035 as E-Commerce Expands Reach - News and Statistics - IndexBox",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZk90Z0VxMU9MVlVkWXRleUktRXh6cWJYaENMNnJHUV9FTmdBYU1RdnhOVU5WTXItRUhTaTExOUxoZ1lOOGxrQUpWNjNRcE1USUVMVmd6akk5bDUxUDJvUnVLNHM2ajV4RzNRVU8zRnNkOE9sZkNyelVnV3gweWFwemQ3dVZEWnd1SkQwMkNpUnQ5SG5HbjFSRXBRT1FXOEtFZU9IdEJtMWRzXzNfd1M5V1ZWeWhydw?oc=5",
+     "source": "IndexBox",
+     "published": "2026-12-20T19:56+09:00",
+     "published_utc": "2026-12-20T10:56:25+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "Compact Electric Kettle Market Demand to Rise by 2035 as E-Commerce and Secondary-Use Ownership Expand - IndexBox",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOU2IwcW16c3FvOERmNkFtUnc5UTlDSHNYaklvUDBoSEhWejl0NzZXd3NrOGM2R2MzbzJVal9Bck5FMmZUOXh2dk00a3dSU2FKd1kyQk56RFN1dzVmd0l2Y2NJeWtVbVFDcDJrTktQWUlvYmhSM0x5NnpwTXVFc2VYdHdiZzk2dDNHc21CaWkzd1JiUjlhZlFSdk5lUHdPWlQyOFhwVUJJdlk1R1JGazRVUWxfWjlabXJIMlBYWG9jYmVEWWl2R296MVhVOWI?oc=5",
+     "source": "IndexBox",
+     "published": "2026-12-20T19:41+09:00",
+     "published_utc": "2026-12-20T10:41:17+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Noise Canceling Headphones Market Growth Forecast to 2035 as Remote Work and Digital Media Support Replacement Demand - News and Statistics - IndexBox",
      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTDI5d3pRUjhVRHgxY3BZaVdkeHpRbXQyUHhVSWg2aEVyN2tSUjRDNHRIc3FHZEo2TzA5VDVRR2RBX0dzVkNuekRiNVhHZ09KY253cDM1LXNwS0VCT0R0b2RGVldJcnJPVHBMZTFGeFNScEt6TjdrVHJPdUhBQ0pwazkzckJXZnpneklKOEdrQktlb0JZNzFGa09GT0I4bXRqNjBZWUN0MTRuLWNhclBMeHpGWDhpMi1jRTdDZDRaR05DTmRLSkY0N05ocUxjbTNVQnpnSg?oc=5",
      "source": "IndexBox",
@@ -9447,22 +9617,6 @@
      "source": "Storyboard18",
      "published": "2026-12-20T19:01+09:00",
      "published_utc": "2026-12-20T10:01:01+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Wall Mount Bracket Set Market Advances Toward 2035 as Premium TV Installations Lift Demand - IndexBox",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMXhzNlJJN2ZYOHRCa2dZcjNBNWkxeUZGYldac1RnVkZGbWpKbmZGV2J0QUhINzNXRnF3VXo4LXlPb01FN0lyUGtabnBOdGtpeEozOTJxRjc1a2VYRkdzc3ZpalFIUFRzM0ZvenhKMkFmSjdSOWtBd1BYanBuX3p1dHdSdFRBa3h3cFhDVHgzYWlRaDhIZWprS2hZaW1yc1B3UTB0LURZYk5RSzdwM3VfeVpCVlN6UjVUVC1UZg?oc=5",
-     "source": "IndexBox",
-     "published": "2026-12-20T18:46+09:00",
-     "published_utc": "2026-12-20T09:46:17+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Closet Organizer Set Market Housing Turnover Supports Modest Expansion Through 2035 - IndexBox",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNW1MUVNOaFJ1aTFsTG5EWWRBSkdxSGxRNjBNV0tnV0VmREJuX2doZFB1QUlDRFpkX05hOFZjS0g5eEY3NGFsUXhTWFN6TVd6OW9rcmh0TTBXYVdfZG1fNUh4ZzVfVjJIWlFxS1lwRkwyZnZpa3dQZDdyaWNwVUdXblN3Z3NFTzJJQXlqNmNlWUYwdFJKXzRLb2pCcm9mMU1XZEg0RkVrZmZHeXJ5cldaWU9CSQ?oc=5",
-     "source": "IndexBox",
-     "published": "2026-12-20T18:36+09:00",
-     "published_utc": "2026-12-20T09:36:16+00:00",
      "lang": "en"
     },
     {
@@ -9704,22 +9858,6 @@
      "published": "2026-12-19T14:21+09:00",
      "published_utc": "2026-12-19T05:21:13+00:00",
      "lang": "en"
-    },
-    {
-     "title": "World Hypoallergenic Baby Washcloths - Market Analysis, Forecast, Size, Trends and Insights - IndexBox",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNajlUbXA3d1ZtSURLNEZHQUs5SHFkanVsN2VXQkROOURfWDQxZ2FDaENJZXVKakhPTTI1ZWo0b3JVMnBPU2ROU2V2dHJ6UXMteHQxdy1MUXlndUE2ZFd3M3g4aW00TkNLajQ2OGFvb0l4cjdDeFQzYWRPczlaSkwyU2hQeXBGbWxVcy1UTVZ4ZDM4TnRGaGl6Zml3UXlVcmktVmFUZTU4Rmc5LXJ4aVJ3UFdXWVBBTmNhV0NmSnd6VTl1T0Q5Qi05X1B3?oc=5",
-     "source": "IndexBox",
-     "published": "2026-12-19T14:11+09:00",
-     "published_utc": "2026-12-19T05:11:12+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "World Queen Dresser - Market Analysis, Forecast, Size, Trends and Insights - IndexBox",
-     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSXZxU1hYaFFJaDFkbjZ4dkZvTVFDb0lJVjI1X1pRVUtoa3pmak5oWHNEWWM2TXB6eEctYkxOdFdBSWdFankxVWNkWDJpR29wSzlnVkxRR0hQYzBDbElxT3pjclFuRE9MXzRNVndsb1E2R0V0dTV5dXF6ZUpqdFdSR29GV01CQ1Z4YW9QdGJQUEdtWG1ZX253SFVYLUJUdE9qajdZZGl3dFo3bEV0UUc3SVp1UHd6TVh6Y0RvT3ZuT2JTcVBGUlNlTnhMQ05sU1M1OEE?oc=5",
-     "source": "IndexBox",
-     "published": "2026-12-19T13:36+09:00",
-     "published_utc": "2026-12-19T04:36:13+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {},
@@ -9933,6 +10071,8 @@
     "score": 44.0,
     "base_score": 44.6,
     "crash_adjust": -0.6,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -10213,6 +10353,14 @@
      "lang": "en"
     },
     {
+     "title": "DW News. . The FDA has approved Galleri, a blood test designed to detect signs of up to 100 types of cancer. But massive clinical trials failed to show a significant overall reduction in advanced cancer diagnoses. Here's what you need to know. #dwscience - Facebook",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNMWJkb1pLeWhmR3FNcWtHeHJ3MXNyVTdyanBtRGlYZ0tqbEpQakxodDhrd1JjU3dwQzMtTTB5OUxiYldTQUwza1ZlRWtFOXNjdzF0ckVBTEFJOGt2eFBYVHZtN2JxSEJib1E5V09oQXV3dUFrMlRXSEVjRTBXUnBrS245XzNJeGpzLWpIVG95WnZWQkRTQ2FOeUZNZ0lUUDdXcjlaRnZmWkZjdGl4WXFLaGxuT0d1ZWwtY0RnNlJRNkRUUmliY2RQOGNsR3d2WXd2bXpUS1Zsb3hhdzNNUHVzaQ?oc=5",
+     "source": "Facebook",
+     "published": "2026-12-20T08:17+09:00",
+     "published_utc": "2026-12-19T23:17:16+00:00",
+     "lang": "en"
+    },
+    {
      "title": "How Many Shares of CVS, Cigna or UnitedHealth Pay $1,000 a Month in Dividends? - TIKR.com",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObnhteXAyekViTTBKdHdlSVJIMExNdUNYWTZiTVRnNi1GblYwOW1fQ3p6VDJ0R3RYMERaczdacUg2RmJTbVF4YlhVRzUwd2xMZnFvdkk5Qk1paU1LOUp6cWhqYnBoYkRLLWFwMVVaa0VYZUdMazF3cVBLT1J4NTltWDBTVmlDSS1IOTVxNlhfVTRleHNqLU5VaDBMSXJGNzRueHc?oc=5",
      "source": "TIKR.com",
@@ -10402,14 +10550,6 @@
      "source": "ABC News - Breaking News, Latest News and Videos",
      "published": "2026-12-19T11:33+09:00",
      "published_utc": "2026-12-19T02:33:19+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Who replaced Brian Thompson as UnitedHealthcare CEO? Tim Noel, a company veteran since 2007 - Nacionale",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRDFRT3FQMWV5a3NUTUYyUTNMQ09jeGdpb3lJMG1NZkJWY1JGdW5XZC11SHVOQjFZNFBKTlh5UlZPZGxqNjl6dGdmRU5DRHZDaEZGcmwxV3dNVXhsT3p2SV82eXVCc2pVZThkc19UTy1DYnJJMWJ1TFRZc3d3dEY1WExFMW5UMW9hOFVUVDJMcm4tSzVibm5oYlpvZ3ZmQ2tK?oc=5",
-     "source": "Nacionale",
-     "published": "2026-12-19T11:03+09:00",
-     "published_utc": "2026-12-19T02:03:00+00:00",
      "lang": "en"
     },
     {
@@ -10627,6 +10767,8 @@
     "score": 65.8,
     "base_score": 66.3,
     "crash_adjust": -0.55,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 4,
     "emoji": "☀️",
@@ -11025,6 +11167,14 @@
      "lang": "en"
     },
     {
+     "title": "카디스바이오, 첨단바이오 기술사업화 국책 과제 선정…2028년까지 11억 확보 : 병원·제약 - 의약일보",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBFRFl1QkoxbTF3bW9FTFg2dHJfVE40SkxiYk56OHg1Zjg4WF9kWExKbmtCaTVSaXhxdGtrYVk5TVhhSk84V3JLbjJZRmNlOGhGSlZnRg?oc=5",
+     "source": "의약일보",
+     "published": "2026-12-20T12:00+09:00",
+     "published_utc": "2026-12-20T03:00:22+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "바이오 기술특례상장 5년 내 최저…신약 벤처 자금난 현실화 - 바이오북미디어",
      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NT2ZxU0hkM244anF3Y2pKQXdYQ2RsTXZzLVl6TXl2MnR6UGRyM0dUeERrTzlLcEdoNkd2ZmR5OWpwQmNsUVRxQVE2ZmRyb2FmY2ZnZGFn?oc=5",
      "source": "바이오북미디어",
@@ -11046,14 +11196,6 @@
      "source": "메디칼타임즈",
      "published": "2026-12-20T10:27+09:00",
      "published_utc": "2026-12-20T01:27:16+00:00",
-     "lang": "ko"
-    },
-    {
-     "title": "'제2 렉라자' 타이틀 주인 등장? 유한양행 폐암 신약 기대감 - 메디칼타임즈",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5qZVhFWThwdWtMX0JCV0t0X2VRR2k1aDcyZGVvbHR0SVNTakZtckhVYTEtUmlEenhRb1RIRWMxd2p4NXZIOHN1SWIwVU0yR0lnNlhSbVZJYnEtUUp0eEEtSzRFOTFZMEZlalRfaGVEQ09hQQ?oc=5",
-     "source": "메디칼타임즈",
-     "published": "2026-12-20T10:22+09:00",
-     "published_utc": "2026-12-20T01:22:44+00:00",
      "lang": "ko"
     },
     {
@@ -11441,6 +11583,8 @@
     "score": 38.4,
     "base_score": 39.5,
     "crash_adjust": -1.11,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 2,
     "emoji": "🌧️",
@@ -11759,6 +11903,14 @@
    ],
    "raw_news": [
     {
+     "title": "Trump’s DOJ Names JPMorgan and Bank of America in a Debanking Report. Bank Stocks Just Got a New Overhang - TIKR.com",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZjJhVFh5YkptQWYyWXctTVMyTU02akgzVTJHNG1Xak5pcGVjandxdW02R1RDQXBpaXF6QVBIWGFVaVJtRWZILWl0NkIzUW5BejU0aGVkVS1yRU44WnNESzU1TzktRUp3ZTVRbERETmJ0bHJvWF8zRzgzMTBCUTBRUENGZVo5U2l2LWJZWWZsNTdRNEdWM283VnpyUU9wVnIxT2FXanlOdW51MHRyNGFBWlN4ekpyUlBSNnpYRTBWYUhlUHpmVFF6bA?oc=5",
+     "source": "TIKR.com",
+     "published": "2026-12-20T20:21+09:00",
+     "published_utc": "2026-12-20T11:21:16+00:00",
+     "lang": "en"
+    },
+    {
      "title": "외국인, 금리 올라도 은행주 팔고 증시 흔들려도 증권주 샀다 - 서울신문",
      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1xSU12aVlEb191UmJ1UVBNU0NNV3Q3YlZTRGdvMF9kSWk0QUFBeUtJQ0hLbFVSMF9DSmdXS1AxU3FUU0h5blpjZHpkU2I1TnhqcG5OcXdTR1F0NzJJRGJCV2hTMTRmZkNTX2ZsU2VHYXVmRHJPR2ZLblBOcmJmUQ?oc=5",
      "source": "서울신문",
@@ -12037,14 +12189,6 @@
      "published": "2026-12-18T22:59+09:00",
      "published_utc": "2026-12-18T13:59:00+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Jamie Dimon Sets Urgent July 2027 Quantum Target - TradingView",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYmMzbzVVbWhvQWJBSjJfeVlyNXc4ZUk1MDFvNHJMR3RkRnBDbTh6QkNVckhBSHRCTjV2ZVcwNmwtS2VKMV9seWd6Q0pvbDAwQVo4RnZsQ05tR2dFcnZUZXA2UDc3NVZzelZDd0doZ3IwNEtVQXBxbWhMdU9jTWRSVXQ5Ynk4Zk1kcVJpWDFxdGFMQnFXMEp6NVo1RE1WUGJYcTJ6UmdWNFE5Nzhu?oc=5",
-     "source": "TradingView",
-     "published": "2026-12-18T22:31+09:00",
-     "published_utc": "2026-12-18T13:31:03+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {
@@ -12260,6 +12404,8 @@
     "score": 46.6,
     "base_score": 47.7,
     "crash_adjust": -1.06,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -12529,6 +12675,14 @@
      "source": "Seeking Alpha",
      "published": "2026-12-20T12:00+09:00",
      "published_utc": "2026-12-20T03:00:00+00:00",
+     "lang": "en"
+    },
+    {
+     "title": "BNP Paribas S.A. R (BNP0.F) Q1 FY2025 earnings call transcript - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTnNacWdIWVJBQmpJM1VaSU9OWS0teE9yeWQ5eVVYYVQxR1RvZ1EySmthMUl4alUzOW5PMm9fVDFEMldTUnlSM1BpWnVjYUlLeUw0dE1EYkZreW9vY2phQmRwVmhMNkYxaVpWWE5DTmxSdVUzWjN0S0xDTk9yc0Q4bndiQXM1dlh3eVRjZkhXVWRRZw?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-20T11:25+09:00",
+     "published_utc": "2026-12-20T02:25:34+00:00",
      "lang": "en"
     },
     {
@@ -12802,14 +12956,6 @@
      "published": "2026-12-18T06:36+09:00",
      "published_utc": "2026-12-17T21:36:00+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Mastercard Is 22% of Akre Capital’s $4.46 Billion ETF After a 12% Trim - 24/7 Wall St.",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ2ZCYlMxS1NmNnZZUWgyRm1mR1FneHRSbHZ6NGhFc01Pb1c1MXFFLVQwTHU1cVh2Vkl0bDM3MFZvZFRlLVl2UkF0THJ2V3ViejBlTndRV2k3cTJnSVpXdmNJRG1lMFZCWk5OU2xXaGx3aF93SVFrYkxKeVZBZ0RZNVVjc1pENUZEYTVzV1JlM0pCQXNNNXotVTZTSWtVbXZVV21rZUtTVEJoMzdzV3dJX0xrcGw2MFZheGw5UVh4MWt2dw?oc=5",
-     "source": "24/7 Wall St.",
-     "published": "2026-12-18T06:31+09:00",
-     "published_utc": "2026-12-17T21:31:00+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {},
@@ -13027,6 +13173,8 @@
     "score": 52.9,
     "base_score": 53.8,
     "crash_adjust": -0.88,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -13792,6 +13940,8 @@
     "score": 55.0,
     "base_score": 56.1,
     "crash_adjust": -1.11,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -14190,6 +14340,14 @@
      "lang": "en"
     },
     {
+     "title": "버핏 스타일 가치 투자 전략 - TradingKey",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9hYk1vOENyNkdyaWpHQnJfRWZkZ2l4NGp5NUxUVFdvbHJsTnJPVEJSSHFWdmRfckR2Z0t5cktnS01lRzEyWlJ3bkZYZjk4RS10bmRyVDduQk1hUF9zYnFVWEpsWWtDbkh2WXowVHZqbW92Mzh4WHN3SmlvR0dOdw?oc=5",
+     "source": "TradingKey",
+     "published": "2026-12-20T07:25+09:00",
+     "published_utc": "2026-12-19T22:25:20+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "마이크로소프트(MSFT) 주가 전망: AI 수요가 실질적인 클라우드 매출로 전환, 주가 500달러 회복 가능성 - TradingKey",
      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNOFlPQi0tM0pxbXNMYUVfS3NENTU0WWRmZmtXMjJNLVBPbWFhcjNxM2w1WjZEVEpEUkdvZS1iUlI2UXhhaXdYUWJfMGNNMXVMNkJXZVRNV1BNaHpEQXRUY3FxQ3EzdVZnX3dpVHJsRFNwbGxlbkNkYWtHMnQyR3A0dHhuaUJsek5OdkNWZi1EQXpIVUl1ZUFsNFd3QzUwd014ZlN2MkEzUDlQQk9FZU9NeFFPT3Yyd1RFQ3pqc1lDaFp6TTAwZklwbU9Ob3JuYjVmVzVyeHdKYWw2a2wyS2c?oc=5",
      "source": "TradingKey",
@@ -14198,16 +14356,16 @@
      "lang": "ko"
     },
     {
-     "title": "마이크로소프트 vs 아마존: 어떤 종목이 더 나은 투자처인가? AI 및 클라우드 컴퓨팅 공룡 기업 종합 비교 - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMzdleEc3S21QRnVwY0Q2dXZoQV9SWWF6ek5kZlJ3dVVsQ1QzMEVvLUhDTWpmSWYxM3dNakNXMmV2ZnNGS050SmNuSVNJZlotSG5YRGdWazNsdFcyZUp4N0RHNElJN2JORFBPaVBkbGszVlpNSHlGeC11WC00Tmc2aGUwMkVYVmRkSW1MMi1DZlFVeHF4NUZWNTVHSjZGa0xkN0JCamtSTG12SkZBd2U1aURtWVZTQlpTZElVc1ZWTUg2MUxoNzhSeUdvNFMwaW01dGJpQ3JWOXBVWWtuYnpIV2d1WFRIN2ZZNW9RdnQxRjJYQjFNVlNyMw?oc=5",
+     "title": "오픈AI와 앤트로픽 포함 100개 기업, 고조되는 AI 사이버 공격 경고: 주목할 만한 사이버보안주는? - TradingKey",
+     "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQdENIMkg1bUJJY216aEhUVDBrNEVCNTJwd1o4cmNQd01zRTQ4R2ZTZDhZTEtXenplYTYzR015eWd1V1hNd2U2M1pOSTZ6YUVnbmFOZE91UDJFWFNRYmpuTEM2VktqcG8zOGd5Z29sUl9tOHJZMmM4VElPSUIwRy13RTY1WTJzRUt4ci1pNHdoU2lLNUI5cXpCRFJRamxiam56cmk3Nkt6RE9lc1BydVJxWnIwRWpTRHo3bE5zNWRiNEVaYzlCWmotdnpTMHRzZ3p5NEFHMzh4M1ZlYzhzVV90UVlCV1owX0cwdnc?oc=5",
      "source": "TradingKey",
-     "published": "2026-12-20T06:43+09:00",
-     "published_utc": "2026-12-19T21:43:11+00:00",
+     "published": "2026-12-20T06:44+09:00",
+     "published_utc": "2026-12-19T21:44:27+00:00",
      "lang": "ko"
     },
     {
-     "title": "아마존 vs. 마이크로소프트: 2026년 및 그 이후를 위해 어떤 주식이 더 나은 매수 대상인가? - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTS05UzJyZkRPZklJMjBuTWR5Qmx5NWkzNDBoR2l3RXBxb3djN1E5TkNpT1NNMUMyM1pKbU9zTDIyWExVbkJCaGNvUEhMZXZ6a2tuSTFaQTRQdlhuZV8xOEdYN29fOUZNTkNYQUNWRzhoX3JNVkRWTlNiS2Qxdkw5SnVjS0ZxdkFGUWhhckx5MmEzNVkxSmNEb1NTZXJKNkk1aUdCN2R6aWRsalFmbWlKZ0VreEk0SmVIbUVEM3Bn?oc=5",
+     "title": "마이크로소프트 vs 아마존: 어떤 종목이 더 나은 투자처인가? AI 및 클라우드 컴퓨팅 공룡 기업 종합 비교 - TradingKey",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMzdleEc3S21QRnVwY0Q2dXZoQV9SWWF6ek5kZlJ3dVVsQ1QzMEVvLUhDTWpmSWYxM3dNakNXMmV2ZnNGS050SmNuSVNJZlotSG5YRGdWazNsdFcyZUp4N0RHNElJN2JORFBPaVBkbGszVlpNSHlGeC11WC00Tmc2aGUwMkVYVmRkSW1MMi1DZlFVeHF4NUZWNTVHSjZGa0xkN0JCamtSTG12SkZBd2U1aURtWVZTQlpTZElVc1ZWTUg2MUxoNzhSeUdvNFMwaW01dGJpQ3JWOXBVWWtuYnpIV2d1WFRIN2ZZNW9RdnQxRjJYQjFNVlNyMw?oc=5",
      "source": "TradingKey",
      "published": "2026-12-20T06:43+09:00",
      "published_utc": "2026-12-19T21:43:11+00:00",
@@ -14222,27 +14380,11 @@
      "lang": "ko"
     },
     {
-     "title": "소프트웨어주가 랠리를 지속하고 있다, 투자자들은 지금 오라클 혹은 마이크로소프트를 매수해야 할까? - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOT1UwNVhXMzA4aHJ2MHF6SmZubktJOHEtV0NMU3o1STFSaWhfNUJNVGxlLUpNSEluV2thU1NOcVp5MDR5bjVBWG5WUUhZT3hrVENrdzNRUE9lWlJqemRBZzZOWkNpcHdNUGUxQ014aFh2M09uVFRYZnlhZWY0dlFTbl9pcVFKakFUdkt6S1BQSmY1Wl9McVVjX2VLQlI0ZWZtVC1DaTEyVUdWVlFZajFSVXIxVnRkVWdQWFdrcXNHZ1dtZmFsXzh5WnhZbFJPWVJsOXpUX3RGTkhsNVhJYkRfeUduNA?oc=5",
-     "source": "TradingKey",
-     "published": "2026-12-20T06:05+09:00",
-     "published_utc": "2026-12-19T21:05:05+00:00",
-     "lang": "ko"
-    },
-    {
      "title": "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really? - The Motley Fool",
      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPNzRKLXl1SEkxSU9oMWVuLVBXam1PWnJub1JTVDV1R1ZIVVVmQy1ScDU0Y1hfTW1FQlZTd3YxeUpzUHVCaUZ1MjBtQ1JVZU9fZ3VqWm9yaGV1dkNEZHZJOGNJb21oYnp6RmVIeld0RlBZa3Mzbjh3RDUtRkhNTWFoSzdObmprVnN4Uy1GQnYyMTBiT2VvNUFMTTVZMGpjUGc2Zk5OQVU0aWNldzMtSGR6VndJdW1NRi13TjhDWUZBY0NldVVsN3RCQQ?oc=5",
      "source": "The Motley Fool",
      "published": "2026-12-20T05:00+09:00",
      "published_utc": "2026-12-19T20:00:02+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Why Is Microsoft Stock Surging Today? Azure Growth Hits 43% as MSFT Targets $560 Next - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZ3JQMng2OHFLNFd0RTRmZUpBbDBiVVlralZYbHU1TVFPcEdWNS1ZQ0w1alJDRDY1LXFDejZveUprMkVpa3RJMS1qbHpqbUpOYk9qbEZ3bXhoUW1iTWpuNUREeTZ1akxUQUQ5ZGhJWk9hcDJwb3pVbDRZblJIOElQQVl2Tmpma1VwS19oM1pIdnlXM3B0ZUpXX2RSTTA2YVZPUVhxOFJKekV3UXZGeXJUSEpxcE9zLVJPQzZHT01Lb3N2Zw?oc=5",
-     "source": "TradingKey",
-     "published": "2026-12-20T04:25+09:00",
-     "published_utc": "2026-12-19T19:25:03+00:00",
      "lang": "en"
     },
     {
@@ -14342,14 +14484,6 @@
      "lang": "ko"
     },
     {
-     "title": "버핏 스타일 가치 투자 전략 - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9hYk1vOENyNkdyaWpHQnJfRWZkZ2l4NGp5NUxUVFdvbHJsTnJPVEJSSHFWdmRfckR2Z0t5cktnS01lRzEyWlJ3bkZYZjk4RS10bmRyVDduQk1hUF9zYnFVWEpsWWtDbkh2WXowVHZqbW92Mzh4WHN3SmlvR0dOdw?oc=5",
-     "source": "TradingKey",
-     "published": "2026-12-19T12:21+09:00",
-     "published_utc": "2026-12-19T03:21:51+00:00",
-     "lang": "ko"
-    },
-    {
      "title": "아웃룩 캘린더 위젯, 아이폰 잠금화면에 온다 - 디지털포커스",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LbGwxbC14NGo4YjBRU2JnVEpyRjFKNHdqcllsQmVvbWczaFBZejhDZ2FralUyXzZ1eUFJVzRqTU1ENm1MQ2VfaDE1NEgxbWx1TjVBaEhtbWtnOGtRU2stUlNDZXFCRy03R2VNcXJ6NEE?oc=5",
      "source": "디지털포커스",
@@ -14436,6 +14570,22 @@
      "published": "2026-12-19T02:47+09:00",
      "published_utc": "2026-12-18T17:47:31+00:00",
      "lang": "en"
+    },
+    {
+     "title": "MS 시애틀에서도 400~500명 해고한다 > 시애틀 뉴스/핫이슈 - SeattleN",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9XMjZoRXFPVDdJMDVVQUR2NUNicGZfT2I4VXlwTURrNUhsby1ReTEtc2JYM0hOdy15TksyQTgyajZxN1pCeTZBRmR6QjZ0ZEVEVGFmRnc1N05JN0dEb0Z5SzZERUZvN25JZkVTQUxVR1A?oc=5",
+     "source": "SeattleN",
+     "published": "2026-12-19T00:55+09:00",
+     "published_utc": "2026-12-18T15:55:00+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "워싱턴주 고등학교 컴퓨터 교육 대폭 늘린다 > 시애틀 뉴스/핫이슈 - SeattleN",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1XaFJ2TGxBUE5kTjluUlRzdkZSTUVzcXluVGR5NVZIT2VLc1EtRm55LXFTT0dRMEhpUFlIbVR1c1Z0WHBuXzlZOVgwVE9LYWNEV1dORVc3V1BNU09YRTJDOTRYakFsRGhtNnI0eUZLUDA?oc=5",
+     "source": "SeattleN",
+     "published": "2026-12-19T00:55+09:00",
+     "published_utc": "2026-12-18T15:55:00+00:00",
+     "lang": "ko"
     }
    ],
    "outlook": {
@@ -14681,6 +14831,8 @@
     "score": 61.6,
     "base_score": 62.6,
     "crash_adjust": -1.02,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 4,
     "emoji": "☀️",
@@ -14930,7 +15082,7 @@
     },
     {
      "title": "중국 10세 소녀, 집 돈 1만 2700위안으로 아이폰 구입…법률가 “계약 무효 가능” - 위키트리",
-     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS284VWJxOC1yMFhwX0NXejdObmc4YllMUGJRUFR4RFFkU2dTMTM0QzBMZXZHRXNBZGJ2Yk81Y1dLUlh1SjJVRkkzRU1aLTJ5eTZ6NWYtTkVIdkk4WnhCWFJ3NTlYamc1Sjh0eEtQQTROSWdqenNhTko4dzBPMENza0ZEX1BVYkJGQjNiMmhBMkM4d2czYnBEVFdIZk44Q29JRVlGWkxR?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aNlY1LWtPLUk3ZTBFZ0ZkZzRHZDF6R3ZnU3Q3S1FnOTFVX2FCaUtkU3FWaU1RcTlhZkVKdHd6ZEREaHBuQVVZcU5OUTNnR1hMWUsxbGV3?oc=5",
      "source": "위키트리",
      "published": "2026-12-20T12:00+09:00",
      "published_utc": "2026-12-20T03:00:00+00:00",
@@ -15014,6 +15166,14 @@
      "source": "آي-فون إسلام",
      "published": "2026-12-20T04:33+09:00",
      "published_utc": "2026-12-19T19:33:15+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "아이폰 울트라 폴더블: 애플이 단 4.5mm 두께로 기록 경신에 성공했다! - آي-فون إسلام",
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQN0lmb0N6TnZwYjZhUkZrSEpZblk3eDJ1OThfMHM0LWZLeDJjazdqc1N1ZTJHNTQwMkxpSG9aSW5hVGp5Z3pkYW1yMlc3Ul9JX1k1Q1F0Tk5SaXYydDlRc25KbDJnMjhxZlNfcVY5c2JaamtBbkhBVjdrM0U5QU9vUWxJWVRBdTM2cm9zVUNDRFdVTnFYX0FndkthOWFUOC1Ob0pxQU0tZWV3VTFPQlZFYVNsZDNwc1hkMkJ3UHZRR0N2dlhQa016ZzVBellpMDdnYmltaG1oQXVwdw?oc=5",
+     "source": "آي-فون إسلام",
+     "published": "2026-12-20T04:24+09:00",
+     "published_utc": "2026-12-19T19:24:40+00:00",
      "lang": "ko"
     },
     {
@@ -15182,14 +15342,6 @@
      "source": "이투데이",
      "published": "2026-12-19T12:07+09:00",
      "published_utc": "2026-12-19T03:07:00+00:00",
-     "lang": "ko"
-    },
-    {
-     "title": "애플, '올글라스 아이폰' 미국 특허 취득 - 재경일보",
-     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBOUVk0cjRacFVLVi1aU3BXVkVwaVdKVlhRQUY2ckNTak4zQ0tyOWI1V1IyU2xUdDB6VjhsaS1VYTVKYi1iT2pabzZ6RQ?oc=5",
-     "source": "재경일보",
-     "published": "2026-12-19T11:36+09:00",
-     "published_utc": "2026-12-19T02:36:05+00:00",
      "lang": "ko"
     }
    ],
@@ -15405,13 +15557,15 @@
     "TSM"
    ],
    "weather": {
-    "score": 62.0,
+    "score": 59.0,
     "base_score": 63.3,
     "crash_adjust": -1.25,
+    "miniapp_adjust": -3.0,
+    "miniapp_signal": "하락",
     "source": "ai",
-    "tier": 4,
-    "emoji": "☀️",
-    "label": "☀️ 맑음/강세",
+    "tier": 3,
+    "emoji": "⛅",
+    "label": "⛅ 구름조금/중립",
     "summary": "☀️ 맑음(회복 초입) — SMH는 6월 고점 대비 −29.7%지만 300일선(−1.2%)을 코앞에 두고 3일째 반등. 마이크론 '2027 HBM 완판·매출총이익률 86.7%·$1,720억 수주잔고'와 H200 대중 수출 상한이 어닝과 정책 두 날개를 달았으나, 제3국 단속·원격 통제 논의는 상시 리스크.",
     "breakdown": {
      "fundamental": 84,
@@ -15766,6 +15920,14 @@
    ],
    "raw_news": [
     {
+     "title": "현물가격만 보면 놓치는 ‘D램 호황’…내년 가격 41% 오른다 - 에너지경제신문",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fOVFPd19meEFqYmR5bEY1b1hHbmdsTUhBZExzR3FoRjlzVHItYTY3Ukp4c3dCeVduSU5oY1lwUllrVmlaZ1RLaURVQlVXY2puNzZMRVdBS3ZYRWs?oc=5",
+     "source": "에너지경제신문",
+     "published": "2026-12-20T20:14+09:00",
+     "published_utc": "2026-12-20T11:14:00+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "Should You Buy Micron Technology Stock While It's Below $1,000? - WEEX",
      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMGY1U0ZtWWdzS1JPN3ZnbnZtenE4Qm81NDZJeEtiWm03ZWxsWDlFUC03XzlDamkyN3oxcUJuSnVqNjB4YUxycTRQX0JWOWFSTDd5MzZoa05DYV9aN29FWFowbk9YcE1QaDVibmtWZ2hDOGNqSGdYWS1YZml0QS1sbmtHRUt5ZXNLYmx1R3dkcVNzNDdWLXBYX3RlY3o1TDk2RFNJNEpQMmRSOUcyX0tycVctZWlBbkRF?oc=5",
      "source": "WEEX",
@@ -16044,14 +16206,6 @@
      "published": "2026-12-19T15:14+09:00",
      "published_utc": "2026-12-19T06:14:41+00:00",
      "lang": "ko"
-    },
-    {
-     "title": "삼성전자, 1년 만에 연간 D램 매출 1위 탈환 - 디일렉",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GaTVqQ3RLLW45akdzcktYT1YwMFFNOTdDVlpxLWxsNjA0aF91enE3dWJlNjJ1UENEcEF0NUd0RTRvLWRqdy01RVg1a1lheFotWDloblhyTWVhS3BqS2JxMjFFQXJJZw?oc=5",
-     "source": "디일렉",
-     "published": "2026-12-19T14:56+09:00",
-     "published_utc": "2026-12-19T05:56:02+00:00",
-     "lang": "ko"
     }
    ],
    "outlook": {
@@ -16249,7 +16403,53 @@
     "price5dPct": 10.21,
     "price20dPct": 2.41,
     "note": null
-   }
+   },
+   "cross": {
+    "asof": "2026-12-18",
+    "signal": "하락",
+    "score": -1.0,
+    "signals": {
+     "dram5_spot": "하락",
+     "dram4_spot": "하락",
+     "nand512_spot": "하락"
+    },
+    "contracts": {
+     "dram5_contract": {
+      "label": "DDR5 16Gb (2Gx8) 고정거래",
+      "date": "2026-11",
+      "price": 51.0,
+      "mom_pct": 2.0,
+      "prev_mom_pct": 4.17,
+      "trend": "상승",
+      "phase": "둔화"
+     },
+     "dram4_contract": {
+      "label": "PC용 DDR4 8Gb 고정거래가",
+      "date": "2026-11",
+      "price": 28.0,
+      "mom_pct": 1.82,
+      "prev_mom_pct": 5.77,
+      "trend": "상승",
+      "phase": "둔화"
+     },
+     "nand128_contract": {
+      "label": "128Gb MLC 고정거래가",
+      "date": "2026-11",
+      "price": 28.17,
+      "mom_pct": -7.97,
+      "prev_mom_pct": 0.0,
+      "trend": "하락",
+      "phase": "하락 전환"
+     }
+    },
+    "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환)",
+    "source": "pickle-miniapps",
+    "url": "https://prophet-383.pages.dev/data/miniapp_signals.json",
+    "updated_at_kst": "2026-12-20 20:21 KST",
+    "fetched_at": "2026-12-20T20:22:06+09:00",
+    "weather_adjust": -3.0
+   },
+   "cross_summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환)"
   },
   {
    "id": "telecom",
@@ -16267,6 +16467,8 @@
     "score": 62.2,
     "base_score": 62.9,
     "crash_adjust": -0.65,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 4,
     "emoji": "☀️",
@@ -16595,6 +16797,14 @@
      "lang": "en"
     },
     {
+     "title": "European shares gain as investors digest ECB rate decision - Business Recorder",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rUjVOQ3UwR1hZclk4T0RnZXBpZjE2b3ZZanY1QzFHVDVhYUl3SEVvN3g3Zy1SRTVOUVo4bjRMRHNjZ1pOUmdncF9MX2g2ME1RcDBWRTZB0gFWQVVfeXFMTWtSNU5DdTBHWFlyWThPRGdlcGlmMTZvdllqdjVDMUdUNWFhSXdIRW83eDdnLVJFNU5RWjhuNExEc2NnWk5SZ2dwX0xfaDYwTVFwMFZFNkE?oc=5",
+     "source": "Business Recorder",
+     "published": "2026-12-19T07:55+09:00",
+     "published_utc": "2026-12-18T22:55:42+00:00",
+     "lang": "en"
+    },
+    {
      "title": "LUMN Stock Jumps 10% as Telecom Peers Rally - GuruFocus",
      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWllzUldlekVTUzNOb1pWRnJtQURfdVBRNjVmUHlOSDJzUFQxTHh1NXVzQXJmbnhWVE1uSEljZVE2SkFCRkpQSlhZMjZsUGptME9PQjJKdXc4eVBfZ1lCX3hvcnRXZXVuTmZoQXVhZWVBMVpPYWNSNlJ5Ml9YMFdtcEJZMXVqQVJm?oc=5",
      "source": "GuruFocus",
@@ -16768,14 +16978,6 @@
      "source": "Benzinga",
      "published": "2026-12-18T21:10+09:00",
      "published_utc": "2026-12-18T12:10:05+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "European shares gain as investors digest ECB rate decision - NewsBreak: Local News & Alerts",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUjRZQUdiT1RoU0xvUldMT056N2VBS1BTUW5JdjB0NDF1d0NDSGU3VFVZSFI1TnVlZFBzdDB6RTBabEEyQWJRbVNCSzlGLWgtVnFEM3VZbzBkY3BNZEdSVFRoeGNQYzU0Q3lXVkZUSE5uamYtampDZkFSSHBaMDN6SzdjeHJWeFoycFo1OXh2dmZCWWQtRjVNaXRPeHdoR0x3N3k0RmM0alhzRmlOa19VRXU4QQ?oc=5",
-     "source": "NewsBreak: Local News & Alerts",
-     "published": "2026-12-18T21:04+09:00",
-     "published_utc": "2026-12-18T12:04:24+00:00",
      "lang": "en"
     }
    ],
@@ -16961,6 +17163,8 @@
     "score": 57.0,
     "base_score": 58.0,
     "crash_adjust": -0.97,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -17839,6 +18043,8 @@
     "score": 45.0,
     "base_score": 45.5,
     "crash_adjust": -0.55,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -18157,6 +18363,14 @@
    ],
    "raw_news": [
     {
+     "title": "X-Energy, Terrestrial Energy and NuScale Advance SMR Licensing and 7.8 GW Pipeline - JournalArta",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUUVzUEUwM1FiNUtxMnFCU294OEVqRVJWekdLWERHZXd1ZEtVcldQcnltdDlIcFFwR1JlOHRINDUyUzNNei1fZDJRRnpmOW1zRWNLT01KdlpYaFdaUXFLakg5UVFPYk1Ycjk2b1A5LURFVHAxT1lSRnRZR09vSnRVdmN2U0lRaTlDeWg5clUxa3VSaVIwc3hJRmZEN1dqWHlrN3YtYkVWSGRRaFpad3pqNWphV084MnNwSEd4aw?oc=5",
+     "source": "JournalArta",
+     "published": "2026-12-20T20:13+09:00",
+     "published_utc": "2026-12-20T11:13:07+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Naver Pledges Entire Wind Power Stake as Data Center Power Race Accelerates - 파이낸셜뉴스",
      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zWXNXdW1iSDN4THFxVDExMkdMNTV1MllTTnA0cjNYZXE0bVMwYllVd3Z6VmRyY1FjVHE1SGI5SVRGNXQ4aWdjYUVXajFETWJ6cmtlQjBZS1E?oc=5",
      "source": "파이낸셜뉴스",
@@ -18435,14 +18649,6 @@
      "published": "2026-12-19T04:09+09:00",
      "published_utc": "2026-12-18T19:09:00+00:00",
      "lang": "en"
-    },
-    {
-     "title": "Head to Head: Are AI data centers beneficial to communities? - the Southerner Online",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRzYxOWMtdUpZYUNfcnVKRG00SndHcmVBQVZNLVpwSHM5d2lGS1A4Wms1TnNDUkQ3VEUyd3gwUHJVdnBrRzJyVjAxNmU3ZWtpYmlVQnc0akJRQ0VNSGxiRV9ZSy1zckxwaEVyNkZpc2hwLTN3a0VVTmcwTjhCZ0NudW9sTW1yS1pNOGRfdjROSzIyOF9SNjFuZzdVSkxpenhhWDFTcVp2QXBqNXprTTRxUWF3eHM?oc=5",
-     "source": "the Southerner Online",
-     "published": "2026-12-19T03:51+09:00",
-     "published_utc": "2026-12-18T18:51:46+00:00",
-     "lang": "en"
     }
    ],
    "outlook": {
@@ -18653,6 +18859,8 @@
     "score": 50.2,
     "base_score": 51.2,
     "crash_adjust": -1.02,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -19035,14 +19243,6 @@
      "lang": "en"
     },
     {
-     "title": "Real Estate Funds Could Have Another Good Year. This Pro Likes the Hotel, Office Sectors. - Barron's",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYTlXSXFQVG9yczIwdWk5WWtjYW16ZzRaWnMybGdJYlpwNW5VQXZ0UWNaVWpPUm5vVWNON3NhekFVZ3Z6SUZ1ZW9teEVUR3RiVzA1QThZUnVzLXVDSTdHbmhCeVNRUEEtRWJvdGhVOU5RaklkVjVfQWF0QkxlYzhzdG9wM0lOZ3NuMWtSYlQ2SUgtYVc5?oc=5",
-     "source": "Barron's",
-     "published": "2026-12-19T06:46+09:00",
-     "published_utc": "2026-12-18T21:46:00+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Dream Industrial Real Estate Investment Trust (DIR-UN.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1VZEZ2MUo3elI0Nm16M2FNNGp2Rk9xaFZ1cmlPUExQYmdXMUJpWkhPWEtleUo1T0ltZGxtU0tra2FlZ2VBQy1qTW1tS2VjQllEbVFhc1JJbTc?oc=5",
      "source": "Yahoo! Finance Canada",
@@ -19257,6 +19457,14 @@
      "published": "2026-12-18T04:25+09:00",
      "published_utc": "2026-12-17T19:25:00+00:00",
      "lang": "en"
+    },
+    {
+     "title": "Real Estate Stocks To Research - December 17th - MarketBeat",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNY1VmUHNUQ3l2VDRnWlpZMHVWWkR2bU40TVhGWnpPUXVkNEE5dHF6NzBTZEdrWk5wLWVLVzF2dXZtcHpPb2NPSFItZ3VmMFR5QmVpU0xkWU5UYTYyR1B2QUZDdFBXVlNVbUM0SDgxNmRIRXNJTXVGLWRIZWRORnZ4ZVlqeFRqMFV4YzVRVHdVV3JOV0NqUmxOUXRxMFBIQkhxSmlDRnlR?oc=5",
+     "source": "MarketBeat",
+     "published": "2026-12-18T04:20+09:00",
+     "published_utc": "2026-12-17T19:20:37+00:00",
+     "lang": "en"
     }
    ],
    "outlook": {
@@ -19437,6 +19645,8 @@
     "score": 46.9,
     "base_score": 48.1,
     "crash_adjust": -1.16,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "calc",
     "tier": 3,
     "emoji": "⛅",
@@ -19893,6 +20103,14 @@
      "lang": "en"
     },
     {
+     "title": "Australian commercial property outlook 2027: Winners, losers and investment opportunities - CommercialRealEstate.com.au",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXpySXhudGVLNTJJTl9uejFtcThQaUlMVDJQTlJ3MllwUDNUZ29YYnRzTUt3ZHpDZE41N3c2a0VXdU43N29Wbk9MdjB2d09rY3JoQWpHYlNUZXp4akZsQnVkLUFYXzBJZ0pZemRfcEUtMXFCS01UTk9zZk8zRVNkemZ2WGdKZjJwelBWa25vUUk3b1BoTldWOEsyV0U?oc=5",
+     "source": "CommercialRealEstate.com.au",
+     "published": "2026-12-18T07:41+09:00",
+     "published_utc": "2026-12-17T22:41:01+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Want to Own Real Estate Without the Hassle? 10 Best REITs to Buy for 2027 - US News Money",
      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1NGE3YmZhMm5pbXJJUkFvS3A3YlpKM2lzYTBfckpMRHVjVVBkaElZcWdMamRnNjRIa3Z4QS1LaGdhVUZzeE9HSkY5Mll6Q05nc1hQMDRZWGtHR0tyX21FWktURHJTRDNOWlluQVdn?oc=5",
      "source": "US News Money",
@@ -19938,14 +20156,6 @@
      "source": "RENX",
      "published": "2026-12-18T00:08+09:00",
      "published_utc": "2026-12-17T15:08:12+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "DLC Group Outlines Real Estate Consultancy and Development Activities Across Multiple Markets - Business Standard",
-     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNX0xtYTlNODJsa0VtY2RwRElLWHhsZ0RlNWs5UVh3NFZzU2ZwZW5LNTZKa2cxRGxxRjhONEkxUFMzOEctQ1MzU2l3eVVzSkRVNmtTcmI4Sk41U0FtYjdnYm5RbnVWeUttZG9VclRfWXU4Mml0ajBSdEFwZXlqWTR2VERUZk1tMVRUdlYwRzdxU0xyODdyS2tudGpCZDVmZTk5MzluakZIWU9PNHZ5U2pwaHhNeFVpbi1lbHVLM2NJSEpCbF9iUkptdE9kSVVlMENFRDlIekVrVWVMLUNPTXhkVS1ieWJuNk1iaWtiUFBZYjZWcGtpMS0weHliY25CRngzbzRDTNIBigJBVV95cUxOOXZTUmlEemJSRG96OHB6Vm1DbTI5T3pLY3IyTGkyeWNHSFFiU0hmbHRwQnRIRnltc1Z5bnY0cWQwdGtkVlU3VF9qSlZJYXEzdHNUUzhNaldCYXlKcTZkYW96cGlBQUlNckZuTUhvRHdudkpfS0dIZlY5LXg3NXg1eGZPblhBUnRVSGpXYXFsUTc5MmxURjhObmpVc2FjNGtYLUkxdEZzaENRRjY0RjBJVEF0THdmXzdtOUQwalRCc1BpNmlGOU5XelY2LVlVd2JTMHkwTGFJaTJlVHpNVjZDLWR5N2ZNQ01aM1Z5MTZwT3R3TGtwNjdDY0NmNUM5NFdkb2FRYXNkQjJZdw?oc=5",
-     "source": "Business Standard",
-     "published": "2026-12-17T21:40+09:00",
-     "published_utc": "2026-12-17T12:40:17+00:00",
      "lang": "en"
     }
    ],
@@ -20161,6 +20371,8 @@
     "score": 48.7,
     "base_score": 49.5,
     "crash_adjust": -0.83,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -20551,14 +20763,6 @@
      "lang": "en"
     },
     {
-     "title": "산타 랠리 믿고 매수하면 큰일납니다! - 네이버 프리미엄콘텐츠",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVEY3Y2Y2QmtINEdOS0NPRDRyd2I4NnUxT3BJdmYtbEg1dDZCX1k0NjIwbXZnUHgySEs5dnZCc0xXNERia0JZTEUxRld5SE5JeDc1RWFaTkVNQUVNdzc2djVSSWpVV3BrdHJnQzl6UTQyQXUxMVd3aTJUZ3Z3Y1MydldJRjRCWWVFQVpZ?oc=5",
-     "source": "네이버 프리미엄콘텐츠",
-     "published": "2026-12-20T17:17+09:00",
-     "published_utc": "2026-12-20T08:17:00+00:00",
-     "lang": "ko"
-    },
-    {
      "title": "RBI rate hikes aren't over yet, but India's earnings rally has more room to run: Garima Kapoor - The Economic Times",
      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQdzBVUVI5NjlZQ2dCWkNmbnFWUU1FLXpybDJkSWpHMkc3aDdGeklXRDljS2F3NXlOTFlYSTd1d3g3M2FMZW56ZmdjVWdhNi1mNk5CcmNCbVBGT1Zpei1lZWUzSEJyTG9MOWFwaERBTllZSmZzajJDSlVZenZUQnhITjZuazJQOFo3bV9BdlZUU08wdjVMMkl0MXJuM1Y4bzJUTXBjRVlhamsyeENlX1JEM3IxWGNDa0tqWm1KXzI1NlNnd2I2MU1HOEFGbzN4ZkZBRDVIU2xEcnpsRUZjUk9SdUl4Q3RvTkdzVFJ1dEhTQmdOekY1ZEh30gH8AUFVX3lxTFAzSHZma29nSG1PaEdnOTVEcHZLQnlDQVN4MWlFaENDOU9EOGFGZ25qWTNZa3RkT3VldHJCbUJ0OURtTlVXN3dhX05XTGZBWUNYaXFocWk5U0o5Q1AwSU1GQ1dzVWM5czdkcHFIWXV3RnBWbjB3dzNaZVBVTVhuTFhzTXNyV0UtVjN6UllPM0NGMDI1YU5EanByNHF3UWNaLUZxOUY2c0JyckZxeV8zNlBxNS1sN0VCUnlLSWRLUjRxOExxVXFmTlRNZkVrel9sNUxrMGZ4UVppbnZQdVo0RXBuRGRXSHhGMVJnTUdiNElEd3NPazdDWTdBaVJhMQ?oc=5",
      "source": "The Economic Times",
@@ -20613,6 +20817,14 @@
      "published": "2026-12-20T10:53+09:00",
      "published_utc": "2026-12-20T01:53:00+00:00",
      "lang": "ko"
+    },
+    {
+     "title": "US Fed Raises Interest Rates: What It Means for Gold Prices and Global Markets - LiveChennai",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YbFphS1E1UC1mVmFHb2ZCTzVGVExuTW5NWkpZUjdEYzJzNmR6endRbmZnRGNpeWlLUTFsbk5rNDVEY09ta1NPX2haWkc4aTY1X05teVp6dkhYM2VFQ0FWS2pQU0VJQTI3ZTFUcGUxUEFKUQ?oc=5",
+     "source": "LiveChennai",
+     "published": "2026-12-20T10:27+09:00",
+     "published_utc": "2026-12-20T01:27:42+00:00",
+     "lang": "en"
     },
     {
      "title": "AI 투자 살아나도 금리 부담…연말 증시 ‘성장과 긴축’ 사이 - 스트레이트뉴스",
@@ -20791,20 +21003,20 @@
      "lang": "ko"
     },
     {
-     "title": "US Fed Raises Interest Rates: What It Means for Gold Prices and Global Markets - LiveChennai",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TelpER2Jjamhwei1QWTk0UXZRYk93ckpJdk9tbWhhV0hkRUpNaDhXOTFIdzRGaVptbF92b053QW1kci1aRFZIbVdvQy1vSDF0dHRMeHNJRHk1X0NMNzE3a09CemQwY2RQRjFYNFRsUTdWemFFOHJzU054dw?oc=5",
-     "source": "LiveChennai",
-     "published": "2026-12-19T16:29+09:00",
-     "published_utc": "2026-12-19T07:29:07+00:00",
-     "lang": "en"
-    },
-    {
      "title": "Canadian yields rise as stock rally draws traders from bonds - JournalArta",
      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTVU0R1ZYWWZoREdqVF9oTnFFLUVxNXZlY2pzOTIwY0c3QkJZT01QYnRZNW5QMnBOSGRZMWpmbHVhUmh5VEVmWUJ4UGV6Vjd6dkxMR2dnLW1ZWjhaaE05RWFqSFloc2FNSTFwRC1hZmxINGxHYlZzYldWNEdmRmpaUTR3bWpOYVhTeFNFRlVEQnR1eC1OLTBteDZPR25vTDFw?oc=5",
      "source": "JournalArta",
      "published": "2026-12-19T14:41+09:00",
      "published_utc": "2026-12-19T05:41:44+00:00",
      "lang": "en"
+    },
+    {
+     "title": "미국 증시 지수는 주말을 앞두고 급등했다. - Vietnam.vn",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9GYlNUcGRHaVpVc0ptV2gxN3B0VVJmc1NOZE9fWElIenM3UmY5aUNWQWpZVjhjc2hhdlRyR1ltWlluSmxhQUUtMl9OY3EtWW1tYVpOcDcxcElWN0djeWNDTWVoejlfS3lVT0hVRnZkbGEtUm5fLU5nZ0kwbmM?oc=5",
+     "source": "Vietnam.vn",
+     "published": "2026-12-19T13:36+09:00",
+     "published_utc": "2026-12-19T04:36:24+00:00",
+     "lang": "ko"
     }
    ],
    "outlook": {
@@ -20949,8 +21161,115 @@
     "avg_rsi": 47.8,
     "rsi_overbought": 0,
     "rsi_oversold": 1,
-    "fetched_at": "2026-12-20T20:08:53+09:00",
-    "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 4 · 300일선 위 11/29(38%)·지지테스트 0 · 150주선 위 16/26(62%)·지지테스트 1 · 300주선 위 19/24(79%)·지지테스트 0 · 평균 RSI 47.8"
+    "fetched_at": "2026-12-20T20:22:06+09:00",
+    "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 4 · 300일선 위 11/29(38%)·지지테스트 0 · 150주선 위 16/26(62%)·지지테스트 1 · 300주선 위 19/24(79%)·지지테스트 0 · 평균 RSI 47.8",
+    "miniapp": {
+     "market_briefing": {
+      "asof": "2026-12-19",
+      "tone": "긍정",
+      "tone_score": 1.93,
+      "index_avg_pct": 1.33,
+      "vix_chg_pct": -14.08,
+      "mood_vs_flow": "브리핑 신중론 vs 실제 지수 강세",
+      "macro_flow_direction": "유입",
+      "summary": "미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$)"
+     },
+     "moving_average_radar": {
+      "data_date": "2026-12-17",
+      "count": 29,
+      "extra_count": 7,
+      "counts_tickers": {
+       "d150": {
+        "S": 0,
+        "H": 4,
+        "B": 18,
+        "U": 7,
+        "-": 0
+       },
+       "d300": {
+        "S": 1,
+        "H": 0,
+        "B": 17,
+        "U": 11,
+        "-": 0
+       },
+       "w150": {
+        "S": 1,
+        "H": 1,
+        "B": 9,
+        "U": 15,
+        "-": 3
+       },
+       "w300": {
+        "S": 0,
+        "H": 0,
+        "B": 5,
+        "U": 19,
+        "-": 5
+       }
+      },
+      "summary": "이평선 레이더(2026-12-17) 보유 29종목 — 150일선 상승근접 0·하락근접 4·이탈 18·유지 7 / 300일선 상승근접 1·하락근접 0·이탈 17·유지 11 · 지수·추가 7종목 보강"
+     },
+     "news_surge": {
+      "asof": "2026-12-20",
+      "count": 3,
+      "recent_surges": [
+       {
+        "ticker": "DIS",
+        "date": "2026-12-19",
+        "flag": "악재 급증",
+        "n": 10
+       },
+       {
+        "ticker": "MSTR",
+        "date": "2026-12-17",
+        "flag": "악재 급증",
+        "n": 12
+       }
+      ],
+      "summary": "종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목"
+     },
+     "semiconductor": {
+      "asof": "2026-12-18",
+      "signal": "하락",
+      "score": -1.0,
+      "signals": {
+       "dram5_spot": "하락",
+       "dram4_spot": "하락",
+       "nand512_spot": "하락"
+      },
+      "contracts": {
+       "dram5_contract": {
+        "label": "DDR5 16Gb (2Gx8) 고정거래",
+        "date": "2026-11",
+        "price": 51.0,
+        "mom_pct": 2.0,
+        "prev_mom_pct": 4.17,
+        "trend": "상승",
+        "phase": "둔화"
+       },
+       "dram4_contract": {
+        "label": "PC용 DDR4 8Gb 고정거래가",
+        "date": "2026-11",
+        "price": 28.0,
+        "mom_pct": 1.82,
+        "prev_mom_pct": 5.77,
+        "trend": "상승",
+        "phase": "둔화"
+       },
+       "nand128_contract": {
+        "label": "128Gb MLC 고정거래가",
+        "date": "2026-11",
+        "price": 28.17,
+        "mom_pct": -7.97,
+        "prev_mom_pct": 0.0,
+        "trend": "하락",
+        "phase": "하락 전환"
+       }
+      },
+      "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환)"
+     }
+    }
    },
    "cross_summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 4 · 300일선 위 11/29(38%)·지지테스트 0 · 150주선 위 16/26(62%)·지지테스트 1 · 300주선 위 19/24(79%)·지지테스트 0 · 평균 RSI 47.8"
   },
@@ -20970,6 +21289,8 @@
     "score": 29.5,
     "base_score": 31.0,
     "crash_adjust": -1.48,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 2,
     "emoji": "🌧️",
@@ -20997,18 +21318,18 @@
     }
    },
    "past": {
-    "return_1y_pct": -34.44,
-    "return_6m_pct": -26.16,
-    "return_1m_pct": -22.64,
+    "return_1y_pct": -34.45,
+    "return_6m_pct": -26.17,
+    "return_1m_pct": -22.65,
     "high_52w": 86602.91,
     "low_52w": 43018.34,
     "drawdown_52w_pct": -46.44
    },
    "present": {
-    "price": 46386.82,
-    "rsi14": 36.6,
-    "dist_ma150_pct": -34.4,
-    "dist_ma300_pct": -33.98,
+    "price": 46380.28,
+    "rsi14": 36.5,
+    "dist_ma150_pct": -34.41,
+    "dist_ma300_pct": -33.99,
     "vs_ma150": "▼",
     "vs_ma300": "▼",
     "trailing_pe": null
@@ -21085,24 +21406,24 @@
     {
      "symbol": "BTC-USD",
      "name": "Bitcoin USD",
-     "price": 46386.82,
+     "price": 46380.28,
      "unit": "",
      "date": "2026-12-20",
-     "change_1d_pct": -1.4,
-     "change_5d_pct": 4.87,
-     "change_1m_pct": -22.64,
-     "change_6m_pct": -26.16,
-     "change_1y_pct": -34.44,
+     "change_1d_pct": -1.42,
+     "change_5d_pct": 4.85,
+     "change_1m_pct": -22.65,
+     "change_6m_pct": -26.17,
+     "change_1y_pct": -34.45,
      "high_52w": 86602.91,
      "low_52w": 43018.34,
      "drawdown_52w_pct": -46.44,
-     "rsi14": 36.6,
-     "ma50": 59596.39,
-     "ma150": 70712.75,
-     "ma200": 68809.87,
-     "ma300": 70265.58,
-     "dist_ma150_pct": -34.4,
-     "dist_ma300_pct": -33.98,
+     "rsi14": 36.5,
+     "ma50": 59596.26,
+     "ma150": 70712.71,
+     "ma200": 68809.84,
+     "ma300": 70265.56,
+     "dist_ma150_pct": -34.41,
+     "dist_ma300_pct": -33.99,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
      "trailing_pe": null,
@@ -21119,7 +21440,7 @@
      "analysts": null,
      "dividend_yield_pct": null,
      "beta": null,
-     "market_cap": 932369006592,
+     "market_cap": 933513723904,
      "quote_type": "CRYPTOCURRENCY"
     },
     {
@@ -21288,6 +21609,22 @@
    ],
    "raw_news": [
     {
+     "title": "금리 인상에 AI 보안 공포까지…비트코인 덮친 악재, 알트코인도 줄줄이 추락 - 코인리더스",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBjTk16N2xhVWlUd05VOHdZX0gzT2U1eXh1VllfdGd0aFJVcVF2bnBIcUM0VWZIZjl4ZVo5M0RDd1lLWC13WldMNmN3?oc=5",
+     "source": "코인리더스",
+     "published": "2026-12-20T20:16+09:00",
+     "published_utc": "2026-12-20T11:16:00+00:00",
+     "lang": "ko"
+    },
+    {
+     "title": "오픈AI, 60년 넘은 수학 난제 풀었다고? 비트코인 암호체계는 안전할까 - 코인리더스",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1icVRxdXVVVC1BUHVlaUVHNS1QNFR2Z2NTcVRHd19GS3RCOElidlp3ajJjNWlocm9mQmdxQk80SHVVSWpzQUx4RllR?oc=5",
+     "source": "코인리더스",
+     "published": "2026-12-20T20:12+09:00",
+     "published_utc": "2026-12-20T11:12:00+00:00",
+     "lang": "ko"
+    },
+    {
      "title": "비트코인(BTC) 30일 겉보기 수요 6일 연속 플러스…유통량 61.4%는 취득가 아래 - 제민일보",
      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBiS1U4OXItYmNiNGdVLWVlSTk3T19RdWV3c1FvOHJ3ZnlMZk1PM2JMUTRUTnFKcExHOTB0RDVFTndJT0NZTjNGNWJFOGZyQmVFUDNMWjhPd0lLNXlzWmVWX0hjR0V2TmM?oc=5",
      "source": "제민일보",
@@ -21302,6 +21639,14 @@
      "published": "2026-12-20T17:38+09:00",
      "published_utc": "2026-12-20T08:38:56+00:00",
      "lang": "ko"
+    },
+    {
+     "title": "Strategy's 2022 Comeback Pitch Draws Fire as $24 Billion Bitcoin Paper Loss Mounts - BigGo Finance",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1sOC11SEkyeXZZUU9Bbnd1QjNpakNwRUptMVpTMlRMemZhdjZsS3ZpTTJzNEU4bTlheFk4Uk5iZ1NLZlBTejduOVpUdDJJZkV3czJsNzBWMnNkcHRvUXBxUjJGVmMzeEpILWw0dzZCSnhVZlJFaFE?oc=5",
+     "source": "BigGo Finance",
+     "published": "2026-12-20T17:35+09:00",
+     "published_utc": "2026-12-20T08:35:00+00:00",
+     "lang": "en"
     },
     {
      "title": "Is Strategy Holding Bitcoin Back? Critics Attack MSTR’s 2022 Comeback Pitch - CryptoRank",
@@ -21360,14 +21705,6 @@
      "lang": "ko"
     },
     {
-     "title": "Bitcoin Slides Toward $52,000 as Crypto Stocks Shed $200 Billion on AI Encryption Fears - BigGo Finance",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGS2h5eWcwcXZxeUdyRlVwMXVxdkNzbm5lTHoyR2tMWGo1akdzVElFUER1c1hydHgwRWx6TWFuWmxueVplcnVRckJGWmViUnc2enhPeHFpdTVva2NBSnBZb0d0VVJXRmZQMlo4LTFoczhzQnlTNXc?oc=5",
-     "source": "BigGo Finance",
-     "published": "2026-12-20T12:53+09:00",
-     "published_utc": "2026-12-20T03:53:18+00:00",
-     "lang": "en"
-    },
-    {
      "title": "반에크, 향후 12개월 비트코인 전망에 신중한 낙관론 - 이코노미블록",
      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9JU3RfaF82UUV2S1IweHBtVEJBaldkdVNodmNlYUFWaGFuQm80STJBUDlsVmJyLW5oLVhUSlI0RGVnMmFVTXJqUVd6Q2E?oc=5",
      "source": "이코노미블록",
@@ -21424,14 +21761,6 @@
      "lang": "ko"
     },
     {
-     "title": "레이어2 베이스·아비트럼, 내년 코인 지갑에 양자내성 도입 추진 - 이코노미블록",
-     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9NOF9BT2NaajFDV2JGbFBUbThScXBCb0tINDNYWUZOUGR6Zk4xdEp4a1dmZFdVSlFCNFRuMllaMUZjY19lNEk2UlN5ckY?oc=5",
-     "source": "이코노미블록",
-     "published": "2026-12-20T07:21+09:00",
-     "published_utc": "2026-12-19T22:21:00+00:00",
-     "lang": "ko"
-    },
-    {
      "title": "Strategy Is Down 63% in a Year. What Will It Take to Get MSTR Stock Back to $160? - Yahoo Finance",
      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaU92dHZVS2FWWXRDRGlHU21HUkY2S2JZOTZyS3FoMzREaVJfMW9YemtDcVlDV0dMWUhzZ0hNWkM4eGhLSk5GN1F4Z0Q1bmFaR2lIelFJTXdlSS14TnpfS1VfYmw5OEZPX0daTzhKWFFIb0tnNmhncGpnU0FKOG1GMmdjZ0hLZHp6T0xaekFOOVBqWVB5VS1v?oc=5",
      "source": "Yahoo Finance",
@@ -21445,14 +21774,6 @@
      "source": "Benzinga",
      "published": "2026-12-20T03:15+09:00",
      "published_utc": "2026-12-19T18:15:05+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Circle Is Down 15% in a Month. What Will It Take to Get CRCL Stock Back to $50? - TIKR.com",
-     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRUFFcTZlNWRsVU1jUlBfc1dMQ2l4LWVEOTV6VnFyMEVuN2xFNUxldmkwTTFTcmxmQVZWa21CT2tRVWF0dFl5LXdvbENvMHh4SE81eFNoWEpTa1NybzJmZ0Rmb0ZVeC0zbUktVWZJdWw3Y09weWFlR0Q5MWllc05DVllzMnd6eGtSemQtYnpDOEp5bDZQT0dDUkNacXB1eUtneVF4WWNoYmYwYk1PRHVJTThUdS1UcTNVRGNNMFJ1dndpVnVOX1JVdWpIUXhSS3IxRHhtQ05saEwwQQ?oc=5",
-     "source": "TIKR.com",
-     "published": "2026-12-20T03:02+09:00",
-     "published_utc": "2026-12-19T18:02:44+00:00",
      "lang": "en"
     },
     {
@@ -21472,6 +21793,14 @@
      "lang": "ko"
     },
     {
+     "title": "Michael Saylor Says Bitcoin's Next Bull Run Has Begun, Sees It Back In 'Six Figures' Within A Year - Stocktwits",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOTFIxeFlTS2NvVkpIcDE0bFBFaEdFSDZoenZIc3poQ3NtS1JraTUtZzJQQlg2RW1GdEQ4ZDkxVW5vSmN6Z1Bhd2VabG5HNll4cmlXRFh5THhzUHVZYlkzdTRfZi1udXJBWFJhWktuczhPOHVEVzdSZUp6SjlOZEY4c3dRVGFRNmtJNmowWTcxZEtOR3MwNExWQWdCVFlaaWhSRXZKWXJHSFdXbTFQQVpHOEpnSEt0Y3FwbTRnMjZ1XzRMNnBZVWR3LVE5Q29XSW45NFFZWUY1WU9lMmU4bV93YUpwMlBuR3NSM0ozazFWSG4?oc=5",
+     "source": "Stocktwits",
+     "published": "2026-12-20T00:33+09:00",
+     "published_utc": "2026-12-19T15:33:09+00:00",
+     "lang": "en"
+    },
+    {
      "title": "Bold Claim: “Bitcoin Hits $200K by the End of 2027” per Salim Ismail. Coinbase and Strategy Holders Would Be the Big Winners - TIKR.com",
      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOenNINW93aUlRSzRpUVRkaUVyVHN6UVA0WUhyaUJ6THBwMy1IZDFXb09Ea2steXIwT1NDVllGdkl6ZDQ3UnI2Qjc4Q1JFbVNaY0cyLUxickFhTjZWMi1rbHpnX1QtQmpEQlN6WG12YVJGTFRfTXo5ejB1dk1IanlQMmY0R3VGdk93aWVxbjBPUDZKNVdILUxONXpYQnJZOEF3MElFTVgyV2FNeV9hNG1GTFEwSVpMSm1GLXpfU3VYUU9peU5ITFYyd1hadDJsbzVuZ2ZKMkczOU0xMjUtMWc?oc=5",
      "source": "TIKR.com",
@@ -21488,11 +21817,11 @@
      "lang": "en"
     },
     {
-     "title": "MSTR, ASST Stocks Slide With Bitcoin: Strategy Proposes Daily Dividends, Matt Cole Challenges MSCI Rules - Stocktwits",
-     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOSW5kSEJuYkoyNkI4OVY3cmFUSmwyMDNjRElhN3JZdDFnMTQybWw2S1h6M0NPdnpKanIwMDBDT0hWN1BiT3ZvblRlRXdWOGN3S01ROGl5VGlNem1WZlVnUHBIZHpYbXpLaUYyWXlmZEhJOXF4c1BsU294QXBCbXhQejNFa2F3Ml9TZE0wSnZScHVzM1lDUk1keDFTUnZjQ2ZvWDlRaTh2VlhGeWE2bmtuSndkRmlmTnA2Z3NwVWNkS3h1TlZfdzNqUDBUSW44eTlOSmswZHlVUWJfOS1nSzNXOHo2LW84VERmMVdxUk16X2xjd2lEQjhTWVVuRUVDM3dyTV9J?oc=5",
+     "title": "MSTR Stock Slips: MSCI Confirms Index Removal, Metaplanet Also In Crosshairs - Stocktwits",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUjhsM3BnWjdUdUdRMDM0WS0wNnJBZ05ZOXdoQnl2QmppdUlJMHk3bURhdTEtNDlldU9TYnc2aE1qc2FnUlhxdnQ4dTRFWUdTZ0hJMzJxcFFxM1YzUkhzMHlmNHNRcXctMUZ2NnBQWUx2OVliTGtNTXB2bEFyM1BEUmR6ZmNxT0JpTm9WbTJyYlk3Ump2dTZSc0Ztb0hyVmFVa2tDQWdVdWdqY2FCS3EzWUV0STY4WlB3eXI3RHhUOGM2b1dnd2lJbEpxQndKYldRYkl2VWFn?oc=5",
      "source": "Stocktwits",
-     "published": "2026-12-19T23:35+09:00",
-     "published_utc": "2026-12-19T14:35:49+00:00",
+     "published": "2026-12-19T23:39+09:00",
+     "published_utc": "2026-12-19T14:39:20+00:00",
      "lang": "en"
     },
     {
@@ -21509,14 +21838,6 @@
      "source": "FinanceFeeds",
      "published": "2026-12-19T22:21+09:00",
      "published_utc": "2026-12-19T13:21:56+00:00",
-     "lang": "en"
-    },
-    {
-     "title": "Bitcoin Falls Below $75,000, Crypto Stocks Plunge as Clarity Act Vote Fails - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQLTlMOFdMQ3U3TVBxVzZkWElVWEpNUHRWaXdYcXloUlEwSF9fVElUbmhGSXRFeWFRTXBMNGxlOXJqSjdBMmRWb1JuTnlsT0h5a1R4bFdHdDgxMDdVUWloM3pnWDRRcmlXdU92eDFlUnltTHpEVllZODVUVlhpQlc4TGJCbGR5OUd0bnJmUHhqTF9VVVpVRGZieGpMUEF4Und4bHI5WnpGNERIU2ZWVElzU3hvcWlmMHBOdHRYcFB3b0RxdU1NSHhMVFFmZlNqeXhIYXNKbnkyMU0?oc=5",
-     "source": "TradingKey",
-     "published": "2026-12-19T22:02+09:00",
-     "published_utc": "2026-12-19T13:02:51+00:00",
      "lang": "en"
     },
     {
@@ -21736,15 +22057,15 @@
     "label": null,
     "strength": null,
     "newsScore": 45.7,
-    "price5dPct": 4.87,
-    "price20dPct": -22.64,
+    "price5dPct": 4.85,
+    "price20dPct": -22.65,
     "note": null
    },
    "cross": {
     "source": "mnav",
     "data_url": "https://tommyoon007.github.io/mnav/data.json",
     "ma_url": "https://tommyoon007.github.io/mnav/ma.json",
-    "fetched_at": "2026-12-20T20:08:53+09:00",
+    "fetched_at": "2026-12-20T20:22:06+09:00",
     "updated_at": null,
     "as_of": "2026-12-20",
     "btc_holdings": 853500,
@@ -21954,6 +22275,8 @@
     "score": 50.6,
     "base_score": 51.9,
     "crash_adjust": -1.25,
+    "miniapp_adjust": 0.0,
+    "miniapp_signal": null,
     "source": "ai",
     "tier": 3,
     "emoji": "⛅",
@@ -22117,7 +22440,7 @@
      "change_1m_pct": -9.55,
      "change_6m_pct": -47.65,
      "change_1y_pct": 66.8,
-     "high_52w": 355930.22,
+     "high_52w": 355930.19,
      "low_52w": 100241.12,
      "drawdown_52w_pct": -49.96,
      "rsi14": 42.7,
@@ -22163,7 +22486,7 @@
      "rsi14": 50.4,
      "ma50": 1237794.17,
      "ma150": 1680379.3,
-     "ma200": 1530555.91,
+     "ma200": 1530555.9,
      "ma300": 1228971.05,
      "dist_ma150_pct": -27.1,
      "dist_ma300_pct": -0.32,

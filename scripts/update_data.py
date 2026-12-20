@@ -50,7 +50,8 @@ import yfinance as yf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crash_radar import CALIB as CRASH_CALIB, SECTOR_RISK_BETA, calibrate_future, fetch_crash_radar  # noqa: E402
-from cross_sources import fetch_cross_sources  # noqa: E402
+from cross_sources import (build_miniapp_cross, fetch_cross_sources, load_miniapp_signals,  # noqa: E402
+                           semiconductor_weather_adjust)
 from smart_money import KEY_ETF_FLOWS, collect_smart_money  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -725,6 +726,26 @@ def _compact_radar(r: dict | None) -> dict | None:
     }
 
 
+def _compact_miniapp(m: dict | None) -> dict | None:
+    """forecast_history 스냅샷용 Pickle 미니앱 4종 신호 요약."""
+    if not m:
+        return None
+    semi = m.get("semiconductor") or {}
+    brief = m.get("market_briefing") or {}
+    radar = m.get("moving_average_radar") or {}
+    news = m.get("news_surge") or {}
+    return {
+        "updated_at_kst": m.get("updated_at_kst"),
+        "semiconductor": {"asof": semi.get("asof"), "signal": semi.get("signal"), "score": semi.get("score")},
+        "market_briefing": {"asof": brief.get("asof"), "tone": brief.get("tone"), "tone_score": brief.get("tone_score"),
+                            "mood_vs_flow": brief.get("mood_vs_flow")},
+        "moving_average_radar": {"data_date": radar.get("data_date"), "count": radar.get("count"),
+                                 "counts_tickers": radar.get("counts_tickers")},
+        "news_surge": {"asof": news.get("asof"), "recent_surges": news.get("recent_surges")},
+        "summary": m.get("summary"),
+    }
+
+
 def _compact_smart_money(sm: dict | None) -> dict | None:
     """forecast_history 스냅샷용 스마트머니 요약(섹터별)."""
     if not sm:
@@ -774,6 +795,7 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         "mnav": _compact_mnav(cx.get("mnav")),
         "stock_radar": _compact_radar(cx.get("stock_radar")),
         "crash_score": crash.get("score"),
+        "miniapp": _compact_miniapp(cx.get("miniapp")),
     }
     entry = next((e for e in hist if isinstance(e, dict) and e.get("data_asof") == asof), None)
     verb = "병합"
@@ -896,6 +918,16 @@ def main():
     mnav_cross = cross_src.get("mnav")
     radar_cross = cross_src.get("stock_radar")
 
+    print("[1.65/3] 🧩 Pickle 미니앱 4종 신호(miniapp_signals.json) 읽는 중...")
+    miniapp_cross = None
+    try:
+        miniapp_doc = load_miniapp_signals()
+        miniapp_cross = build_miniapp_cross(miniapp_doc)
+        print("  · 미니앱: " + (miniapp_cross["summary"] if miniapp_cross else "없음 — scripts/export_miniapp_bridge.py 가 아직 내보내지 않음"))
+    except Exception as e:  # noqa: BLE001
+        print(f"  · 미니앱 신호 실패(무시): {str(e)[:120]}")
+    semi_adj, semi_sig = semiconductor_weather_adjust(miniapp_cross)
+
     print("[1.7/3] 💰 스마트머니(SEC Form 4 내부자 · ETF 자금흐름 · 실적/애널리스트) 수집...")
     smart_money_doc = None
     try:
@@ -996,15 +1028,28 @@ def main():
         cal, penalty = calibrate_future(future, base_score, pm, crash_radar, beta)
         future["calibrated"] = cal
         crash_adjust = round(-penalty, 2) if crash_radar else 0.0
-        eff_score = round(clamp(base_score + crash_adjust, 0, 100), 1)
+        # 🧩 반도체·장비 섹터에는 미니앱 `🔌 반도체 가격 추적` 현물가 추세 보정(상승 +3p · 하락 -3p · 횡보 0)
+        miniapp_adjust = semi_adj if sid == "semiconductors" else 0.0
+        eff_score = round(clamp(base_score + crash_adjust + miniapp_adjust, 0, 100), 1)
         tier = weather_tier(eff_score)
 
-        # 🔗 교차 지표 — crypto 섹터에는 mnav(MVRV Z·주봉선·mNAV), macro 섹터에는 stock-radar(보유 29종목 이평선)
+        # 🔗 교차 지표 — crypto 섹터에는 mnav(MVRV Z·주봉선·mNAV), macro 섹터에는 stock-radar(보유 29종목 이평선) + 미니앱 4종 신호,
+        #   semiconductors 섹터에는 미니앱 `🔌 반도체 가격 추적`(DRAM·NAND 현물가 추세)
         cross_block = None
         if sid == "crypto" and mnav_cross:
             cross_block = dict(mnav_cross)
         elif sid == "macro" and radar_cross:
             cross_block = dict(radar_cross)
+            if miniapp_cross:
+                cross_block["miniapp"] = {k: miniapp_cross.get(k) for k in
+                                          ("market_briefing", "moving_average_radar", "news_surge", "semiconductor")}
+        elif sid == "semiconductors" and miniapp_cross:
+            cross_block = dict(miniapp_cross.get("semiconductor") or {})
+            cross_block["source"] = "pickle-miniapps"
+            cross_block["url"] = miniapp_cross.get("url")
+            cross_block["updated_at_kst"] = miniapp_cross.get("updated_at_kst")
+            cross_block["fetched_at"] = miniapp_cross.get("fetched_at")
+            cross_block["weather_adjust"] = miniapp_adjust
 
         sector_doc = dict(
             id=sid, name=sec["name"], icon=sec["icon"], desc=sec["desc"],
@@ -1012,6 +1057,8 @@ def main():
             weather=dict(
                 score=eff_score, base_score=safe_round(base_score, 1),
                 crash_adjust=crash_adjust,
+                miniapp_adjust=miniapp_adjust if sid == "semiconductors" else 0.0,
+                miniapp_signal=(semi_sig if sid == "semiconductors" else None),
                 source=source, tier=tier["tier"], emoji=tier["emoji"],
                 label=tier["emoji"] + " " + tier["label"],
                 summary=summary,
@@ -1033,7 +1080,8 @@ def main():
             sector_doc["cross"] = cross_block
             sector_doc["cross_summary"] = cross_block.get("summary")
         sectors_out.append(sector_doc)
-        print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p) ({source}) | "
+        print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p"
+              + (f" · 미니앱 {miniapp_adjust:+.1f}p" if sid == "semiconductors" else "") + f") ({source}) | "
               f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}"
               + (f" | 괴리: {div['label']}({div['strength']})" if div and div.get("flag") else ""))
 
@@ -1049,6 +1097,7 @@ def main():
                      "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
                      "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
                      "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
+                     "Pickle 미니앱 4종 — 🔌 반도체 현물가 추세(semiconductors 온도 보정·cross) · 📡 이평선 레이더 · 🗂️ 종목 뉴스 급증 · 📈 증시 브리핑 심리 (macro cross · miniapp_signals.json)",
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
                      "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
                      "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)"],
@@ -1065,9 +1114,9 @@ def main():
         crash_radar=crash_radar,
         cross_indicators=dict(
             updated_at=now.isoformat(timespec="seconds"),
-            mnav=mnav_cross, stock_radar=radar_cross,
+            mnav=mnav_cross, stock_radar=radar_cross, miniapp=miniapp_cross,
             errors=cross_src.get("errors") or [],
-            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
+            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
         ),
         smart_money=dict(
             updated_at=(smart_money_doc or {}).get("updated_at"),

@@ -241,3 +241,91 @@ def fetch_cross_sources() -> dict:
     mnav = build_mnav_cross(mnav_data, mnav_ma, mnav_hist if isinstance(mnav_hist, list) else None)
     rad = build_radar_cross(radar if isinstance(radar, dict) else None)
     return {"mnav": mnav, "stock_radar": rad, "errors": errors}
+
+
+# ---------------------------------------------------------------------------
+# 🧩 Pickle 미니앱 4종 브리지 — scripts/export_miniapp_bridge.py 가 만든 data/miniapp_signals.json
+#   (🔌 반도체 가격 추적 · 📡 이평선 레이더 · 🗂️ 종목 뉴스_앨범 · 📈 매일 증시_브리핑)
+#   미니앱 신호는 워크스페이스에서만 읽을 수 있어, 예약 작업이 브리지 스크립트로 이 파일에 내보낸다.
+# ---------------------------------------------------------------------------
+MINIAPP_URL = "https://prophet-383.pages.dev/data/miniapp_signals.json"
+_MINIAPP_LOCAL = (
+    Path(__file__).resolve().parent.parent / "data" / "miniapp_signals.json",
+    Path(__file__).resolve().parent.parent / "public" / "data" / "miniapp_signals.json",
+)
+_MINIAPP_SECTIONS = ("semiconductor", "moving_average_radar", "news_surge", "market_briefing")
+
+
+def load_miniapp_signals() -> dict | None:
+    """로컬 data/ → public/data/ → 공개 URL 순으로 miniapp_signals.json 을 읽는다. 실패하면 None."""
+    for p in _MINIAPP_LOCAL:
+        try:
+            if p.exists():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(d, dict) and any(k in d for k in _MINIAPP_SECTIONS):
+                    return d
+        except Exception:  # noqa: BLE001
+            continue
+    d = _fetch_json(MINIAPP_URL)
+    return d if isinstance(d, dict) and any(k in d for k in _MINIAPP_SECTIONS) else None
+
+
+def build_miniapp_cross(doc: dict | None) -> dict | None:
+    """미니앱 브리지 문서 → 예언자 sectors.json·forecast_history 에 싣는 압축 교차 블록."""
+    if not isinstance(doc, dict):
+        return None
+    semi = doc.get("semiconductor") or {}
+    radar = doc.get("moving_average_radar") or {}
+    news = doc.get("news_surge") or {}
+    brief = doc.get("market_briefing") or {}
+    if not (semi or radar or news or brief):
+        return None
+    surges = []
+    for tk, t in (news.get("tickers") or {}).items():
+        if not isinstance(t, dict):
+            continue
+        age = t.get("surge_age_days")
+        if age is not None and age <= 3:
+            surges.append({"ticker": tk, "date": t.get("last_surge_date"),
+                           "flag": t.get("last_surge_flag"), "n": t.get("last_surge_n")})
+    out = {
+        "source": "pickle-miniapps", "url": MINIAPP_URL,
+        "updated_at": doc.get("updated_at"), "updated_at_kst": doc.get("updated_at_kst"),
+        "semiconductor": {
+            "asof": semi.get("asof"), "signal": semi.get("signal"), "score": semi.get("score"),
+            "signals": semi.get("signals"), "contracts": semi.get("contracts"),
+            "summary": semi.get("summary"),
+        },
+        "market_briefing": {
+            "asof": brief.get("asof"), "tone": brief.get("tone"), "tone_score": brief.get("tone_score"),
+            "index_avg_pct": brief.get("index_avg_pct"), "vix_chg_pct": brief.get("vix_chg_pct"),
+            "mood_vs_flow": brief.get("mood_vs_flow"),
+            "macro_flow_direction": brief.get("macro_flow_direction"),
+            "summary": brief.get("summary"),
+        },
+        "moving_average_radar": {
+            "data_date": radar.get("data_date"), "count": radar.get("count"),
+            "extra_count": radar.get("extra_count"), "counts_tickers": radar.get("counts_tickers"),
+            "summary": radar.get("summary"),
+        },
+        "news_surge": {
+            "asof": news.get("asof"), "count": news.get("count"),
+            "recent_surges": surges, "summary": news.get("summary"),
+        },
+        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+    }
+    out["summary"] = " | ".join(x for x in (semi.get("summary"), brief.get("summary"), news.get("summary")) if x)
+    return out
+
+
+def semiconductor_weather_adjust(miniapp_cross: dict | None) -> tuple[float, str | None]:
+    """반도체 현물 신호 → 예언자 `semiconductors` 섹터 온도 보정(상승 +3p · 하락 -3p · 횡보 0)."""
+    semi = (miniapp_cross or {}).get("semiconductor") or {}
+    sig = semi.get("signal")
+    if sig == "상승":
+        return 3.0, sig
+    if sig == "하락":
+        return -3.0, sig
+    if sig == "피벗/횡보":
+        return 0.0, sig
+    return 0.0, None

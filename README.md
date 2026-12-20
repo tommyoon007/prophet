@@ -118,6 +118,22 @@
 
 `data/forecast_history.json`(일일 기준점 스냅샷, `data_asof` 별 1건)은 `update_data.py`가 직접 기록·병합하며, 각 항목의 `cross`에 `mnav`·`stock_radar` 요약과 `crash_score`가, 섹터별 `expected_3m_pct`·`expected_12m_pct`·`direction`이 함께 남습니다(기존 `recorded_at`·`base/bull/bear` 키는 보존). `public/data/forecast_history.json` 사본도 같이 갱신됩니다. 기존 `ai_overlay.json` 우선 적용과 3갈래 그래프 로직은 바뀌지 않았습니다.
 
+## 🧩 Pickle 미니앱 4종 교차 브리지 (`scripts/export_miniapp_bridge.py`, 2026-12-20)
+
+Pickle 미니앱(🔌 반도체 가격 추적 · 📡 이평선 레이더 · 🗂️ 종목 뉴스_앨범 · 📈 매일 증시_브리핑)의 데이터·상태는 워크스페이스 안에만 있어 GitHub Actions 가 직접 읽지 못한다. 그래서 이미 매일 깨어나는 예약 작업(📈 미국장 마감 브리핑 12:00 · 🔮 예언자 13:00 · 🔌 반도체 가격 피벗 감시 20:00)이 실행될 때 **`scripts/export_miniapp_bridge.py`** 가 미니앱의 공개 시장 신호만 뽑아 `data/miniapp_signals.json` · `public/data/miniapp_signals.json` 으로 내보낸다(피클 한도 추가 0 — 결정론적 파이썬 스크립트, 보유 수량·계좌 등 개인정보 없음).
+
+| 미니앱 | 추출 신호 | 예언자 반영 |
+|---|---|---|
+| 🔌 반도체 가격 추적 | DRAM5·DRAM4·NAND 현물가 추세·연속일·피벗, 고정거래가 모멘텀 → 종합 `상승`/`피벗/횡보`/`하락` | `semiconductors` 섹터 온도 보정(`weather.miniapp_adjust` 상승 +3p · 하락 −3p · 횡보 0) + `cross` 블록 |
+| 📡 이평선 레이더 | 보유 29종목 + 지수·추가 7종목(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD)의 150일·300일·150주·300주선 위치(`상승 근접`/`하락 근접`/`이탈`/`지지 유지`) | `macro.cross.miniapp` · `cross_indicators.miniapp` |
+| 🗂️ 종목 뉴스_앨범 | 종목별 일별 뉴스 건수·호악재 급증(최근 45일 히스토리) | `macro.cross.miniapp` |
+| 📈 매일 증시_브리핑 | 최신 마감 브리핑 심리 톤(`긍정`/`부정`/`혼조`) vs 실제 지수·종목 흐름, 매크로 ETF 자금 방향 | `macro.cross.miniapp` |
+
+- `cross_sources.py::load_miniapp_signals()` 가 로컬 `data/` → `public/data/` → `https://prophet-383.pages.dev/data/miniapp_signals.json` 순으로 읽고, `update_data.py` 가 `cross_indicators.miniapp` · `forecast_history.json` `cross.miniapp` 에 요약을 남긴다.
+- 다른 앱 사용처: 파생 레이더 화면의 📡 이평선·📰 뉴스 배지, 승률표의 교차 신호 4종(`반도체 현물가 상승` · `옵션벽 + 매물대 + 150/300일선 3중 합류` · `개별종목 뉴스 급증` · `증시 브리핑 심리 긍정`).
+- 수동 실행: `python3 scripts/export_miniapp_bridge.py [--source semi|radar|news|briefing] [--dry] [--no-extras]`
+- `miniapp_signals.json` 의 `history`(반도체 28일 · 뉴스 45일 · 브리핑 20일 · 이평선 스냅샷 누적)는 승률표가 기록일(`asOf`) 기준으로 신호를 조회해 채점하는 데 쓰인다.
+
 ## 📰↔📈 뉴스 vs 주가 괴리 신호 (2026-12-20)
 
 `scripts/update_data.py`가 매 실행마다 섹터별로 **AI 해석 뉴스의 심리 점수**(0~100 — `news[].impact` 가중 평균, 실질 호재 +2 ~ 실질 악재 −2)와 **대표 ETF·종목의 최근 5거래일·1개월 수익률**을 비교해 괴리 신호를 기록합니다.

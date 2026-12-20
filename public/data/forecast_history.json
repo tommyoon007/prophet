@@ -941,7 +941,7 @@
       },
       "semiconductors": {
         "price": 470.61,
-        "weather_score": 62.0,
+        "weather_score": 59.0,
         "expected_3m_pct": 0.63,
         "expected_12m_pct": 2.66,
         "direction": "상향",
@@ -1251,7 +1251,73 @@
         "near_support_total": 5,
         "avg_rsi": 47.8
       },
-      "crash_score": 30
+      "crash_score": 30,
+      "miniapp": {
+        "updated_at_kst": "2026-12-20 20:21 KST",
+        "semiconductor": {
+          "asof": "2026-12-18",
+          "signal": "하락",
+          "score": -1.0
+        },
+        "market_briefing": {
+          "asof": "2026-12-19",
+          "tone": "긍정",
+          "tone_score": 1.93,
+          "mood_vs_flow": "브리핑 신중론 vs 실제 지수 강세"
+        },
+        "moving_average_radar": {
+          "data_date": "2026-12-17",
+          "count": 29,
+          "counts_tickers": {
+            "d150": {
+              "S": 0,
+              "H": 4,
+              "B": 18,
+              "U": 7,
+              "-": 0
+            },
+            "d300": {
+              "S": 1,
+              "H": 0,
+              "B": 17,
+              "U": 11,
+              "-": 0
+            },
+            "w150": {
+              "S": 1,
+              "H": 1,
+              "B": 9,
+              "U": 15,
+              "-": 3
+            },
+            "w300": {
+              "S": 0,
+              "H": 0,
+              "B": 5,
+              "U": 19,
+              "-": 5
+            }
+          }
+        },
+        "news_surge": {
+          "asof": "2026-12-20",
+          "recent_surges": [
+            {
+              "ticker": "DIS",
+              "date": "2026-12-19",
+              "flag": "악재 급증",
+              "n": 10
+            },
+            {
+              "ticker": "MSTR",
+              "date": "2026-12-17",
+              "flag": "악재 급증",
+              "n": 12
+            }
+          ]
+        },
+        "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$) | 종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목"
+      }
     },
     "etf_flows": {
       "XLK": {
