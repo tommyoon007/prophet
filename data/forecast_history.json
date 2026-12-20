@@ -173,8 +173,8 @@
         "base_3m_pct": null,
         "bull_3m_pct": null,
         "bear_3m_pct": null,
-        "expected_3m_pct": -0.6,
-        "expected_12m_pct": -2.5,
+        "expected_3m_pct": -0.61,
+        "expected_12m_pct": -2.53,
         "direction": "하향",
         "smart_money": {
           "insider": {
@@ -524,8 +524,8 @@
       "staples-retail": {
         "price": 121.78,
         "weather_score": 48.1,
-        "expected_3m_pct": 0.14,
-        "expected_12m_pct": 0.58,
+        "expected_3m_pct": 0.15,
+        "expected_12m_pct": 0.62,
         "direction": "보합",
         "smart_money": {
           "insider": {
@@ -819,8 +819,8 @@
       "insurance": {
         "price": 141.39,
         "weather_score": 52.9,
-        "expected_3m_pct": 0.21,
-        "expected_12m_pct": 0.88,
+        "expected_3m_pct": 0.2,
+        "expected_12m_pct": 0.84,
         "direction": "보합",
         "smart_money": {
           "insider": {
@@ -1253,7 +1253,7 @@
       },
       "crash_score": 30,
       "miniapp": {
-        "updated_at_kst": "2026-12-20 20:21 KST",
+        "updated_at_kst": "2026-12-20 20:44 KST",
         "semiconductor": {
           "asof": "2026-12-18",
           "signal": "하락",
@@ -1312,11 +1312,11 @@
               "ticker": "MSTR",
               "date": "2026-12-17",
               "flag": "악재 급증",
-              "n": 12
+              "n": 11
             }
           ]
         },
-        "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$) | 종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목"
+        "summary": "반도체 현물 2026-12-18: 하락 (점수 -1.00) · DDR5 하락 (-8.6%·-12회 연속) · DDR4 하락 (-4.2%·-28회 연속) · NAND 하락 (-37.7%·-2회 연속) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-19) 심리 '긍정' (+1.93) · 지수 평균 +1.33% · VIX -14.1% · 브리핑 신중론 vs 실제 지수 강세 · 매크로 ETF 자금 유입(+62.2B$) | 종목 뉴스 앨범(기준 2026-12-20, 최근 10일): 추적 3종목 · 급증 2종목 · 중복 기사 24건 제거"
       }
     },
     "etf_flows": {
