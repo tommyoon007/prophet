@@ -126,11 +126,12 @@ Pickle 미니앱(🔌 반도체 가격 추적 · 📡 이평선 레이더 · �
 |---|---|---|
 | 🔌 반도체 가격 추적 | DRAM5·DRAM4·NAND 현물가 추세·연속일·피벗, 고정거래가 모멘텀 → 종합 `상승`/`피벗/횡보`/`하락` | `semiconductors` 섹터 온도 보정(`weather.miniapp_adjust` 상승 +3p · 하락 −3p · 횡보 0) + `cross` 블록 |
 | 📡 이평선 레이더 | 보유 29종목 + 지수·추가 7종목(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD)의 150일·300일·150주·300주선 위치(`상승 근접`/`하락 근접`/`이탈`/`지지 유지`) | `macro.cross.miniapp` · `cross_indicators.miniapp` |
-| 🗂️ 종목 뉴스_앨범 | 종목별 일별 뉴스 건수·호악재 급증(최근 45일 히스토리) | `macro.cross.miniapp` |
+| 🗂️ 종목 뉴스_앨범 | 종목별 일별 뉴스 건수·호악재 급증(최근 45일 히스토리, 제목 유사 중복 기사 제거 후 — 원건수 `raw_n` 병기) | `macro.cross.miniapp` |
 | 📈 매일 증시_브리핑 | 최신 마감 브리핑 심리 톤(`긍정`/`부정`/`혼조`) vs 실제 지수·종목 흐름, 매크로 ETF 자금 방향 | `macro.cross.miniapp` |
 
 - `cross_sources.py::load_miniapp_signals()` 가 로컬 `data/` → `public/data/` → `https://prophet-383.pages.dev/data/miniapp_signals.json` 순으로 읽고, `update_data.py` 가 `cross_indicators.miniapp` · `forecast_history.json` `cross.miniapp` 에 요약을 남긴다.
 - 다른 앱 사용처: 파생 레이더 화면의 📡 이평선·📰 뉴스 배지, 승률표의 교차 신호 4종(`반도체 현물가 상승` · `옵션벽 + 매물대 + 150/300일선 3중 합류` · `개별종목 뉴스 급증` · `증시 브리핑 심리 긍정`).
+- 뉴스 중복 제거: 같은 `(date_kst[:10], ticker)` 안에서 제목을 소문자·매체 꼬리표(`- Yahoo Finance`·`| Bloomberg` 등)·문장부호·불용어 제거 후 토큰화해 정규화 제목이 같거나 토큰 **Jaccard ≥ 0.55**면 같은 사건 기사로 보고 먼저 올라온 1건만 남긴다(다른 매체 재게재·제목만 바뀐 재송고가 뉴스 급증 건수를 부풀리지 않게). `n`·`bull`·`bear`·`neutral`·`base`·`surge`는 모두 제거 후 건수 기준이며, 제거 전 원건수는 `raw_n`으로 남긴다.
 - 수동 실행: `python3 scripts/export_miniapp_bridge.py [--source semi|radar|news|briefing] [--dry] [--no-extras]`
 - `miniapp_signals.json` 의 `history`(반도체 28일 · 뉴스 45일 · 브리핑 20일 · 이평선 스냅샷 누적)는 승률표가 기록일(`asOf`) 기준으로 신호를 조회해 채점하는 데 쓰인다.
 

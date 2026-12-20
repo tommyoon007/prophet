@@ -619,6 +619,60 @@ def _load_miniapp_sentiment():
     return lambda *a, **k: "neutral"
 
 
+# 중복 기사 제거(H-1) — 같은 날·같은 종목에서 제목이 같거나 토큰 Jaccard ≥ 0.55 면 같은 사건 기사로 본다.
+# 통신사 재전송·제휴 매체 재게재(DIS·MSTR·NVDA 등)가 뉴스 급증 건수를 부풀리지 않도록 제거 후 건수로 급증 판정.
+NEWS_TITLE_DUP_JACCARD = 0.55
+_NEWS_STOPWORDS = frozenset((
+    "a an the and or but of to in on at for from with by as is are was were be been being it its "
+    "this that these those into over after before amid than then will would can could may might "
+    "not no yes what how why who whom when where which while about against under onto via "
+    "s t their there here has have had do does did so if up down out new says said say "
+    "more most now just you your we our they them he she his her i my me us also still one two get gets"
+).split())
+_NEWS_TOKEN_RE = re.compile(r"[a-z0-9]+|[\uac00-\ud7a3]+")
+_NEWS_OUTLET_RE = re.compile(r"\s+(?:[-\u2013\u2014]|[|\uff5c])\s*([^-\u2013\u2014|\uff5c]{2,40})\s*$")
+_NEWS_OUTLET_HINTS = (
+    "reuters", "bloomberg", "cnbc", "marketwatch", "barron", "seeking alpha", "motley fool",
+    "benzinga", "nasdaq", "fxempire", "trefis", "tikr", "247 wall", "24/7 wall", "globe and mail",
+    "investing.com", "yahoo", "zacks", "stock titan", "gurufocus", "simply wall", "thestreet",
+    "cnn", "bbc", "financial times", "wall street journal", "associated press", "decrypt",
+    "coindesk", "coinpedia", "coinmarketcap", "bitcoin magazine", "tradingview", "quantisnow",
+    "insider monkey", "guardian", "verge", "techcrunch",
+)
+
+
+def _strip_outlet_suffix(title: str) -> str:
+    """제목 끝 '- Yahoo Finance' · '| Bloomberg' · '｜Global Money Club' 같은 매체 꼬리표만 잘라낸다."""
+    s = (title or "").strip()
+    m = _NEWS_OUTLET_RE.search(s)
+    if not m:
+        return s
+    tail = m.group(1).strip()
+    low = tail.lower().rstrip(".")
+    if any(h in low for h in _NEWS_OUTLET_HINTS):
+        return s[:m.start()].strip()
+    words = tail.split()
+    if 1 <= len(words) <= 3 and not re.search(r"[0-9?:]", tail):
+        return s[:m.start()].strip()
+    return s
+
+
+def _news_title_tokens(title: str) -> list[str]:
+    """제목 정규화 — 소문자·매체 꼬리표/문장부호 제거 후 단어 토큰(불용어 제외)."""
+    s = _strip_outlet_suffix(title or "").lower()
+    for ch in ("\u2019", "\u2018", "\u201c", "\u201d"):
+        s = s.replace(ch, "")
+    toks = _NEWS_TOKEN_RE.findall(s)
+    return [t for t in toks if len(t) > 1 and t not in _NEWS_STOPWORDS]
+
+
+def _token_jaccard(a: list[str], b: list[str]) -> float:
+    sa, sb = set(a), set(b)
+    if not sa or not sb:
+        return 0.0
+    return len(sa & sb) / len(sa | sb)
+
+
 def build_news(db_path: Path | None) -> dict | None:
     if not db_path or not db_path.is_file():
         return None
@@ -626,7 +680,8 @@ def build_news(db_path: Path | None) -> dict | None:
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
-            "SELECT ticker, title, title_ko, summary, summary_ko, date_kst FROM news_items"
+            "SELECT id, ticker, title, title_ko, summary, summary_ko, date_kst, published_ts "
+            "FROM news_items ORDER BY COALESCE(published_ts, 0), id"
         ).fetchall()
     except sqlite3.Error:
         conn.close()
@@ -636,16 +691,34 @@ def build_news(db_path: Path | None) -> dict | None:
         return None
     classify = _load_miniapp_sentiment()
 
-    daily = defaultdict(lambda: defaultdict(lambda: {"n": 0, "bull": 0, "bear": 0, "neutral": 0}))
+    # (date_kst[:10], ticker) 묶음 — 먼저 올라온 기사(published_ts, id 순)를 대표로 남기고 중복은 버린다.
+    grouped = defaultdict(list)
     for r in rows:
         tk = (r["ticker"] or "").upper().strip()
         d = (r["date_kst"] or "")[:10]
         if not tk or not d:
             continue
-        s = classify(r["title"] or "", r["title_ko"] or "", r["summary"] or "", r["summary_ko"] or "")
+        grouped[(d, tk)].append(r)
+
+    daily = defaultdict(lambda: defaultdict(lambda: {"n": 0, "raw_n": 0, "bull": 0, "bear": 0, "neutral": 0}))
+    dropped_dups = 0
+    for (d, tk), grp in grouped.items():
         cell = daily[d][tk]
-        cell["n"] += 1
-        cell[s if s in ("bull", "bear", "neutral") else "neutral"] += 1
+        cell["raw_n"] = len(grp)
+        kept = []  # [(정규화 제목, 토큰)]
+        for r in grp:
+            title = (r["title"] or "").strip() or (r["title_ko"] or "").strip()
+            toks = _news_title_tokens(title)
+            norm = " ".join(toks)
+            if norm and any(norm == k_norm or _token_jaccard(toks, k_toks) >= NEWS_TITLE_DUP_JACCARD
+                            for k_norm, k_toks in kept):
+                dropped_dups += 1
+                continue
+            if norm:
+                kept.append((norm, toks))
+            s = classify(r["title"] or "", r["title_ko"] or "", r["summary"] or "", r["summary_ko"] or "")
+            cell["n"] += 1
+            cell[s if s in ("bull", "bear", "neutral") else "neutral"] += 1
 
     dates = sorted(daily.keys())
     if not dates:
@@ -680,7 +753,7 @@ def build_news(db_path: Path | None) -> dict | None:
             base = prior / 7.0
             n = cell["n"]
             surge = bool(n >= 3 and n >= 2.0 * max(base, 1.0) and (n - base) >= 2.0)
-            out[tk] = {"n": n, "base": round(base, 1), "ratio": round(n / max(base, 0.5), 1),
+            out[tk] = {"n": n, "raw_n": cell.get("raw_n", n), "base": round(base, 1), "ratio": round(n / max(base, 0.5), 1),
                        "surge": surge, "flag": _flag(surge, cell["bull"], cell["bear"]),
                        "tone": _tone(cell["bull"], cell["bear"]),
                        "bull": cell["bull"], "bear": cell["bear"], "neutral": cell["neutral"]}
@@ -731,7 +804,8 @@ def build_news(db_path: Path | None) -> dict | None:
             surges_today.append({"ticker": tk, **st})
 
     summary = (f"종목 뉴스 앨범(기준 {asof}, 최근 {len(recent_dates)}일): 추적 {len(tickers_cur)}종목 · "
-               f"급증 {sum(1 for t in tickers_cur.values() if t['surge_age_days'] is not None and t['surge_age_days'] <= 3)}종목")
+               f"급증 {sum(1 for t in tickers_cur.values() if t['surge_age_days'] is not None and t['surge_age_days'] <= 3)}종목"
+               f" · 중복 기사 {dropped_dups}건 제거")
     if surges_today:
         summary += " · 당일 " + ", ".join(f"{x['ticker']} {x['n']}건({x['tone']})" for x in surges_today[:5])
 
@@ -966,7 +1040,7 @@ def main() -> int:
     doc["sources"] = [
         "🔌 반도체 가격 추적 — TrendForce·DRAMeXchange 공개 현물가/고정거래가 추세·피벗",
         "📡 이평선 레이더 — 보유 29종목 + 지수·추가 7종목(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD) 150/300일·주선 위치",
-        "🗂️ 종목 뉴스_앨범 — 종목별 일별 뉴스 건수·호악재 급증(최근 45일 히스토리)",
+        "🗂️ 종목 뉴스_앨범 — 종목별 일별 뉴스 건수·호악재 급증(제목 유사 중복 기사 제거 후, 최근 45일 히스토리)",
         "📈 매일 증시_브리핑 — 미국장 마감 브리핑 심리 톤 vs 실제 지수·종목 흐름",
     ]
     doc["history"] = {k: hist.get(k) for k in ("semiconductor", "radar", "news", "briefing") if hist.get(k) is not None}
