@@ -173,8 +173,8 @@
         "base_3m_pct": null,
         "bull_3m_pct": null,
         "bear_3m_pct": null,
-        "expected_3m_pct": -0.61,
-        "expected_12m_pct": -2.53,
+        "expected_3m_pct": -0.63,
+        "expected_12m_pct": -2.63,
         "direction": "하향",
         "smart_money": {
           "insider": {
@@ -217,18 +217,18 @@
         "base_3m_pct": null,
         "bull_3m_pct": null,
         "bear_3m_pct": null,
-        "expected_3m_pct": 0.31,
-        "expected_12m_pct": 1.33,
+        "expected_3m_pct": 0.33,
+        "expected_12m_pct": 1.38,
         "direction": "보합",
         "smart_money": {
           "insider": null,
           "flow": {
             "symbol": "^KS11",
-            "flow_20d_usd_b": -0.238,
-            "flow_ratio_20d_pct": -1.0,
-            "volume_ratio_20d": 0.82,
-            "price_20d_pct": 5.8,
-            "direction": "중립"
+            "flow_20d_usd_b": -0.903,
+            "flow_ratio_20d_pct": -4.0,
+            "volume_ratio_20d": 0.8,
+            "price_20d_pct": 9.6,
+            "direction": "유출"
           },
           "earnings": null,
           "analyst": null
@@ -318,9 +318,9 @@
       },
       "transportation": {
         "price": 78.38,
-        "weather_score": 42.7,
+        "weather_score": 42.6,
         "expected_3m_pct": 0.08,
-        "expected_12m_pct": 0.36,
+        "expected_12m_pct": 0.35,
         "direction": "보합",
         "smart_money": {
           "insider": {
@@ -366,9 +366,9 @@
         "smart_money": {
           "insider": {
             "buys": 0,
-            "sells": 6,
+            "sells": 5,
             "buy_sell_ratio": 0.0,
-            "net_shares": -110868,
+            "net_shares": -96974,
             "verdict": "순매도"
           },
           "flow": {
@@ -488,10 +488,10 @@
         "direction": "보합",
         "smart_money": {
           "insider": {
-            "buys": 1,
-            "sells": 53,
-            "buy_sell_ratio": 0.02,
-            "net_shares": -99990,
+            "buys": 0,
+            "sells": 51,
+            "buy_sell_ratio": 0.0,
+            "net_shares": -81284,
             "verdict": "순매도"
           },
           "flow": {
@@ -530,9 +530,9 @@
         "smart_money": {
           "insider": {
             "buys": 0,
-            "sells": 29,
+            "sells": 28,
             "buy_sell_ratio": 0.0,
-            "net_shares": -389658,
+            "net_shares": -372257,
             "verdict": "순매도"
           },
           "flow": {
@@ -611,11 +611,11 @@
         "direction": "보합",
         "smart_money": {
           "insider": {
-            "buys": 1,
+            "buys": 0,
             "sells": 0,
             "buy_sell_ratio": null,
-            "net_shares": 7,
-            "verdict": "순매수"
+            "net_shares": 0,
+            "verdict": "거래 없음"
           },
           "flow": {
             "symbol": "PG",
@@ -653,9 +653,9 @@
         "smart_money": {
           "insider": {
             "buys": 0,
-            "sells": 7,
+            "sells": 5,
             "buy_sell_ratio": 0.0,
-            "net_shares": -81433,
+            "net_shares": -81341,
             "verdict": "순매도"
           },
           "flow": {
@@ -742,11 +742,11 @@
         "direction": "보합",
         "smart_money": {
           "insider": {
-            "buys": 9,
-            "sells": 9,
-            "buy_sell_ratio": 1.0,
+            "buys": 4,
+            "sells": 3,
+            "buy_sell_ratio": 1.33,
             "net_shares": 0,
-            "verdict": "혼재"
+            "verdict": "순매수"
           },
           "flow": {
             "symbol": "KBE",
@@ -825,9 +825,9 @@
         "smart_money": {
           "insider": {
             "buys": 0,
-            "sells": 3,
+            "sells": 2,
             "buy_sell_ratio": 0.0,
-            "net_shares": -10491,
+            "net_shares": -3958,
             "verdict": "순매도"
           },
           "flow": {
@@ -1113,9 +1113,9 @@
       },
       "realestate-mgmt": {
         "price": 134.67,
-        "weather_score": 46.9,
+        "weather_score": 46.8,
         "expected_3m_pct": 0.2,
-        "expected_12m_pct": 0.86,
+        "expected_12m_pct": 0.85,
         "direction": "보합",
         "smart_money": {
           "insider": {
@@ -1155,7 +1155,7 @@
     },
     "cross": {
       "mnav": {
-        "summary": "BTC $45,703 · MVRV Z -0.09 (12-19) · 150주선 -43.7% 아래 · 480주선 +13.5% 위 · MSTR mNAV 0.69",
+        "summary": "BTC $45,703 · MVRV Z -0.09 (12-19) · 150주선 -43.7% 아래 · 480주선 +13.5% 위 · MSTR mNAV 0.70",
         "mvrv_z": -0.086,
         "mvrv_date": "2026-12-19",
         "btc_price": 45702.83,
@@ -1192,8 +1192,8 @@
             "above": true
           }
         },
-        "mstr_mnav": 0.6949,
-        "mstr_mnav_date": "2026-12-20",
+        "mstr_mnav": 0.6967,
+        "mstr_mnav_date": "2026-12-21",
         "btc_holdings": 853500,
         "adso": 469.36,
         "fdso": 303.986
