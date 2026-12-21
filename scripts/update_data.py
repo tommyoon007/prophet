@@ -754,7 +754,12 @@ def _compact_smart_money(sm: dict | None) -> dict | None:
     fl = sm.get("flow") or {}
     ea = sm.get("earnings") or {}
     an = sm.get("analyst") or {}
+    op = sm.get("options") or {}
     return {
+        "options": ({"symbol": op.get("symbol"), "pcr_oi": op.get("pcr_oi"), "pcr_volume": op.get("pcr_volume"),
+                     "avg_iv_pct": op.get("avg_iv_pct"), "tone": op.get("tone"), "pcr_label": op.get("pcr_label"),
+                     "data_date": op.get("data_date"), "expiration": op.get("expiration"), "thin": op.get("thin")}
+                    if op else None),
         "insider": ({"buys": ins.get("buy_count"), "sells": ins.get("sell_count"),
                      "buy_sell_ratio": ins.get("buy_sell_ratio"), "net_shares": ins.get("net_shares"),
                      "verdict": ins.get("verdict")} if ins.get("available") else None),
@@ -879,6 +884,12 @@ def main():
             prev = {s["id"]: s for s in prev_doc.get("sectors", [])}
         except Exception as e:  # noqa: BLE001
             print("  ! 기존 sectors.json 읽기 실패(무시):", e)
+    # 옵션 수급(MarketData.app) 폴백용 — 키 없음/실패 시 이전 수집값 유지
+    prev_options = {}
+    for _sid, _s in prev.items():
+        _op = (_s.get("smart_money") or {}).get("options")
+        if _op:
+            prev_options[_sid] = _op
     overlay = {}
     ov_path = DATA / "ai_overlay.json"
     if ov_path.exists():
@@ -928,10 +939,10 @@ def main():
         print(f"  · 미니앱 신호 실패(무시): {str(e)[:120]}")
     semi_adj, semi_sig = semiconductor_weather_adjust(miniapp_cross)
 
-    print("[1.7/3] 💰 스마트머니(SEC Form 4 내부자 · ETF 자금흐름 · 실적/애널리스트) 수집...")
+    print("[1.7/3] 💰 스마트머니(SEC Form 4 내부자 · ETF 자금흐름 · 실적/애널리스트 · ETF 옵션 PCR/IV) 수집...")
     smart_money_doc = None
     try:
-        smart_money_doc = collect_smart_money(mk, SECTORS)
+        smart_money_doc = collect_smart_money(mk, SECTORS, prev_options=prev_options)
     except Exception as e:  # noqa: BLE001
         print(f"  ! 스마트머니 수집 실패(무시): {str(e)[:160]}", flush=True)
     smart_sectors = (smart_money_doc or {}).get("sectors") or {}
@@ -1016,6 +1027,26 @@ def main():
             summary = ""
         tier = weather_tier(eff_score)
 
+        # --- 📈 ETF 옵션 수급(풋/콜 PCR · 평균 IV) — 스마트머니/날씨 해석 요약에 한 줄 반영 ---
+        sm_sec = smart_sectors.get(sid) or {}
+        opts = sm_sec.get("options")
+        opt_note = ""
+        if opts and opts.get("pcr_oi") is not None:
+            _ob = []
+            if opts.get("expiration"):
+                _ob.append(f"{str(opts['expiration'])[5:]} 만기")
+            _ob.append(f"PCR {opts['pcr_oi']:.2f}({opts.get('pcr_label') or '중립'})")
+            if opts.get("avg_iv_pct") is not None:
+                _ob.append(f"평균 IV {opts['avg_iv_pct']:.1f}%")
+            opt_note = f"📈 옵션 수급({opts.get('symbol')}): " + " · ".join(_ob)
+            if opts.get("thin"):
+                opt_note += " (표본 적음)"
+            if summary:
+                if "옵션 수급" not in summary:
+                    summary = summary.rstrip() + " " + opt_note
+            else:
+                summary = opt_note
+
         # --- 📰↔📈 뉴스 vs 주가 괴리 신호 — AI 해석 뉴스 심리(현재 오버레이 반영) vs 대표 ETF·종목 5일·1개월 수익률 ---
         news_score = news_sentiment_of(news)
         div = compute_divergence(news_score, pm.get("change_5d_pct"), pm.get("change_1m_pct"))
@@ -1059,6 +1090,8 @@ def main():
                 crash_adjust=crash_adjust,
                 miniapp_adjust=miniapp_adjust if sid == "semiconductors" else 0.0,
                 miniapp_signal=(semi_sig if sid == "semiconductors" else None),
+                options_tone=(opts or {}).get("tone"),
+                options_note=opt_note or None,
                 source=source, tier=tier["tier"], emoji=tier["emoji"],
                 label=tier["emoji"] + " " + tier["label"],
                 summary=summary,
@@ -1073,7 +1106,7 @@ def main():
             raw_news=raw_news,
             outlook=outlook,
             ai_updated_at=ai_updated,
-            smart_money=smart_sectors.get(sid),
+            smart_money=sm_sec or None,
             divergence=div,
         )
         if cross_block is not None:
@@ -1100,7 +1133,8 @@ def main():
                      "Pickle 미니앱 4종 — 🔌 반도체 현물가 추세(semiconductors 온도 보정·cross) · 📡 이평선 레이더 · 🗂️ 종목 뉴스 급증 · 📈 증시 브리핑 심리 (macro cross · miniapp_signals.json)",
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
                      "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
-                     "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)"],
+                     "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)",
+                     "MarketData.app — 28개 산업군 대표 ETF(중복 공유 26개) 옵션 체인: 만기목록→0DTE 제외 20~45일 대표 월물 1개 만기 → 풋/콜 미결제약정 비율(PCR)·거래량 비율·평균 내재변동성(IV, 현물 ±5% OI 가중)"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
             calibration=dict(
                 note="3개월(60거래일) 미래 곡선은 월가 목표가 여력의 낙관 편향을 포화 상한(±14%/년)·신뢰도 보정으로 줄이고, "
@@ -1122,10 +1156,13 @@ def main():
             updated_at=(smart_money_doc or {}).get("updated_at"),
             window_days=(smart_money_doc or {}).get("window_days"),
             etf_flows=(smart_money_doc or {}).get("etf_flows") or {},
+            options=(smart_money_doc or {}).get("options") or {},
             errors=(smart_money_doc or {}).get("errors") or [],
-            note="무료 공개 데이터 근사치 — SEC EDGAR Form 4(내부자 시장 매수 P·매도 S, 최근 30일) · "
+            note="스마트머니 — SEC EDGAR Form 4(내부자 시장 매수 P·매도 S, 최근 30일) · "
                  "섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · "
-                 "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경. 28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
+                 "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경 · "
+                 "MarketData.app 옵션 체인(섹터 대표 ETF 만기목록→대표 월물 20~45일 1개, 풋/콜 PCR·평균 IV). "
+                 "28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
         ),
         divergence_summary=dict(
             updated_at=now.isoformat(timespec="seconds"),

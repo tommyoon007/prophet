@@ -49,8 +49,18 @@
 | ETF·대표종목 자금 흐름 근사치 | Yahoo Finance 일봉 고가·저가·종가·거래량 | 20일 Chaikin Money Flow 누적 달러 자금 흐름(`flow_20d_usd_b`), 유입/유출 비율(`flow_ratio_20d_pct`), 거래량 비율(`volume_ratio_20d`), 20일 가격 변화. 섹터에 ETF가 있으면 ETF 우선(암호화폐는 IBIT), 주요 ETF(XLK·XLF·XLE·XLV·XLI·ITA·SOXX·IBIT 등 22개)는 `smart_money.etf_flows`에도 별도 저장 |
 | 실적 서프라이즈율 | yfinance `earnings_history` | 종목별 최근 분기 EPS 서프라이즈(%), 최근 4분기 평균·비트 수. 섹터 평균은 이상치(±100%)를 완화(윈저라이즈) |
 | 애널리스트 목표가·등급 변화 | yfinance `upgrades_downgrades`, `analyst_price_targets` | 최근 30일 등급 상향/하향 건수, 목표가 상향/하향·평균 변화율(%), 컨센서스 목표가 여력. 30일 내 기록이 없으면 '가장 최신 기록 기준 30일 창'으로 폴백하고 `window_fallback=true`로 표시 |
+| ETF 옵션 수급 — PCR·평균 IV | MarketData.app (`/v1/options/expirations/{SYM}/` → `/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD`, `scripts/options_flow.py`) | 28개 산업군 대표 ETF(중복 섹터는 같은 ETF 공유, 유니크 26개)의 **0DTE 제외 20~45일 대표 월물 1개** 옵션 체인. 풋/콜 미결제약정 비율(`pcr_oi`)·거래량 비율(`pcr_volume`), 평균 IV(`avg_iv_pct` — 현물 ±5% 행사가·유효 IV 3~300%·양방향 호가 레그의 OI 가중 평균), 콜/풋 OI·거래량 합계. 신호 `tone`: PCR ≥ 1.2 `bear`(풋 우위·하락 헤지) / ≤ 0.8 `bull`(콜 우위) / 그 외 `neutral`, 총 OI 500계약 미만은 `thin`(표본 적음). 하루 최대 52크레딧(26 ETF × 만기목록 1 + 체인 1)으로 제한하고 `scripts/.cache/marketdata_options_YYYY-MM-DD.json` 하루 캐시 사용(같은 날 재실행 시 API 0회). `MARKETDATA_API_KEY` 는 환경변수에서만 읽고, 없으면 에러 없이 이전 `sectors.json`의 `smart_money.options` 로 폴백 |
 
-각 섹터 상세 상단(기상 카드)에는 `🏛️ 내부자`, `💵 ETF 자금`, `📊 실적`, `🎯 애널` 4개 칩이 작은 지표 줄(`.smrow`, flex-wrap)로 표시됩니다. `scripts/update_data.py` 는 `collect_smart_money()` 를 호출해 `smart_money.tickers` 에 종목별 축약본도 저장하므로 `quant-investing` 이 종목 교차 컨텍스트(`crossContext`)에 그대로 씁니다.
+각 섹터 상세 상단(기상 카드)에는 `🏛️ 내부자`, `💵 ETF 자금`, `📊 실적`, `🎯 애널`, `📈 옵션` 5개 칩이 작은 지표 줄(`.smrow`, flex-wrap)로 표시됩니다. 옵션 수급은 `smart_money.options`(구조화)와 `smart_money.summary`·`weather.summary` 문장 끝에 한 줄로 반영되고 `weather.options_tone`·`weather.options_note` 에도 남습니다. `scripts/update_data.py` 는 `collect_smart_money()` 를 호출해 `smart_money.tickers` 에 종목별 축약본도 저장하므로 `quant-investing` 이 종목 교차 컨텍스트(`crossContext`)에 그대로 씁니다.
+
+### 📈 ETF 옵션 수급 상세 (`scripts/options_flow.py`, 2026-12-21 추가)
+
+- **호출 예산(Free Forever 하루 100크레딧 대응)**: 티커당 `만기목록 1크레딧 + 대표 만기 체인 1크레딧 = 2크레딧`. 유니크 ETF 26개 × 2 = **최대 52크레딧/일**(`daily_call_budget()`), 일일 호출 예산 도달 시 남은 티커는 건너뛰고 이전 값으로 폴백합니다. 날짜(KST)별 캐시 `scripts/.cache/marketdata_options_YYYY-MM-DD.json`(gitignore, 최근 7일 유지)에 원본 체인을 저장해 같은 날 재실행은 API 0회.
+- **만기 선택 (`pick_expiration`)**: 만기목록에서 잔존일 7일 미만(0DTE·초단기)을 제외하고, 오늘(ET) 기준 20~45일 창의 **세 번째 금요일(표준 월물)** 중 가장 가까운 1개 → 없으면 20~45일 창의 가장 가까운 만기 → 없으면 7일 이상 가장 가까운 만기. 오늘 수집분은 전 종목 `2027-01-15` 만기(29 DTE)로 통일됐습니다.
+- **산업군 → 대표 옵션 ETF 매핑(`SECTOR_OPTION_TICKERS`)**: energy XLE · materials XLB · capital-goods XLI(+ITA) · comm-services XLI · transportation IYT · autos/durables-apparel/consumer-services XLY · disc-retail XRT · staples-retail/food-bev/household XLP · health-equip IHI · pharma-biotech XLV · banks KBE · financial-services XLF · insurance IAK · software IGV · tech-hardware XLK · semiconductors SMH(+SOXX) · telecom IYZ · media XLC · utilities XLU · reits/realestate-mgmt XLRE · macro SPY(+QQQ·IWM) · crypto IBIT · korea EWY.
+- **평균 IV 필터**: 현물가 ±5% 행사가의 유효 IV(0.03 < IV < 3.0 — MarketData 의 `0.0001` 자리표시자 제외), 양방향 호가(`bid>0`·`ask>0`·`ask ≤ 5×bid`)가 2개 이상이면 그 레그만 OI 가중 평균, 아니면 호가 조건만 풀고 계산, 그래도 없으면 `null`. `iv_samples`·`iv_basis` 에 근거를 남깁니다.
+- **폴백**: `MARKETDATA_API_KEY` 없음 → API 호출 0 · 이전 수집값 유지. 만기목록/체인 402·빈 응답 → 402 메시지의 `latest available is YYYY-MM-DD` 또는 직전 평일 `date=` 로 재시도. 모든 요청 실패 시 이전 값 유지(본체 수집 계속).
+- **저장 위치**: `sectors[].smart_money.options`(symbol·expiration·dte·data_date·spot·call_oi·put_oi·pcr_oi·pcr_volume·avg_iv_pct·iv_samples·thin·tone·pcr_label·summary·related), 최상위 `smart_money.options`(캐시·호출 수·쿼터 헤더·오류), `forecast_history.json` 의 섹터별 `smart_money.options` 스냅샷, `weather.options_tone`·`weather.options_note`, `meta.sources` 한 줄.
 
 ## 화면 구성
 
@@ -58,7 +68,7 @@
 - **섹터 상세 4단 구성**
   1. **오늘의 기상예보**: 0~100 온도 + 5단계 게이지(⛈️ 0~20 태풍/극단 공포 → 🌧️ 21~40 흐림/불안 → ⛅ 41~60 구름조금/중립 → ☀️ 61~80 맑음/강세 → 🔥 81~100 폭염/과열 주의) + 펀더멘탈/수급·모멘텀/뉴스 심리 3개 서브 점수.
   2. **펀더멘털 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(**터치·클릭 고정 마커 + 차트 아래 고정 판독 바**: 누른 지점에 세로 십자선·점 마커가 잠금되고, 같은 자리를 다시 누르거나 `해제 ✕`로 풀림. 데스크톱 호버는 미리보기. 롱프레스 텍스트 선택·Google 검색 팝업 차단, 1년/6개월/3개월) + **향후 약 3개월(60거래일) 3갈래(강세·기본·약세) 굴곡 예상 구간**(소프트 그린/레드 음영 밴드, 기본 점선, 오른쪽 끝 `강세 +X%`·`기본 +Y%`·`약세 −Z%` 태그, 축 라벨 `현재`/`예상`, 미래 구간 150/300일선 점선 연장), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드. 미래 예상은 `future.calibrated.expected_3m_pct`를 사용하며(없으면 목표가 여력 3/12 환산 → 기상 점수·최근 3개월 추세 폴백), 아래 굴곡·시나리오 식으로 강세/기본/약세 세 경로를 그립니다.
-  2-1. **기상 카드 아래 스마트머니 칩 + 뉴스/주가 괴리 박스**: 괴리 신호가 있으면 `🟢 바닥 매집 의심` 또는 `🔴 고점 물량 소화 주의` 박스가 붙습니다(뉴스 심리·5일·1개월·강도).
+  2-1. **기상 카드 아래 스마트머니 칩 + 뉴스/주가 괴리 박스**: 스마트머니 칩 5종(`🏛️ 내부자` · `💵 ETF 자금` · `📊 실적` · `🎯 애널` · `📈 옵션` PCR/평균 IV)이 표시되고, 괴리 신호가 있으면 `🟢 바닥 매집 의심` 또는 `🔴 고점 물량 소화 주의` 박스가 붙습니다(뉴스 심리·5일·1개월·강도).
   3. **세계 뉴스 취합 & 미묘한 호재·악재 해석**: 표면 라벨(호재/악재/중립) → **미묘한 속뜻**(실질 호재, 미묘한 호재, 표면 악재→선반영/중립, 표면 호재→단기 과열 주의, 미묘한 악재, 실질 악재)과 한국어 해설, 출처·KST 시각·원문 링크. 접었다 펼 수 있는 RSS 원문 헤드라인(`raw_news`)도 함께 표시.
   4. **미래 1~3개월 기상 전망**: 요약 + 상승 촉매 / 리스크 / 지켜볼 레벨.
 
@@ -164,6 +174,7 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 - `data/ai_overlay.json` — **Pickle AI(일일 업그레이드)가 편집하는 파일**. 섹터별 `weather_ai`, `notes`, `news`, `outlook`. `update_data.py`가 실행될 때 `sectors.json`의 해당 필드보다 우선 적용된다.
 - `scripts/crash_radar.py` — market-crash-alert 위험지수 순수 Python 포트 + 낙관 편향/크래시 리스크 보정 모델(`CALIB`, `SECTOR_RISK_BETA`).
 - `scripts/cross_sources.py` — mnav·stock-radar 공개 JSON 교차 지표 수집·요약(crypto·macro 섹터 `cross`).
+- `scripts/options_flow.py` — MarketData.app 옵션 체인 수급(만기목록 → 대표 월물 1개 체인, PCR·평균 IV, 하루 52크레딧 예산·1일 캐시·키 없음 폴백).
 - `data/forecast_history.json` — `data_asof` 별 일일 기준점 스냅샷(섹터 날씨·기대수익률·교차 지표).
 - `public/` — PWA 정적 파일(`index.html`, `manifest.json`, `sw.js`, 아이콘, `data/` 사본). Cloudflare Pages direct upload 대상.
 
@@ -172,7 +183,7 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 ```jsonc
 {
   "id": "semiconductors", "name": "반도체·장비", "icon": "🧠", "primary": "SMH", "tickers": ["SMH","SOXX","NVDA","AVGO","TSM"],
-  "smart_money": {"insider": {...}, "flow": {...}, "earnings": {...}, "analyst": {...}, "tickers": {...}},
+  "smart_money": {"insider": {...}, "flow": {...}, "earnings": {...}, "analyst": {...}, "options": {"symbol": "SMH", "pcr_oi": 1.385, "avg_iv_pct": 46.8, "tone": "bear", "expiration": "2027-01-15", ...}, "tickers": {...}},
   "weather": {
     "score": 62, "source": "ai", "tier": 4, "emoji": "☀️", "label": "☀️ 맑음/강세",
     "summary": "☀️ 맑음(회복 초입) — …",

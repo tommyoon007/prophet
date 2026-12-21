@@ -23,6 +23,13 @@
      - upgrades_downgrades: 최근 30일 상향/하향 등급 변경, 목표가 상향/하향, 평균 목표가 변화율
        (최근 30일 행이 전혀 없으면 '가장 최신 기록 기준 30일 창'으로 폴백하고 window_fallback=true 로 표시)
 
+  4) 섹터 대표 ETF 옵션 체인 수급 — PCR·평균 IV (MarketData.app, options_flow.py)
+     - 만기목록(/v1/options/expirations/{SYM}/) → 0DTE 제외 20~45일 대표 월물 1개 선택
+       → 그 expiration 만 체인 조회(/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD)
+     - 풋/콜 미결제약정 비율(PCR)·거래량 비율, 평균 내재변동성(IV), OI·거래량 합계
+     - 유니크 ETF 26개 × 2크레딧 = 최대 52크레딧/일, scripts/.cache/ 하루 캐시
+     - MARKETDATA_API_KEY 없으면 이전 수집값/None 으로 안전 폴백(에러 없음)
+
 사용: update_data.py 가 Market(시세·거래량) 과 SECTORS 를 넘겨 collect_smart_money() 를 호출하고,
       결과를 data/sectors.json 각 섹터의 smart_money 필드와 data/forecast_history.json 스냅샷에 저장한다.
 """
@@ -37,6 +44,8 @@ import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+
+from options_flow import collect_option_flows
 
 SEC_UA = "ProphetSmartMoney/1.0 (tommyoon007@gmail.com)"
 SEC_SLEEP = 0.12  # 공정 사용(최대 10 req/s)보다 여유 있게
@@ -590,8 +599,12 @@ def _per_ticker_analyst_30d(extras: list[dict], days: int = 30) -> dict[str, dic
 
 
 def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
-                        key_etfs: list[str] | None = None) -> dict:
-    """mk: Market(hist·info), sectors: SECTORS 정의 목록 → 섹터별 smart_money + etf_flows."""
+                        key_etfs: list[str] | None = None,
+                        prev_options: dict | None = None) -> dict:
+    """mk: Market(hist·info), sectors: SECTORS 정의 목록 → 섹터별 smart_money + etf_flows.
+
+    prev_options: 이전 sectors.json 의 섹터별 smart_money.options (키 없음·실패 시 폴백).
+    """
     t0 = time.time()
     key_etfs = key_etfs or KEY_ETF_FLOWS
     # 섹터별 미국 상장 개별주 추출 (ETF·지수·선물·암호화폐·한국 종목 제외)
@@ -636,6 +649,14 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
         except Exception as e:  # noqa: BLE001
             print(f"  ! yfinance 실적·애널리스트 실패(무시): {str(e)[:140]}", flush=True)
     per_analyst_30d = _per_ticker_analyst_30d(list(extras.values()), days=days)
+
+    # ---- 4) ETF 옵션 체인 수급 (PCR·평균 IV) — MarketData.app, 하루 1회·1일 캐시 ----
+    opt_doc: dict = {"updated_at": None, "sectors": {}, "errors": [], "cache_hit": False, "api_calls": 0}
+    try:
+        opt_doc = collect_option_flows(sectors, prev_options=prev_options or {})
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 옵션 수급 수집 실패(무시): {str(e)[:140]}", flush=True)
+    opt_sectors = opt_doc.get("sectors") or {}
 
     out_sectors: dict[str, dict] = {}
     errors: list[str] = []
@@ -697,6 +718,9 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
             parts.append(earnings["summary"])
         if analyst:
             parts.append(analyst["summary"])
+        opts = opt_sectors.get(sid)
+        if opts and opts.get("summary"):
+            parts.append(opts["summary"])
         sm = {
             "as_of": insider_all.get("until") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
             "window_days": days,
@@ -704,6 +728,7 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
             "flow": flow,
             "earnings": earnings,
             "analyst": analyst,
+            "options": opts,
             "tickers": tickers_out,
             "summary": " | ".join(parts),
         }
@@ -712,7 +737,8 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
               f"내부자 {('%d↑/%d↓' % (insider['buy_count'], insider['sell_count'])) if insider else '—'} · "
               f"흐름 {(flow.get('flow_ratio_20d_pct') if flow else None)}% · "
               f"실적 {(earnings.get('avg_surprise_pct') if earnings else None)}% · "
-              f"목표가 {(analyst.get('target_change_pct') if analyst else None)}%", flush=True)
+              f"목표가 {(analyst.get('target_change_pct') if analyst else None)}% · "
+              f"옵션 {('PCR %.2f · IV %s%%' % (opts['pcr_oi'], opts.get('avg_iv_pct'))) if opts and opts.get('pcr_oi') is not None else '—'}", flush=True)
 
     # 주요 ETF 자금 흐름 표
     etf_flows = {}
@@ -728,5 +754,18 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
         "window_days": days,
         "sectors": out_sectors,
         "etf_flows": etf_flows,
+        "options": {
+            "updated_at": opt_doc.get("updated_at"),
+            "cache_date": opt_doc.get("cache_date"),
+            "source": opt_doc.get("source"),
+            "api_key_available": opt_doc.get("api_key_available"),
+            "cache_hit": opt_doc.get("cache_hit"),
+            "api_calls": opt_doc.get("api_calls"),
+            "daily_call_budget": opt_doc.get("daily_call_budget"),
+            "unique_symbols": opt_doc.get("unique_symbols"),
+            "quota_headers_first": opt_doc.get("quota_headers_first") or {},
+            "quota_headers_last": opt_doc.get("quota_headers_last") or {},
+            "errors": opt_doc.get("errors") or [],
+        },
         "errors": errors,
     }

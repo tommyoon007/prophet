@@ -397,8 +397,16 @@
       if(an.target_change_pct != null) atxt += " · 목표가 " + pct(an.target_change_pct, 2);
       h += '<span class="smchip' + atone + '" title="' + esc(an.summary || "") + '">🎯 <b>애널</b> ' + esc(atxt) + '</span>';
     }
+    var op = sm.options;
+    if(op){
+      var otone = op.tone === "bull" ? " up" : op.tone === "bear" ? " down" : "";
+      var otxt = "PCR " + (op.pcr_oi == null ? "—" : fmt(op.pcr_oi, 2)) + (op.pcr_label ? " " + op.pcr_label : "");
+      if(op.avg_iv_pct != null) otxt += " · 평균 IV " + fmt(op.avg_iv_pct, 1) + "%";
+      if(op.thin) otxt += " · 표본 적음";
+      h += '<span class="smchip' + otone + '" title="' + esc(op.summary || "") + '">📈 <b>옵션 ' + esc(op.symbol || "") + '</b> ' + esc(otxt) + '</span>';
+    }
     h += '</div>';
-    h += '<div class="smnote">💡 무료 스마트머니 근사치 — SEC Form 4 내부자 시장 매수(P)·매도(S, 최근 30일) · 대표 ETF/종목 20일 달러 자금 흐름(Chaikin Money Flow) · yfinance 최근 분기 EPS 서프라이즈 · 애널리스트 등급/목표가 변경(최근 30일, 기록이 없으면 최신 30일 창).</div>';
+    h += '<div class="smnote">💡 스마트머니 — SEC Form 4 내부자 시장 매수(P)·매도(S, 최근 30일) · 대표 ETF/종목 20일 달러 자금 흐름(Chaikin Money Flow) · yfinance 최근 분기 EPS 서프라이즈 · 애널리스트 등급/목표가 변경(최근 30일, 기록이 없으면 최신 30일 창) · MarketData.app 섹터 대표 ETF 옵션 체인(0DTE 제외 대표 월물 1개: 풋/콜 미결제약정 비율 PCR · 현물 ±5% 평균 IV).</div>';
     return h;
   }
   function divergenceHtml(dv){
