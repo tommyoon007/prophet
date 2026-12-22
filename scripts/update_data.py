@@ -53,6 +53,8 @@ from crash_radar import CALIB as CRASH_CALIB, SECTOR_RISK_BETA, calibrate_future
 from cross_sources import (build_miniapp_cross, fetch_cross_sources, load_miniapp_signals,  # noqa: E402
                            semiconductor_weather_adjust)
 from smart_money import KEY_ETF_FLOWS, collect_smart_money  # noqa: E402
+from deriv_quant_cross import (QUANT_NOTE, SHADOW_TILT_RULE, collect_deriv_quant_cross,  # noqa: E402
+                               compact_derivatives_history, compact_quant_history)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -801,6 +803,8 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         "stock_radar": _compact_radar(cx.get("stock_radar")),
         "crash_score": crash.get("score"),
         "miniapp": _compact_miniapp(cx.get("miniapp")),
+        "derivatives": compact_derivatives_history(cx.get("derivatives")),
+        "quant_investing": compact_quant_history(cx.get("quant_investing")),
     }
     entry = next((e for e in hist if isinstance(e, dict) and e.get("data_asof") == asof), None)
     verb = "병합"
@@ -829,6 +833,24 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         sm_snap = _compact_smart_money(s.get("smart_money"))
         if sm_snap:
             cur["smart_money"] = sm_snap
+        dvh = s.get("derivatives") or {}
+        if dvh:
+            cur["derivatives"] = {
+                "shadow": True, "as_of": dvh.get("as_of"),
+                "gex_regime": dvh.get("gex_regime"),
+                "call_wall_dist_pct": dvh.get("call_wall_dist_pct"),
+                "put_wall_dist_pct": dvh.get("put_wall_dist_pct"),
+                "short_level": (dvh.get("short") or {}).get("level"),
+                "shadow_tilt_pp": (dvh.get("shadow") or {}).get("tilt_pp"),
+            }
+        qh = s.get("quant") or {}
+        if qh:
+            g0 = (qh.get("gics") or [{}])[0]
+            cur["quant"] = {
+                "shadow": True, "gics": g0.get("gics_ko"), "avg_base": g0.get("avg_base"),
+                "top3": [x.get("ticker") for x in (g0.get("top3") or [])],
+                "top5_new": qh.get("top5_new"), "top5_out": qh.get("top5_out"),
+            }
         secs[sid] = cur
         div = s.get("divergence") or {}
         if div.get("flag"):
@@ -856,14 +878,17 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
 
 
 def stage_history_for_action():
-    """GitHub Actions 에서는 forecast_history.json 을 인덱스에 올려 둔다.
+    """GitHub Actions 에서는 forecast_history.json 과 derivatives_cache.json(같은 날 Worker 호출 캐시)을
+    인덱스에 올려 둔다.
     워크플로의 기존 `git add data/sectors.json data/charts.json public/data/sectors.json public/data/charts.json`
-    → commit → push 단계가 이 파일들도 함께 커밋하게 한다(워크플로 파일은 건드리지 않는다)."""
+    → commit → push 단계가 이 파일들도 함께 커밋하게 한다(워크플로 파일은 건드리지 않는다 —
+    GitHub App 에 workflows 권한이 없어 워크플로 파일은 수정·푸시할 수 없다)."""
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
     try:
         subprocess.run(
-            ["git", "add", "data/forecast_history.json", "public/data/forecast_history.json"],
+            ["git", "add", "data/forecast_history.json", "public/data/forecast_history.json",
+             "data/derivatives_cache.json"],
             cwd=str(ROOT), check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
     except Exception as e:  # noqa: BLE001
@@ -938,6 +963,26 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"  · 미니앱 신호 실패(무시): {str(e)[:120]}")
     semi_adj, semi_sig = semiconductor_weather_adjust(miniapp_cross)
+
+    print("[1.68/3] 🛰️📊 파생 레이더·퀀트투자 비중복 교차 신호(shadow) 수집...")
+    dq_cross = {"derivatives": None, "quant_investing": None, "sector_derivatives": {}, "sector_quant": {}, "errors": []}
+    try:
+        dq_cross = collect_deriv_quant_cross(SECTORS, prev_doc=prev_doc)
+        _d, _q = dq_cross.get("derivatives"), dq_cross.get("quant_investing")
+        if _d:
+            print(f"  · 파생 레이더: {_d.get('symbol_count')}개 심볼 · 기준 {_d.get('as_of_max')} · "
+                  f"Worker 호출 {_d.get('worker_calls')}회(캐시 {_d.get('worker_cache_hits')}) · 스냅샷 폴백 {_d.get('snapshot_fallback')}")
+        else:
+            print("  · 파생 레이더: 없음")
+        if _q:
+            print(f"  · 퀀트투자(shadow): {_q.get('universe')}종목 · 기준 {_q.get('as_of')} · "
+                  f"선행 TOP5 " + ", ".join(str(x.get('ticker')) for x in (_q.get('top5') or [])))
+        else:
+            print("  · 퀀트투자: 없음")
+        if dq_cross.get("errors"):
+            print("  · 파생·퀀트 경고: " + " ; ".join(dq_cross["errors"][:4]))
+    except Exception as e:  # noqa: BLE001
+        print(f"  · 파생·퀀트 교차 실패(무시): {str(e)[:140]}")
 
     print("[1.7/3] 💰 스마트머니(SEC Form 4 내부자 · ETF 자금흐름 · 실적/애널리스트 · ETF 옵션 PCR/IV) 수집...")
     smart_money_doc = None
@@ -1112,6 +1157,13 @@ def main():
         if cross_block is not None:
             sector_doc["cross"] = cross_block
             sector_doc["cross_summary"] = cross_block.get("summary")
+        # 🛰️ 파생 레이더 직교 신호(옵션 벽·GEX·공매도 5단계) · 📊 퀀트투자 참고 — 모두 shadow(점수 미반영)
+        dv_sec = (dq_cross.get("sector_derivatives") or {}).get(sid)
+        if dv_sec:
+            sector_doc["derivatives"] = dv_sec
+        q_sec = (dq_cross.get("sector_quant") or {}).get(sid)
+        if q_sec:
+            sector_doc["quant"] = q_sec
         sectors_out.append(sector_doc)
         print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p"
               + (f" · 미니앱 {miniapp_adjust:+.1f}p" if sid == "semiconductors" else "") + f") ({source}) | "
@@ -1134,7 +1186,9 @@ def main():
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
                      "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
                      "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)",
-                     "MarketData.app — 28개 산업군 대표 ETF(중복 공유 26개) 옵션 체인: 만기목록→0DTE 제외 20~45일 대표 월물 1개 만기 → 풋/콜 미결제약정 비율(PCR)·거래량 비율·평균 내재변동성(IV, 현물 ±5% OI 가중)"],
+                     "MarketData.app — 28개 산업군 대표 ETF(중복 공유 26개) 옵션 체인: 만기목록→0DTE 제외 20~45일 대표 월물 1개 만기 → 풋/콜 미결제약정 비율(PCR)·거래량 비율·평균 내재변동성(IV, 현물 ±5% OI 가중)",
+                     "derivatives-radar — 직교 신호(shadow·점수 미반영): 옵션 벽(콜/풋 벽) 거리·추정 GEX(감마 노출)·공매도 5단계 신호등 (Worker API 하루 1회 캐시 + 공개 스냅샷 폴백. MarketData.app PCR·IV와 겹치는 값 제외)",
+                     "quant-investing — 참고 신호(shadow·점수 미반영): GICS 대분류 평균·상위 종목·「한박자 선행」 TOP 5/10·순위 변동 (예언자와 겹치는 기술 지표 점수 가산 없음)"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
             calibration=dict(
                 note="3개월(60거래일) 미래 곡선은 월가 목표가 여력의 낙관 편향을 포화 상한(±14%/년)·신뢰도 보정으로 줄이고, "
@@ -1149,8 +1203,33 @@ def main():
         cross_indicators=dict(
             updated_at=now.isoformat(timespec="seconds"),
             mnav=mnav_cross, stock_radar=radar_cross, miniapp=miniapp_cross,
-            errors=cross_src.get("errors") or [],
-            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
+            derivatives=dq_cross.get("derivatives"),
+            quant_investing=dq_cross.get("quant_investing"),
+            errors=list(cross_src.get("errors") or []) + list(dq_cross.get("errors") or []),
+            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. "
+                 "파생 레이더(옵션 벽·GEX·공매도 5단계)와 퀀트투자(섹터 순위·선행 TOP)는 섹터별 derivatives·quant 블록과 여기 저장되는 shadow 신호로, "
+                 "예언자 점수·기대수익률에는 반영하지 않습니다. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
+        ),
+        shadow_signals=dict(
+            note="기록·검증 전용(shadow) — 예언자 weather.score·breakdown·future.calibrated(3·12개월 기대)는 이 신호들로 바뀌지 않습니다. "
+                 "forecast_history.json 스냅샷에 누적해 향후 승률·상관으로 검증합니다.",
+            derivatives=dict(
+                source="derivatives-radar", applied_to_score=False,
+                orthogonal_signals=["option_wall_distance", "gex", "short_interest_5level"],
+                excluded_overlap=["pcr", "iv", "max_pain", "scenario_probability"],
+                rule=SHADOW_TILT_RULE,
+                as_of_max=(dq_cross.get("derivatives") or {}).get("as_of_max"),
+                worker_calls=(dq_cross.get("derivatives") or {}).get("worker_calls"),
+            ),
+            quant_investing=dict(
+                source="quant-investing", applied_to_score=False,
+                rule=QUANT_NOTE,
+                generated_at=(dq_cross.get("quant_investing") or {}).get("generated_at"),
+                top5=[x.get("ticker") for x in ((dq_cross.get("quant_investing") or {}).get("top5") or [])],
+                top5_new=(dq_cross.get("quant_investing") or {}).get("top5_new") or [],
+                top5_out=(dq_cross.get("quant_investing") or {}).get("top5_out") or [],
+                leader_changed=(dq_cross.get("quant_investing") or {}).get("leader_changed"),
+            ),
         ),
         smart_money=dict(
             updated_at=(smart_money_doc or {}).get("updated_at"),

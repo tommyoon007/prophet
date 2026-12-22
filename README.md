@@ -128,6 +128,21 @@
 
 `data/forecast_history.json`(일일 기준점 스냅샷, `data_asof` 별 1건)은 `update_data.py`가 직접 기록·병합하며, 각 항목의 `cross`에 `mnav`·`stock_radar` 요약과 `crash_score`가, 섹터별 `expected_3m_pct`·`expected_12m_pct`·`direction`이 함께 남습니다(기존 `recorded_at`·`base/bull/bear` 키는 보존). `public/data/forecast_history.json` 사본도 같이 갱신됩니다. 기존 `ai_overlay.json` 우선 적용과 3갈래 그래프 로직은 바뀌지 않았습니다.
 
+## 🛰️📊 파생 레이더 · 퀀트투자 비중복 교차 (shadow, 2026-12-23)
+
+사용자 당부("정확도 올리는 게 중요하니 안 겹치게 조절 잘 해라 / 확률에 노이즈 안 끼게")에 따라, 다른 앱의 신호는 **예언자 점수·기대수익률에 더하지 않고(shadow)** 겹치지 않는 직교 신호만 기록·표시합니다. (`scripts/deriv_quant_cross.py`)
+
+| 출처 | 가져오는 것 | 제외(중복) |
+|---|---|---|
+| `derivatives-radar` (Worker API `/api/us`·`/api/kr` + 공개 스냅샷 `derivatives-radar.pages.dev/data/predictions.json` 폴백) | **옵션 벽 거리**(콜 벽·풋 벽과 현재가 거리 %), **추정 GEX**(netM·ratio·regime·flip·flipDistPct), **공매도 5단계 신호등**(유동주식 대비 %·숏커버 일수 → 1~5단계) | PCR·IV·Max Pain·예측확률 — 스마트머니의 MarketData.app PCR·IV와 같은 계열이라 가져오지 않음 |
+| `quant-investing` (`quant_data.json` 공개 JSON) | GICS 대분류 평균(기본 가중 40/35/25)·상위 3종목, 섹터 구성종목 점수, 「한박자 선행」 TOP 5/10 과 신규 진입·이탈·1위 변경 | 이평선·RSI·MACD·모멘텀 등 기술 지표 — 예언자와 겹쳐 점수에 일절 가산하지 않음 |
+
+- **호출 예산**: Worker 는 섹터 대표 ETF(22) + 보유 29종목 + 섹터 대표 3종목(TSLA·MCD·COIN) + 한국 3종목(005930·000660·KOSDAQ) + 대표 ETF 실패 섹터의 대체 종목(은행 JPM·보험 PGR) = 최대 58심볼을 `data/derivatives_cache.json` 의 **같은 KST 날짜 캐시**로 하루 1회만 호출합니다(07:30·13:00·18:30 실행이 같은 날 캐시를 공유). Worker 응답 오류(1101 등) 종목은 공개 스냅샷으로 폴백하고 `as_of` 를 그대로 표시합니다. `derivatives-radar` 저장소는 비공개여서 GitHub Actions 가 원본을 직접 읽지 못하고, 공개 사본(`derivatives-radar.pages.dev`)은 배포가 늦을 수 있어 1순위가 아닌 폴백으로 씁니다.
+- **저장 위치**: 섹터별 `derivatives`(symbols[], primary_symbol, as_of, gex_regime, call_wall_dist_pct, put_wall_dist_pct, short, summary, shadow{applied:false, tilt_pp, parts, rule}) · `quant`(gics[], matched[], leaders, summary, shadow:true) · 최상위 `cross_indicators.derivatives`(보유종목 29 요약·섹터 요약·worker_calls·errors) · `cross_indicators.quant_investing`(leaders·top5·top10·top5_new·top5_out·leader_changed) · `shadow_signals` · `forecast_history.json` 스냅샷 `cross.derivatives/quant_investing` + 섹터별 `sectors[id].derivatives/quant`.
+- **점수 미반영**: `weather.score`·`weather.breakdown`·`future.calibrated`(3·12개월 기대) 계산식은 바뀌지 않았습니다. `shadow.tilt_pp` 는 향후 승률 검증을 위한 **가상 보정 기록**(GEX 양수 +0.5p·음수 −0.5p, 콜 벽 아래 1% 이내 −0.5p, 풋 벽 위 1% 이내 +0.5p, ±1.0p 상한, 기준일 7일 초과 시 미계산)이며 실제 점수에는 적용하지 않습니다.
+- **화면**: 섹터 상세 기상 카드 아래 `🛰️ 파생 레이더 교차` 박스(심볼별 콜/풋 벽 거리·GEX·공매도 5단계 막대, 공매도 상세 줄, 가상 shadow 보정 줄)와 `📊 퀀트투자 참고` 박스(대분류 평균·상위·구성종목·전체 1위·TOP5 변동)가 붙고, 전체 요약 히어로에는 `🛰️ GEX 음수`·`🩳 공매도 4단계+`·`📊 퀀트 선행 TOP5(shadow)` 알약이 표시됩니다.
+- **워크플로**: 워크플로 파일은 수정·푸시하지 않습니다(GitHub App 에 workflows 권한 없음). 대신 `stage_history_for_action()` 이 GitHub Actions(`GITHUB_ACTIONS=true`)에서 `data/derivatives_cache.json` 도 `git add` 해 두어, 기존 `git add … → commit → push` 단계가 `forecast_history.json` 과 함께 커밋하게 합니다(기존 시크릿·배포 흐름 그대로).
+
 ## 🧩 Pickle 미니앱 4종 교차 브리지 (`scripts/export_miniapp_bridge.py`, 2026-12-20)
 
 Pickle 미니앱(🔌 반도체 가격 추적 · 📡 이평선 레이더 · 🗂️ 종목 뉴스_앨범 · 📈 매일 증시_브리핑)의 데이터·상태는 워크스페이스 안에만 있어 GitHub Actions 가 직접 읽지 못한다. 그래서 이미 매일 깨어나는 예약 작업(📈 미국장 마감 브리핑 12:00 · 🔮 예언자 13:00 · 🔌 반도체 가격 피벗 감시 20:00)이 실행될 때 **`scripts/export_miniapp_bridge.py`** 가 미니앱의 공개 시장 신호만 뽑아 `data/miniapp_signals.json` · `public/data/miniapp_signals.json` 으로 내보낸다(피클 한도 추가 0 — 결정론적 파이썬 스크립트, 보유 수량·계좌 등 개인정보 없음).
@@ -174,6 +189,7 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 - `data/ai_overlay.json` — **Pickle AI(일일 업그레이드)가 편집하는 파일**. 섹터별 `weather_ai`, `notes`, `news`, `outlook`. `update_data.py`가 실행될 때 `sectors.json`의 해당 필드보다 우선 적용된다.
 - `scripts/crash_radar.py` — market-crash-alert 위험지수 순수 Python 포트 + 낙관 편향/크래시 리스크 보정 모델(`CALIB`, `SECTOR_RISK_BETA`).
 - `scripts/cross_sources.py` — mnav·stock-radar 공개 JSON 교차 지표 수집·요약(crypto·macro 섹터 `cross`).
+- `scripts/deriv_quant_cross.py` — 파생 레이더(옵션 벽·추정 GEX·공매도 5단계)·퀀트투자(섹터 순위·선행 TOP) 비중복 교차 신호(shadow, 점수 미반영) + `data/derivatives_cache.json` 하루 1회 캐시.
 - `scripts/options_flow.py` — MarketData.app 옵션 체인 수급(만기목록 → 대표 월물 1개 체인, PCR·평균 IV, 하루 52크레딧 예산·1일 캐시·키 없음 폴백).
 - `data/forecast_history.json` — `data_asof` 별 일일 기준점 스냅샷(섹터 날씨·기대수익률·교차 지표).
 - `public/` — PWA 정적 파일(`index.html`, `manifest.json`, `sw.js`, 아이콘, `data/` 사본). Cloudflare Pages direct upload 대상.

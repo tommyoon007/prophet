@@ -262,6 +262,21 @@
   .divbadge.dis{color:#ff9f5a;border-color:rgba(255,159,90,.45);background:rgba(255,159,90,.12)}
   .pill.div-acc{color:#3ddc97;border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
   .pill.div-dis{color:#ff9f5a;border-color:rgba(255,159,90,.45);background:rgba(255,159,90,.08)}
+  /* 🛰️ 파생 레이더 교차(옵션 벽·GEX·공매도) · 📊 퀀트투자 참고(shadow) */
+  .xbox{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:12.5px;line-height:1.55;color:var(--tx2);word-break:keep-all}
+  .xbox .xt{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px;margin-right:6px;color:var(--tx)}
+  .xbox .xmeta{font-size:11px;color:var(--tx3)}
+  .xbox b{color:var(--tx);font-weight:800}
+  .xbox .xsub{display:block;margin-top:4px;font-size:11px;color:var(--tx3);line-height:1.5}
+  .xbox .xrow{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:6px}
+  .xchip{font-size:11.5px;line-height:1.35;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx2);white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .xchip b{color:var(--tx);font-weight:800}
+  .xchip.up b,.xchip.up{color:var(--up)}
+  .xchip.down b,.xchip.down{color:var(--down)}
+  .shbars{display:inline-flex;gap:2px;vertical-align:middle;margin-left:3px}
+  .shbars i{width:11px;height:6px;border-radius:2px;display:inline-block;opacity:.2}
+  .shbars i.on{opacity:1}
+  .shbars i.cur{box-shadow:0 0 6px currentColor}
 </style>
 </head>
 <body>
@@ -421,6 +436,105 @@
     return '<div class="divbox ' + esc(dv.flag) + '"><span class="dv-t">' + title + '</span>' + esc(dv.note || "") +
       '<span class="dv-sub">📰↔📈 ' + bits.join(" · ") + ' · 규칙: 뉴스 악재+주가 버팀=매집 의심 / 뉴스 호재+주가 둔화=물량 소화</span></div>';
   }
+  /* ---------- 🛰️ 파생 레이더 직교 신호(옵션 벽·GEX·공매도 5단계) · 📊 퀀트투자 참고 — shadow ---------- */
+  var SHORT_COLS = ["#3ddc97", "#f2c94c", "#f2994a", "#ff6b6b", "#bb6bd9"];
+  function shortBars(level){
+    var h = '<span class="shbars" role="img" aria-label="공매도 ' + level + '단계">';
+    for(var i = 1; i <= 5; i++) h += '<i class="' + (i <= level ? "on" : "") + (i === level ? " cur" : "") + '" style="background:' + SHORT_COLS[i - 1] + ';color:' + SHORT_COLS[i - 1] + '"></i>';
+    return h + '</span>';
+  }
+  function gexMoney(m){
+    if(m == null || isNaN(m)) return "—";
+    var a = Math.abs(Number(m)), s = m > 0 ? "+" : (m < 0 ? "−" : "");
+    if(a >= 1000) return s + "$" + (a / 1000).toFixed(1) + "B";
+    return s + "$" + a.toFixed(1) + "M";
+  }
+  function gexRegimeKo(r){ return r === "positive" ? "양수" : r === "negative" ? "음수" : r === "neutral" ? "중립" : (r || "—"); }
+  function wallTxt(x){
+    var b = [];
+    if(x.call_wall != null && x.call_wall_dist_pct != null) b.push("콜 벽 " + fmt(x.call_wall) + " (" + pct(x.call_wall_dist_pct, 1) + ")");
+    if(x.put_wall != null && x.put_wall_dist_pct != null) b.push("풋 벽 " + fmt(x.put_wall) + " (" + pct(x.put_wall_dist_pct, 1) + ")");
+    if(x.gex_regime) b.push("GEX " + gexMoney(x.gex_net_m) + " " + gexRegimeKo(x.gex_regime));
+    if(x.gex_flip_dist_pct != null) b.push("플립 " + pct(x.gex_flip_dist_pct, 1));
+    return b.join(" · ");
+  }
+  function derivativesHtml(dv){
+    if(!dv || !dv.symbols || !dv.symbols.length) return "";
+    var h = '<div class="xbox"><span class="xt">🛰️ 파생 레이더 교차 — 옵션 벽 · 추정 GEX · 공매도</span>' +
+      '<span class="xmeta">기준 ' + esc(dv.as_of || "—") + ' · shadow(점수 미반영)</span>';
+    h += '<div class="xrow">';
+    dv.symbols.forEach(function(x){
+      var tone = x.gex_regime === "positive" ? " up" : x.gex_regime === "negative" ? " down" : "";
+      var sh = x.short ? (" · 🩳 " + x.short.level + "/5 " + esc(x.short.label) + shortBars(x.short.level)) : "";
+      var tip = (x.symbol || "") + " · 기준일 " + (x.as_of || "—") + " · " + (x.source === "worker" ? "Worker 실시간" : "공개 스냅샷") + (x.data_at ? " · " + x.data_at : "");
+      h += '<span class="xchip' + tone + '" title="' + esc(tip) + '"><b>' + esc(x.symbol) + '</b> ' + esc(wallTxt(x) || "데이터 없음") + sh + '</span>';
+    });
+    h += '</div>';
+    if(dv.short){
+      var si = dv.short, b = [];
+      if(si.percent_of_float != null) b.push("유동주식 대비 " + fmt(si.percent_of_float, 2) + "%");
+      if(si.days_to_cover != null) b.push("숏커버 " + fmt(si.days_to_cover, 2) + "일");
+      if(si.as_of) b.push(si.as_of + " 기준 · FINRA 약 2주 지연");
+      h += '<span class="xsub">🩳 <b>공매도 ' + si.level + '/5 ' + esc(si.label) + '</b> (' + esc(si.symbol || dv.primary_symbol || "") + ') — ' + esc(b.join(" · ")) + '</span>';
+    }
+    var shd = dv.shadow || {};
+    if(shd.tilt_pp != null) h += '<span class="xsub">가상 shadow 보정 ' + pp(shd.tilt_pp, 1) + ' (미적용 — 향후 검증용 기록)' + (shd.parts && shd.parts.length ? ' · ' + esc(shd.parts.join(", ")) : '') + '</span>';
+    h += '<span class="xsub">직교 신호만 표시: 옵션 벽 거리·추정 GEX·공매도 5단계. 스마트머니의 MarketData.app PCR·IV와 겹치는 값(PCR·Max Pain·예측확률)은 제외했고, 예언자 점수·기대수익률에는 반영하지 않습니다.</span>';
+    return h + '</div>';
+  }
+  function quantHtml(q){
+    if(!q) return "";
+    var h = '<div class="xbox"><span class="xt">📊 퀀트투자 참고 — 섹터 순위</span><span class="xmeta">기준 ' + esc(q.as_of || "—") + ' · 생성 ' + esc(q.generated_at || "—") + ' · shadow(점수 미반영)</span>';
+    var g = q.gics || [];
+    if(g.length){
+      h += '<div class="xrow">';
+      g.forEach(function(x){
+        var top = (x.top3 || []).map(function(t){ return t.ticker + " " + fmt(t.base, 1); }).join(" · ");
+        h += '<span class="xchip"><b>' + esc(x.gics_ko) + '</b> 평균 ' + fmt(x.avg_base, 1) + ' (' + x.count + '종목) · 상위 ' + esc(top) + '</span>';
+      });
+      h += '</div>';
+    }
+    if(q.matched && q.matched.length){
+      h += '<div class="xrow">';
+      q.matched.slice(0, 6).forEach(function(t){
+        h += '<span class="xchip"><b>' + esc(t.ticker) + '</b> 퀄 ' + fmt(t.quality, 0) + ' · 모멘 ' + fmt(t.momentum, 0) + ' · 어닝 ' + fmt(t.earnings, 0) + ' · 종합 ' + fmt(t.base, 1) + '</span>';
+      });
+      h += '</div>';
+    }
+    if(q.leaders){
+      var l = [], nm = {quality:"퀄리티", momentum:"모멘텀", earnings:"어닝"};
+      ["quality", "momentum", "earnings"].forEach(function(k2){
+        if(q.leaders[k2]) l.push(nm[k2] + " 1위 " + q.leaders[k2].ticker + " " + fmt(q.leaders[k2].score, 1));
+      });
+      if(l.length) h += '<span class="xsub">전체 1위 — ' + esc(l.join(" · ")) + '</span>';
+    }
+    if(q.top5_new && q.top5_new.length) h += '<span class="xsub">🎯 한박자 선행 TOP5 신규 진입: ' + esc(q.top5_new.join(", ")) + (q.top5_out && q.top5_out.length ? ' · 이탈: ' + esc(q.top5_out.join(", ")) : '') + '</span>';
+    h += '<span class="xsub">퀀트투자의 이평선·RSI·MACD 등은 예언자와 겹쳐 점수에 더하지 않았습니다. GICS 대분류 평균·상위 종목·순위 변동만 참고(shadow)로 표시합니다.</span>';
+    return h + '</div>';
+  }
+  function crossPillsHtml(){
+    var cx = DATA && DATA.cross_indicators; if(!cx) return "";
+    var out = [];
+    var dv = cx.derivatives;
+    if(dv && dv.sectors){
+      var neg = [], sq = [];
+      Object.keys(dv.sectors).forEach(function(k){
+        var v = dv.sectors[k] || {};
+        if(v.gex_regime === "negative") neg.push(v.primary_symbol || k);
+        if(v.short_level && v.short_level >= 4) sq.push(v.short_symbol || v.primary_symbol || k);
+      });
+      if(neg.length) out.push('<span class="pill">🛰️ GEX 음수: ' + esc(neg.join(" · ")) + '</span>');
+      if(sq.length) out.push('<span class="pill">🩳 공매도 4단계+: ' + esc(sq.join(" · ")) + '</span>');
+      if(!neg.length && !sq.length) out.push('<span class="pill">🛰️ 파생 레이더 직교 신호(shadow) 연결 · 기준 ' + esc(dv.as_of_max || "—") + '</span>');
+    }
+    var qi = cx.quant_investing;
+    if(qi && qi.top5 && qi.top5.length){
+      out.push('<span class="pill">📊 퀀트 선행 TOP5(shadow): ' + esc(qi.top5.map(function(x){ return x.ticker; }).join(" · ")) +
+        (qi.top5_new && qi.top5_new.length ? ' · 신규 ' + esc(qi.top5_new.join(", ")) : '') + '</span>');
+    }
+    if(!out.length) return "";
+    return '<div class="pills">' + out.join("") + '</div>';
+  }
   function findSector(id){
     if(!DATA) return null;
     for(var i = 0; i < DATA.sectors.length; i++) if(DATA.sectors[i].id === id) return DATA.sectors[i];
@@ -481,6 +595,7 @@
       });
       if(dps.length) h += '<div class="pills" title="' + esc(dsum.rule || "") + '">' + dps.join('') + '</div>';
     }
+    h += crossPillsHtml();
     h += '</section>';
 
     h += '<div class="grid" id="grid">';
@@ -506,6 +621,7 @@
          '<b>날씨</b>는 ⛈️ 태풍(0~20) → 🌧️ 흐림(21~40) → ⛅ 구름조금(41~60) → ☀️ 맑음(61~80) → 🔥 폭염/과열(81~100) 순서입니다. ' +
          '<b>🛡️ 크래시 레이더</b>는 미국 증시 폭락 조기경보(market-crash-alert)의 위험지수(0~100)로, 높아질수록 섹터별 민감도(β)만큼 온도와 3개월 기대가 낮아집니다. ' +
          '미래 3개월 곡선은 월가 목표가의 낙관 편향을 보정하고 기상 톤·6개월 추세·150일선 역풍을 반영해 산출합니다. ' +
+         '🛰️ 파생 레이더(옵션 벽·추정 GEX·공매도 5단계)와 📊 퀀트투자(섹터 순위·선행 TOP) 신호는 참고(shadow)로만 표시하고 온도·기대수익률에는 더하지 않습니다. ' +
          '섹터를 누르면 과거·현재·미래 펀더멘탈 그래프, 세계 뉴스의 미묘한 호재·악재 해석, 1~3개월 전망이 열립니다.</div></section>';
     $("view").innerHTML = h;
     Array.prototype.forEach.call($("view").querySelectorAll("[data-id]"), function(el){
@@ -543,6 +659,8 @@
     h += '</div>';
     h += smartMoneyHtml(s.smart_money);
     h += divergenceHtml(s.divergence);
+    h += derivativesHtml(s.derivatives);
+    h += quantHtml(s.quant);
     var calw = s.future && s.future.calibrated;
     var crw = DATA.crash_radar;
     if(calw && crw && crw.score != null){
