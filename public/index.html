@@ -517,11 +517,11 @@
     var out = [];
     var dv = cx.derivatives;
     if(dv && dv.sectors){
-      var neg = [], sq = [];
+      var neg = [], sq = [], seenN = {}, seenS = {};
       Object.keys(dv.sectors).forEach(function(k){
         var v = dv.sectors[k] || {};
-        if(v.gex_regime === "negative") neg.push(v.primary_symbol || k);
-        if(v.short_level && v.short_level >= 4) sq.push(v.short_symbol || v.primary_symbol || k);
+        if(v.gex_regime === "negative" && v.primary_symbol && !seenN[v.primary_symbol]){ seenN[v.primary_symbol] = 1; neg.push(v.primary_symbol); }
+        if(v.short_level && v.short_level >= 4 && v.short_symbol && !seenS[v.short_symbol]){ seenS[v.short_symbol] = 1; sq.push(v.short_symbol); }
       });
       if(neg.length) out.push('<span class="pill">🛰️ GEX 음수: ' + esc(neg.join(" · ")) + '</span>');
       if(sq.length) out.push('<span class="pill">🩳 공매도 4단계+: ' + esc(sq.join(" · ")) + '</span>');
