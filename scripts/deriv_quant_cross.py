@@ -77,8 +77,7 @@ SHORT_LEVELS = [
 KR_ALIASES = {"005930.KS": "005930", "000660.KS": "000660", "^KQ11": "KOSDAQ", "^KS11": "KS200"}
 KR_SYMBOLS = {"005930", "000660", "KOSDAQ"}
 
-# 대표 ETF Worker 가 응답 오류(1101 등)로 실패하는 섹터의 대체 대표 종목(순서대로 시도)
-PRIMARY_FALLBACK = {"banks": ["JPM"], "insurance": ["PGR", "AIG"]}
+# 대표 ETF Worker 가 응답 오류(1101 등)로 실패하는 섹터는 구성 종목 중 미국 개별주로 대체 시도 (7단계)
 
 # 공매도 잔고가 공시되지 않는 ETF(지수·섹터 ETF) — shortInterest 조회 대상에서 제외
 ETF_HINTS = set()
@@ -403,7 +402,7 @@ def _sector_symbol_roles(sec: dict, holdings: set, snapshot_syms: set) -> list[t
 def _worker_one(sym: str, market: str, kind: str):
     url = (DR_WORKER_URL if market == "us" else DR_WORKER_KR_URL).format(sym=urllib.parse.quote(sym))
     last_err = None
-    for attempt in range(2):  # 일시적 500/503 은 한 번 재시도 (CPU 1102 같은 고정 실패는 바로 폴백)
+    for attempt in range(3):  # Worker 500(1101/1102 CPU·일시 오류)는 잠깐 쉬고 재시도
         try:
             d = _get_json(url, timeout=40)
             if isinstance(d, dict) and d.get("ok"):
@@ -411,8 +410,8 @@ def _worker_one(sym: str, market: str, kind: str):
             last_err = "worker not ok"
         except Exception as e:  # noqa: BLE001
             last_err = str(e)[:100]
-        if attempt == 0:
-            time.sleep(0.6)
+        if attempt < 2:
+            time.sleep(0.5 + 0.9 * attempt)
     return sym, None, last_err or "worker failed"
 
 
@@ -531,20 +530,15 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
     to_fetch = []
     for sym, (mkt, kind) in need.items():
         entry = cache["worker"].get(sym)
-        if _cache_fresh_date(entry, today_kst):
-            if isinstance(entry.get("rec"), dict):
-                rec = dict(entry["rec"])
-                # 공매도 잔고는 별도 short 캐시(10일)를 우선 적용
-                se = cache["short"].get(sym)
-                if se and isinstance(se.get("data"), dict):
-                    rec["short"] = se["data"]
-                records[sym] = rec
-                cache_hits += 1
-                continue
-            if entry.get("error"):
-                # 같은 KST 날짜에 이미 실패한 심볼 — 하루 안에서 재시도하지 않는다
-                cache_hits += 1
-                continue
+        if _cache_fresh_date(entry, today_kst) and isinstance(entry.get("rec"), dict):
+            rec = dict(entry["rec"])
+            # 공매도 잔고는 별도 short 캐시(10일)를 우선 적용
+            se = cache["short"].get(sym)
+            if se and isinstance(se.get("data"), dict):
+                rec["short"] = se["data"]
+            records[sym] = rec
+            cache_hits += 1
+            continue
         to_fetch.append((sym, mkt, kind))
 
     # 5) Worker 호출 (실패 종목은 스냅샷으로 폴백). 최대 WORKER_MAX_CALLS 회.
@@ -571,10 +565,7 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
                             }
                     else:
                         errors.append(f"worker {sym}: {err}")
-                        cache["worker"][sym] = {
-                            "fetched_at": now.isoformat(timespec="seconds"),
-                            "kst_date": today_kst, "rec": None, "error": str(err)[:100],
-                        }
+                        # 실패는 캐시하지 않는다 — 다음 실행(같은 날이라도)에서 다시 시도
         except Exception as e:  # noqa: BLE001
             errors.append(f"worker 일괄 조회 실패: {str(e)[:100]}")
 
@@ -596,51 +587,38 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
             records[sym] = rec
             fallback_n += 1
 
-    # 7) 대표 ETF 가 실패한 섹터(은행 KBE·보험 IAK 등)는 대체 대표 종목으로 한 번 더 시도
-    fb_targets = []
+    # 7) 대표 ETF 가 실패한 섹터는 구성 종목 중 미국 개별주로 한 번 더 시도
+    #    (예: 은행 KBE→JPM, 보험 IAK→PGR, 통신 IYZ→VZ, 리츠 XLRE→AMT)
+    fb_plan = []
     for sec in sectors:
         sid = sec["id"]
         if any(s in records for s, _ in (roles.get(sid) or [])):
             continue
-        alts = PRIMARY_FALLBACK.get(sid) or []
-        if not alts:
-            continue
-        hit = False
-        for alt in alts:
+        cands = [t for t in (sec.get("tickers") or []) if _is_plain_us_symbol(t) and t not in need]
+        if cands:
+            fb_plan.append((sid, cands[:2]))
+    for sid, cands in fb_plan:
+        for alt in cands:
             entry = cache["worker"].get(alt)
-            if _cache_fresh_date(entry, today_kst):
-                if isinstance(entry.get("rec"), dict):
-                    records[alt] = dict(entry["rec"])
-                    cache_hits += 1
-                    roles.setdefault(sid, []).append((alt, "대표 종목(ETF 대체)"))
-                    hit = True
-                    break
-                if entry.get("error"):
-                    hit = True  # 오늘 이미 실패 — 건너뜀
-                    break
-        if not hit and calls < WORKER_MAX_CALLS:
-            fb_targets.append((sid, alts[0]))
-    if fb_targets:
-        try:
-            with cf.ThreadPoolExecutor(max_workers=2) as ex:
-                futs = {ex.submit(_worker_one, alt, "us", "stock"): (sid, alt) for sid, alt in fb_targets}
-                for f in cf.as_completed(futs):
-                    sid, alt = futs[f]
-                    _sym, rec, err = f.result()
-                    calls += 1
-                    if rec is not None:
-                        records[alt] = rec
-                        cache["worker"][alt] = {"fetched_at": now.isoformat(timespec="seconds"),
-                                                 "kst_date": today_kst, "rec": rec}
-                        if rec.get("short"):
-                            cache["short"][alt] = {"fetched_at": now.isoformat(timespec="seconds"), "data": rec["short"]}
-                        roles.setdefault(sid, []).append((alt, "대표 종목(ETF 대체)"))
-                    elif err:
-                        errors.append(f"worker 대체 {alt}: {err}")
-                        cache["worker"][alt] = {"fetched_at": now.isoformat(timespec="seconds"),
-                                                 "kst_date": today_kst, "rec": None, "error": str(err)[:100]}
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"worker 대체 조회 실패: {str(e)[:100]}")
+            if _cache_fresh_date(entry, today_kst) and isinstance(entry.get("rec"), dict):
+                records[alt] = dict(entry["rec"])
+                cache_hits += 1
+                roles.setdefault(sid, []).append((alt, "대표 종목(ETF 대체)"))
+                break
+            if calls >= WORKER_MAX_CALLS:
+                break
+            _sym, rec, err = _worker_one(alt, "us", "stock")
+            calls += 1
+            if rec is not None:
+                records[alt] = rec
+                cache["worker"][alt] = {"fetched_at": now.isoformat(timespec="seconds"),
+                                         "kst_date": today_kst, "rec": rec}
+                if rec.get("short"):
+                    cache["short"][alt] = {"fetched_at": now.isoformat(timespec="seconds"), "data": rec["short"]}
+                roles.setdefault(sid, []).append((alt, "대표 종목(ETF 대체)"))
+                break
+            if err:
+                errors.append(f"worker 대체 {alt}: {err}")
 
     # 8) 공매도 잔고 백필 — 공개 스냅샷 폴백 레코드(source=snapshot)에만 short 가 없으므로
     #    그런 미국 개별주만 Worker 로 보강한다(Worker 응답에는 shortInterest 가 함께 온다).
