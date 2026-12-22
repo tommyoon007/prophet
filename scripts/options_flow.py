@@ -27,7 +27,9 @@
     양방향 호가 레그가 2개 미만이면 호가 조건만 풀고, 그래도 없으면 None.
   · 신호(tone): PCR(미결제약정) ≥ 1.2 = bear(풋 우위·하락 헤지),
                  PCR ≤ 0.8 = bull(콜 우위), 그 사이 = neutral.
-    총 OI < 500계약이면 표본 적음(thin)으로 표시하고 tone 은 neutral.
+    총 OI < 2,000계약이면 표본 적음(thin)으로 표시하고 tone 은 neutral.
+    (2026-12-23 강화: 기존 500 → 2,000. IAK·IYZ·IYT처럼 거래가 얇은 섹터 ETF의 소수 주문이
+     PCR을 튀게 해 노이즈가 되는 것을 막는다. 기준값은 결과의 thin_threshold 필드에도 남긴다.)
 """
 from __future__ import annotations
 
@@ -58,7 +60,7 @@ KEY_ENV = "MARKETDATA_API_KEY"
 CACHE_KEEP_DAYS = 7
 NEAR_MONEY_PCT = 5.0        # 평균 IV 머니니스 밴드 ±5%
 IV_MIN, IV_MAX = 0.03, 3.0  # 유효 IV 범위 (0.0001 자리표시자·비정상 값 제외)
-THIN_TOTAL_OI = 500         # 총 OI 가 이보다 작으면 '표본 적음'
+THIN_TOTAL_OI = 2000        # 총 OI 가 이보다 작으면 '표본 적음' (2026-12-23: 500 → 2000, 얇은 ETF 노이즈 차단)
 TARGET_DTE_LO, TARGET_DTE_HI = 20, 45   # 대표 만기 선택 창(일)
 MIN_DTE = 7                 # 0DTE·초단기 만기 제외 최소 잔존일
 
@@ -440,6 +442,7 @@ def parse_chain(chain: dict, sym: str) -> dict | None:
         "iv_basis": iv_used,
         "iv_band_pct": NEAR_MONEY_PCT,
         "thin": thin,
+        "thin_threshold": THIN_TOTAL_OI,
         "tone": tone,
         "pcr_label": pcr_label,
         "summary": summ,
@@ -493,15 +496,19 @@ def collect_option_flows(sectors: list[dict], prev_options: dict | None = None) 
                 # 이번 수집 실패 → 이전 수집값 그대로 유지(안전 폴백)
                 out["sectors"][sid] = prev_options[sid]
 
-    if not key:
+    # 오늘 날짜 캐시를 먼저 읽는다 — 키가 없어도 오늘 캐시가 온전하면 캐시로 지표를 재계산한다
+    # (크레딧 0. 같은 날 other 실행이 이미 받아 둔 체인을 그대로 활용).
+    cache = _load_cache(cache_date)
+    need = [s for s in syms_all if s not in (cache.get("symbols") or {})]
+    if not key and need:
         errors.append("no_api_key")
         print("  · 옵션 수급: MARKETDATA_API_KEY 없음 — 이전 수집값으로 폴백(API 호출 0)", flush=True)
         build_sectors({})
         out["elapsed_s"] = round(time.time() - t0, 1)
         return out
-
-    cache = _load_cache(cache_date)
-    need = [s for s in syms_all if s not in (cache.get("symbols") or {})]
+    if not key and not need:
+        print(f"  · 옵션 수급: MARKETDATA_API_KEY 없음 · 오늘 캐시({cache_date}) 26개 ETF 완전 재사용 — API 호출 0으로 재계산",
+              flush=True)
     out["cache_hit"] = len(need) == 0
     budget = {"calls": 0, "limit": daily_call_budget()}
     if need:

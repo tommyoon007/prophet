@@ -9,6 +9,10 @@
      - https://data.sec.gov/submissions/CIK##########.json 에서 최근 30일 Form 4 공시 목록
      - 각 공시 원문 XML(https://www.sec.gov/Archives/edgar/data/...)의 nonDerivativeTransaction
        중 시장 매수(P)·매도(S) 코드만 집계 (RSU 지급 A·세금 원천징수 F·옵션 행사 M 등은 제외)
+     - 2026-12-23 잡음 필터 강화: ① 자동 계획 거래(Rule 10b5-1 — 문서의 aff10b5One 체크박스
+       또는 각주 문구) 제외 ② 초소액(주식수 × 주당가 < $25,000) 제외.
+       원문에 가격이 없는 거래(보상·증여성)도 값을 산정할 수 없어 소액으로 분류해 제외한다.
+       제외 건수는 티커별 planned_10b5_excluded·small_tx_excluded 와 최상위 insider_filter 에 남긴다.
      - SEC 공정 사용(최대 10 req/s)을 지켜 요청 간 0.12초 간격 + User-Agent 연락처 설정
 
   2) 섹터 대표 ETF·대표종목 자금 흐름 근사치 (Chaikin Money Flow 방식)
@@ -51,6 +55,7 @@ SEC_UA = "ProphetSmartMoney/1.0 (tommyoon007@gmail.com)"
 SEC_SLEEP = 0.12  # 공정 사용(최대 10 req/s)보다 여유 있게
 SEC_TIMEOUT = 20
 FORM4_WINDOW_DAYS = 30
+FORM4_MIN_VALUE_USD = 25_000  # 초소액 노이즈 컷오프 — 주식수 × 주당가($) 미만은 재량 매매로 보지 않는다
 MAX_DETAILS_PER_TICKER = 12
 YF_MAX_WORKERS = 8
 
@@ -151,38 +156,95 @@ def _form4_filings(cik: str, since: str) -> list[dict]:
     return out
 
 
-def _parse_form4(cik: str, accession: str, doc: str) -> list[tuple[str, float]] | None:
-    """Form 4 원문 XML 에서 nonDerivativeTransaction (transactionCode, shares) 목록."""
+def _child(el, name: str):
+    """직계 자식 중 local-name 이 name 인 첫 요소."""
+    for c in list(el):
+        if _local(c.tag) == name:
+            return c
+    return None
+
+
+def _val(el) -> str | None:
+    """요소 안의 <value> 텍스트(없으면 None)."""
+    if el is None:
+        return None
+    for v in el.iter():
+        if _local(v.tag) == "value" and v.text is not None:
+            t = v.text.strip()
+            if t != "":
+                return t
+    return None
+
+
+def _to_float(s) -> float | None:
+    if s is None:
+        return None
+    try:
+        return float(str(s).replace(",", "").replace("$", "").strip())
+    except ValueError:
+        return None
+
+
+_PLAN_10B5_1_RE = re.compile(r"10b5\s*[\-\u2011\u2012\u2013\u2014]?\s*1", re.I)
+
+
+def _parse_form4(cik: str, accession: str, doc: str) -> dict | None:
+    """Form 4 원문 XML 파싱 → {rows, aff10b5_1, footnote_10b5_1} | None.
+
+    rows: nonDerivativeTransaction 별 {code, shares, price, value, date, acquired_disposed}.
+       price/value 는 <transactionPricePerShare> 가 각주만 가리키는 경우 None.
+    aff10b5_1: 문서 머리 <aff10b5One> 체크박스(true/1) — 자동 계획 거래 포함 공시.
+    footnote_10b5_1: 각주 본문에 Rule 10b5-1 문구가 있는지(체크박스가 빠진 구형 서식 보완).
+    """
     name = str(doc or "").split("/")[-1]
     if not name.endswith(".xml") or not accession:
         return None
     url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}/{name}"
     raw = _sec_get(url)
     root = ET.fromstring(raw)
-    rows: list[tuple[str, float]] = []
+
+    aff_el = None
+    for el in root.iter():
+        if _local(el.tag) == "aff10b5One":
+            aff_el = el
+            break
+    aff_txt = (aff_el.text or "").strip().lower() if aff_el is not None else ""
+    aff10b5_1 = aff_txt in ("1", "true", "y", "yes")
+
+    footnote_10b5_1 = False
+    for el in root.iter():
+        if _local(el.tag) == "footnote":
+            txt = "".join(el.itertext())
+            if txt and _PLAN_10B5_1_RE.search(txt):
+                footnote_10b5_1 = True
+                break
+
+    rows: list[dict] = []
     for el in root.iter():
         if _local(el.tag) != "nonDerivativeTransaction":
             continue
-        code = None
-        shares = 0.0
-        for sub in el.iter():
-            tag = _local(sub.tag)
-            if tag == "transactionCode" and sub.text:
-                code = sub.text.strip().upper()
-            elif tag == "transactionShares":
-                for v in sub.iter():
-                    if _local(v.tag) == "value" and v.text:
-                        try:
-                            shares = float(str(v.text).replace(",", ""))
-                        except ValueError:
-                            shares = 0.0
+        coding = _child(el, "transactionCoding")
+        code_el = _child(coding, "transactionCode") if coding is not None else None
+        code = (code_el.text or "").strip().upper() if code_el is not None else None
+        amounts = _child(el, "transactionAmounts")
+        if amounts is None:
+            continue
+        shares = _to_float(_val(_child(amounts, "transactionShares"))) or 0.0
+        price = _to_float(_val(_child(amounts, "transactionPricePerShare")))
+        ad = _val(_child(amounts, "transactionAcquiredDisposedCode"))
+        td = _val(_child(el, "transactionDate"))
+        value = (shares * price) if (price is not None and price > 0 and shares > 0) else None
         if code:
-            rows.append((code, shares))
-    return rows
+            rows.append({"code": code, "shares": shares, "price": price,
+                         "value": value, "date": td, "acquired_disposed": ad})
+    return {"rows": rows, "aff10b5_1": aff10b5_1, "footnote_10b5_1": footnote_10b5_1}
 
 
 def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> dict:
-    """미국 상장 티커들의 최근 N일 Form 4 내부자 P/S 거래를 티커별로 집계."""
+    """미국 상장 티커들의 최근 N일 Form 4 내부자 재량 P/S 거래를 티커별로 집계.
+
+    제외: 비재량 코드(A·F·M·G 등) · Rule 10b5-1 자동 계획 · $25,000 미만(또는 가격 미상) 소액.
+    """
     cmap = _cik_map()
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -203,25 +265,45 @@ def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> di
             continue
         buys = sells = 0
         buy_shares = sell_shares = 0.0
+        buy_value = sell_value = 0.0
         other = 0
+        planned_excluded = 0
+        small_excluded = 0
+        plan_docs = 0
         parsed = 0
         for f in filings[:MAX_DETAILS_PER_TICKER]:
             try:
-                rows = _parse_form4(cik, f["accession"], f["doc"])
+                doc4 = _parse_form4(cik, f["accession"], f["doc"])
             except Exception:  # noqa: BLE001
                 continue
-            if rows is None:
+            if doc4 is None:
                 continue
             parsed += 1
-            for code, sh in rows:
+            is_plan = bool(doc4.get("aff10b5_1") or doc4.get("footnote_10b5_1"))
+            if is_plan:
+                plan_docs += 1
+            for r in doc4.get("rows") or []:
+                code = r.get("code")
+                if code not in ("P", "S"):
+                    other += 1
+                    continue
+                if is_plan:
+                    # 10b5-1 자동 계획 매수/매도 — 재량 판단이 아니므로 제외
+                    planned_excluded += 1
+                    continue
+                val = r.get("value")
+                if val is None or val < FORM4_MIN_VALUE_USD:
+                    # 초소액 또는 가격 미상(보상·증여성) — 노이즈로 제외
+                    small_excluded += 1
+                    continue
                 if code == "P":
                     buys += 1
-                    buy_shares += sh
-                elif code == "S":
-                    sells += 1
-                    sell_shares += sh
+                    buy_shares += r.get("shares") or 0.0
+                    buy_value += val
                 else:
-                    other += 1
+                    sells += 1
+                    sell_shares += r.get("shares") or 0.0
+                    sell_value += val
         if buys == 0 and sells == 0:
             verdict = "거래 없음"
             tone = "none"
@@ -246,7 +328,12 @@ def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> di
             "buy_shares": int(round(buy_shares)),
             "sell_shares": int(round(sell_shares)),
             "net_shares": int(round(buy_shares - sell_shares)),
+            "buy_value_usd": int(round(buy_value)),
+            "sell_value_usd": int(round(sell_value)),
             "other_tx": other,
+            "planned_10b5_excluded": planned_excluded,
+            "small_tx_excluded": small_excluded,
+            "planned_10b5_docs": plan_docs,
             "verdict": verdict,
             "tone": tone,
         }
@@ -262,20 +349,29 @@ def aggregate_insider(sym_stats: list[dict]) -> dict | None:
     sells = sum(r.get("sell_count") or 0 for r in rows)
     buy_sh = sum(r.get("buy_shares") or 0 for r in rows)
     sell_sh = sum(r.get("sell_shares") or 0 for r in rows)
+    buy_val = sum(r.get("buy_value_usd") or 0 for r in rows)
+    sell_val = sum(r.get("sell_value_usd") or 0 for r in rows)
+    planned_ex = sum(r.get("planned_10b5_excluded") or 0 for r in rows)
+    small_ex = sum(r.get("small_tx_excluded") or 0 for r in rows)
     filings = sum(r.get("form4_filings") or 0 for r in rows)
     ratio = round(buys / sells, 2) if sells else None
+    excl_note = ""
+    if planned_ex or small_ex:
+        excl_note = f" · 제외: 10b5-1 자동계획 {planned_ex}건·$25k 미만/가격미상 {small_ex}건"
     if buys == 0 and sells == 0:
         verdict, tone = "거래 없음", "none"
-        summary = f"최근 30일 내부자 Form 4 매매 없음 (미국 종목 {len(rows)}개 조회)"
+        summary = f"최근 30일 내부자 Form 4 재량 매매 없음 (미국 종목 {len(rows)}개 조회){excl_note}"
     elif buys > sells:
         verdict, tone = "순매수", "buy"
-        summary = f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (비율 {ratio if ratio is not None else '매수만'}) — 순매수 우위"
+        summary = (f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (비율 {ratio if ratio is not None else '매수만'}) — 순매수 우위"
+                   f" (매수 ${buy_val/1e6:.1f}M·매도 ${sell_val/1e6:.1f}M){excl_note}")
     elif sells > buys:
         verdict, tone = "순매도", "sell"
-        summary = f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (비율 {ratio}) — 순매도 우위"
+        summary = (f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (비율 {ratio}) — 순매도 우위"
+                   f" (매수 ${buy_val/1e6:.1f}M·매도 ${sell_val/1e6:.1f}M){excl_note}")
     else:
         verdict, tone = "혼재", "mixed"
-        summary = f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (균형)"
+        summary = f"임원 내부자 매수 {buys}건 · 매도 {sells}건 (균형){excl_note}"
     return {
         "available": True,
         "tickers_checked": len(rows),
@@ -286,6 +382,10 @@ def aggregate_insider(sym_stats: list[dict]) -> dict | None:
         "buy_shares": int(buy_sh),
         "sell_shares": int(sell_sh),
         "net_shares": int(buy_sh - sell_sh),
+        "buy_value_usd": int(buy_val),
+        "sell_value_usd": int(sell_val),
+        "planned_10b5_excluded": planned_ex,
+        "small_tx_excluded": small_ex,
         "net_buying": (buys > sells) if (buys or sells) else None,
         "verdict": verdict,
         "tone": tone,
@@ -699,6 +799,9 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
                     "buys": ist.get("buy_count"), "sells": ist.get("sell_count"),
                     "buy_shares": ist.get("buy_shares"), "sell_shares": ist.get("sell_shares"),
                     "net_shares": ist.get("net_shares"), "filings": ist.get("form4_filings"),
+                    "buy_value_usd": ist.get("buy_value_usd"), "sell_value_usd": ist.get("sell_value_usd"),
+                    "planned_10b5_excluded": ist.get("planned_10b5_excluded"),
+                    "small_tx_excluded": ist.get("small_tx_excluded"),
                     "verdict": ist.get("verdict"), "tone": ist.get("tone"),
                 }
             ex = extras.get(sym)
@@ -749,11 +852,27 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
             f["summary"] = _flow_summary(sym, f)
             etf_flows[sym] = f
     print(f"[스마트머니] {len(out_sectors)}개 산업군 · ETF 흐름 {len(etf_flows)}개 · {time.time()-t0:.0f}s", flush=True)
+    _ins_rows = [v for v in (insider_all.get("tickers") or {}).values() if isinstance(v, dict) and v.get("available")]
+    insider_filter = {
+        "rule": ("SEC EDGAR Form 4 nonDerivativeTransaction 중 재량 시장거래 P(매수)·S(매도)만 집계. "
+                 "Rule 10b5-1 자동 계획(문서 aff10b5One 또는 각주 문구)·$25,000 미만(또는 가격 미상)·"
+                 "비재량 코드(A·F·M·G 등)는 제외"),
+        "min_value_usd": FORM4_MIN_VALUE_USD,
+        "tickers_available": len(_ins_rows),
+        "counted_p_s": sum((v.get("buy_count") or 0) + (v.get("sell_count") or 0) for v in _ins_rows),
+        "planned_10b5_excluded": sum(v.get("planned_10b5_excluded") or 0 for v in _ins_rows),
+        "small_tx_excluded": sum(v.get("small_tx_excluded") or 0 for v in _ins_rows),
+        "other_tx": sum(v.get("other_tx") or 0 for v in _ins_rows),
+        "note": ("10b5-1 여부는 Form 4 XML 머리의 aff10b5One 체크박스와 각주(10b5-1 문구)로 판별한다. "
+                 "체크박스가 한 공시에 붙으면 그 공시의 P·S 를 모두 자동계획으로 보아 제외(보수적). "
+                 "가격이 각주로만 적혀 거래금액을 알 수 없는 P·S 도 소액으로 분류해 제외한다."),
+    }
     return {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "window_days": days,
         "sectors": out_sectors,
         "etf_flows": etf_flows,
+        "insider_filter": insider_filter,
         "options": {
             "updated_at": opt_doc.get("updated_at"),
             "cache_date": opt_doc.get("cache_date"),

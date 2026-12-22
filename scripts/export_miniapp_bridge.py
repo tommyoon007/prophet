@@ -41,6 +41,8 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
+from freshness import MAX_TRADING_DAYS, staleness
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # repos/prophet
 WORKSPACE = Path(os.environ.get("PICKLE_WORKSPACE") or ("/workspace" if Path("/workspace").exists() else ROOT.parent.parent))
@@ -148,9 +150,9 @@ def _date(s: str) -> dt.date | None:
 # ─────────────────────────── 1) 🔌 반도체 가격 추적 ───────────────────────────
 
 SEMI_SPOT = [
-    ("dram5_spot", "DDR5 16Gb 현물가", 0.5, 7),
-    ("dram4_spot", "DDR4 8Gb 현물가", 0.3, 7),
-    ("nand512_spot", "512Gb TLC NAND 웨이퍼", 0.2, 14),
+    ("dram5_spot", "DDR5 16Gb 현물가", 0.5, MAX_TRADING_DAYS),
+    ("dram4_spot", "DDR4 8Gb 현물가", 0.3, MAX_TRADING_DAYS),
+    ("nand512_spot", "512Gb TLC NAND 웨이퍼", 0.2, MAX_TRADING_DAYS),
 ]
 SEMI_CONTRACT = [
     ("dram5_contract", "DDR5 16Gb 고정거래가"),
@@ -208,9 +210,9 @@ def _semi_signal_at(series: dict, asof: str):
         st = _series_stats(series.get(key) or [], asof)
         if not st:
             continue
-        age = (d0 - _date(st["date"])).days if (d0 and _date(st["date"])) else 999
-        if age > max_stale_days:
-            parts[key] = {"trend": None, "stale": True}
+        st_stal = staleness(st["date"], d0, max_stale_days) if d0 else {"stale": True, "reason": "asof 없음"}
+        if st_stal["stale"]:
+            parts[key] = {"trend": None, "stale": True, "stale_reason": st_stal["reason"]}
             continue
         trend = _trend_of(st["streak"], st["chg_5_pct"])
         parts[key] = {"trend": trend, "stale": False}
@@ -262,8 +264,9 @@ def build_semiconductor(db_path: Path | None) -> dict | None:
         st = _series_stats(series.get(key) or [], asof) if series.get(key) else None
         if not st:
             continue
-        age = (_date(asof) - _date(st["date"])).days if _date(st["date"]) else 999
-        stale = age > max_stale_days
+        st_stal = staleness(st["date"], _date(asof), max_stale_days)
+        stale = (not _date(asof)) or st_stal["stale"]
+        age = st_stal.get("age_days")
         trend = None if stale else _trend_of(st["streak"], st["chg_5_pct"])
         trend_map[key] = trend
         pivot_up = bool(st["streak"] >= 3 and st["prior_step_pct"] is not None and st["prior_step_pct"] < 0)
@@ -275,6 +278,8 @@ def build_semiconductor(db_path: Path | None) -> dict | None:
             "chg_pct": st["chg_pct"], "streak": st["streak"],
             "chg_5_pct": st["chg_5_pct"], "chg_20_pct": st["chg_20_pct"],
             "trend": trend, "stale": stale, "stale_days": age if stale else None,
+            "stale_trading_days": st_stal.get("trading_days") if stale else None,
+            "stale_reason": (st_stal.get("reason") if stale else None),
             "pivot_up": pivot_up, "pivot_down": pivot_down,
         }
 
@@ -336,8 +341,16 @@ def build_semiconductor(db_path: Path | None) -> dict | None:
     if cb:
         summary += " | " + " · ".join(cb)
 
+    # asof 자체가 오래됐으면(거래일 3일 초과) 예언자 온도 보정(+3/−3p)에서 제외한다
+    asof_st = staleness(asof, now_kst().date(), MAX_TRADING_DAYS)
+    if asof_st["stale"]:
+        summary += f" | ⚠️ 기준일 초과(거래일 {asof_st.get('trading_days')}일) — 온도 보정 제외"
+
     return {
         "asof": asof, "signal": overall, "score": score,
+        "stale": asof_st["stale"],
+        "stale_reason": asof_st["reason"] if asof_st["stale"] else None,
+        "stale_policy": f"현물 기준일이 미국 거래일 {MAX_TRADING_DAYS}거래일 초과 시 stale — 반도체 온도 보정 제외",
         "signals": {k: v for k, v in trend_map.items()},
         "items": items, "contracts": contracts,
         "pivot": {"up": pivot_up_keys, "down": pivot_down_keys},
@@ -588,6 +601,8 @@ def build_radar(prev_block: dict | None, fetch_extras: bool = True) -> dict | No
         "data_date": data_date,
         "generated_at_kst": doc.get("generated_at_kst"),
         "generated_at": doc.get("generated_at"),
+        "stale": staleness(data_date, now_kst().date(), MAX_TRADING_DAYS)["stale"],
+        "stale_reason": staleness(data_date, now_kst().date(), MAX_TRADING_DAYS)["reason"],
         "near_pct": NEAR_PCT,
         "confluence_tol_pct": CONFLUENCE_TOL_PCT,
         "code_labels": CODE_LABEL,
@@ -809,8 +824,11 @@ def build_news(db_path: Path | None) -> dict | None:
     if surges_today:
         summary += " · 당일 " + ", ".join(f"{x['ticker']} {x['n']}건({x['tone']})" for x in surges_today[:5])
 
+    _ns_st = staleness(asof, now_kst().date(), MAX_TRADING_DAYS)
     return {
         "asof": asof,
+        "stale": _ns_st["stale"],
+        "stale_reason": _ns_st["reason"],
         "window_dates": [dates[max(0, len(dates) - 10)], asof],
         "count": len(tickers_cur),
         "tickers": tickers_cur,
@@ -941,8 +959,11 @@ def build_briefing() -> dict | None:
         bits.append(f"매크로 ETF 자금 {macro_flow_dir}" + (f"({macro_flow_20d:+.1f}B$)" if macro_flow_20d is not None else ""))
     summary = " · ".join(bits)
 
+    _br_st = staleness(date_s, now_kst().date(), MAX_TRADING_DAYS)
     return {
         "asof": date_s, "id": latest.get("id"), "kind": latest.get("kind"), "title": title,
+        "stale": _br_st["stale"],
+        "stale_reason": _br_st["reason"],
         **scored,
         "macro_flow_direction": macro_flow_dir, "macro_flow_20d_usd_b": macro_flow_20d,
         "history": hist,

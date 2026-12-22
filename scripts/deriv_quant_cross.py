@@ -42,6 +42,7 @@ import urllib.request
 from pathlib import Path
 
 from options_flow import SECTOR_OPTION_TICKERS
+from freshness import MAX_TRADING_DAYS, staleness
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -60,7 +61,7 @@ STOCK_RADAR_URL = "https://tommyoon007.github.io/stock-radar/data/radar.json"
 CACHE_FILE = DATA / "derivatives_cache.json"
 WORKER_MAX_CALLS = 64       # 하루 1회(같은 KST 날짜 캐시) 상한 — ETF 22 + 보유 29 + 대표 3 + 한국 3 = 57
 SHORT_TTL_DAYS = 10         # FINRA 공매도 잔고는 월 2회 공시 → 10일 캐시(같은 응답에서 재사용)
-FRESH_MAX_DAYS = 7          # 기준일이 이보다 오래되면 shadow 가상 보정(tilt_pp)을 계산하지 않는다
+FRESH_MAX_TRADING_DAYS = MAX_TRADING_DAYS  # 기준일이 미국 거래일 3거래일을 넘으면 stale — shadow 가상 보정(tilt_pp) 계산·표시에서 제외
 NEAR_WALL_PCT = 1.0         # 콜 벽 아래 1% 이내 = 저항 근접 / 풋 벽 위 1% 이내 = 지지 근접
 TILT_CAP = 1.0              # shadow 가상 보정 상한 ±1.0p (실제 점수에는 미적용)
 
@@ -103,8 +104,8 @@ GICS_KO_TO_SECTORS = {
 SHADOW_TILT_RULE = (
     "가상 shadow 보정(미적용): 대표 ETF의 추정 GEX 양수(+0.5p)·음수(−0.5p) + "
     "현재가가 콜 벽 아래 1% 이내(저항, −0.5p) / 풋 벽 위 1% 이내(지지, +0.5p), 합산 ±1.0p 상한. "
-    "기준일이 7일을 넘으면 계산하지 않는다. 예언자 weather.score·future.calibrated 에는 반영하지 않고 "
-    "forecast_history.json 스냅샷에만 쌓아 나중에 승률로 검증한다."
+    "기준일(as_of)이 미국 거래일 기준 3거래일을 넘으면(주말·NYSE 공휴일 제외) 계산하지 않고 stale 로 표시한다. "
+    "예언자 weather.score·future.calibrated 에는 반영하지 않고 forecast_history.json 스냅샷에만 쌓아 나중에 승률로 검증한다."
 )
 QUANT_NOTE = (
     "퀀트투자 참고(shadow·점수 미반영): 이평선·RSI·MACD 등 기술 지표가 예언자와 겹쳐 점수에 더하지 않는다. "
@@ -416,13 +417,18 @@ def _worker_one(sym: str, market: str, kind: str):
 
 
 def _shadow_tilt(primary: dict | None, today: dt.date) -> dict:
-    """미래 검증용 가상 보정(±1.0p 상한). 실제 예언자 점수에는 반영하지 않는다."""
+    """미래 검증용 가상 보정(±1.0p 상한). 실제 예언자 점수에는 반영하지 않는다.
+
+    기준일(as_of)이 미국 거래일 3거래일을 초과하면 stale → tilt_pp 를 계산하지 않는다.
+    """
     if not primary:
-        return {"applied": False, "fresh": False, "tilt_pp": None, "parts": []}
-    d = _parse_date(primary.get("as_of"))
-    fresh = d is not None and abs((today - d).days) <= FRESH_MAX_DAYS
-    if not fresh:
-        return {"applied": False, "fresh": False, "tilt_pp": None, "parts": [], "note": "기준일 7일 초과 — 계산 안 함"}
+        return {"applied": False, "fresh": False, "stale": True, "tilt_pp": None, "parts": [],
+                "stale_reason": "대표 ETF 레코드 없음"}
+    st = staleness(primary.get("as_of"), today, FRESH_MAX_TRADING_DAYS)
+    if st["stale"]:
+        return {"applied": False, "fresh": False, "stale": True, "tilt_pp": None, "parts": [],
+                "as_of": primary.get("as_of"), "trading_days": st.get("trading_days"),
+                "stale_reason": st["reason"]}
     tilt, parts = 0.0, []
     regime = primary.get("gex_regime")
     if regime == "positive":
@@ -439,7 +445,8 @@ def _shadow_tilt(primary: dict | None, today: dt.date) -> dict:
         tilt += 0.5
         parts.append(f"풋 벽 {pw:+.1f}% 지지 +0.5p")
     tilt = max(-TILT_CAP, min(TILT_CAP, tilt))
-    return {"applied": False, "fresh": True, "tilt_pp": round(tilt, 2), "parts": parts}
+    return {"applied": False, "fresh": True, "stale": False, "tilt_pp": round(tilt, 2), "parts": parts,
+            "as_of": primary.get("as_of"), "trading_days": st.get("trading_days")}
 
 
 def _sector_summary(primary: dict | None, syms: list[dict], short: dict | None) -> str:
@@ -683,14 +690,29 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
         as_of_max = max(as_dates) if as_dates else None
         shadow = _shadow_tilt(primary, today_date)
         shadow["rule"] = SHADOW_TILT_RULE
+        prim_as_of = primary.get("as_of") or as_of_max
+        prim_st = staleness(prim_as_of, today_date, FRESH_MAX_TRADING_DAYS)
+        # 심볼별로도 stale_flag — 오래된 스냅샷 폴백 레코드가 신선한 신호처럼 보이지 않게 표시
+        syms_marked = []
+        for x in syms:
+            sx = dict(x)
+            xst = staleness(x.get("as_of"), today_date, FRESH_MAX_TRADING_DAYS)
+            sx["stale"] = xst["stale"]
+            if xst["stale"]:
+                sx["stale_reason"] = xst["reason"]
+            syms_marked.append(sx)
         block = {
             "source": "derivatives-radar",
             "url": DR_APP_URL,
             "fetched_at": now.isoformat(timespec="seconds"),
-            "as_of": primary.get("as_of") or as_of_max,
+            "as_of": prim_as_of,
             "as_of_max": as_of_max,
             "primary_symbol": primary.get("symbol"),
-            "symbols": syms,
+            "primary_source": primary.get("source"),
+            "stale": prim_st["stale"],
+            "stale_reason": prim_st["reason"] if prim_st["stale"] else None,
+            "trading_days": prim_st.get("trading_days"),
+            "symbols": syms_marked,
             "gex_regime": primary.get("gex_regime"),
             "gex_net_m": primary.get("gex_net_m"),
             "gex_flip_dist_pct": primary.get("gex_flip_dist_pct"),
@@ -707,8 +729,12 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
         sector_blocks[sid] = block
         top_sectors[sid] = {
             "primary_symbol": primary.get("symbol"),
-            "as_of": primary.get("as_of") or as_of_max,
+            "as_of": prim_as_of,
             "as_of_max": as_of_max,
+            "primary_source": primary.get("source"),
+            "stale": prim_st["stale"],
+            "stale_reason": prim_st["reason"] if prim_st["stale"] else None,
+            "trading_days": prim_st.get("trading_days"),
             "gex_regime": primary.get("gex_regime"),
             "call_wall_dist_pct": primary.get("call_wall_dist_pct"),
             "put_wall_dist_pct": primary.get("put_wall_dist_pct"),
@@ -735,6 +761,7 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
 
     # 11) 최상위 메타 블록
     as_dates_all = [x.get("as_of") for x in records.values() if x.get("as_of")]
+    stale_sector_ids = [sid for sid, v in top_sectors.items() if v.get("stale")]
     top = {
         "source": "derivatives-radar",
         "url": DR_APP_URL,
@@ -747,6 +774,10 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
         "worker_calls": calls,
         "worker_cache_hits": cache_hits,
         "snapshot_fallback": fallback_n,
+        "stale_policy": (f"기준일(as_of)이 미국 거래일 {FRESH_MAX_TRADING_DAYS}거래일을 초과하면(주말·NYSE 공휴일 제외) "
+                         "stale: true 로 표시하고 shadow.tilt_pp 를 계산하지 않는다(점수 미반영)"),
+        "stale_sector_count": len(stale_sector_ids),
+        "stale_sectors": stale_sector_ids,
         "pcr_iv_excluded": True,
         "orthogonal_signals": ["option_wall_distance", "gex", "short_interest_5level"],
         "excluded_overlap": ["pcr", "iv", "max_pain", "scenario_probability"],
@@ -924,6 +955,8 @@ def _collect_quant(sectors: list[dict], prev_quant: dict | None, now: dt.datetim
         "fetched_at": now.isoformat(timespec="seconds"),
         "universe": meta.get("count"),
         "weights_default": meta.get("weightsDefault"),
+        "stale": staleness(meta.get("as_of"), now.date(), FRESH_MAX_TRADING_DAYS)["stale"],
+        "stale_reason": staleness(meta.get("as_of"), now.date(), FRESH_MAX_TRADING_DAYS)["reason"],
         "leaders": meta.get("leaders"),
         "top5": top5,
         "top10": [{k: x[k] for k in ("ticker", "name", "sector", "base", "lead_score")} for x in top10],
@@ -987,6 +1020,9 @@ def compact_derivatives_history(top: dict | None) -> dict | None:
         "source": top.get("source"), "as_of_max": top.get("as_of_max"),
         "fetched_at": top.get("fetched_at"), "symbol_count": top.get("symbol_count"),
         "worker_calls": top.get("worker_calls"), "pcr_iv_excluded": True,
+        "stale_sector_count": top.get("stale_sector_count"),
+        "stale_sectors": top.get("stale_sectors"),
+        "stale_policy": top.get("stale_policy"),
         "orthogonal_signals": top.get("orthogonal_signals"),
         "sectors": {
             sid: {
@@ -995,6 +1031,9 @@ def compact_derivatives_history(top: dict | None) -> dict | None:
                 "put_wall_dist_pct": v.get("put_wall_dist_pct"),
                 "short_level": v.get("short_level"),
                 "shadow_tilt_pp": v.get("shadow_tilt_pp"),
+                "stale": v.get("stale"),
+                "stale_reason": v.get("stale_reason"),
+                "trading_days": v.get("trading_days"),
             }
             for sid, v in (top.get("sectors") or {}).items()
         },

@@ -45,11 +45,11 @@
 
 | 지표 | 출처 | 내용 |
 |---|---|---|
-| SEC Form 4 내부자 매수/매도 | SEC EDGAR (`data.sec.gov/submissions/CIK*.json` + 원문 XML, User-Agent 연락처·요청 간 0.12초 간격) | 최근 30일 미국 상장 개별주 임원의 시장 매수(P)·매도(S) 건수·주식 수, 순매수/순매도 판정 (RSU 지급 A·원천징수 F·옵션 행사 M 등 제외) |
+| SEC Form 4 내부자 매수/매도 | SEC EDGAR (`data.sec.gov/submissions/CIK*.json` + 원문 XML, User-Agent 연락처·요청 간 0.12초 간격) | 최근 30일 미국 상장 개별주 임원의 **재량 시장 매수(P)·매도(S)** 건수·주식 수·거래금액, 순매수/순매도 판정. 제외: RSU 지급 A·원천징수 F·옵션 행사 M·증여 G 등 비재량 코드, **Rule 10b5-1 자동 계획**(`aff10b5One` 체크박스/각주 문구), **$25,000 미만 또는 가격 미상 소액**. 제외 건수는 `planned_10b5_excluded`·`small_tx_excluded`, 최상위 `smart_money.insider_filter` 에 남김 |
 | ETF·대표종목 자금 흐름 근사치 | Yahoo Finance 일봉 고가·저가·종가·거래량 | 20일 Chaikin Money Flow 누적 달러 자금 흐름(`flow_20d_usd_b`), 유입/유출 비율(`flow_ratio_20d_pct`), 거래량 비율(`volume_ratio_20d`), 20일 가격 변화. 섹터에 ETF가 있으면 ETF 우선(암호화폐는 IBIT), 주요 ETF(XLK·XLF·XLE·XLV·XLI·ITA·SOXX·IBIT 등 22개)는 `smart_money.etf_flows`에도 별도 저장 |
 | 실적 서프라이즈율 | yfinance `earnings_history` | 종목별 최근 분기 EPS 서프라이즈(%), 최근 4분기 평균·비트 수. 섹터 평균은 이상치(±100%)를 완화(윈저라이즈) |
 | 애널리스트 목표가·등급 변화 | yfinance `upgrades_downgrades`, `analyst_price_targets` | 최근 30일 등급 상향/하향 건수, 목표가 상향/하향·평균 변화율(%), 컨센서스 목표가 여력. 30일 내 기록이 없으면 '가장 최신 기록 기준 30일 창'으로 폴백하고 `window_fallback=true`로 표시 |
-| ETF 옵션 수급 — PCR·평균 IV | MarketData.app (`/v1/options/expirations/{SYM}/` → `/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD`, `scripts/options_flow.py`) | 28개 산업군 대표 ETF(중복 섹터는 같은 ETF 공유, 유니크 26개)의 **0DTE 제외 20~45일 대표 월물 1개** 옵션 체인. 풋/콜 미결제약정 비율(`pcr_oi`)·거래량 비율(`pcr_volume`), 평균 IV(`avg_iv_pct` — 현물 ±5% 행사가·유효 IV 3~300%·양방향 호가 레그의 OI 가중 평균), 콜/풋 OI·거래량 합계. 신호 `tone`: PCR ≥ 1.2 `bear`(풋 우위·하락 헤지) / ≤ 0.8 `bull`(콜 우위) / 그 외 `neutral`, 총 OI 500계약 미만은 `thin`(표본 적음). 하루 최대 52크레딧(26 ETF × 만기목록 1 + 체인 1)으로 제한하고 `scripts/.cache/marketdata_options_YYYY-MM-DD.json` 하루 캐시 사용(같은 날 재실행 시 API 0회). `MARKETDATA_API_KEY` 는 환경변수에서만 읽고, 없으면 에러 없이 이전 `sectors.json`의 `smart_money.options` 로 폴백 |
+| ETF 옵션 수급 — PCR·평균 IV | MarketData.app (`/v1/options/expirations/{SYM}/` → `/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD`, `scripts/options_flow.py`) | 28개 산업군 대표 ETF(중복 섹터는 같은 ETF 공유, 유니크 26개)의 **0DTE 제외 20~45일 대표 월물 1개** 옵션 체인. 풋/콜 미결제약정 비율(`pcr_oi`)·거래량 비율(`pcr_volume`), 평균 IV(`avg_iv_pct` — 현물 ±5% 행사가·유효 IV 3~300%·양방향 호가 레그의 OI 가중 평균), 콜/풋 OI·거래량 합계. 신호 `tone`: PCR ≥ 1.2 `bear`(풋 우위·하락 헤지) / ≤ 0.8 `bull`(콜 우위) / 그 외 `neutral`, **총 OI 2,000계약 미만은 `thin`(표본 적음, 2026-12-23 500→2,000 상향)**. 하루 최대 52크레딧(26 ETF × 만기목록 1 + 체인 1)으로 제한하고 `scripts/.cache/marketdata_options_YYYY-MM-DD.json` 하루 캐시 사용(같은 날 재실행 시 API 0회, 키가 없어도 오늘 캐시가 온전하면 캐시로 재계산). `MARKETDATA_API_KEY` 는 환경변수에서만 읽고, 없으면 에러 없이 이전 `sectors.json`의 `smart_money.options` 로 폴백 |
 
 각 섹터 상세 상단(기상 카드)에는 `🏛️ 내부자`, `💵 ETF 자금`, `📊 실적`, `🎯 애널`, `📈 옵션` 5개 칩이 작은 지표 줄(`.smrow`, flex-wrap)로 표시됩니다. 옵션 수급은 `smart_money.options`(구조화)와 `smart_money.summary`·`weather.summary` 문장 끝에 한 줄로 반영되고 `weather.options_tone`·`weather.options_note` 에도 남습니다. `scripts/update_data.py` 는 `collect_smart_money()` 를 호출해 `smart_money.tickers` 에 종목별 축약본도 저장하므로 `quant-investing` 이 종목 교차 컨텍스트(`crossContext`)에 그대로 씁니다.
 
@@ -139,7 +139,7 @@
 
 - **호출 예산**: Worker 는 섹터 대표 ETF(22) + 보유 29종목 + 섹터 대표 3종목(TSLA·MCD·COIN) + 한국 3종목(005930·000660·KOSDAQ) = 최대 56심볼을 `data/derivatives_cache.json` 의 **같은 KST 날짜 캐시**로 하루 1회만 호출합니다(07:30·13:00·18:30 실행이 같은 날 캐시를 공유). Worker 500(1101/1102 CPU·일시 오류)은 0.5~1.4초 쉬며 최대 3번 재시도하고, 실패는 캐시하지 않아 다음 실행에서 다시 시도합니다. 그래도 실패한 종목은 공개 스냅샷으로 폴백(`as_of` 그대로 표시)하고, 대표 ETF 가 끝내 실패한 섹터는 구성 종목 중 미국 개별주로 대체 시도합니다(예: 은행 KBE→JPM, 보험 IAK→PGR). `derivatives-radar` 저장소는 비공개여서 GitHub Actions 가 원본을 직접 읽지 못하고, 공개 사본(`derivatives-radar.pages.dev`)은 배포가 늦을 수 있어 1순위가 아닌 폴백으로 씁니다.
 - **저장 위치**: 섹터별 `derivatives`(symbols[], primary_symbol, as_of, gex_regime, call_wall_dist_pct, put_wall_dist_pct, short, summary, shadow{applied:false, tilt_pp, parts, rule}) · `quant`(gics[], matched[], leaders, summary, shadow:true) · 최상위 `cross_indicators.derivatives`(보유종목 29 요약·섹터 요약·worker_calls·errors) · `cross_indicators.quant_investing`(leaders·top5·top10·top5_new·top5_out·leader_changed) · `shadow_signals` · `forecast_history.json` 스냅샷 `cross.derivatives/quant_investing` + 섹터별 `sectors[id].derivatives/quant`.
-- **점수 미반영**: `weather.score`·`weather.breakdown`·`future.calibrated`(3·12개월 기대) 계산식은 바뀌지 않았습니다. `shadow.tilt_pp` 는 향후 승률 검증을 위한 **가상 보정 기록**(GEX 양수 +0.5p·음수 −0.5p, 콜 벽 아래 1% 이내 −0.5p, 풋 벽 위 1% 이내 +0.5p, ±1.0p 상한, 기준일 7일 초과 시 미계산)이며 실제 점수에는 적용하지 않습니다.
+- **점수 미반영**: `weather.score`·`weather.breakdown`·`future.calibrated`(3·12개월 기대) 계산식은 바뀌지 않았습니다. `shadow.tilt_pp` 는 향후 승률 검증을 위한 **가상 보정 기록**(GEX 양수 +0.5p·음수 −0.5p, 콜 벽 아래 1% 이내 −0.5p, 풋 벽 위 1% 이내 +0.5p, ±1.0p 상한, **기준일이 미국 거래일 3거래일 초과 시 stale → 미계산**)이며 실제 점수에는 적용하지 않습니다.
 - **화면**: 섹터 상세 기상 카드 아래 `🛰️ 파생 레이더 교차` 박스(심볼별 콜/풋 벽 거리·GEX·공매도 5단계 막대, 공매도 상세 줄, 가상 shadow 보정 줄)와 `📊 퀀트투자 참고` 박스(대분류 평균·상위·구성종목·전체 1위·TOP5 변동)가 붙고, 전체 요약 히어로에는 `🛰️ GEX 음수`·`🩳 공매도 4단계+`·`📊 퀀트 선행 TOP5(shadow)` 알약이 표시됩니다.
 - **워크플로**: 워크플로 파일은 수정·푸시하지 않습니다(GitHub App 에 workflows 권한 없음). 대신 `stage_history_for_action()` 이 GitHub Actions(`GITHUB_ACTIONS=true`)에서 `data/derivatives_cache.json` 도 `git add` 해 두어, 기존 `git add … → commit → push` 단계가 `forecast_history.json` 과 함께 커밋하게 합니다(기존 시크릿·배포 흐름 그대로).
 
@@ -191,6 +191,7 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
 - `scripts/cross_sources.py` — mnav·stock-radar 공개 JSON 교차 지표 수집·요약(crypto·macro 섹터 `cross`).
 - `scripts/deriv_quant_cross.py` — 파생 레이더(옵션 벽·추정 GEX·공매도 5단계)·퀀트투자(섹터 순위·선행 TOP) 비중복 교차 신호(shadow, 점수 미반영) + `data/derivatives_cache.json` 하루 1회 캐시.
 - `scripts/options_flow.py` — MarketData.app 옵션 체인 수급(만기목록 → 대표 월물 1개 체인, PCR·평균 IV, 하루 52크레딧 예산·1일 캐시·키 없음 폴백).
+- `scripts/freshness.py` — 기준일(as_of) 신선도 공통 판정: 미국 거래일(주말·NYSE 공휴일 제외) 기준 3거래일 초과 시 stale. 파생·크래시(보정 제외)·미니앱 스냅샷 폴백에 적용.
 - `data/forecast_history.json` — `data_asof` 별 일일 기준점 스냅샷(섹터 날씨·기대수익률·교차 지표).
 - `public/` — PWA 정적 파일(`index.html`, `manifest.json`, `sw.js`, 아이콘, `data/` 사본). Cloudflare Pages direct upload 대상.
 
@@ -213,7 +214,8 @@ data/ai_overlay.json (Pickle AI 해석) ─┘ (우선 적용)
   "notes":  {"past": "…", "present": "…", "future": "…"},                 // AI — 숫자 해석 한 줄
   "assets": [ {"symbol":"NVDA","name":"NVIDIA Corporation","price":141.22,"change_1d_pct":2.5,"change_1y_pct":-17.06,"rsi14":46.1,"dist_ma150_pct":-29.54,"vs_ma150":"▼","trailing_pe":14.8,"forward_pe":8.5,"target_upside_pct":63.7,…} ],
   "news":   [ {"title":"…","source":"…","published":"2026-12-19T05:24+09:00","url":"https://…","surface":"호재","impact":"미묘한 호재","nuance":"…"} ],  // AI — 8~9건 해석
-  "raw_news":[ {"title":"…","link":"https://…","source":"…","published":"…","published_utc":"…","lang":"en"} ],                                      // RSS 원문 (36건)
+  "raw_news":[ {"title":"…","link":"https://…","source":"…","published":"…","published_utc":"…","lang":"en","trust":"trusted|standard"} ],                                      // RSS 원문 (최대 36건, 노이즈 필터 통과분)
+  "raw_news_meta":{ "collected":40,"kept":22,"filtered_out":18,"filtered_old":0,"filtered_low_trust":11,"filtered_clickbait":2,"filtered_duplicate":3,"over_limit":2,"fallback_used":false }, // 노이즈 필터 통계
   "outlook": {"horizon":"향후 1~3개월","summary":"…","catalysts":[…],"risks":[…],"levels":[…]},  // AI
   "ai_updated_at": "2026-12-19T20:30:00+09:00"
 }

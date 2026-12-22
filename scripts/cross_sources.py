@@ -21,6 +21,8 @@ import json
 import urllib.request
 from pathlib import Path
 
+from freshness import MAX_TRADING_DAYS, staleness
+
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
@@ -270,6 +272,10 @@ def load_miniapp_signals() -> dict | None:
     return d if isinstance(d, dict) and any(k in d for k in _MINIAPP_SECTIONS) else None
 
 
+def _today_kst() -> dt.date:
+    return dt.datetime.now(KST).date()
+
+
 def build_miniapp_cross(doc: dict | None) -> dict | None:
     """미니앱 브리지 문서 → 예언자 sectors.json·forecast_history 에 싣는 압축 교차 블록."""
     if not isinstance(doc, dict):
@@ -291,10 +297,13 @@ def build_miniapp_cross(doc: dict | None) -> dict | None:
     out = {
         "source": "pickle-miniapps", "url": MINIAPP_URL,
         "updated_at": doc.get("updated_at"), "updated_at_kst": doc.get("updated_at_kst"),
+        "stale_policy": f"각 미니앱 신호의 asof가 미국 거래일 {MAX_TRADING_DAYS}거래일 초과 시 stale — 점수 보정에서 제외",
         "semiconductor": {
             "asof": semi.get("asof"), "signal": semi.get("signal"), "score": semi.get("score"),
             "signals": semi.get("signals"), "contracts": semi.get("contracts"),
             "summary": semi.get("summary"),
+            "stale": bool(semi.get("stale")) or staleness(semi.get("asof"), _today_kst())["stale"],
+            "stale_reason": semi.get("stale_reason") or staleness(semi.get("asof"), _today_kst())["reason"],
         },
         "market_briefing": {
             "asof": brief.get("asof"), "tone": brief.get("tone"), "tone_score": brief.get("tone_score"),
@@ -302,15 +311,18 @@ def build_miniapp_cross(doc: dict | None) -> dict | None:
             "mood_vs_flow": brief.get("mood_vs_flow"),
             "macro_flow_direction": brief.get("macro_flow_direction"),
             "summary": brief.get("summary"),
+            "stale": staleness(brief.get("asof"), _today_kst())["stale"],
         },
         "moving_average_radar": {
             "data_date": radar.get("data_date"), "count": radar.get("count"),
             "extra_count": radar.get("extra_count"), "counts_tickers": radar.get("counts_tickers"),
             "summary": radar.get("summary"),
+            "stale": staleness(radar.get("data_date"), _today_kst())["stale"],
         },
         "news_surge": {
             "asof": news.get("asof"), "count": news.get("count"),
             "recent_surges": surges, "summary": news.get("summary"),
+            "stale": staleness(news.get("asof"), _today_kst())["stale"],
         },
         "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
     }
@@ -319,8 +331,13 @@ def build_miniapp_cross(doc: dict | None) -> dict | None:
 
 
 def semiconductor_weather_adjust(miniapp_cross: dict | None) -> tuple[float, str | None]:
-    """반도체 현물 신호 → 예언자 `semiconductors` 섹터 온도 보정(상승 +3p · 하락 -3p · 횡보 0)."""
+    """반도체 현물 신호 → 예언자 `semiconductors` 섹터 온도 보정(상승 +3p · 하락 -3p · 횡보 0).
+
+    현물 기준일(asof)이 미국 거래일 3거래일을 초과하면 stale → 보정하지 않는다(0, None).
+    """
     semi = (miniapp_cross or {}).get("semiconductor") or {}
+    if semi.get("stale") or staleness(semi.get("asof"), _today_kst())["stale"]:
+        return 0.0, None
     sig = semi.get("signal")
     if sig == "상승":
         return 3.0, sig

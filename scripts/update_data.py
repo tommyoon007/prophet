@@ -249,6 +249,52 @@ NOTES = {
 
 NEWS_LIMIT = 36
 
+# ---------------------------------------------------------------------------
+# 2026-12-23 뉴스 노이즈 필터 — "예언자 앱 최대한 데이터 걸러 불러서 확률을 올려라"
+#   ① 72시간 지난 기사 컷오프(발행 시각 파싱 가능한 경우)
+#   ② 신뢰도 높은 1차 외신·국내 주요 매체에 가중 점수(뉴스 선별·순위)
+#   ③ 보도자료·홍보·단순 의견 칼럼·저신뢰 리테일 광고성 매체/제목 제외
+#   ④ 유사 제목 중복 제거(불용어 제외 토큰 Jaccard ≥ 0.62)
+#   ⑤ 핵심 기사가 0건이 되지 않도록 최소 3건 안전장치(fallback, raw_news_meta에 기록)
+# ---------------------------------------------------------------------------
+NEWS_MAX_AGE_HOURS = 72
+NEWS_MIN_KEEP = 3
+NEWS_DEDUP_JACCARD = 0.62
+
+# 신뢰도 높은 1차 외신·주요 매체 — 가중 점수 +3
+NEWS_TRUSTED_SOURCES = [
+    "reuters", "bloomberg", "cnbc", "wsj", "the wall street journal", "wall street journal",
+    "financial times", "ft.com", "ap news", "associated press", "barron's", "barrons",
+    "marketwatch", "yahoo finance", "연합뉴스", "yonhap", "로이터", "블룸버그",
+    "한국경제", "매일경제", "조선비즈", "이데일리", "머니투데이", "서울경제",
+    "뉴스1", "뉴스핌", "jtbc", "kbs", "mbc", "sbs", "한겨레", "조선일보", "중앙일보",
+    "the new york times", "the washington post", "the guardian", "bbc", "the economist", "nikkei",
+]
+# 저신뢰·광고성·리테일 칼럼 매체 — 제외(부분 일치, 소문자)
+NEWS_LOW_TRUST_SOURCES = [
+    "seeking alpha", "simply wall st", "motley fool", "kalkine", "24/7 wall st", "marketbeat",
+    "zacks", "tradingview", "gurufocus", "tikr", "insider monkey", "quantisnow", "streetinsider",
+    "openpr", "pr newswire", "prnewswire", "globenewswire", "globe newswire", "business wire",
+    "businesswire", "accesswire", "newsfile", "einpresswire", "ein press", "yespress", "factmr",
+    "mlq.ai", "nai500", "cryptorank", "coinpaper", "traders union", "pluang", "press9",
+    "limapagi", "journalarta", "tmgm", "beinsure", "ad hoc news", "vietnam.vn",
+    "biggo finance", "indexbox", "위키트리", "톱스타뉴스", "investorideas",
+]
+# 제목이 홍보·보도자료·의견 칼럼·리테일 광고성인 경우 제외
+NEWS_LOW_VALUE_RE = re.compile(
+    r"\b(opinion|editorial|commentary|op-?ed|column)\b"
+    r"|\b(press release|webinar|conference call|to present at|to participate|investor conference)\b"
+    r"|\b(should you buy|is .{1,30} a (buy|sell)|better value|better growth|which .{1,25} stock|stocks? to buy|to buy now|top \d+ .{0,20}stocks?)\b"
+    r"|\b(here'?s why|why .{1,30}(could|might|will) )\b"
+    r"|\b(stock forecast|dividend income|passive income|how to build \$|millionaire|retire early|no-brainer|monster stock|growth stock to|to own forever|beat the market)\b"
+    r"|(어때요|모르면 손해|꼭 봐야|급등주|리딩방|카톡방|무료 체험|대박 종목)",
+    re.I,
+)
+_NEWS_STOPWORDS = set(
+    "the a an of to in on for and or is are as at by with from will its it be has have that this after over "
+    "amid into about not no up down new says said report reports".split()
+)
+
 
 # ---------------------------------------------------------------------------
 # 유틸
@@ -345,6 +391,132 @@ def rss_fetch(query, lang):
     return out
 
 
+def _news_source_lower(s) -> str:
+    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+
+
+def _news_source_in(src: str, names: list[str]) -> bool:
+    """매체명 일치 — 짧은 영문 약어는 단어 경계, 긴 이름·한글은 부분 일치."""
+    if not src:
+        return False
+    for n in names:
+        if re.fullmatch(r"[a-z.]{2,5}", n):
+            if re.search(r"(^|[^a-z])" + re.escape(n) + r"([^a-z]|$)", src):
+                return True
+        elif n in src:
+            return True
+    return False
+
+
+def _news_clean_title(title: str, source: str) -> str:
+    """Google News 제목 끝의 ' - 매체명' / ' | 매체명' 꼬리표 제거(중복 판정·패턴 검사용)."""
+    t = str(title or "").strip()
+    if source:
+        t = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\s*$", "", t, flags=re.I).strip()
+    return t or str(title or "").strip()
+
+
+def _news_tokens(title: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9가-힣]+", str(title or "").lower())
+            if len(w) > 1 and w not in _NEWS_STOPWORDS}
+
+
+def _news_jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def _news_score(it: dict, now_ts: float) -> tuple[float, str | None]:
+    """반환 (가중 점수, 제외 사유 or None). 사유: old | low_trust | clickbait"""
+    ts = it.get("_ts") or 0
+    if ts and (now_ts - ts) > NEWS_MAX_AGE_HOURS * 3600:
+        return -99.0, "old"
+    src = _news_source_lower(it.get("source"))
+    if _news_source_in(src, NEWS_LOW_TRUST_SOURCES):
+        return -99.0, "low_trust"
+    title = _news_clean_title(it.get("title") or "", it.get("source") or "")
+    if NEWS_LOW_VALUE_RE.search(title):
+        return -99.0, "clickbait"
+    score = 3.0 if _news_source_in(src, NEWS_TRUSTED_SOURCES) else 0.0
+    if ts:
+        age_h = (now_ts - ts) / 3600.0
+        score += 2.0 if age_h <= 6 else (1.0 if age_h <= 24 else (0.0 if age_h <= 48 else -1.0))
+    return score, None
+
+
+def filter_and_rank_news(items: list[dict], now_ts: float | None = None) -> tuple[list[dict], dict]:
+    """RSS 원문 헤드라인을 선별·정렬한다. (선별 목록, 통계) 를 돌려준다.
+
+    통계(raw_news_meta)에는 collected/kept/filtered_out 과 사유별 카운트, fallback 여부를 남긴다.
+    """
+    now_ts = time.time() if now_ts is None else now_ts
+    collected = len(items)
+    counts = {"old": 0, "low_trust": 0, "clickbait": 0, "duplicate": 0}
+    cands: list[tuple[float, float, dict, str]] = []
+    for it in items:
+        sc, reason = _news_score(it, now_ts)
+        if reason:
+            counts[reason] += 1
+            continue
+        src = _news_source_lower(it.get("source"))
+        title = _news_clean_title(it.get("title") or "", it.get("source") or "")
+        tier = "trusted" if _news_source_in(src, NEWS_TRUSTED_SOURCES) else "standard"
+        it2 = dict(it)
+        it2["trust"] = tier
+        cands.append((sc, float(it.get("_ts") or 0), it2, title))
+
+    cands.sort(key=lambda x: (-x[0], -x[1]))
+    kept: list[tuple[float, float, dict, str]] = []
+    kept_tokens: list[set[str]] = []
+    for sc, ts, it, title in cands:
+        tk = _news_tokens(title)
+        if any(_news_jaccard(tk, t2) >= NEWS_DEDUP_JACCARD for t2 in kept_tokens):
+            counts["duplicate"] += 1
+            continue
+        kept.append((sc, ts, it, title))
+        kept_tokens.append(tk)
+        if len(kept) >= NEWS_LIMIT:
+            break
+
+    fallback_used = False
+    if len(kept) < NEWS_MIN_KEEP and collected > 0:
+        # 과도한 컷 방지 — 최소 3건이 안 되면 원래 시간순 상위에서 부족분만 보충
+        have_keys = {(x[2].get("link") or x[2].get("title")) for x in kept}
+        for it in items:
+            if len(kept) >= NEWS_MIN_KEEP:
+                break
+            kk = it.get("link") or it.get("title")
+            if kk in have_keys:
+                continue
+            have_keys.add(kk)
+            it2 = dict(it)
+            it2["trust"] = "standard"
+            kept.append((0.0, float(it.get("_ts") or 0), it2, _news_clean_title(it.get("title") or "", it.get("source") or "")))
+            fallback_used = True
+
+    # 표시 순서는 기존과 같이 최신순
+    out = [x[2] for x in sorted(kept, key=lambda x: -x[1])]
+    for it in out:
+        it.pop("_ts", None)
+    filtered_total = sum(counts.values())
+    stats = {
+        "collected": collected,
+        "kept": len(out),
+        "filtered_out": collected - len(out),
+        "filtered_old": counts["old"],
+        "filtered_low_trust": counts["low_trust"],
+        "filtered_clickbait": counts["clickbait"],
+        "filtered_duplicate": counts["duplicate"],
+        "over_limit": max(0, collected - len(out) - filtered_total),
+        "fallback_used": fallback_used,
+        "rules": (f"{NEWS_MAX_AGE_HOURS}시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · "
+                  f"유사 제목(토큰 Jaccard≥{NEWS_DEDUP_JACCARD}) 중복 제거 · 신뢰 매체 가중치 우선 · "
+                  f"최소 {NEWS_MIN_KEEP}건 안전장치"),
+    }
+    return out, stats
+
+
 def fetch_raw_news(sector):
     items, seen = [], set()
     for lang, q in sector["queries"]:
@@ -373,10 +545,8 @@ def fetch_raw_news(sector):
             items.append(it)
         time.sleep(0.6)
     items.sort(key=lambda x: x["_ts"], reverse=True)
-    out = []
-    for it in items[:NEWS_LIMIT]:
-        out.append({k: it[k] for k in ("title", "link", "source", "published", "published_utc", "lang")})
-    return out
+    # 2026-12-23 뉴스 노이즈 필터 적용 (선별·정렬 + 통계)
+    return filter_and_rank_news(items, time.time())
 
 
 # ---------------------------------------------------------------------------
@@ -797,11 +967,13 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
             hist = []
     asof = (doc.get("meta") or {}).get("data_asof")
     crash = doc.get("crash_radar") or {}
+    crash_stale = bool(crash.get("stale"))
+    crash_risk = None if crash_stale else crash.get("score")
     cx = doc.get("cross_indicators") or {}
     cross = {
         "mnav": _compact_mnav(cx.get("mnav")),
         "stock_radar": _compact_radar(cx.get("stock_radar")),
-        "crash_score": crash.get("score"),
+        "crash_score": crash_risk,
         "miniapp": _compact_miniapp(cx.get("miniapp")),
         "derivatives": compact_derivatives_history(cx.get("derivatives")),
         "quant_investing": compact_quant_history(cx.get("quant_investing")),
@@ -810,11 +982,14 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     verb = "병합"
     if entry is None:
         entry = {"recorded_at": now.isoformat(timespec="seconds"), "data_asof": asof,
-                 "crash_risk": crash.get("score"), "sectors": {}}
+                 "crash_risk": crash_risk, "sectors": {}}
         hist.append(entry)
         verb = "신규"
     if entry.get("crash_risk") is None:
-        entry["crash_risk"] = crash.get("score")
+        entry["crash_risk"] = crash_risk
+    entry["crash_stale"] = crash_stale
+    if crash_stale:
+        entry["crash_stale_reason"] = crash.get("stale_reason")
     entry["cross"] = cross
     secs = entry.setdefault("sectors", {})
     current_ids = {s.get("id") for s in (doc.get("sectors") or []) if s.get("id")}
@@ -842,6 +1017,9 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
                 "put_wall_dist_pct": dvh.get("put_wall_dist_pct"),
                 "short_level": (dvh.get("short") or {}).get("level"),
                 "shadow_tilt_pp": (dvh.get("shadow") or {}).get("tilt_pp"),
+                "stale": dvh.get("stale"),
+                "stale_reason": dvh.get("stale_reason"),
+                "trading_days": dvh.get("trading_days"),
             }
         qh = s.get("quant") or {}
         if qh:
@@ -933,11 +1111,16 @@ def main():
 
     print("[1.5/3] 🛡️ 크래시 레이더(market-crash-alert) 불러오는 중...")
     crash_radar = fetch_crash_radar(prev_doc.get("crash_radar"))
+    # 2026-12-23 필터링 강화 — 기준일이 미국 거래일 3거래일을 초과한 stale 크래시 레이더는
+    # 예언자 점수 보정(기상 감점)·3개월 기대수익률에서 자동 제외한다(데이터에는 stale:true·사유를 남김).
+    crash_fresh = crash_radar if (crash_radar and not crash_radar.get("stale")) else None
     if crash_radar:
         print(f"  · 크래시 위험지수 {crash_radar['score']}/100 · {crash_radar.get('band_label')} "
               f"(신용 {crash_radar['groups'].get('credit')} · 시장 {crash_radar['groups'].get('market')}) · "
               f"VIX {crash_radar.get('vix')} · VVIX {crash_radar.get('vvix')} · HYG {crash_radar.get('hyg')} "
-              f"· 기준일 {crash_radar.get('latest_observation')}" + (" · 이전값(오프라인)" if not crash_radar.get("live") else ""))
+              f"· 기준일 {crash_radar.get('latest_observation')} (거래일 {crash_radar.get('obs_age_trading_days')}일 경과)"
+              + (" · 이전값(오프라인)" if not crash_radar.get("live") else "")
+              + (" · ⚠️ stale — 점수·보정에서 제외: " + str(crash_radar.get("stale_reason") or "") if crash_radar.get("stale") else ""))
     else:
         print("  · 크래시 레이더 없음 — 애널리스트 낙관 편향 보정만 적용")
 
@@ -998,6 +1181,7 @@ def main():
     sectors_out = []
     charts_out = {}
     div_rows = {"accumulation": [], "distribution": []}
+    news_filter_all: list[dict] = []
     for sec in SECTORS:
         sid = sec["id"]
         old = prev.get(sid, {})
@@ -1042,8 +1226,9 @@ def main():
             recommendation=primary.get("recommendation") if primary else None,
         )
 
-        # --- 뉴스: AI 해석 보존 + 원문 갱신 --------------------------------
-        raw_news = fetch_raw_news(sec)
+        # --- 뉴스: AI 해석 보존 + 원문 갱신 ----------------------------------
+        raw_news, raw_news_stats = fetch_raw_news(sec)
+        news_filter_all.append(dict(id=sid, **raw_news_stats))
         ov = (overlay.get("sectors") or {}).get(sid) or {}
         if not ov and sid in LEGACY_OVERLAY_MAP:
             # 새 GICS 산업군 id 에 아직 AI 오버레이가 없으면 가까운 기존 광역 섹터 해석을 재사용
@@ -1103,9 +1288,12 @@ def main():
         # --- 🛡️ 크래시 레이더 + 낙관 편향 보정 ------------------------------
         base_score = eff_score
         beta = SECTOR_RISK_BETA.get(sid, 1.0)
-        cal, penalty = calibrate_future(future, base_score, pm, crash_radar, beta)
+        cal, penalty = calibrate_future(future, base_score, pm, crash_fresh, beta)
+        if crash_radar and crash_radar.get("stale"):
+            cal["crash_excluded_stale"] = True
+            cal["crash_stale_reason"] = crash_radar.get("stale_reason")
         future["calibrated"] = cal
-        crash_adjust = round(-penalty, 2) if crash_radar else 0.0
+        crash_adjust = round(-penalty, 2) if crash_fresh else 0.0
         # 🧩 반도체·장비 섹터에는 미니앱 `🔌 반도체 가격 추적` 현물가 추세 보정(상승 +3p · 하락 -3p · 횡보 0)
         miniapp_adjust = semi_adj if sid == "semiconductors" else 0.0
         eff_score = round(clamp(base_score + crash_adjust + miniapp_adjust, 0, 100), 1)
@@ -1151,6 +1339,7 @@ def main():
             assets=[p for p in assets_full],
             news=news,
             raw_news=raw_news,
+            raw_news_meta=raw_news_stats,
             outlook=outlook,
             ai_updated_at=ai_updated,
             smart_money=sm_sec or None,
@@ -1169,10 +1358,23 @@ def main():
         sectors_out.append(sector_doc)
         print(f"  · {sec['icon']} {sec['name']:<10} 온도 {eff_score:>5} (기본 {base_score} · 크래시 {crash_adjust:+.1f}p"
               + (f" · 미니앱 {miniapp_adjust:+.1f}p" if sid == "semiconductors" else "") + f") ({source}) | "
-              f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} · 해석 {len(news)} | {sec['primary']} {pm.get('price')}"
+              f"3개월 기대 {cal['expected_3m_pct']:+.2f}% {cal['direction']} | 뉴스 원문 {len(raw_news)} (수집 {raw_news_stats['collected']}→필터 후 {raw_news_stats['kept']}) · 해석 {len(news)} | {sec['primary']} {pm.get('price')}"
               + (f" | 괴리: {div['label']}({div['strength']})" if div and div.get("flag") else ""))
 
     now = dt.datetime.now(KST)
+    news_filter_summary = {
+        "sectors": len(news_filter_all),
+        "collected": sum(x["collected"] for x in news_filter_all),
+        "kept": sum(x["kept"] for x in news_filter_all),
+        "filtered_out": sum(x["filtered_out"] for x in news_filter_all),
+        "filtered_old": sum(x["filtered_old"] for x in news_filter_all),
+        "filtered_low_trust": sum(x["filtered_low_trust"] for x in news_filter_all),
+        "filtered_clickbait": sum(x["filtered_clickbait"] for x in news_filter_all),
+        "filtered_duplicate": sum(x["filtered_duplicate"] for x in news_filter_all),
+        "over_limit": sum(x["over_limit"] for x in news_filter_all),
+        "fallback_sectors": [x["id"] for x in news_filter_all if x.get("fallback_used")],
+        "rules": next((x.get("rules") for x in news_filter_all if x.get("rules")), None),
+    }
     doc = dict(
         meta=dict(
             app="🔮 예언자", version="1.0",
@@ -1180,7 +1382,7 @@ def main():
             updated_at_kst=now.strftime("%Y-%m-%d %H:%M KST"),
             data_asof=next((a.get("date") for a in sectors_out if a["id"] == "macro" for a in a["assets"] if a["symbol"] == "SPY"), None),
             sources=["Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
-                     "Google News RSS — 세계 뉴스 헤드라인",
+                     "Google News RSS — 세계 뉴스 헤드라인(72시간·저신뢰/홍보·중복 제거 필터, 신뢰 매체 가중)",
                      "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
                      "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
                      "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
@@ -1200,6 +1402,7 @@ def main():
                 risk_beta=SECTOR_RISK_BETA,
             ),
             sector_count=len(sectors_out),
+            news_filter=news_filter_summary,
         ),
         crash_radar=crash_radar,
         cross_indicators=dict(
@@ -1238,11 +1441,12 @@ def main():
             window_days=(smart_money_doc or {}).get("window_days"),
             etf_flows=(smart_money_doc or {}).get("etf_flows") or {},
             options=(smart_money_doc or {}).get("options") or {},
+            insider_filter=(smart_money_doc or {}).get("insider_filter") or {},
             errors=(smart_money_doc or {}).get("errors") or [],
-            note="스마트머니 — SEC EDGAR Form 4(내부자 시장 매수 P·매도 S, 최근 30일) · "
+            note="스마트머니 — SEC EDGAR Form 4(재량 시장 매수 P·매도 S, 최근 30일 — Rule 10b5-1 자동계획·$25k 미만 제외) · "
                  "섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · "
                  "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경 · "
-                 "MarketData.app 옵션 체인(섹터 대표 ETF 만기목록→대표 월물 20~45일 1개, 풋/콜 PCR·평균 IV). "
+                 "MarketData.app 옵션 체인(섹터 대표 ETF 만기목록→대표 월물 20~45일 1개, 풋/콜 PCR·평균 IV, 총 OI 2,000 미만 thin·중립). "
                  "28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
         ),
         divergence_summary=dict(

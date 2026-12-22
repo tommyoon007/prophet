@@ -13,6 +13,8 @@ import json
 import math
 import urllib.request
 
+from freshness import MAX_TRADING_DAYS, staleness
+
 KST = dt.timezone(dt.timedelta(hours=9))
 CRASH_DATA_URL = "https://tommyoon007.github.io/market-crash-alert/data.json"
 CRASH_APP_URL = "https://tommyoon007.github.io/market-crash-alert/"
@@ -319,6 +321,9 @@ def compute_crash_radar(payload):
             obs_age_days = (dt.datetime.now(dt.timezone.utc) - obs_dt).days
         except Exception:  # noqa: BLE001
             obs_age_days = None
+    # 2026-12-23 필터링 강화: 달력일 4일 → 미국 거래일 3거래일 초과 시 stale(주말·NYSE 휴장 제외).
+    # stale 이면 예언자 보정(기상 감점·3개월 기대)에서 자동 제외한다(update_data.py).
+    obs_st = staleness(latest_observation, dt.datetime.now(KST).date(), MAX_TRADING_DAYS)
 
     def r(v, n=2):
         return None if v is None else round(float(v), n)
@@ -346,11 +351,14 @@ def compute_crash_radar(payload):
         kre_chg20=r(latest("KRE_CHG20")),
         latest_observation=latest_observation,
         obs_age_days=obs_age_days,
+        obs_age_trading_days=obs_st.get("trading_days"),
         updated_at=(payload or {}).get("updated_at"),
         updated_at_kst=_kst((payload or {}).get("updated_at")),
         fetched_at=dt.datetime.now(KST).isoformat(timespec="seconds"),
         live=True,
-        stale=bool(obs_age_days is not None and obs_age_days > 4),
+        stale=obs_st["stale"],
+        stale_reason=(obs_st["reason"] if obs_st["stale"] else None),
+        stale_policy=f"latest_observation 기준 미국 거래일 {MAX_TRADING_DAYS}거래일 초과 시 stale — 점수·보정에서 제외(주말·NYSE 휴장 제외)",
     )
 
 
@@ -383,6 +391,7 @@ def fetch_crash_radar(prev=None, timeout=25):
         stale = dict(prev)
         stale["live"] = False
         stale["stale"] = True
+        stale["stale_reason"] = "이전 sectors.json 크래시 레이더 폴백(실시간 조회 실패) — stale, 점수·보정에서 제외"
         return stale
     return None
 
