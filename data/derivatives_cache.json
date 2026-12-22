@@ -468,10 +468,27 @@
    }
   },
   "IHI": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "IHI",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:28 KST",
+    "spot": 56.75,
+    "call_wall": 59.0,
+    "put_wall": 52.0,
+    "call_wall_dist_pct": 3.96,
+    "put_wall_dist_pct": -8.37,
+    "gex_net_m": 1.5,
+    "gex_ratio": 0.147,
+    "gex_regime": "neutral",
+    "gex_flip": 56.2,
+    "gex_flip_dist_pct": -0.98,
+    "short": null
+   }
   },
   "MA": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -534,10 +551,27 @@
    }
   },
   "KBE": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "KBE",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:28 KST",
+    "spot": 56.44,
+    "call_wall": 57.0,
+    "put_wall": 53.0,
+    "call_wall_dist_pct": 0.99,
+    "put_wall_dist_pct": -6.09,
+    "gex_net_m": -18.8,
+    "gex_ratio": -0.909,
+    "gex_regime": "negative",
+    "gex_flip": 68.41,
+    "gex_flip_dist_pct": 21.21,
+    "short": null
+   }
   },
   "MSFT": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -697,10 +731,27 @@
    }
   },
   "IAK": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "IAK",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:27 KST",
+    "spot": 142.81,
+    "call_wall": 155.0,
+    "put_wall": 135.0,
+    "call_wall_dist_pct": 8.54,
+    "put_wall_dist_pct": -5.47,
+    "gex_net_m": 0.0,
+    "gex_ratio": -0.485,
+    "gex_regime": "negative",
+    "gex_flip": 156.47,
+    "gex_flip_dist_pct": 9.56,
+    "short": null
+   }
   },
   "NVDA": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -1031,10 +1082,27 @@
    }
   },
   "IYZ": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "IYZ",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:28 KST",
+    "spot": 43.51,
+    "call_wall": 44.0,
+    "put_wall": 41.0,
+    "call_wall_dist_pct": 1.13,
+    "put_wall_dist_pct": -5.77,
+    "gex_net_m": 0.0,
+    "gex_ratio": 0.398,
+    "gex_regime": "positive",
+    "gex_flip": null,
+    "gex_flip_dist_pct": null,
+    "short": null
+   }
   },
   "SPY": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -1157,10 +1225,27 @@
    }
   },
   "XLRE": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "XLRE",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:28 KST",
+    "spot": 44.12,
+    "call_wall": 45.0,
+    "put_wall": 43.0,
+    "call_wall_dist_pct": 1.99,
+    "put_wall_dist_pct": -2.54,
+    "gex_net_m": 1.7,
+    "gex_ratio": 0.576,
+    "gex_regime": "positive",
+    "gex_flip": 41.78,
+    "gex_flip_dist_pct": -5.31,
+    "short": null
+   }
   },
   "EWY": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -1186,10 +1271,41 @@
    }
   },
   "AMSC": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "AMSC",
+    "market": "us",
+    "kind": "stock",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 01:56 KST",
+    "spot": 25.61,
+    "call_wall": 27.0,
+    "put_wall": 25.0,
+    "call_wall_dist_pct": 5.43,
+    "put_wall_dist_pct": -2.38,
+    "gex_net_m": 0.0,
+    "gex_ratio": 0.149,
+    "gex_regime": "neutral",
+    "gex_flip": 20.76,
+    "gex_flip_dist_pct": -18.94,
+    "short": {
+     "percent_of_float": 10.0,
+     "days_to_cover": 6.02,
+     "shares_short": 4677674,
+     "shares_short_prior": 4781014,
+     "change_pct": -2.16,
+     "as_of": "2026-11-30",
+     "level": 4,
+     "emoji": "🔴",
+     "label": "높음",
+     "color": "#ff6b6b",
+     "pct_level": 4,
+     "dtc_level": 4,
+     "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+    }
+   }
   },
   "BMNR": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -1446,10 +1562,41 @@
    }
   },
   "GFUZ": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "GFUZ",
+    "market": "us",
+    "kind": "stock",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 02:28 KST",
+    "spot": 4.96,
+    "call_wall": 5.0,
+    "put_wall": 2.0,
+    "call_wall_dist_pct": 0.81,
+    "put_wall_dist_pct": -59.68,
+    "gex_net_m": 0.0,
+    "gex_ratio": 0.617,
+    "gex_regime": "positive",
+    "gex_flip": null,
+    "gex_flip_dist_pct": null,
+    "short": {
+     "percent_of_float": 1.92,
+     "days_to_cover": 9.49,
+     "shares_short": 837406,
+     "shares_short_prior": 887724,
+     "change_pct": -5.67,
+     "as_of": "2026-11-30",
+     "level": 5,
+     "emoji": "🟣",
+     "label": "스퀴즈 경보",
+     "color": "#bb6bd9",
+     "pct_level": 1,
+     "dtc_level": 5,
+     "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+    }
+   }
   },
   "XRPN": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -1489,16 +1636,64 @@
    }
   },
   "BWXT": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "BWXT",
+    "market": "us",
+    "kind": "stock",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 01:26 KST",
+    "spot": 136.96,
+    "call_wall": 140.0,
+    "put_wall": 130.0,
+    "call_wall_dist_pct": 2.22,
+    "put_wall_dist_pct": -5.08,
+    "gex_net_m": 0.6,
+    "gex_ratio": 0.364,
+    "gex_regime": "positive",
+    "gex_flip": 120.97,
+    "gex_flip_dist_pct": -11.68,
+    "short": {
+     "percent_of_float": 4.13,
+     "days_to_cover": 2.91,
+     "shares_short": 3770000,
+     "shares_short_prior": null,
+     "change_pct": null,
+     "as_of": "2026-11-30",
+     "level": 2,
+     "emoji": "🟡",
+     "label": "보통",
+     "color": "#f2c94c",
+     "pct_level": 2,
+     "dtc_level": 1,
+     "source": "핀비즈·FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+    }
+   }
   },
   "ROBO": {
-   "fetched_at": "2026-12-23T02:23:33+09:00",
+   "fetched_at": "2026-12-23T02:29:20+09:00",
    "kst_date": "2026-12-23",
-   "rec": null,
-   "error": "HTTP Error 500: Internal Server Error"
+   "rec": {
+    "symbol": "ROBO",
+    "market": "us",
+    "kind": "etf",
+    "source": "worker",
+    "as_of": "2026-12-23",
+    "data_at": "2026-12-23 00:53 KST",
+    "spot": 70.9,
+    "call_wall": 75.0,
+    "put_wall": 70.0,
+    "call_wall_dist_pct": 5.78,
+    "put_wall_dist_pct": -1.27,
+    "gex_net_m": 0.0,
+    "gex_ratio": 0.073,
+    "gex_regime": "neutral",
+    "gex_flip": null,
+    "gex_flip_dist_pct": null,
+    "short": null
+   }
   },
   "JPM": {
    "fetched_at": "2026-12-23T02:23:33+09:00",
@@ -2079,7 +2274,61 @@
     "dtc_level": 3,
     "source": "핀비즈·FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
    }
+  },
+  "AMSC": {
+   "fetched_at": "2026-12-23T02:29:20+09:00",
+   "data": {
+    "percent_of_float": 10.0,
+    "days_to_cover": 6.02,
+    "shares_short": 4677674,
+    "shares_short_prior": 4781014,
+    "change_pct": -2.16,
+    "as_of": "2026-11-30",
+    "level": 4,
+    "emoji": "🔴",
+    "label": "높음",
+    "color": "#ff6b6b",
+    "pct_level": 4,
+    "dtc_level": 4,
+    "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+   }
+  },
+  "GFUZ": {
+   "fetched_at": "2026-12-23T02:29:20+09:00",
+   "data": {
+    "percent_of_float": 1.92,
+    "days_to_cover": 9.49,
+    "shares_short": 837406,
+    "shares_short_prior": 887724,
+    "change_pct": -5.67,
+    "as_of": "2026-11-30",
+    "level": 5,
+    "emoji": "🟣",
+    "label": "스퀴즈 경보",
+    "color": "#bb6bd9",
+    "pct_level": 1,
+    "dtc_level": 5,
+    "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+   }
+  },
+  "BWXT": {
+   "fetched_at": "2026-12-23T02:29:20+09:00",
+   "data": {
+    "percent_of_float": 4.13,
+    "days_to_cover": 2.91,
+    "shares_short": 3770000,
+    "shares_short_prior": null,
+    "change_pct": null,
+    "as_of": "2026-11-30",
+    "level": 2,
+    "emoji": "🟡",
+    "label": "보통",
+    "color": "#f2c94c",
+    "pct_level": 2,
+    "dtc_level": 1,
+    "source": "핀비즈·FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+   }
   }
  },
- "updated_at": "2026-12-23T02:23:33+09:00"
+ "updated_at": "2026-12-23T02:29:34+09:00"
 }
