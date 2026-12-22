@@ -885,10 +885,12 @@ def stage_history_for_action():
     GitHub App 에 workflows 권한이 없어 워크플로 파일은 수정·푸시할 수 없다)."""
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
+    paths = ["data/forecast_history.json", "public/data/forecast_history.json"]
+    if (ROOT / "data/derivatives_cache.json").exists():
+        paths.append("data/derivatives_cache.json")
     try:
         subprocess.run(
-            ["git", "add", "data/forecast_history.json", "public/data/forecast_history.json",
-             "data/derivatives_cache.json"],
+            ["git", "add", *paths],
             cwd=str(ROOT), check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
     except Exception as e:  # noqa: BLE001
