@@ -1398,8 +1398,8 @@
     foot.push('3개월 ' + (isOv ? '기대 ' : '') + '<b class="' + clsOf(cur.e3) + '">' + pct(cur.e3, 2) + '</b>' +
       (ed == null ? '' : ' <span class="' + ebd.cls + '">' + esc(ebd.txt) + '</span>'));
     if(!isOv && cur.dir) foot.push('전망 <b>' + esc(cur.dir) + '</b>');
-    var noteHtml = '<span class="wk-note">' + (pts.length <= 5 ? '누적 시작 ' : '누적 ') + pts.length + (weekly ? '주' : '일') + ' · ' + (weekly ? '매주 자동 추가' : '매일 자동 추가') + '</span>';
-    var footHtml = foot.map(function(s){ return '<span class="wk-i">' + s + '</span>'; }).join('<span class="wk-sep">·</span>') + noteHtml;
+    foot.push('<span class="wk-note">' + (pts.length <= 5 ? '누적 시작 ' : '누적 ') + pts.length + (weekly ? '주' : '일') + ' · ' + (weekly ? '매주 자동 추가' : '매일 자동 추가') + '</span>');
+    var footHtml = foot.map(function(s){ return '<span class="wk-i">' + s + '</span>'; }).join('<span class="wk-sep">·</span>');
     el.innerHTML = h + '<div class="wk-foot">' + footHtml + '</div>';
 
     var chartEl = $("wkchart"), datesEl = $("wkdates");
