@@ -277,6 +277,34 @@
   .shbars i{width:11px;height:6px;border-radius:2px;display:inline-block;opacity:.2}
   .shbars i.on{opacity:1}
   .shbars i.cur{box-shadow:0 0 6px currentColor}
+
+  /* 📈 상단 주간 확률 변동 미니 그래프 (타이틀 바로 아래 · 콤팩트) */
+  .wkcard{margin:2px 0 12px;padding:6px 11px 5px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#152130 0%,#111923 75%);min-width:0;overflow:hidden}
+  .wk-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .wk-title{font-size:12.5px;font-weight:800;color:var(--tx);letter-spacing:-.1px;white-space:nowrap}
+  .wk-scope{font-size:10.5px;font-weight:700;color:var(--tx2);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .wk-badge{margin-left:auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+  .wk-badge.up{color:var(--up);border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.10)}
+  .wk-badge.down{color:var(--down);border-color:rgba(255,92,108,.45);background:rgba(255,92,108,.10)}
+  .wk-badge.flat{color:var(--tx2)}
+  .wk-row{display:flex;align-items:baseline;gap:6px 8px;margin-top:2px;min-width:0;flex-wrap:wrap}
+  .wk-val{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
+  .wk-val small{font-size:10.5px;font-weight:700;color:var(--tx3);margin-left:1px;letter-spacing:0}
+  .wk-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+  .wk-prev{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--tx3);white-space:nowrap}
+  .wk-chart{height:38px;margin-top:1px;min-width:0}
+  .wk-chart svg{display:block;width:100%;height:38px}
+  .wk-dates{position:relative;height:11px;margin-top:0}
+  .wk-dates span{position:absolute;top:0;font-size:9.5px;line-height:11px;color:var(--tx3);white-space:nowrap;transform:translateX(-50%)}
+  .wk-dates span:first-child{transform:none}
+  .wk-dates span:last-child{transform:translateX(-100%)}
+  .wk-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin-top:1px;font-size:10px;line-height:1.35;color:var(--tx3);word-break:keep-all}
+  .wk-foot b{color:var(--tx2);font-weight:700}
+  .wk-foot .up{color:var(--up);font-weight:700}
+  .wk-foot .down{color:var(--down);font-weight:700}
+  .wk-foot .flat{color:var(--tx2);font-weight:700}
+  .wk-foot .wk-sep{color:var(--tx3);opacity:.7}
+  .wk-empty{padding:10px 0 8px;font-size:11.5px;color:var(--tx3)}
 </style>
 </head>
 <body>
@@ -288,6 +316,7 @@
     </div>
     <div class="stamp" id="stamp"><span class="dot load"></span><span>데이터 불러오는 중…</span></div>
   </header>
+  <section class="wkcard" id="wkcard" aria-label="주간 확률 변동"><div class="wk-empty">주간 기록 불러오는 중…</div></section>
   <nav class="tabs" id="tabs" aria-label="섹터 선택"></nav>
   <main id="view"><div class="loadmsg">🌦️ 기상 레이더 켜는 중…</div></main>
   <footer id="foot"></footer>
@@ -296,7 +325,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA = null, CHARTS = null;
+  var DATA = null, CHARTS = null, HIST = null;
   var STORE_KEY = "prophet:sector";
   var state = { sel: null, range: 252, lock: null };
 
@@ -557,6 +586,7 @@
     try { localStorage.setItem(STORE_KEY, id); } catch(e){}
     renderTabs();
     if(id === "overview") renderOverview(); else renderSector(findSector(id));
+    renderWeekCard();
     if(!opts || !opts.noScroll) window.scrollTo({top: 0, behavior: "instant" in window ? "instant" : "auto"});
   }
 
@@ -1245,6 +1275,185 @@
     refresh();
   }
 
+  /* ---------- 📈 상단 주간 확률 변동 미니 그래프 (forecast_history.json 실제 누적 기록) ---------- */
+  function weekKeyOf(dateStr){
+    var m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m) return String(dateStr || "");
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var day = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    var wk = Math.ceil((((d - y0) / 86400000) + 1) / 7);
+    return d.getUTCFullYear() + "-W" + (wk < 10 ? "0" : "") + wk;
+  }
+  function historySeries(sectorId){
+    var arr = [];
+    (HIST && HIST.length ? HIST : []).forEach(function(e){
+      if(!e || !e.sectors) return;
+      var dateStr = e.data_asof || String(e.recorded_at || "").slice(0, 10);
+      var ws = [], e3s = [], up = 0, n = 0, dir = null;
+      if(sectorId){
+        var s1 = e.sectors[sectorId];
+        if(!s1) return;
+        n = 1;
+        if(typeof s1.weather_score === "number" && !isNaN(s1.weather_score)) ws.push(s1.weather_score);
+        if(typeof s1.expected_3m_pct === "number" && !isNaN(s1.expected_3m_pct)){ e3s.push(s1.expected_3m_pct); if(s1.expected_3m_pct > 0) up++; }
+        if(s1.direction) dir = s1.direction;
+      } else {
+        var ids = Object.keys(e.sectors);
+        n = ids.length;
+        ids.forEach(function(id){
+          var s2 = e.sectors[id] || {};
+          if(typeof s2.weather_score === "number" && !isNaN(s2.weather_score)) ws.push(s2.weather_score);
+          if(typeof s2.expected_3m_pct === "number" && !isNaN(s2.expected_3m_pct)){ e3s.push(s2.expected_3m_pct); if(s2.expected_3m_pct > 0) up++; }
+        });
+      }
+      if(!ws.length && !e3s.length) return;
+      var mean = function(a){ if(!a.length) return null; var t = 0; for(var i = 0; i < a.length; i++) t += a[i]; return t / a.length; };
+      arr.push({
+        date: dateStr,
+        temp: mean(ws),
+        e3: mean(e3s),
+        upShare: e3s.length ? up / e3s.length * 100 : null,
+        n: n,
+        dir: dir
+      });
+    });
+    arr.sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); });
+    var seen = {}, out = [];
+    arr.forEach(function(p){
+      if(seen[p.date]) out[out.indexOf(seen[p.date])] = p;
+      else out.push(p);
+      seen[p.date] = p;
+    });
+    // 3주 넘게(20포인트 초과) 쌓이면 ISO 주차별 마지막 스냅샷으로 자동 주간 집계
+    var weekly = false;
+    if(out.length > 20){
+      var wseen = {}, wout = [];
+      out.forEach(function(p){
+        var k = weekKeyOf(p.date);
+        if(wseen[k]) wout[wout.indexOf(wseen[k])] = p;
+        else wout.push(p);
+        wseen[k] = p;
+      });
+      out = wout;
+      weekly = true;
+    }
+    return {list: out, weekly: weekly};
+  }
+  function fmtDelta(d, unit, dec){
+    var dd = dec == null ? 1 : dec;
+    if(d == null || isNaN(d)) return {cls: "flat", txt: "첫 기록"};
+    var r = Math.round(Number(d) * Math.pow(10, dd)) / Math.pow(10, dd);
+    if(r === 0) return {cls: "flat", txt: (0).toFixed(dd) + unit};
+    return {cls: r > 0 ? "up" : "down", txt: (r > 0 ? "▲ +" : "▼ −") + Math.abs(r).toFixed(dd) + unit};
+  }
+  function oneDec(v){ return (Math.round(Number(v) * 10) / 10).toFixed(1); }
+  function renderWeekCard(){
+    var el = $("wkcard");
+    if(!el) return;
+    if(HIST == null){
+      el.innerHTML = '<div class="wk-empty">주간 기록 불러오는 중…</div>';
+      return;
+    }
+    var sel = state.sel || "overview";
+    var isOv = sel === "overview";
+    var sec = isOv ? null : findSector(sel);
+    var hs = historySeries(isOv ? null : sel);
+    var weekly = hs.weekly;
+    var pts = hs.list;
+    var key = isOv ? "upShare" : "temp";
+    pts = pts.filter(function(p){ return p[key] != null && !isNaN(p[key]); });
+    var title = isOv ? "📈 주간 변동 확률" : "📈 주간 온도 변동";
+    var lastN = pts.length ? pts[pts.length - 1].n : 0;
+    var scope = isOv ? ("전체 " + (lastN || ((DATA && DATA.sectors) || []).length) + "개 평균") : (sec ? (sec.icon + " " + sec.name) : "");
+    if(!pts.length){
+      el.innerHTML = '<div class="wk-head"><span class="wk-title">' + title + '</span><span class="wk-scope">' + esc(scope) + '</span></div>' +
+        '<div class="wk-empty">누적 기록 없음 · 매일 자동으로 쌓입니다</div>';
+      return;
+    }
+    var cur = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
+    var val = cur[key], pv = prev ? prev[key] : null;
+    var delta = (pv != null) ? val - pv : null;
+    var bd = fmtDelta(delta, isOv ? "%p" : "p");
+    var unit = isOv ? "%" : " / 100";
+    var lbl = isOv ? "상승 예측 비중" : "기상 온도";
+    var lblTip = isOv ? "28개 섹터 중 3개월 보정 기대수익률이 +인 섹터 비중 (forecast_history.json 누적 스냅샷)"
+                      : "선택 섹터의 기상 온도 0~100 (forecast_history.json 누적 스냅샷)";
+    var h = '<div class="wk-head"><span class="wk-title">' + title + '</span><span class="wk-scope">' + esc(scope) + '</span>' +
+            '<span class="wk-badge ' + bd.cls + '">' + esc(bd.txt) + '</span></div>';
+    h += '<div class="wk-row"><span class="wk-val" style="color:' + (isOv ? '#4e9bff' : scoreColor(val)) + '">' + oneDec(val) + '<small>' + unit + '</small></span>' +
+         '<span class="wk-lbl" title="' + esc(lblTip) + '">' + lbl + '</span>' +
+         '<span class="wk-prev">기준 ' + esc(String(cur.date).slice(5)) + (pv != null ? ' · 직전 ' + oneDec(pv) + (isOv ? '%' : '') : ' · 첫 기록') + '</span></div>';
+    h += '<div class="wk-chart" id="wkchart"></div><div class="wk-dates" id="wkdates"></div>';
+    var foot = [];
+    if(isOv){
+      var td = (cur.temp != null && prev && prev.temp != null) ? cur.temp - prev.temp : null;
+      var tbd = fmtDelta(td, "p");
+      foot.push('평균 온도 <b style="color:' + scoreColor(cur.temp) + '">' + (cur.temp == null ? "—" : oneDec(cur.temp)) + '</b>' +
+        (td == null ? '' : ' <span class="' + tbd.cls + '">' + esc(tbd.txt) + '</span>'));
+    }
+    var ed = (cur.e3 != null && prev && prev.e3 != null) ? cur.e3 - prev.e3 : null;
+    var ebd = fmtDelta(ed, "%p", 2);
+    foot.push('3개월 ' + (isOv ? '기대 ' : '') + '<b class="' + clsOf(cur.e3) + '">' + pct(cur.e3, 2) + '</b>' +
+      (ed == null ? '' : ' <span class="' + ebd.cls + '">' + esc(ebd.txt) + '</span>'));
+    if(!isOv && cur.dir) foot.push('전망 <b>' + esc(cur.dir) + '</b>');
+    foot.push('<span class="wk-note">' + (pts.length <= 5 ? '누적 시작 ' : '누적 ') + pts.length + (weekly ? '주' : '일') + ' · ' + (weekly ? '매주 자동 추가' : '매일 자동 추가') + '</span>');
+    var footHtml = foot.map(function(s){ return '<span class="wk-i">' + s + '</span>'; }).join('<span class="wk-sep">·</span>');
+    el.innerHTML = h + '<div class="wk-foot">' + footHtml + '</div>';
+
+    var chartEl = $("wkchart"), datesEl = $("wkdates");
+    if(!chartEl) return;
+    var W = Math.max(200, Math.floor(chartEl.clientWidth || 320));
+    var H = 38, padL = 16, padR = 16, padT = 14, padB = 4;
+    var vals = pts.map(function(p){ return p[key]; });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var span = mx - mn, lo, hi;
+    if(span < 0.05){ lo = mn - 5; hi = mx + 5; }
+    else { var padv = Math.max(span * 0.22, 0.8); lo = mn - padv; hi = mx + padv; }
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var xs = pts.map(function(p, i){ return pts.length === 1 ? padL + iw / 2 : padL + iw * i / (pts.length - 1); });
+    var ys = vals.map(function(v){ return padT + ih * (1 - (v - lo) / (hi - lo)); });
+    var lineCol = vals.length > 1 && vals[vals.length - 1] !== vals[vals.length - 2]
+      ? (vals[vals.length - 1] > vals[vals.length - 2] ? "#3ddc97" : "#ff5c6c") : "#4e9bff";
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(lbl + ' 추이 ' + pts.length + '개 기록') + '">';
+    svg += '<defs><linearGradient id="wkGrad" x1="0" y1="0" x2="0" y2="1">' +
+           '<stop offset="0%" stop-color="' + lineCol + '" stop-opacity=".28"/>' +
+           '<stop offset="100%" stop-color="' + lineCol + '" stop-opacity="0"/></linearGradient></defs>';
+    if(pts.length > 1){
+      var dLine = xs.map(function(x, i){ return (i ? "L" : "M") + x.toFixed(1) + " " + ys[i].toFixed(1); }).join(" ");
+      var dArea = dLine + " L" + xs[xs.length - 1].toFixed(1) + " " + (H - 1) + " L" + xs[0].toFixed(1) + " " + (H - 1) + " Z";
+      svg += '<path d="' + dArea + '" fill="url(#wkGrad)"/>';
+      svg += '<path d="' + dLine + '" fill="none" stroke="' + lineCol + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    pts.forEach(function(p, i){
+      var last = i === pts.length - 1;
+      if(pts.length > 12 && !last) return;
+      if(last){
+        svg += '<circle cx="' + xs[i].toFixed(1) + '" cy="' + ys[i].toFixed(1) + '" r="3.1" fill="' + lineCol + '" stroke="#0f151d" stroke-width="1.2"/>';
+      } else {
+        svg += '<circle cx="' + xs[i].toFixed(1) + '" cy="' + ys[i].toFixed(1) + '" r="2.3" fill="#0f151d" stroke="' + lineCol + '" stroke-width="1.5"/>';
+      }
+    });
+    if(pts.length <= 4){
+      pts.forEach(function(p, i){
+        var tx = Math.min(Math.max(xs[i], 15), W - 15);
+        var ty = Math.max(8.5, ys[i] - 5.5);
+        svg += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="' +
+               (i === pts.length - 1 ? lineCol : "#8a97a8") + '">' + oneDec(vals[i]) + (isOv ? "%" : "") + '</text>';
+      });
+    }
+    svg += '</svg>';
+    chartEl.innerHTML = svg;
+
+    var dIdx = pts.length <= 3 ? pts.map(function(_, i){ return i; }) : [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+    var dh = "";
+    dIdx.forEach(function(i){
+      dh += '<span style="left:' + (xs[i] / W * 100).toFixed(1) + '%">' + esc(String(pts[i].date).slice(5)) + '</span>';
+    });
+    datesEl.innerHTML = dh;
+  }
+
   /* ---------------- 로딩 ---------------- */
   function setStamp(ok, msg){
     var st = $("stamp");
@@ -1267,12 +1476,17 @@
       try { saved = localStorage.getItem(STORE_KEY); } catch(e){}
       if(!saved || (saved !== "overview" && !findSector(saved))) saved = "overview";
       select(saved, {noScroll: true});
+      fetch("/data/forecast_history.json", {cache: "no-store"}).then(function(r){ if(!r.ok) throw new Error("history " + r.status); return r.json(); }).then(function(hist){
+        HIST = Array.isArray(hist) ? hist : [];
+        renderWeekCard();
+      }).catch(function(){ HIST = []; renderWeekCard(); });
     }).catch(function(err){
       setStamp(false, "데이터 로드 실패: " + esc(err.message));
       $("view").innerHTML = '<div class="loadmsg">데이터를 불러오지 못했습니다.<br>' + esc(err.message) + '<br><br><button class="btn" onclick="location.reload()">다시 시도</button></div>';
     });
   }
   window.addEventListener("resize", function(){
+    renderWeekCard();
     if(state.sel && state.sel !== "overview" && DATA){
       var s = findSector(state.sel), ch = CHARTS && CHARTS[state.sel];
       if(s && ch) drawChart(s, ch, state.range);
