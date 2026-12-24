@@ -1539,31 +1539,31 @@
    }
   },
   "AMSC": {
-   "fetched_at": "2026-12-24T01:49:15+09:00",
-   "kst_date": "2026-12-24",
+   "fetched_at": "2026-12-25T04:19:16+09:00",
+   "kst_date": "2026-12-25",
    "rec": {
     "symbol": "AMSC",
     "market": "us",
     "kind": "stock",
     "source": "worker",
-    "as_of": "2026-12-24",
-    "data_at": "2026-12-24 01:46 KST",
-    "spot": 25.38,
+    "as_of": "2026-12-25",
+    "data_at": "2026-12-25 03:00 KST",
+    "spot": 25.34,
     "call_wall": 27.0,
     "put_wall": 25.0,
-    "call_wall_dist_pct": 6.38,
-    "put_wall_dist_pct": -1.5,
+    "call_wall_dist_pct": 6.55,
+    "put_wall_dist_pct": -1.34,
     "gex_net_m": 0.0,
-    "gex_ratio": 0.139,
+    "gex_ratio": 0.133,
     "gex_regime": "neutral",
-    "gex_flip": 20.91,
-    "gex_flip_dist_pct": -17.62,
+    "gex_flip": 21.17,
+    "gex_flip_dist_pct": -16.46,
     "short": {
      "percent_of_float": 10.0,
-     "days_to_cover": 5.81,
-     "shares_short": 4680000,
-     "shares_short_prior": null,
-     "change_pct": null,
+     "days_to_cover": 6.02,
+     "shares_short": 4677674,
+     "shares_short_prior": 4781014,
+     "change_pct": -2.16,
      "as_of": "2026-11-30",
      "level": 4,
      "emoji": "🔴",
@@ -1571,7 +1571,7 @@
      "color": "#ff6b6b",
      "pct_level": 4,
      "dtc_level": 4,
-     "source": "핀비즈·FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+     "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
     }
    }
   },
@@ -1682,28 +1682,28 @@
    }
   },
   "BWXT": {
-   "fetched_at": "2026-12-24T11:51:42+09:00",
-   "kst_date": "2026-12-24",
+   "fetched_at": "2026-12-25T04:19:16+09:00",
+   "kst_date": "2026-12-25",
    "rec": {
     "symbol": "BWXT",
     "market": "us",
     "kind": "stock",
     "source": "worker",
-    "as_of": "2026-12-24",
-    "data_at": "2026-12-24 06:00 KST",
-    "spot": 141.3,
+    "as_of": "2026-12-25",
+    "data_at": "2026-12-25 03:00 KST",
+    "spot": 141.05,
     "call_wall": 150.0,
     "put_wall": 130.0,
-    "call_wall_dist_pct": 6.16,
-    "put_wall_dist_pct": -8.0,
+    "call_wall_dist_pct": 6.35,
+    "put_wall_dist_pct": -7.83,
     "gex_net_m": 0.7,
     "gex_ratio": 0.445,
     "gex_regime": "positive",
-    "gex_flip": 121.67,
-    "gex_flip_dist_pct": -13.89,
+    "gex_flip": 121.96,
+    "gex_flip_dist_pct": -13.53,
     "short": {
      "percent_of_float": 4.12,
-     "days_to_cover": 2.92,
+     "days_to_cover": 2.91,
      "shares_short": 3770000,
      "shares_short_prior": null,
      "change_pct": null,
@@ -2248,13 +2248,13 @@
    }
   },
   "AMSC": {
-   "fetched_at": "2026-12-24T01:49:15+09:00",
+   "fetched_at": "2026-12-25T04:19:16+09:00",
    "data": {
     "percent_of_float": 10.0,
-    "days_to_cover": 5.81,
-    "shares_short": 4680000,
-    "shares_short_prior": null,
-    "change_pct": null,
+    "days_to_cover": 6.02,
+    "shares_short": 4677674,
+    "shares_short_prior": 4781014,
+    "change_pct": -2.16,
     "as_of": "2026-11-30",
     "level": 4,
     "emoji": "🔴",
@@ -2262,7 +2262,7 @@
     "color": "#ff6b6b",
     "pct_level": 4,
     "dtc_level": 4,
-    "source": "핀비즈·FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
+    "source": "나스닥·핀비즈 FINRA 공매도 잔고 (결제일 기준, 약 2주 지연)"
    }
   },
   "GFUZ": {
@@ -2284,10 +2284,10 @@
    }
   },
   "BWXT": {
-   "fetched_at": "2026-12-24T11:51:42+09:00",
+   "fetched_at": "2026-12-25T04:19:16+09:00",
    "data": {
     "percent_of_float": 4.12,
-    "days_to_cover": 2.92,
+    "days_to_cover": 2.91,
     "shares_short": 3770000,
     "shares_short_prior": null,
     "change_pct": null,
@@ -2302,5 +2302,5 @@
    }
   }
  },
- "updated_at": "2026-12-25T01:44:13+09:00"
+ "updated_at": "2026-12-25T04:19:16+09:00"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T13:05:00+09:00",
+  "updated_at": "2026-12-25T04:18:57+09:00",
   "model": "pickle",
   "sectors": {
     "semi-ai": {
@@ -1347,13 +1347,13 @@
       }
     },
     "comm-services": {
-      "updated_at": "2026-12-24T13:05:00+09:00",
+      "updated_at": "2026-12-25T04:18:57+09:00",
       "weather_ai": {
-        "score": 54.9,
+        "score": 53.1,
         "breakdown": {
           "fundamental": 58,
           "momentum": 56,
-          "news_sentiment": 50.0
+          "news_sentiment": 44.0
         },
         "summary": "⛅ 구름조금 — ADP·PAYX·CTAS·RSG 모두 150일선 위(+10~16%)이고 최근 분기 실적 4/4 비트로 고용·사무서비스 수요는 견고. 다만 ADP 20일 자금 -$1.93B 유출과 연준 추가 금리 인상 부담이 밸류에이션 상단을 제한."
       },
@@ -1362,7 +1362,53 @@
         "present": "ADP 312.5(+0.04%)·RSI 54.8, 150일선 +16.3%·300일선 +25.5%. CTAS·RSG·PAYX 5일 +2~3.4%, ADP 20일 자금 -$1.93B·목표가 변경 평균 +5.6%.",
         "future": "1월 ADP 고용지표와 임금 상승률이 관건. AI 사무 자동화가 인사·컨설팅 수요를 바꿀 수 있으나 당장은 고용 서비스의 경기방어력이 부각."
       },
-      "news": [],
+      "news": [
+        {
+          "title": "Peychecks in Bengaluru, pink slips in Nashville: Donald Trump takes aim at India's GCC boom - The Times of India",
+          "source": "The Times of India",
+          "published": "2026-12-24T20:33+09:00",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPRmVsRWNZTFNiRnU0dU1uc0RXLW5MYjNZTnJIT0dGS0U3VHgzODNWQlRvUVVJSVpnYmxPZ1ozSFlaRG9HbVBfOWlpUjVMSkVCQ2VjY0k0NFVIU0xPajVQZklwZzRsd2R1SDdCa1k1NS12NzU4YU9TV2xldGZLUFlJY2JjUjVuSlc2d0VMWWZ0dGp4ZHZrTkVKVmtrMi1OZWE1TkI2MjZVWDA0RV9wR1JQQUtzc2N1Zy1aWHhqS1BidmlrVTctVVdLR3ZZNGI3WTdqbUlDdGtzbjkxU3hVck1FdW5CLWhYRC00Y0VHWWwxbldvVDB3Z25EWVVnNTAzZTh3YVd2b9IBigJBVV95cUxONlBEX1RvS0xOU2RjTEtVeFhxTS1zdzQ3ekpYRW5ReDVYVEQ0X1lBa2xBMGgzU0VRWTVJVktOYWxYMEYtMEtUdzlRazAtTDlrZHQ3a0tuaktPckZfZXE3ckdQRzBWcUVTZnhrelFDWW5DRVA5V3JjWHMybWU4RmdnR2U2OUhVaUoyQlhOT1cyWnFrMWE4Zm5mTTRXbmhZRkhpbE8yYUd1RVRkQ1djSzdtWlpRWVRwTDJBS1pJNXR6V0RVSk1sOHVMSHJGNTVFbWM5OFROMzZ3cXR3bVNoWnpJZzgtd00yeDdCaUF1MTRhenpZSFVWTnQ0UGMwVkhXZWJoQ3lLTktjeUpzdw?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "트럼프 행정부가 인도 GCC(글로벌 역량센터) 일자리를 겨냥 — 미국 화이트칼라 일자리 회귀 정책이 ADP·PAYX 같은 인사·급여 아웃소싱 서비스의 해외 수요에 정책 리스크를 키운다."
+        },
+        {
+          "title": "IBM US Visa Shake-Up: Indian Employees Face Job Loss, Huge Pay Cuts - NDTV",
+          "source": "NDTV",
+          "published": "2026-12-24T13:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWFUxcHBVekhpek1IRUdmamI1cFd5TllMT3V0elBjMTZqZEk3c2lIdGxEZXloWndxYm1aV2ZzR2xMeVkyWGJ4U2k2d2otX0pSVWlsWVBFTTNBTmJPQ0k1a0NMaTdrUmk4a2RkZGtEWFdUcEFJNGF6elhteHNSVWdqWWdvWV9sV2IxenRsVDN6ZlFVV0VqRFU5Vnd3MVIyQmFzOFUzcmhjYWJ5UV93RUHSAbYBQVVfeXFMT0g4X0FBZ0lZeElaZmVhenptSEprelc0eVhvaGMwM2hMbHNkbldncTN2dlBRUUN1Y1hsN18wQWxTRXRmbzJxUVVXaFlXNXNLNzgwVV9LbW5sVXVsUnYwMXlSMHk2dFhMc1dVWHI5UThSbU81UFNFVnhtdWdsMHNnOEpPRXlGaEFPbkxTcmpfQnVYM3FSOWpmd2RkdTdxaFBZOUlYWUZfaHBXWllWUE9HRGxhV0pvZFE?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "IBM 미국 비자 제도 개편으로 인도계 직원 감원·급여 삭감 우려 — 이민·비자 규제 강화는 IT·컨설팅 인력 조달 비용을 높여 인적자원 서비스 수요에 부담."
+        },
+        {
+          "title": "Salary hike 2027: Indian employees may get 9% increments; which sectors could pay more? - The Financial Express",
+          "source": "The Financial Express",
+          "published": "2026-12-22T11:30+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNb1N3M29YcTlHNWl5TVdUNlhZdmNyaDZISlRYbnFTM3kzeFppZjJWMTFLUmpzOUFHOXBIOURoQUNUU3AyTzNoSDR5OEFNWGhxSnZxWjVnVjQwZ0RRZkktbVRSVkFTTmk5Vmh1OVlJMFVRR3poWDhRVTc1VkYwTF9la2tHaDJHU0NOV0hoZ2lCYUM4cDBqa05Qc3Z1ejVWd3lSRHhFRDNET25ySFZPUkRJZ0RDUjVBcnpVZjJjZDluX1FyM1BWRGF4d2lKaG1DT0UxOUhj0gHaAUFVX3lxTE5iYzJzLUltNks4bzRVT1VnR3c4WUJHMjUzVk5Kc1BJaEhIZ1dRWEpab3B1RURwbjQ4Ukt3NGxqVU1tSVI4RzQ3bVpyUlZReVVDakZrV1l0SzRYWllzanJVZVhoSl9zVDRPMFU1eVk0bU1NME9iNGFWYnV6VmpSTmtLVDBpanBRNzVPSUNxTVJOSXM0d2ltRlFBWTBhaHZTZ3NET1dLZk5YaFI0dnVLZTFhb29DNW5rcVRtWGw2M2RCUHluY1lRRC1hQ25wLUtQVV90eldIWkhwd3FR?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "인도 2027년 임금 인상률 약 9% 전망 — 급여 총액 상승은 ADP 등 급여·인사 서비스의 과금 기반을 키우는 우호적 요인."
+        },
+        {
+          "title": "Two in five UK employers say they don’t have enough staff to get the work done - HR News",
+          "source": "HR News",
+          "published": "2026-12-22T03:19+09:00",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTjNBbkdRdG1fZkRLN25mU1ZBUGZQRHhheGhYTnQ5YjI5M2I1eHhMaVZTVjkzcWI2UWVuT21zS1FiQzdOSVpvVkJYUk8tMEFVLXIwUWF6M3hBNzNpVkJYWktpaWtaVHBfenZuWnZfQnJLVXBRM00yNDVyZ0x0R2ZYX1lzR05SNV8yOHJnZFRQZFhIenJLN1hBams0LXRzS2xh?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "영국 고용주 5곳 중 2곳꼴로 '일할 인력이 부족' — 구인난은 채용·인사·교육·아웃소싱 서비스 수요에 우호적."
+        },
+        {
+          "title": "The AI reality gap: The C-suite’s in, but are Gen Z’s frontline workers? - Morning Brew",
+          "source": "Morning Brew",
+          "published": "2026-12-23T05:01+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSDFjeG5aZkFnTUdLRUdlVXppMFIwNUt3S0J3dy1vVk5LQkI2cVc2M2t2NTdEbXNFNHRzQVI5d2N1WTg1azdGdTRma19FTjlHdk5vTkFqdk5TNXJCcGY4VExWLThoODBUWVlzVlY4aGV3dnU5QmE0cGtMTVNzbWJaS0xmZUdFcG9VQkE?oc=5",
+          "surface": "중립",
+          "impact": "미묘한 악재",
+          "nuance": "AI 도입은 경영진 주도로 진행 중이나 현장(Gen Z) 활용은 더디다 — 사무·컨설팅 자동화가 중기적으로 인적자원 서비스 수요 구조를 바꿀 수 있다."
+        }
+      ],
       "outlook": {
         "summary": "고용·사무관리 서비스는 경기방어적이지만, 고금리와 AI 자동화가 중기 성장률을 제약할 수 있다. 실적 4/4 비트·목표가 상향이 지지력.",
         "catalysts": [
@@ -1628,13 +1674,13 @@
       }
     },
     "consumer-services": {
-      "updated_at": "2026-12-24T13:05:00+09:00",
+      "updated_at": "2026-12-25T04:18:57+09:00",
       "weather_ai": {
-        "score": 53.5,
+        "score": 55.3,
         "breakdown": {
           "fundamental": 55,
           "momentum": 55,
-          "news_sentiment": 50.0
+          "news_sentiment": 56.0
         },
         "summary": "⛅ 구름조금 — MCD·SBUX는 150일선 위(+3~8%)에서 견조하지만 최근 분기 실적은 4건 중 3건 비트·평균 -5.5%로 마진 압박, 목표가 변경 평균 -4.35%. BKNG·WYNN은 150일선 아래로 여행·카지노 소비가 둔화."
       },
@@ -1643,7 +1689,53 @@
         "present": "MCD 284.84(+0.33%)·RSI 60.2, 150일선 +7.9%·300일선 +0.8%. SBUX 5일 +4.76%, BKNG 150일선 -11.5%, WYNN 1개월 -5.3%. MCD 20일 자금 -$1.06B·목표가 하향 1건·평균 변경 -4.35%.",
         "future": "실질 가처분소득과 고금리 부담이 외식·레저 회복을 제약. 1월 MCD·SBUX 실적과 여행 예약 흐름이 방향타."
       },
-      "news": [],
+      "news": [
+        {
+          "title": "Hospitality dealmakers look beyond lodging in 2027 - Hotel Dive",
+          "source": "Hotel Dive",
+          "published": "2026-12-22T23:20+09:00",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1fcXRCODFxX0txN205NlhWa05Oa2ZIcEVtRmxwb0Jkem1GXzluR2MwT244N09aLVVTYjRwZzFBUjc4MDRfWWJwZndnTnA3OGVyTmlOeGlxYTZ2ekcyOEdVVjVIVWd0WjNmUmI4VkwxcTJ4TmJNa3Uyc1V0eTg?oc=5",
+          "surface": "중립",
+          "impact": "미묘한 호재",
+          "nuance": "PwC: 2027년 호스피탈리티 M&A는 숙박을 넘어 여행 전 과정(외식·크루즈·AI 예약)으로 확장 — 거래 건수는 전년 대비 15% 줄었지만 대형 딜로 금액은 $41B로 급증. AI 예약 도구·여행 플랫폼(BKNG)이 인수 대상으로 부상."
+        },
+        {
+          "title": "Las Vegas Strip resort casinos make a key pricing change - AOL.co.uk",
+          "source": "AOL.co.uk",
+          "published": "2026-12-24T08:17+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOFlfem5ZZnU0R1NZSlJiN2pHVHZudDdKQWZzdTNuR1NvQVZHLUVLNkh2T2VCbTNET3ZhRWFoM0FvMEtoMVZwLVdKQzVtV3NiYnNDTnJfdG54MllTbTR1empZb0FPUEJpMGYzaVczVVFsXzJxN0JiVjY2VEVBX2s4NlNB?oc=5",
+          "surface": "중립",
+          "impact": "미묘한 악재",
+          "nuance": "MGM 등 스트립 리조트가 리조트피·주차비를 패키지에 묶고 최대 35% 할인 — 컨벤션·카지노 수요는 견조하나 레저 여행(공항 이용객 −7%)이 약해 가격 할인으로 주말 수요를 되찾는 중."
+        },
+        {
+          "title": "California: Morongo Casino to more than double resort size in expansion due by 2030 - Yogonet",
+          "source": "Yogonet",
+          "published": "2026-12-22T22:48+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOV2NZS2JyU3MyZXMyZjdnTndBRjFqREx0dW45d3RrRjZmMVJ3Q2Z4UlZSa2VrUTdhcHVHN0lZekxlTDR3R1pJamlCa1Ruam02cTVpTlB4UkRZVVZ3dDlFbHk4MFFzREpHMU5KbXhVVE0xdkpXcTZSc0ZTSXNUdjJEM1NlcHdNR1F6cUhaNTh6VTJZTmNBQWZZdTVLRS1ZaDQwZktwMlk2b3RZTXFFR3RNMXhpSkZXb0w4YXpDNkthczRRejN0N2wwN1lIYjlEZDdrdGcybkJCd0FkMFk?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "캘리포니아 모롱고 카지노가 2030년까지 리조트 규모를 2배 이상으로 확장 — 미국 카지노 리조트의 증설 사이클이 이어지며 WYNN 등 라스베이거스 리조트에도 투자 기대."
+        },
+        {
+          "title": "Off-Strip casino launches $5M slot promotion with daily free pulls - Las Vegas Review-Journal",
+          "source": "Las Vegas Review-Journal",
+          "published": "2026-12-24T07:22+09:00",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPR0lUUko5V1VkR1R5X3V5LUdqaTFDNUQ3UnA5c0NLVHVidjh1S1M2cFI4dFR0T1JndVNzOEYtaGZ4VjJwMlo4VHhFc0F3Ri1laEMzeGU3akJSTGtSYlFJcmZWclpBTnNEVDYxTFhLMzVuVDFVTWNVc1pwcHNqeUQ4YXRDVXF3d0xfUVh0a3htRzB1OGFMczBlSEVWQ21WeElkNWRLRXVWY0NaTEYtVS1PNjZzUDBOckVUZjFPcldWczFkcG1Na2lN?oc=5",
+          "surface": "중립",
+          "impact": "미묘한 악재",
+          "nuance": "오프스트립 카지노가 $500만 슬롯 프로모션·매일 무료 뽑기로 고객 유치 경쟁 — 레저 수요 둔화 속 프로모션 비용 증가는 카지노 마진에 부담."
+        },
+        {
+          "title": "The Best Hotels of 2026 Aren’t New at All - Bloomberg.com",
+          "source": "Bloomberg.com",
+          "published": "2026-12-22T16:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNV2xvbi16STNmeWJtRjZ6cklBTmktbHd1SndFaEZLYXQzVEtYYy1qdmdFQklIYmJqX1lTQkJ4SjFEOHJrZ3FmdlNXdWswQWlkQ3A5NzYxbVhNU2lBUGI3YjFnTkNDa0tUTWRJNmg5MXBpVWItMDlRdXUyejFSaWVFTkJXVTA4S2J4MUJYRFpPOGoyVHBGU1UzeDFsUFVxQlBDNnU3b2ljU1I3UQ?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "올해 최고 호텔은 신축이 아닌 기존 호텔 — 신규 공급 부족이 기존 호텔·예약 플랫폼(BKNG)의 가격 결정력과 점유율을 지지."
+        }
+      ],
       "outlook": {
         "summary": "방어적 외식(MCD·SBUX)과 민감한 여행·카지노(BKNG·WYNN)의 온도차가 크다. 고금리·소비 둔화로 업종 전반의 실적 기대가 낮아진 구간.",
         "catalysts": [
@@ -1833,7 +1925,7 @@
       }
     },
     "food-bev": {
-      "updated_at": "2026-12-24T13:05:00+09:00",
+      "updated_at": "2026-12-25T04:18:57+09:00",
       "weather_ai": {
         "score": 52.1,
         "breakdown": {
@@ -1848,7 +1940,53 @@
         "present": "KO 93.59(+0.33%)·5일 +0.48%·1개월 -1.85%, RSI 45.6, 150일선 +6.76%. PEP 139.7·PM 183.87·MO 76.83. KO 20일 자금 -$5.13B, 실적 4/4 비트·평균 +2.0%, 목표가 변경 평균 +1.36%.",
         "future": "고금리·환율·원가 압박 속 가격 인상 효과가 둔화. 1월 실적과 배당 방어 수요 회귀 여부."
       },
-      "news": [],
+      "news": [
+        {
+          "title": "Food producer prices up almost 4% over the past year - Agriland",
+          "source": "Agriland",
+          "published": "2026-12-23T01:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWjBPNGZ3dkdBVUlGYTN4V2ltQ3pEQUJEbmw1d1ZLYmg3b1BfbF9xOHE2d2VmVEhRc0Y3eDlGQS1EcFhBdE5QSGtSQi1mek4tZU10NENWSEs0WktKdzhsdXUwa2hpWHg1VnVqVlJUV25mQXZPS1VuQW9JYmtvVmVMOE9HYkN0S29BZWZVVWlSYnRPMUU?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "식품 생산자물가가 1년새 약 4% 상승 — 원당·곡물·포장재 등 투입 원가 부담이 커 KO·PEP의 가격 인상 전가 여력을 시험."
+        },
+        {
+          "title": "Tomatoes reach up to 700 lekë - Prices go \"crazy\" on the eve of the holidays - Vox News Albania",
+          "source": "Vox News Albania",
+          "published": "2026-12-24T23:57+09:00",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcGtLekxDNlhCbXZPVWJXdmVjN1p6Sl9Kdy1za2UyOW9feTU1Nld1NnlnNE1zYWxMdElCVXFmNGthcm1XRURrU1JzNlUyeFItS0FBZUFwdURQUm02dWJ5MnJGbWRNYTE3U0ZXTFBwNVhaWXlONEpBdERDbW0zZ3kxdE50bHlrSTFPZl9mdVk4aEc5MzExSk5md0pWZVVvX2xVWlJybzlB?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "연휴 직전 토마토 가격이 700레크까지 급등 — 신흥국 식품 물가 압력이 여전해 필수소비재의 원가·소비 여력에 부담."
+        },
+        {
+          "title": "Onion price increased by 65 percent, broccoli by 54 percent: How did food prices change in 2026? - Medianews.az",
+          "source": "Medianews.az",
+          "published": "2026-12-23T21:25+09:00",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbS1Rb1RiSzVFX3JxUjVwcHNKT1NsTnZudHJPcGdZMXp1VVdxRlpIUFEwNnpyeXo1Y0xtV3ktSno5LXpvaS1wRGlPbW1WazRycExkWTBJejdoSElIY29qRW9pV2NYVm01VUVFTG5TMV9UVEFQLVRiN3pqeTU4Vi1kdFA3MXhmaF9DaHpkd3o2R0d2UFp0QkdqdGlvTEI1c2tMNjdwNw?oc=5",
+          "surface": "중립",
+          "impact": "중립",
+          "nuance": "2026년 식품 물가 되돌아보기 — 양파 +65%·브로콜리 +54% 등 채소류 급등이 두드러졌지만 국가별 편차가 커 글로벌 식음료 기업 실적에 대한 직접 영향은 제한적."
+        },
+        {
+          "title": "Polish retail sales beat expectations with 5.4% growth in November as online spending surges - CEO Magazyn",
+          "source": "CEO Magazyn",
+          "published": "2026-12-23T22:36+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JUXlHRnRtWFlMNDlBQk1tbnlDaVNWUHJCN1RNYnktaXNPeGgxRTF3bV9LNmxxR0hLa082X3pQZTU2ajJvVklCWDlUYUtISVVqRGQ5dVVDMVVNbDFqczdMR3J5emRXaXM?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "폴란드 11월 소매판매 +5.4%로 예상 상회, 온라인 지출 급증 — 유럽 소비 회복 신호는 식음료 수요에 우호적."
+        },
+        {
+          "title": "ISM Predicts Economic Improvement Will Continue in 2027 - Material Handling & Logistics",
+          "source": "Material Handling & Logistics",
+          "published": "2026-12-23T14:05+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOEtvcUItS1I0Y0RUV29Ba3p1TVBKTmRrQ0JiQ0U3Uzg4RnljbDhmdlZhcFd3QVpKVWxQbFVNS2FpNlY2ZS0wUFcxeWg3Y2FiNWdqc0xNa1Y1RU9nRW9IZFdsYnNYWDdqeWVBTmF6WFZsOEF4aVVlZjhzUkh6c1FhR3JoSG9qSEZBc0Jvck13X3lWUHd4Z2tYa0p5cUJLVjFGVmVEeFBPMlJGazM3NUJjYk0zcw?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "ISM 2027년 제조업 경기 개선 지속 전망 — 경기 회복은 식음료·담배 소비와 기업 수요에 완만한 우호적 배경."
+        }
+      ],
       "outlook": {
         "summary": "방어주지만 성장은 둔한 구간. 고금리가 배당 매력을 약화시키고 원가·환율 부담이 마진을 제한한다.",
         "catalysts": [
@@ -1870,13 +2008,13 @@
       }
     },
     "household": {
-      "updated_at": "2026-12-24T13:05:00+09:00",
+      "updated_at": "2026-12-25T04:18:57+09:00",
       "weather_ai": {
-        "score": 61.2,
+        "score": 63.0,
         "breakdown": {
           "fundamental": 67,
           "momentum": 65,
-          "news_sentiment": 50.0
+          "news_sentiment": 56.0
         },
         "summary": "☀️ 맑음/강세 — P&G가 150일선 위 +14.5%·최근 4분기 연속 실적 비트(평균 +13.7%)·목표가 상향 평균 +7.8%로 방어주 중 가장 탄탄. 다만 KMB RSI 38.1·20일 자금 유출로 종목 차별화가 큼."
       },
@@ -1885,7 +2023,53 @@
         "present": "PG 175.13(+0.68%)·5일 +1.36%·1개월 +3.26%, RSI 60.2, 150일선 +14.5%·300일선 +17.7%. CL 95.81·KMB 101.52(RSI 38.1)·EL 104.96. PG 20일 자금 -$0.31B, 목표가 변경 44건 평균 +7.82%.",
         "future": "고금리·소비 둔화에도 생활용품 수요는 경기방어적. 가격 인상 여력과 신흥국 환율이 2027년 마진의 관건."
       },
-      "news": [],
+      "news": [
+        {
+          "title": "Can Kimberly-Clark's Volume Gains Offset Pricing Pressure? - The Globe and Mail",
+          "source": "The Globe and Mail",
+          "published": "2026-12-22T18:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUWRKU0hkTFZKVkVHcWx1U1RVVlkwZVJJd2RCMWRaZ3BVYnYtTEZoMXBIRFNMRkw4d0JScV9zdllsMy1qTG9Ma2E5V0xjQjI3amdhU1RQY3RrY0NZMTZKaGJZNXBybUtsUEJCeUgwVmFRQ19ubGJRVlJTU1R4TGs4TWFRdzdYbEttbXFlVFZWZ3ZUcE8yTzVXdTJDRnVvTnRSRC14YUhPV0Y5ZnpVazRhOW9qREI2ZVFIN2ZuRlRLWjJYTG54UWw5Wjl6ZURUZXR4NXJPNmd3?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "킴벌리의 물량 회복이 가격 인상 여력 둔화를 상쇄할 수 있을지가 관건 — KMB는 RSI 38·1개월 −4.6%로 약세, 가격 압박이 실적 변수."
+        },
+        {
+          "title": "Unilever Shares: Who Gets the $15.7bn McCormick Cash? - Admirals",
+          "source": "Admirals",
+          "published": "2026-12-23T18:40+09:00",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZ2xnSTlEcGY5VjJoTzh2N1dONzNZY3Y0SGZNSmJkUmk0SExOREh6TkVRcnhLeDk3Rk5rUlNlRmduNTU3Q0pQVEZjc0gwRmp2dlFCRzFQczdxajVMN2xoX3hLcWMzZy1Mem9GcEh4aElwOHdHdkpENmt5X1lRN0Z5Y0h1V2JBVnN3ZjVTTUtiTVhDZw?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "유니레버가 맥코믹에 식품 사업을 $157억에 매각한 대금의 향방 — 소비재 업종의 포트폴리오 재편·M&A 사이클이 활발해질 수 있다."
+        },
+        {
+          "title": "Global Discount Stores Market to Reach USD 935 Billion by 2033 at a 5.7% CAGR, Driven by Low-Price Demand for Everyday Necessities - Verified Market Research® - Business Insider",
+          "source": "Business Insider",
+          "published": "2026-12-24T07:41+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxPSURrdG9oRlpUajhoQXFSeENmYWlyRUNxbWdXTldDTDhGU1JvclQ5N2JjQXVSLWd0Wk5kMGtpNEduNEdldEl5bVZQaXBWQnhNeGxTaWlORGlkZFhsTWR0N2pIRi1BdDRIUFg1LVg0aG1qa1UtSFNYT181Wm9wSkVkTEswcHhSdlJUNmY0cGg1T1N6TTBZZ0lFUWR3QlNYa05vSWN5VlU1VTJuN3pubVJ6YzhYaUdtVTVQbzFhUzQ3bENlMEN5N2I2bGFWaUItWlM0MG9FbFdna0hWY3RnWmpZY0ZJSjV3NExJWjVOMy1jcnBVRmJZQUxmUk41V2piVGFLZ1Y0Mm13ZGM3dkR1QWo5M0J4QUNaNHMzTzduMDhUcWdZOS15MXFmT2VueWlXWUZsbV9QYUlFRy05enUwTDRJQUFLVG85bjBHUExwOTRBX2lLbWs?oc=5",
+          "surface": "중립",
+          "impact": "미묘한 악재",
+          "nuance": "글로벌 할인점 시장이 2033년까지 연 5.7% 성장해 $9,350억 — 생필품의 저가 수요 확대는 프리미엄 브랜드(EL·CL)의 가격·점유율에 부담."
+        },
+        {
+          "title": "The Business of Christmas: How Festive Shopping Crea - Business News This Week",
+          "source": "Business News This Week",
+          "published": "2026-12-24T21:07+09:00",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNeExSa2twZXQzc1lfVlNockJiWFFCNzkya1pCTzUtMXpGYlhsNC1ZUk5mOVhjdFdfN1NYekVxTGZ4eVFPcjE2NEtRSi0zd19fV3ZjVldaMVRDT2c3bmZ4dU16ZzRScHd2VHhQNlJucmhXNGc2cHYtanZFNXZibVZUcTRnYzVTRWsxR05Ibk4tSFNlNDN5Q0p6SU9rQV94SklleFgwWG1uVFluQmJzSFdIZ29idmpJVkRzQXpyMUlUaE1qeUFYdy1NVVQwd0U?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "연말 선물·파티 시즌 소비 — 생활·개인용품(EL·PG)의 계절적 수요에 우호적."
+        },
+        {
+          "title": "Whey protein, wellness products see higher demand as consumers spend more on preventive healthcare: Report - ET BrandEquity",
+          "source": "ET BrandEquity",
+          "published": "2026-12-24T19:52+09:00",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPbWdTaTdrWjlXZWd5VldmRTRIS3hNM3pnU25xNGRFeWxsV09RZUNjYlc4VzFNaFdVS093dmQ3dVgzN0JPQUpBYy1PUnotVkVVZkdEVk9qOUEza2pqa2otcTZJc1ZlVHk0TjgwaXlxZXB4aTJncHp1VmtMbmllYmhfbzdoSlRXQURPYnNvZ01vMXh5UEdrVXFxT1IxOVp0WnNlYVN2bTJmUFNrN0tNSnJBUnBEa0N5blpYUF9GcEk0S1dPVXFfSXV4dm53T2JtcjRhZkU4dTY0TjhxbXRyZE9xZGtFNkxfRHU4S25xdEtWbzY0akQ2Z2FTNEctQWF5VDVKOXdQTmFyS1hYNWZXdlHSAY4CQVVfeXFMT21nU2k3a1o5V2VneVZXZkU0SEt4TTN6Z1NucTRkRXlsbFdPUWVDY2JXOFcxTWhXVUtPd3ZkN3VYMzdCT0FKQWMtT1J6LVZFVWZHRFZPajlBM2tqamtqLXE2SXNWZVR5NE44MGl5cWVweGkyZ3B6dVZrTG5pZWJoX283aEpUV0FET2Jzb2dNbzF4eVBHa1VxcU9SMTladFpzZWFTdm0yZlBTazdLTUpyQVJwRGtDeW5aWFBfRnBJNEtXT1VxX0l1eHZud09ibXI0YWZFOHU2NE44cW10cmRPcWRrRTZMX0R1OEtucXRLVm82NGpENmdhUzRHLUFheVQ1Sjl3UE5hcktYWDVmV3ZR?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "예방적 건강 지출 확대로 웰니스·영양 제품 수요 증가 — 개인용품·건강 카테고리 확장 기회."
+        }
+      ],
       "outlook": {
         "summary": "방어주 중 펀더멘털이 가장 견고(PG 실적 4/4 비트·목표가 상향). 다만 주가가 이미 150일선 위 14%로 선반영이 커 고금리 환경에서 추가 상승 여력은 제한적.",
         "catalysts": [
