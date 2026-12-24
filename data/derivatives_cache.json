@@ -1710,28 +1710,28 @@
    }
   },
   "BWXT": {
-   "fetched_at": "2026-12-23T13:04:20+09:00",
-   "kst_date": "2026-12-23",
+   "fetched_at": "2026-12-24T11:51:42+09:00",
+   "kst_date": "2026-12-24",
    "rec": {
     "symbol": "BWXT",
     "market": "us",
     "kind": "stock",
     "source": "worker",
-    "as_of": "2026-12-23",
-    "data_at": "2026-12-23 06:00 KST",
-    "spot": 137.54,
-    "call_wall": 140.0,
+    "as_of": "2026-12-24",
+    "data_at": "2026-12-24 06:00 KST",
+    "spot": 141.3,
+    "call_wall": 150.0,
     "put_wall": 130.0,
-    "call_wall_dist_pct": 1.79,
-    "put_wall_dist_pct": -5.48,
-    "gex_net_m": 0.5,
-    "gex_ratio": 0.368,
+    "call_wall_dist_pct": 6.16,
+    "put_wall_dist_pct": -8.0,
+    "gex_net_m": 0.7,
+    "gex_ratio": 0.445,
     "gex_regime": "positive",
-    "gex_flip": 120.04,
-    "gex_flip_dist_pct": -12.72,
+    "gex_flip": 121.67,
+    "gex_flip_dist_pct": -13.89,
     "short": {
-     "percent_of_float": 4.13,
-     "days_to_cover": 2.91,
+     "percent_of_float": 4.12,
+     "days_to_cover": 2.92,
      "shares_short": 3770000,
      "shares_short_prior": null,
      "change_pct": null,
@@ -2312,10 +2312,10 @@
    }
   },
   "BWXT": {
-   "fetched_at": "2026-12-23T13:04:20+09:00",
+   "fetched_at": "2026-12-24T11:51:42+09:00",
    "data": {
-    "percent_of_float": 4.13,
-    "days_to_cover": 2.91,
+    "percent_of_float": 4.12,
+    "days_to_cover": 2.92,
     "shares_short": 3770000,
     "shares_short_prior": null,
     "change_pct": null,
@@ -2330,5 +2330,5 @@
    }
   }
  },
- "updated_at": "2026-12-24T01:49:15+09:00"
+ "updated_at": "2026-12-24T11:51:42+09:00"
 }
