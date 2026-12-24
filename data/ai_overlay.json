@@ -2984,6 +2984,92 @@
         ]
       }
     },
+    "ai": {
+      "updated_at": "2026-12-24T14:20:40+09:00",
+      "weather_ai": {
+        "score": 62.3,
+        "breakdown": {
+          "fundamental": 86,
+          "momentum": 44,
+          "news_sentiment": 56
+        },
+        "summary": "☀️ 맑음(조정 후 반등) — IGPT는 52주 고점 대비 −28.3% 조정 뒤 300일선(+0.2%)에 걸쳐 반등 중이고 20일 자금 +$0.15B(유입 +52.1%). NVDA·GOOGL은 150일선 아래지만 META(150일선 +16.0%)·PLTR(+26.0%)가 주도. 데이터센터 수요(7년 메모리 선주문·커스텀칩 확대)는 견고하나 수출통제·AI 거품론·전력 병목이 변수."
+      },
+      "notes": {
+        "past": "IGPT 1년 +30.5% 강세 뒤 6개월 −24.7%, 52주 고점(107.32) 대비 −28.3% 조정 — 'AI 투자 광풍 1년'을 지나 ETF도 고점 대비 4분의 1 이상 빠졌다.",
+        "present": "IGPT 76.91(+1.05%)·5일 +4.6%·1개월 +4.6%, RSI 51.8, 150일선 −14.4%·300일선 +0.2% — 300일선 부근 반등 초입. 20일 자금 +$0.15B(유입 +52.1%), IGV 옵션 PCR 3.01(풋 우위)·IV 27.8%. META 732.04(150일선 +16.0%, RSI 68.2)·PLTR 205.75(+26.0%, RSI 67.5)가 끌고, NVDA 140.81(150일선 −29.2%)·GOOGL 289.42(−12.9%)는 부진.",
+        "future": "선행 PER 19.0배·EPS 성장 +107.7%·매출 성장 +26.1%·목표가 여력 +35.4% — 이익 성장 대비 밸류 부담은 완화됐다. 보정 3개월 기대 +0.88%(상향)·12개월 +3.74%로, 수출통제와 거품 논쟁이 상단을 누른다."
+      },
+      "news": [
+        {
+          "title": "Nvidia Could Be The Mag 9's Best-Performing Stock In H1 2027 — Gene Munster Sees Revenue Growth Beating 75% - Yahoo Finance",
+          "source": "Yahoo Finance",
+          "published": "2026-12-24T13:14+09:00",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYURNSmdBT2NJU2UzUW9pdEFfc2tTWkpLanJYQlZ1WTdmdXNNejJfc1RjRWRjX0ktOFpiUjYxODdHbWg1S18ydmg4c0w0cFlRenlOQnZPbG9YeG56c0JlRldieWk0WVRZRGZCZURaVTRjdUVTczB0Y0sxbnE4cDNubkRoVEtzNk1tVEFuOWpGYVJjMDA?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "진 먼스터는 엔비디아가 2027년 상반기 '매그니피센트 9' 중 최고 성과 종목이 될 수 있다며 매출 성장률 75%+를 전망. 52주 고점 대비 −41% 조정을 저가 매수 구간으로 보는 시각."
+        },
+        {
+          "title": "‘AI 거품론’에도 돈 몰리는 데이터센터…빅테크 계약이 ‘신용’ 됐다 - 헤럴드경제",
+          "source": "헤럴드경제",
+          "published": "2026-12-24T10:45+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ubG1HSmdxaEpOWExub2RWWGxzamZhd0VhNXdRQzgwY2FzYTlhN0VTdjg2akhsblM1S2ZSLXRuWHhqSDdyTzFHOWVyWmJQZWNsV3A2WHNB?oc=5",
+          "surface": "호재",
+          "impact": "실질 호재",
+          "nuance": "AI 거품론에도 데이터센터로 자금은 계속 몰리고 빅테크 장기 계약이 신용을 뒷받침한다는 분석 — AI CAPEX 사이클이 아직 꺾이지 않았다는 근거."
+        },
+        {
+          "title": "AI 반도체 판도 바뀐다…내년 맞춤형 칩 출하량 GPU 추월, 구글 HBM 수요 3배 - 이데일리",
+          "source": "이데일리",
+          "published": "2026-12-24T06:49+09:00",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNi1HRG5pNEx1bUFLRUpIdU50cTNtMU53NzdDaklDNFMxSFVXNGNCNVhRQWl6NEJJa1hDNmhtcUR2YmlBUWRmWmExZFdjZC1MeDZtV1VwWG1CSW5Nb2FmZUlhSVpJMHFIV3F4U3VQallMMlo1bnNJMWJRMTd1NXktOQ?oc=5",
+          "surface": "호재",
+          "impact": "미묘한 호재",
+          "nuance": "내년 맞춤형 AI칩(ASIC) 출하량이 GPU를 추월하고 구글 HBM 수요는 3배로 늘 전망. AI 반도체 수혜가 NVDA·GPU에서 커스텀칩·HBM 밸류체인으로 확산 — GOOGL·META의 자체칩 투자에도 우호적."
+        },
+        {
+          "title": "美 반도체 수출 통제 강화에도 TSMC 영향 제한적…엔비디아는 매출 감소 우려 - 중앙이코노미뉴스",
+          "source": "중앙이코노미뉴스",
+          "published": "2026-12-23T15:21+09:00",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SVHpXSEZWendLV3VLamd3UmNLZlQwekF2NTBrMFNLZS1ZRVNYbzNxZGw2c3hZYmFjcllyYmZMclE4c2hjT3dXT2VLdm9xc3ZDRG1BYkNJSGRlOGU5U2hsTC1ORVI2b1RvSkZ6SXVucXZQUQ?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "미국 반도체 수출통제 강화에도 TSMC 영향은 제한적이지만 엔비디아는 중국 매출 감소 우려가 부각. NVDA는 1개월 −14.6%로 약세."
+        },
+        {
+          "title": "중국 문샷AI, 저비용 ‘키미 K3.2 플래시’ 공개…미국 빅테크에 도전장 - 제민일보",
+          "source": "제민일보",
+          "published": "2026-12-24T11:19+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBtVkpHbXNFdWJtaElYRVJVLVhJd1hRa1pvazc1ME0xd2JPNkl0TWdybkItWHVsSjdzU1VTdHVLSU9hV2t5cF83OGZqZUY2OUZxV3J5WjEyV25fMUhBLXVEeWxDSU0zaDg?oc=5",
+          "surface": "악재",
+          "impact": "미묘한 악재",
+          "nuance": "중국 문샷AI가 저비용 '키미 K3.2 플래시'를 공개하며 미국 빅테크에 도전장 — 모델 가격 경쟁이 심해지면 빅테크 AI 수익화 마진에 부담."
+        }
+      ],
+      "outlook": {
+        "summary": "AI 인프라 수요는 견고하지만 수출통제·거품 논쟁·전력 병목이 지수 반등의 크기를 제한. IGPT 150일선 89.8 회복 여부가 추세 전환의 관문.",
+        "catalysts": [
+          "AI 데이터센터 CAPEX·빅테크 7년 장기 메모리 계약(2033년 물량까지)",
+          "맞춤형 AI칩(ASIC) 확대·구글 HBM 수요 3배 전망",
+          "NVDA 2027년 상반기 매출 성장 75%+ 기대와 52주 고점 대비 −41% 조정 부담 해소",
+          "META·PLTR 모멘텀(1개월 +30.6%·+43.4%)과 IGPT 20일 자금 유입 +$0.15B"
+        ],
+        "risks": [
+          "미 반도체 수출통제 확대로 NVDA 중국 매출 감소 우려",
+          "AI 거품론·데이터센터 부채 조달(반도체 담보 1000조) 논쟁",
+          "AI 데이터센터 전력 병목과 규제·일자리 논쟁",
+          "IGPT 150일선 −14.4% 이탈 지속·IGV 옵션 PCR 3.01(풋 우위)"
+        ],
+        "levels": [
+          "IGPT 300일선 76.8(지지)·150일선 89.8(강한 저항), 52주 고점 107.3",
+          "NVDA 150일선 198.8 부근(저항)·52주 고점 대비 −41.1%, 목표가 여력 +65.8%",
+          "META 150일선 631 부근(지지)·RSI 68.2 과열권, 목표가 여력 +14.9%",
+          "PLTR 150일선 163 부근(지지)·목표가 여력 +9.3%, GOOGL 150일선 332(저항)"
+        ],
+        "horizon": "향후 1~3개월"
+      }
+    },
     "macro": {
       "updated_at": "2026-12-24T13:05:00+09:00",
       "weather_ai": {

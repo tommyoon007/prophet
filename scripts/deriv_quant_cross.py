@@ -86,7 +86,7 @@ for _syms in SECTOR_OPTION_TICKERS.values():
     ETF_HINTS.update(_syms)
 ETF_HINTS.update({"SMH", "SOXX", "ROBO", "DIA"})
 
-# 퀀트투자 GICS 대분류(한국어) → 예언자 GICS 산업군(25개) 매핑
+# 퀀트투자 GICS 대분류(한국어) → 예언자 GICS 산업군(25개 + AI 테마) 매핑
 GICS_KO_TO_SECTORS = {
     "에너지": ["energy"],
     "소재": ["materials"],
@@ -95,7 +95,7 @@ GICS_KO_TO_SECTORS = {
     "필수소비재": ["staples-retail", "food-bev", "household"],
     "헬스케어": ["health-equip", "pharma-biotech"],
     "금융": ["banks", "financial-services", "insurance"],
-    "정보기술": ["software", "tech-hardware", "semiconductors"],
+    "정보기술": ["software", "tech-hardware", "semiconductors", "ai"],
     "커뮤니케이션": ["telecom", "media"],
     "유틸리티": ["utilities"],
     "부동산": ["reits", "realestate-mgmt"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """🔮 예언자 — 섹터 대표 ETF 옵션 체인 수급(PCR·IV) 수집 (MarketData.app)
 
-28개 산업군마다 대표 ETF(중복 섹터는 같은 ETF 공유)의 옵션 체인을 MarketData.app 에서
+29개 산업군마다 대표 ETF(중복 섹터는 같은 ETF 공유)의 옵션 체인을 MarketData.app 에서
 하루 1회만 가져와 실제 풋/콜 비율(PCR)과 평균 내재변동성(IV)을 계산한다.
 
   · 호출 방식(티커당 2크레딧): 만기 목록(/v1/options/expirations/{SYM}/, 1크레딧)
@@ -64,13 +64,13 @@ THIN_TOTAL_OI = 2000        # 총 OI 가 이보다 작으면 '표본 적음' (20
 TARGET_DTE_LO, TARGET_DTE_HI = 20, 45   # 대표 만기 선택 창(일)
 MIN_DTE = 7                 # 0DTE·초단기 만기 제외 최소 잔존일
 
-# 28개 산업군 → 대표 옵션 ETF. 중복 섹터는 같은 ETF를 공유한다.
+# 29개 산업군 → 대표 옵션 ETF. 중복 섹터는 같은 ETF를 공유한다.
 # 유일 티커 합집합 = 26개 → 만기목록+체인 각 1회 = 최대 52크레딧/일.
 #   - 섹터 전용 ETF: XLE·XLB·XLI·ITA·IYT·XLY·XRT·XLP·IHI·XLV·KBE·XLF·IAK·IGV·XLK·
 #     SMH·SOXX·IYZ·XLC·XLU·XLRE·SPY·QQQ·IWM·IBIT·EWY
 #   - 전용 ETF 가 없는 산업군은 가까운 업종 ETF 공유:
 #     comm-services→XLI · autos/durables-apparel/consumer-services→XLY ·
-#     staples-retail/food-bev/household→XLP · realestate-mgmt→XLRE
+#     staples-retail/food-bev/household→XLP · realestate-mgmt→XLRE · ai→IGV(software 공유)
 SECTOR_OPTION_TICKERS: dict[str, list[str]] = {
     "energy": ["XLE"],
     "materials": ["XLB"],
@@ -90,6 +90,7 @@ SECTOR_OPTION_TICKERS: dict[str, list[str]] = {
     "financial-services": ["XLF"],
     "insurance": ["IAK"],
     "software": ["IGV"],
+    "ai": ["IGV"],
     "tech-hardware": ["XLK"],
     "semiconductors": ["SMH", "SOXX"],
     "telecom": ["IYZ"],
@@ -453,7 +454,7 @@ def parse_chain(chain: dict, sym: str) -> dict | None:
 # 수집 본체
 # ---------------------------------------------------------------------------
 def collect_option_flows(sectors: list[dict], prev_options: dict | None = None) -> dict:
-    """28개 산업군 옵션 수급 수집 → {'updated_at','sectors','symbols','errors',...}.
+    """29개 산업군 옵션 수급 수집 → {'updated_at','sectors','symbols','errors',...}.
 
     sectors: SECTORS 정의(각 항목 id). prev_options: 이전 sectors.json 의 smart_money.options 맵.
     """

@@ -1,43 +1,44 @@
 # 🔮 예언자 (Prophet)
 
-마치 예언자처럼 세계의 모든 뉴스를 취합해 **국제 표준 GICS 25개 산업군 + 거시·크립토·한국 = 28개 산업군**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
+마치 예언자처럼 세계의 모든 뉴스를 취합해 **국제 표준 GICS 25개 산업군 + AI·인공지능 테마 + 거시·크립토·한국 = 29개 산업군**의 **과거·현재·미래 펀더멘탈**을 추적하고, **공포/과열 게이지와 5단계 날씨**로 표현하는 PWA입니다.
 
 - **라이브**: https://prophet-383.pages.dev
 - **저장소**: https://github.com/tommyoon007/prophet
 - **구성**: 정적 PWA(`public/` — Cloudflare Pages) + Python 데이터 파이프라인(`scripts/update_data.py`) + GitHub Actions 하루 2회 자동 갱신(`.github/workflows/daily-update.yml`)
 
-## 28개 산업군 (GICS 25개 Industry Group + 거시·글로벌 + 크립토·디지털자산 + 한국 증시)
+## 29개 산업군 (GICS 25개 Industry Group + AI·인공지능 테마 + 거시·글로벌 + 크립토·디지털자산 + 한국 증시)
 
 | # | 산업군 | id | 대표 지표(차트) | 구성 종목 |
 |---|------|----|------|-----------|
 | 1 | 🛢️ 에너지 | `energy` | XLE | XLE, XOM, CVX, OXY |
 | 2 | ⛏️ 소재 | `materials` | XLB | XLB, LIN, FCX, NEM |
 | 3 | 🏗️ 자본재·방산 | `capital-goods` | XLI | XLI, ITA, CAT, GE, RTX |
-| 4 | 🧾 사업서비스 | `comm-services` | ADP | ADP, PAYX, CTAS, RSG |
+| 4 | 🧾 사업서비스 | `comm-services` | XLI | XLI, ADP, PAYX, CTAS, RSG |
 | 5 | 🚚 운송·물류 | `transportation` | IYT | IYT, UNP, DAL, UPS |
-| 6 | 🚗 자동차·부품 | `autos` | TSLA | TSLA, GM, F, APTV |
+| 6 | 🚗 자동차·부품 | `autos` | CARZ | CARZ, TSLA, GM, F, APTV |
 | 7 | 👟 내구재·의류 | `durables-apparel` | XLY | XLY, NKE, LULU, DHI |
-| 8 | 🍽️ 소비자서비스 | `consumer-services` | MCD | MCD, SBUX, BKNG, WYNN |
+| 8 | 🍽️ 소비자서비스 | `consumer-services` | PEJ | PEJ, MCD, SBUX, BKNG, WYNN |
 | 9 | 🛍️ 유통·소매 | `disc-retail` | XRT | XRT, AMZN, HD, TJX |
-| 10 | 🛒 필수소매 | `staples-retail` | WMT | WMT, COST, KR, TGT |
-| 11 | 🥤 식음료·담배 | `food-bev` | KO | KO, PEP, PM, MO |
-| 12 | 🧴 가정·개인용품 | `household` | PG | PG, CL, KMB, EL |
+| 10 | 🛒 필수소매 | `staples-retail` | XLP | XLP, WMT, COST, KR, TGT |
+| 11 | 🥤 식음료·담배 | `food-bev` | PBJ | PBJ, KO, PEP, PM, MO |
+| 12 | 🧴 가정·개인용품 | `household` | XLP | XLP, PG, CL, KMB, EL |
 | 13 | 🩺 의료기기·서비스 | `health-equip` | IHI | IHI, ISRG, ABT, UNH |
 | 14 | 🧬 제약·바이오 | `pharma-biotech` | XLV | XLV, LLY, JNJ, MRK |
 | 15 | 🏦 은행 | `banks` | KBE | KBE, JPM, BAC, WFC |
 | 16 | 💳 금융서비스 | `financial-services` | XLF | XLF, BRK-B, V, MA, GS |
 | 17 | ☂️ 보험 | `insurance` | IAK | IAK, PRU, AIG, MET, PGR |
 | 18 | 💻 소프트웨어 | `software` | IGV | IGV, MSFT, ORCL, CRM, PLTR |
-| 19 | 📱 기술하드웨어 | `tech-hardware` | AAPL | AAPL, ANET, CSCO, DELL |
+| 19 | 📱 기술하드웨어 | `tech-hardware` | XLK | XLK, AAPL, ANET, CSCO, DELL |
 | 20 | 🧠 반도체·장비 | `semiconductors` | SMH | SMH, SOXX, NVDA, AVGO, TSM |
 | 21 | 📡 통신 | `telecom` | IYZ | IYZ, T, VZ, TMUS |
 | 22 | 🎬 미디어·엔터 | `media` | XLC | XLC, META, GOOGL, DIS, NFLX |
 | 23 | ⚡ 유틸리티·전력 | `utilities` | XLU | XLU, CEG, VST, NEE |
 | 24 | 🏢 리츠(REITs) | `reits` | XLRE | XLRE, VNQ, AMT, PLD |
-| 25 | 🏘️ 부동산관리·개발 | `realestate-mgmt` | CBRE | CBRE, CSGP, JLL, HHH |
-| 26 | 🌍 거시·글로벌 | `macro` | SPY | SPY, ^TNX, CL=F, ^VIX, DX-Y.NYB |
-| 27 | 🪙 크립토·디지털자산 | `crypto` | BTC-USD | IBIT, BTC-USD, MSTR, COIN |
-| 28 | 🇰🇷 한국 증시 | `korea` | ^KS11 | ^KS11, ^KQ11, 005930.KS, 000660.KS |
+| 25 | 🏘️ 부동산관리·개발 | `realestate-mgmt` | IYR | IYR, CBRE, CSGP, JLL, HHH |
+| 26 | 🤖 AI·인공지능 | `ai` | IGPT | IGPT, NVDA, MSFT, GOOGL, META, PLTR |
+| 27 | 🌍 거시·글로벌 | `macro` | SPY | SPY, ^TNX, CL=F, ^VIX, DX-Y.NYB |
+| 28 | 🪙 크립토·디지털자산 | `crypto` | BTC-USD | IBIT, BTC-USD, MSTR, COIN |
+| 29 | 🇰🇷 한국 증시 | `korea` | ^KS11 | ^KS11, ^KQ11, 005930.KS, 000660.KS |
 
 ## 💰 무료 스마트머니 지표 (`scripts/smart_money.py`)
 
@@ -49,7 +50,7 @@
 | ETF·대표종목 자금 흐름 근사치 | Yahoo Finance 일봉 고가·저가·종가·거래량 | 20일 Chaikin Money Flow 누적 달러 자금 흐름(`flow_20d_usd_b`), 유입/유출 비율(`flow_ratio_20d_pct`), 거래량 비율(`volume_ratio_20d`), 20일 가격 변화. 섹터에 ETF가 있으면 ETF 우선(암호화폐는 IBIT), 주요 ETF(XLK·XLF·XLE·XLV·XLI·ITA·SOXX·IBIT 등 22개)는 `smart_money.etf_flows`에도 별도 저장 |
 | 실적 서프라이즈율 | yfinance `earnings_history` | 종목별 최근 분기 EPS 서프라이즈(%), 최근 4분기 평균·비트 수. 섹터 평균은 이상치(±100%)를 완화(윈저라이즈) |
 | 애널리스트 목표가·등급 변화 | yfinance `upgrades_downgrades`, `analyst_price_targets` | 최근 30일 등급 상향/하향 건수, 목표가 상향/하향·평균 변화율(%), 컨센서스 목표가 여력. 30일 내 기록이 없으면 '가장 최신 기록 기준 30일 창'으로 폴백하고 `window_fallback=true`로 표시 |
-| ETF 옵션 수급 — PCR·평균 IV | MarketData.app (`/v1/options/expirations/{SYM}/` → `/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD`, `scripts/options_flow.py`) | 28개 산업군 대표 ETF(중복 섹터는 같은 ETF 공유, 유니크 26개)의 **0DTE 제외 20~45일 대표 월물 1개** 옵션 체인. 풋/콜 미결제약정 비율(`pcr_oi`)·거래량 비율(`pcr_volume`), 평균 IV(`avg_iv_pct` — 현물 ±5% 행사가·유효 IV 3~300%·양방향 호가 레그의 OI 가중 평균), 콜/풋 OI·거래량 합계. 신호 `tone`: PCR ≥ 1.2 `bear`(풋 우위·하락 헤지) / ≤ 0.8 `bull`(콜 우위) / 그 외 `neutral`, **총 OI 2,000계약 미만은 `thin`(표본 적음, 2026-12-23 500→2,000 상향)**. 하루 최대 52크레딧(26 ETF × 만기목록 1 + 체인 1)으로 제한하고 `scripts/.cache/marketdata_options_YYYY-MM-DD.json` 하루 캐시 사용(같은 날 재실행 시 API 0회, 키가 없어도 오늘 캐시가 온전하면 캐시로 재계산). `MARKETDATA_API_KEY` 는 환경변수에서만 읽고, 없으면 에러 없이 이전 `sectors.json`의 `smart_money.options` 로 폴백 |
+| ETF 옵션 수급 — PCR·평균 IV | MarketData.app (`/v1/options/expirations/{SYM}/` → `/v1/options/chain/{SYM}/?expiration=YYYY-MM-DD`, `scripts/options_flow.py`) | 29개 산업군 대표 ETF(중복 섹터는 같은 ETF 공유, 유니크 26개)의 **0DTE 제외 20~45일 대표 월물 1개** 옵션 체인. 풋/콜 미결제약정 비율(`pcr_oi`)·거래량 비율(`pcr_volume`), 평균 IV(`avg_iv_pct` — 현물 ±5% 행사가·유효 IV 3~300%·양방향 호가 레그의 OI 가중 평균), 콜/풋 OI·거래량 합계. 신호 `tone`: PCR ≥ 1.2 `bear`(풋 우위·하락 헤지) / ≤ 0.8 `bull`(콜 우위) / 그 외 `neutral`, **총 OI 2,000계약 미만은 `thin`(표본 적음, 2026-12-23 500→2,000 상향)**. 하루 최대 52크레딧(26 ETF × 만기목록 1 + 체인 1)으로 제한하고 `scripts/.cache/marketdata_options_YYYY-MM-DD.json` 하루 캐시 사용(같은 날 재실행 시 API 0회, 키가 없어도 오늘 캐시가 온전하면 캐시로 재계산). `MARKETDATA_API_KEY` 는 환경변수에서만 읽고, 없으면 에러 없이 이전 `sectors.json`의 `smart_money.options` 로 폴백 |
 
 각 섹터 상세 상단(기상 카드)에는 `🏛️ 내부자`, `💵 ETF 자금`, `📊 실적`, `🎯 애널`, `📈 옵션` 5개 칩이 작은 지표 줄(`.smrow`, flex-wrap)로 표시됩니다. 옵션 수급은 `smart_money.options`(구조화)와 `smart_money.summary`·`weather.summary` 문장 끝에 한 줄로 반영되고 `weather.options_tone`·`weather.options_note` 에도 남습니다. `scripts/update_data.py` 는 `collect_smart_money()` 를 호출해 `smart_money.tickers` 에 종목별 축약본도 저장하므로 `quant-investing` 이 종목 교차 컨텍스트(`crossContext`)에 그대로 씁니다.
 
@@ -57,18 +58,18 @@
 
 - **호출 예산(Free Forever 하루 100크레딧 대응)**: 티커당 `만기목록 1크레딧 + 대표 만기 체인 1크레딧 = 2크레딧`. 유니크 ETF 26개 × 2 = **최대 52크레딧/일**(`daily_call_budget()`), 일일 호출 예산 도달 시 남은 티커는 건너뛰고 이전 값으로 폴백합니다. 날짜(KST)별 캐시 `scripts/.cache/marketdata_options_YYYY-MM-DD.json`(gitignore, 최근 7일 유지)에 원본 체인을 저장해 같은 날 재실행은 API 0회.
 - **만기 선택 (`pick_expiration`)**: 만기목록에서 잔존일 7일 미만(0DTE·초단기)을 제외하고, 오늘(ET) 기준 20~45일 창의 **세 번째 금요일(표준 월물)** 중 가장 가까운 1개 → 없으면 20~45일 창의 가장 가까운 만기 → 없으면 7일 이상 가장 가까운 만기. 오늘 수집분은 전 종목 `2027-01-15` 만기(29 DTE)로 통일됐습니다.
-- **산업군 → 대표 옵션 ETF 매핑(`SECTOR_OPTION_TICKERS`)**: energy XLE · materials XLB · capital-goods XLI(+ITA) · comm-services XLI · transportation IYT · autos/durables-apparel/consumer-services XLY · disc-retail XRT · staples-retail/food-bev/household XLP · health-equip IHI · pharma-biotech XLV · banks KBE · financial-services XLF · insurance IAK · software IGV · tech-hardware XLK · semiconductors SMH(+SOXX) · telecom IYZ · media XLC · utilities XLU · reits/realestate-mgmt XLRE · macro SPY(+QQQ·IWM) · crypto IBIT · korea EWY.
+- **산업군 → 대표 옵션 ETF 매핑(`SECTOR_OPTION_TICKERS`)**: energy XLE · materials XLB · capital-goods XLI(+ITA) · comm-services XLI · transportation IYT · autos/durables-apparel/consumer-services XLY · disc-retail XRT · staples-retail/food-bev/household XLP · health-equip IHI · pharma-biotech XLV · banks KBE · financial-services XLF · insurance IAK · software IGV · ai IGV · tech-hardware XLK · semiconductors SMH(+SOXX) · telecom IYZ · media XLC · utilities XLU · reits/realestate-mgmt XLRE · macro SPY(+QQQ·IWM) · crypto IBIT · korea EWY.
 - **평균 IV 필터**: 현물가 ±5% 행사가의 유효 IV(0.03 < IV < 3.0 — MarketData 의 `0.0001` 자리표시자 제외), 양방향 호가(`bid>0`·`ask>0`·`ask ≤ 5×bid`)가 2개 이상이면 그 레그만 OI 가중 평균, 아니면 호가 조건만 풀고 계산, 그래도 없으면 `null`. `iv_samples`·`iv_basis` 에 근거를 남깁니다.
 - **폴백**: `MARKETDATA_API_KEY` 없음 → API 호출 0 · 이전 수집값 유지. 만기목록/체인 402·빈 응답 → 402 메시지의 `latest available is YYYY-MM-DD` 또는 직전 평일 `date=` 로 재시도. 모든 요청 실패 시 이전 값 유지(본체 수집 계속).
 - **저장 위치**: `sectors[].smart_money.options`(symbol·expiration·dte·data_date·spot·call_oi·put_oi·pcr_oi·pcr_volume·avg_iv_pct·iv_samples·thin·tone·pcr_label·summary·related), 최상위 `smart_money.options`(캐시·호출 수·쿼터 헤더·오류), `forecast_history.json` 의 섹터별 `smart_money.options` 스냅샷, `weather.options_tone`·`weather.options_note`, `meta.sources` 한 줄.
 
 ## 화면 구성
 
-- **📈 상단 주간 변동 그래프 (2026-12-23 추가)**: 맨 위 `🔮 예언자` 타이틀·상태줄 바로 아래, 섹터 버튼 그리드 바로 위의 콤팩트 카드. `data/forecast_history.json` 에 실제 누적된 `data_asof` 스냅샷만 사용해 전체 28개 평균의 **상승 예측 비중**(3개월 보정 기대수익률이 +인 섹터 비중 %)을 선 그래프로 그리고, 직전 스냅샷 대비 변동(▲/▼ %p)·평균 온도·3개월 기대 평균을 함께 표시합니다. 섹터를 선택하면 해당 섹터의 **기상 온도(0~100)** 추이로 연동됩니다. 기록이 20포인트를 넘으면 ISO 주차별 마지막 스냅샷으로 자동 주간 집계되며, 프론트엔드 수정 없이 매일 자동으로 자랍니다(가짜 과거 데이터 없음).
-- **🗺️ 전체 요약 (전 섹터 기상판)**: 28개 산업군의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("prophet:sector")`에 저장되어 새로고침 후에도 유지됩니다.
+- **📈 상단 주간 변동 그래프 (2026-12-23 추가)**: 맨 위 `🔮 예언자` 타이틀·상태줄 바로 아래, 섹터 버튼 그리드 바로 위의 콤팩트 카드. `data/forecast_history.json` 에 실제 누적된 `data_asof` 스냅샷만 사용해 전체 29개 평균의 **상승 예측 비중**(3개월 보정 기대수익률이 +인 섹터 비중 %)을 선 그래프로 그리고, 직전 스냅샷 대비 변동(▲/▼ %p)·평균 온도·3개월 기대 평균을 함께 표시합니다. 섹터를 선택하면 해당 섹터의 **기상 온도(0~100)** 추이로 연동됩니다. 기록이 20포인트를 넘으면 ISO 주차별 마지막 스냅샷으로 자동 주간 집계되며, 프론트엔드 수정 없이 매일 자동으로 자랍니다(가짜 과거 데이터 없음).
+- **🗺️ 전체 요약 (전 섹터 기상판)**: 29개 산업군의 날씨 카드 그리드(온도·5단계 게이지·한 줄 요약·대표 1일 등락). 기본 화면이며, 마지막으로 본 섹터는 `localStorage("prophet:sector")`에 저장되어 새로고침 후에도 유지됩니다.
 - **섹터 상세 4단 구성**
   1. **오늘의 기상예보**: 0~100 온도 + 5단계 게이지(⛈️ 0~20 태풍/극단 공포 → 🌧️ 21~40 흐림/불안 → ⛅ 41~60 구름조금/중립 → ☀️ 61~80 맑음/강세 → 🔥 81~100 폭염/과열 주의) + 펀더멘탈/수급·모멘텀/뉴스 심리 3개 서브 점수.
-  2. **펀더멘털 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(**터치·클릭 고정 마커 + 차트 아래 고정 판독 바**: 누른 지점에 세로 십자선·점 마커가 잠금되고, 같은 자리를 다시 누르거나 `해제 ✕`로 풀림. 데스크톱 호버는 미리보기. 롱프레스 텍스트 선택·Google 검색 팝업 차단, 1년/6개월/3개월) + **향후 약 3개월(60거래일) 3갈래(강세·기본·약세) 굴곡 예상 구간**(소프트 그린/레드 음영 밴드, 기본 점선, 오른쪽 끝 `강세 +X%`·`기본 +Y%`·`약세 −Z%` 태그, 축 라벨 `현재`/`예상`, 미래 구간 150/300일선 점선 연장), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드. 미래 예상은 `future.calibrated.expected_3m_pct`를 사용하며(없으면 목표가 여력 3/12 환산 → 기상 점수·최근 3개월 추세 폴백), 아래 굴곡·시나리오 식으로 강세/기본/약세 세 경로를 그립니다.
+  2. **펀더멘털 추적**: 1년 가격 + 150일·300일 이동평균선 SVG 차트(**터치·클릭 고정 마커 + 차트 아래 고정 판독 바**: 누른 지점에 세로 십자선·점 마커가 잠금되고, 같은 자리를 다시 누르거나 `해제 ✕`로 풀림. 데스크톱 호버는 미리보기. 롱프레스 텍스트 선택·Google 검색 팝업 차단, 1년/6개월/3개월) + **향후 약 3개월(60거래일) 3갈래(강세·기본·약세) 굴곡 예상 구간**(소프트 그린/레드 음영 밴드, 기본 점선, 오른쪽 끝 `강세 +X%`·`기본 +Y%`·`약세 −Z%` 태그, 축 라벨 `현재`/`예상`, 미래 구간 150/300일선 점선 연장), 과거(1년·6개월·1개월 수익률, 52주 고저, 고점 대비)·현재(현재가, RSI14, 150/300선 이격, 트레일링 PER)·미래(선행 PER, EPS·매출 성장 전망, 목표가 여력) + 구성 종목 카드. 각 카드 제목 옆에는 **5단계 신호등 배지**(매우 좋음·좋음·보통·주의·나쁨, 2026-12-24 추가)가 붙고, 그 아래 한 줄 판정 근거(1년·6개월·낙폭 / 150·300일선·RSI / 3개월 기대·목표가 여력)를 표시합니다. 미래 예상은 `future.calibrated.expected_3m_pct`를 사용하며(없으면 목표가 여력 3/12 환산 → 기상 점수·최근 3개월 추세 폴백), 아래 굴곡·시나리오 식으로 강세/기본/약세 세 경로를 그립니다.
   2-1. **기상 카드 아래 스마트머니 칩 + 뉴스/주가 괴리 박스**: 스마트머니 칩 5종(`🏛️ 내부자` · `💵 ETF 자금` · `📊 실적` · `🎯 애널` · `📈 옵션` PCR/평균 IV)이 표시되고, 괴리 신호가 있으면 `🟢 바닥 매집 의심` 또는 `🔴 고점 물량 소화 주의` 박스가 붙습니다(뉴스 심리·5일·1개월·강도).
   3. **세계 뉴스 취합 & 미묘한 호재·악재 해석**: 표면 라벨(호재/악재/중립) → **미묘한 속뜻**(실질 호재, 미묘한 호재, 표면 악재→선반영/중립, 표면 호재→단기 과열 주의, 미묘한 악재, 실질 악재)과 한국어 해설, 출처·KST 시각·원문 링크. 접었다 펼 수 있는 RSS 원문 헤드라인(`raw_news`)도 함께 표시.
   4. **미래 1~3개월 기상 전망**: 요약 + 상승 촉매 / 리스크 / 지켜볼 레벨.

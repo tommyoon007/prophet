@@ -410,6 +410,8 @@ SECTOR_RISK_BETA = {
     "insurance": 0.95, "software": 1.20, "tech-hardware": 1.10,
     "semiconductors": 1.35, "telecom": 0.70, "media": 1.05,
     "utilities": 0.60, "reits": 1.10, "realestate-mgmt": 1.25,
+    # AI·인공지능 테마 (2026-12-24 신설)
+    "ai": 1.30,
     # 거시·크립토·한국 3개 축
     "macro": 0.90, "crypto": 1.60, "korea": 1.35,
     # 구 15개 체계 호환

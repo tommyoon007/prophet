@@ -191,8 +191,17 @@
   .ppf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media(max-width:719px){ .ppf{grid-template-columns:1fr} }
   .ppf .pc{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px}
-  .ppf .pc h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:5px}
+  .ppf .pc h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;row-gap:4px}
   .ppf .pc h3 .tag{font-size:10px;color:var(--tx3);font-weight:600;margin-left:auto}
+  /* 과거·현재·미래 5단계 신호등 배지 */
+  .sigbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.35}
+  .sigbadge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:0 0 auto}
+  .sigbadge.s1{color:#22c55e;border-color:rgba(34,197,94,.60);background:rgba(34,197,94,.20)}
+  .sigbadge.s2{color:#86efac;border-color:rgba(134,239,172,.42);background:rgba(134,239,172,.10)}
+  .sigbadge.s3{color:#ffc857;border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.10)}
+  .sigbadge.s4{color:#ff9f5a;border-color:rgba(255,159,90,.50);background:rgba(255,159,90,.12)}
+  .sigbadge.s5{color:#ff5c6c;border-color:rgba(255,92,108,.55);background:rgba(255,92,108,.14)}
+  .ppf .pc .sigwhy{font-size:10.5px;color:var(--tx3);margin:-4px 0 6px;line-height:1.45;overflow-wrap:anywhere}
   .kv{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:12.5px}
   .kv:last-of-type{border-bottom:0}
   .kv .k{color:var(--tx2);white-space:nowrap}
@@ -312,7 +321,7 @@
   <header>
     <div class="brand">
       <h1>🔮 예언자</h1>
-      <span class="sub">GICS 25개 산업군 + 거시·크립토·한국 = 28개 기상예보 레이더 · 과거·현재·미래 펀더멘탈</span>
+      <span class="sub">GICS 25개 산업군 + AI·인공지능 + 거시·크립토·한국 = 29개 기상예보 레이더 · 과거·현재·미래 펀더멘탈</span>
     </div>
     <div class="stamp" id="stamp"><span class="dot load"></span><span>데이터 불러오는 중…</span></div>
   </header>
@@ -379,6 +388,56 @@
   function scoreColor(score){
     if(score <= 20) return "#3b6fe0"; if(score <= 40) return "#4e9bff";
     if(score <= 60) return "#3ddc97"; if(score <= 80) return "#ffc857"; return "#ff5c6c";
+  }
+  // 과거·현재·미래 5단계 신호등 (1 매우 좋음 ~ 5 나쁨) — 기존 past/present/future 필드만으로 판정
+  var SIG_LABELS = ["매우 좋음", "좋음", "보통", "주의", "나쁨"];
+  function sigBadge(sg, axis){
+    if(!sg || !sg.level) return "";
+    var lb = SIG_LABELS[sg.level - 1];
+    var tip = (axis ? axis + " 신호등: " : "") + lb + " — " + (sg.why || "");
+    return '<span class="sigbadge s' + sg.level + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i></i>' + lb + '</span>';
+  }
+  function sigPast(s){
+    var p = (s && s.past) || {};
+    var r1 = num(p.return_1y_pct), r6 = num(p.return_6m_pct), dd = num(p.drawdown_52w_pct);
+    if(r1 == null && r6 == null && dd == null) return null;
+    var sc = 0;
+    if(r1 != null) sc += r1 >= 15 ? 2 : r1 >= 5 ? 1 : r1 >= -5 ? 0 : r1 >= -10 ? -1 : -2.5;
+    if(r6 != null) sc += r6 >= 5 ? 1 : r6 >= 0 ? 0.5 : r6 >= -5 ? 0 : r6 >= -10 ? -1 : -2;
+    if(dd != null) sc += dd >= -10 ? 1 : dd >= -15 ? 0 : dd >= -20 ? -0.5 : dd >= -25 ? -1 : -2;
+    var lv = sc >= 3 ? 1 : sc >= 1 ? 2 : sc >= -0.5 ? 3 : sc >= -2 ? 4 : 5;
+    if((r1 != null && r1 <= -10) || (dd != null && dd <= -25)) lv = 5;  // 1년 −10%↓ 또는 고점 대비 −25%↓ → 나쁨
+    var why = "1년 " + pct(r1) + " · 6개월 " + pct(r6) + " · 고점 대비 " + pct(dd);
+    return {level: lv, why: why};
+  }
+  function sigPresent(s){
+    var pr = (s && s.present) || {};
+    var a = num(pr.dist_ma150_pct), b = num(pr.dist_ma300_pct), rsi = num(pr.rsi14);
+    if(a == null && b == null && rsi == null) return null;
+    var up150 = a != null && a >= 0, up300 = b != null && b >= 0;
+    var lv;
+    if(up150 && up300) lv = 1;                 // 150·300일선 둘 다 위 → 매우 좋음
+    else if(!up150 && up300) lv = 2;           // 150일선 아래 → 한 단계 감점
+    else if(up150 && !up300) lv = 3;
+    else lv = 4;                               // 둘 다 아래 → 주의
+    if(rsi != null){
+      if(rsi >= 72 && lv <= 3) lv += 1;        // 과열 → 한 단계 감점
+      if(rsi < 40) lv += 1;                    // 둘 다 아래 & RSI<40 → 나쁨
+    }
+    lv = Math.max(1, Math.min(5, lv));
+    var why = "150일선 " + (pr.vs_ma150 || (up150 ? "▲" : "▼")) + " " + pct(a) + " · 300일선 " + (pr.vs_ma300 || (up300 ? "▲" : "▼")) + " " + pct(b) + " · RSI " + (rsi == null ? "—" : rsi.toFixed(1));
+    return {level: lv, why: why};
+  }
+  function sigFuture(s){
+    var fu = (s && s.future) || {}, c = fu.calibrated || {};
+    var e3 = num(c.expected_3m_pct);
+    if(e3 == null) return null;
+    var lv = e3 >= 4 ? 1 : e3 >= 1.5 ? 2 : e3 > -1.5 ? 3 : e3 > -4 ? 4 : 5;
+    var up = num(fu.target_upside_pct);
+    if(up != null){ if(up >= 20) lv -= 1; else if(up <= 0) lv += 1; }  // 목표가 여력 ±한 단계 보정
+    lv = Math.max(1, Math.min(5, lv));
+    var why = "보정 3개월 기대 " + pct(e3, 2) + " (" + (c.direction || "보합") + ") · 목표가 여력 " + pct(up, 1);
+    return {level: lv, why: why};
   }
   function pp(v, d){
     if(v == null || isNaN(v)) return "—";
@@ -605,7 +664,7 @@
     h += '<div class="kicker">오늘의 세계 시장 기상 지도 · ' + esc(DATA.meta.updated_at_kst || "") + '</div>';
     h += '<div class="big"><div class="avg" style="color:' + scoreColor(avg) + '">' + avg.toFixed(0) + '<small> / 100 평균 온도</small></div>';
     h += '<div><div style="font-size:14px;font-weight:800">' + (avg >= 61 ? "☀️ 대체로 맑음" : avg >= 41 ? "⛅ 구름조금, 섹터별 온도차" : avg >= 21 ? "🌧️ 흐림, 방어적 분위기" : "⛈️ 태풍권") + '</div>';
-    h += '<div class="small muted">' + DATA.sectors.length + '개 산업군(GICS 25 + 거시·크립토·한국) · 0(극단 공포) ~ 100(과열) · 탭하면 상세 예보</div></div></div>';
+    h += '<div class="small muted">' + DATA.sectors.length + '개 산업군(GICS 25 + AI·인공지능 + 거시·크립토·한국) · 0(극단 공포) ~ 100(과열) · 탭하면 상세 예보</div></div></div>';
     h += '<div class="pills">';
     h += '<span class="pill">🔥 더운 곳: ' + hot.map(function(s){ return s.icon + " " + esc(s.name) + " " + s.weather.score; }).join(" · ") + '</span>';
     h += '<span class="pill">🧊 찬 곳: ' + cold.map(function(s){ return s.icon + " " + esc(s.name) + " " + s.weather.score; }).join(" · ") + '</span>';
@@ -713,13 +772,19 @@
     h += '<div class="chartnote" id="futnote"></div>';
     h += '<div class="ppf" style="margin-top:12px">';
     // 과거
-    h += '<div class="pc"><h3>🕘 과거 <span class="tag">최근 1년 실적</span></h3>' + kv("1년 수익률", pct(s.past.return_1y_pct), clsOf(s.past.return_1y_pct)) +
+    var sgP = sigPast(s);
+    h += '<div class="pc"><h3>🕘 과거 ' + sigBadge(sgP, "과거") + '<span class="tag">최근 1년 실적</span></h3>' +
+         (sgP ? '<div class="sigwhy">' + esc(sgP.why) + '</div>' : '') +
+         kv("1년 수익률", pct(s.past.return_1y_pct), clsOf(s.past.return_1y_pct)) +
          kv("6개월 수익률", pct(s.past.return_6m_pct), clsOf(s.past.return_6m_pct)) + kv("1개월 수익률", pct(s.past.return_1m_pct), clsOf(s.past.return_1m_pct)) +
          kv("52주 고점", fmt(s.past.high_52w)) + kv("고점 대비", pct(s.past.drawdown_52w_pct), "down") + kv("52주 저점", fmt(s.past.low_52w)) +
          (s.notes && s.notes.past ? '<div class="note">' + esc(s.notes.past) + '</div>' : '') + '</div>';
     // 현재
     var pr = s.present;
-    h += '<div class="pc"><h3>📍 현재 <span class="tag">지금의 온도</span></h3>' + kv("현재가", fmt(pr.price) + (primaryUnit(s) || "")) +
+    var sgC = sigPresent(s);
+    h += '<div class="pc"><h3>📍 현재 ' + sigBadge(sgC, "현재") + '<span class="tag">지금의 온도</span></h3>' +
+         (sgC ? '<div class="sigwhy">' + esc(sgC.why) + '</div>' : '') +
+         kv("현재가", fmt(pr.price) + (primaryUnit(s) || "")) +
          kv("RSI(14)", pr.rsi14 == null ? "—" : pr.rsi14.toFixed(1) + (pr.rsi14 >= 70 ? " 🔥과열" : pr.rsi14 <= 30 ? " 🧊과매도" : ""), pr.rsi14 >= 70 ? "up" : pr.rsi14 <= 30 ? "down" : "") +
          kv("150일선 대비", (pr.vs_ma150 ? pr.vs_ma150 + " " : "") + pct(pr.dist_ma150_pct), clsOf(pr.dist_ma150_pct)) +
          kv("300일선 대비", (pr.vs_ma300 ? pr.vs_ma300 + " " : "") + pct(pr.dist_ma300_pct), clsOf(pr.dist_ma300_pct)) +
@@ -728,7 +793,9 @@
     // 미래
     var fu = s.future || {};
     var hasF = fu.forward_pe != null || fu.eps_growth_pct != null || fu.target_upside_pct != null || fu.revenue_growth_pct != null;
-    h += '<div class="pc"><h3>🔭 미래 <span class="tag">선행 지표·애널리스트</span></h3>';
+    var sgF = sigFuture(s);
+    h += '<div class="pc"><h3>🔭 미래 ' + sigBadge(sgF, "미래") + '<span class="tag">선행 지표·애널리스트</span></h3>' +
+         (sgF ? '<div class="sigwhy">' + esc(sgF.why) + '</div>' : '');
     if(hasF){
       h += kv("선행 PER", fu.forward_pe == null ? "—" : fu.forward_pe.toFixed(1) + "배") +
            kv("EPS 성장 전망", fu.eps_growth_pct == null ? "—" : pct(fu.eps_growth_pct, 0), clsOf(fu.eps_growth_pct)) +
@@ -1378,7 +1445,7 @@
     var bd = fmtDelta(delta, isOv ? "%p" : "p");
     var unit = isOv ? "%" : " / 100";
     var lbl = isOv ? "상승 예측 비중" : "기상 온도";
-    var lblTip = isOv ? "28개 섹터 중 3개월 보정 기대수익률이 +인 섹터 비중 (forecast_history.json 누적 스냅샷)"
+    var lblTip = isOv ? ((DATA && DATA.sectors ? DATA.sectors.length : 0) + "개 섹터 중 3개월 보정 기대수익률이 +인 섹터 비중 (forecast_history.json 누적 스냅샷)")
                       : "선택 섹터의 기상 온도 0~100 (forecast_history.json 누적 스냅샷)";
     var h = '<div class="wk-head"><span class="wk-title">' + title + '</span><span class="wk-scope">' + esc(scope) + '</span>' +
             '<span class="wk-badge ' + bd.cls + '">' + esc(bd.txt) + '</span></div>';

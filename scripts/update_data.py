@@ -2,7 +2,7 @@
 """🔮 예언자 (Prophet) — 데이터 갱신 스크립트 (시간당·하루 2회 GitHub Actions에서 실행)
 
 하는 일
-  1) 28개 산업군(GICS 25 + 거시·크립토·한국)의 시세·기술지표·밸류에이션·애널리스트 전망을 Yahoo Finance(yfinance)에서 새로 계산
+  1) 29개 산업군(GICS 25 + AI·인공지능 + 거시·크립토·한국)의 시세·기술지표·밸류에이션·애널리스트 전망을 Yahoo Finance(yfinance)에서 새로 계산
   2) 섹터별 세계 뉴스 헤드라인을 Google News RSS에서 새로 수집 (raw_news)
   3) AI(피클)가 작성한 해석 필드(weather.ai, news, outlook)는 기존 data/sectors.json 에서 그대로 보존
   4) smart_money.py — SEC Form 4 내부자 · ETF 자금흐름 근사 · 실적 서프라이즈/애널리스트 목표가 변경
@@ -64,7 +64,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 # ---------------------------------------------------------------------------
-# 28개 산업군 = GICS 25개 Industry Group + 거시·글로벌 + 크립토·디지털자산 + 한국 증시
+# 29개 산업군 = GICS 25개 Industry Group + AI·인공지능(테마) + 거시·글로벌 + 크립토·디지털자산 + 한국 증시
 # ---------------------------------------------------------------------------
 SECTORS = [
     # ---- GICS 25개 산업군 (Industry Group, 2023 GICS) ----
@@ -88,7 +88,7 @@ SECTORS = [
                   ("ko", "방산 항공우주 기계 when:2d")]),
     dict(id="comm-services", name="사업서비스", icon="🧾",
          desc="인적자원·컨설팅·환경·보안 서비스 — GICS Commercial & Professional Services",
-         primary="ADP", tickers=["ADP", "PAYX", "CTAS", "RSG"],
+         primary="XLI", tickers=["XLI", "ADP", "PAYX", "CTAS", "RSG"],
          queries=[("en", "ADP Paychex Cintas earnings when:3d"),
                   ("en", "business services jobs payroll when:3d")]),
     dict(id="transportation", name="운송·물류", icon="🚚",
@@ -98,7 +98,7 @@ SECTORS = [
                   ("en", "airlines stocks when:3d")]),
     dict(id="autos", name="자동차·부품", icon="🚗",
          desc="테슬라·GM·포드·부품 — GICS Automobiles & Components",
-         primary="TSLA", tickers=["TSLA", "GM", "F", "APTV"],
+         primary="CARZ", tickers=["CARZ", "TSLA", "GM", "F", "APTV"],
          queries=[("en", "Tesla GM Ford auto sales when:3d"),
                   ("en", "EV auto parts tariffs when:3d"),
                   ("ko", "테슬라 자동차 when:2d")]),
@@ -110,7 +110,7 @@ SECTORS = [
                   ("en", "homebuilder stocks when:3d")]),
     dict(id="consumer-services", name="소비자서비스", icon="🍽️",
          desc="외식·호텔·여행·레저 — GICS Consumer Services",
-         primary="MCD", tickers=["MCD", "SBUX", "BKNG", "WYNN"],
+         primary="PEJ", tickers=["PEJ", "MCD", "SBUX", "BKNG", "WYNN"],
          queries=[("en", "McDonald's Starbucks Booking travel when:3d"),
                   ("en", "restaurants hotels casinos when:3d")]),
     dict(id="disc-retail", name="유통·소매", icon="🛍️",
@@ -121,17 +121,17 @@ SECTORS = [
                   ("ko", "아마존 유통 소비 when:2d")]),
     dict(id="staples-retail", name="필수소매", icon="🛒",
          desc="월마트·코스트코·식료품 유통 — GICS Consumer Staples Distribution & Retail",
-         primary="WMT", tickers=["WMT", "COST", "KR", "TGT"],
+         primary="XLP", tickers=["XLP", "WMT", "COST", "KR", "TGT"],
          queries=[("en", "Walmart Costco Kroger Target earnings when:3d"),
                   ("en", "grocery retail food distribution when:3d")]),
     dict(id="food-bev", name="식음료·담배", icon="🥤",
          desc="코카콜라·펩시·담배 — GICS Food, Beverage & Tobacco",
-         primary="KO", tickers=["KO", "PEP", "PM", "MO"],
+         primary="PBJ", tickers=["PBJ", "KO", "PEP", "PM", "MO"],
          queries=[("en", "Coca-Cola Pepsi Philip Morris Altria when:3d"),
                   ("en", "food beverage tobacco prices when:3d")]),
     dict(id="household", name="가정·개인용품", icon="🧴",
          desc="P&G·콜게이트·킴벌리 — GICS Household & Personal Products",
-         primary="PG", tickers=["PG", "CL", "KMB", "EL"],
+         primary="XLP", tickers=["XLP", "PG", "CL", "KMB", "EL"],
          queries=[("en", "Procter Gamble Colgate Kimberly-Clark when:3d"),
                   ("en", "household personal products demand when:3d")]),
     dict(id="health-equip", name="의료기기·서비스", icon="🩺",
@@ -170,7 +170,7 @@ SECTORS = [
                   ("ko", "마이크로소프트 소프트웨어 when:2d")]),
     dict(id="tech-hardware", name="기술하드웨어", icon="📱",
          desc="애플·시스코·아리스타·PC — GICS Technology Hardware & Equipment",
-         primary="AAPL", tickers=["AAPL", "ANET", "CSCO", "DELL"],
+         primary="XLK", tickers=["XLK", "AAPL", "ANET", "CSCO", "DELL"],
          queries=[("en", "Apple Cisco Arista Dell hardware when:3d"),
                   ("en", "smartphone PC networking equipment when:3d"),
                   ("ko", "애플 아이폰 when:2d")]),
@@ -204,9 +204,16 @@ SECTORS = [
                   ("en", "commercial real estate REIT yields when:3d")]),
     dict(id="realestate-mgmt", name="부동산관리·개발", icon="🏘️",
          desc="부동산 서비스·개발 — GICS Real Estate Management & Development",
-         primary="CBRE", tickers=["CBRE", "CSGP", "JLL", "HHH"],
+         primary="IYR", tickers=["IYR", "CBRE", "CSGP", "JLL", "HHH"],
          queries=[("en", "CBRE CoStar JLL real estate services when:3d"),
                   ("en", "real estate development property market when:3d")]),
+    # ---- AI·인공지능 테마 (2026-12-24 신설: 28 → 29개) ----
+    dict(id="ai", name="AI·인공지능", icon="🤖",
+         desc="엔비디아·MS·알파벳·메타·팔란티어 — AI 모델·인프라·소프트웨어 테마",
+         primary="IGPT", tickers=["IGPT", "NVDA", "MSFT", "GOOGL", "META", "PLTR"],
+         queries=[("en", "artificial intelligence AI stocks Nvidia Microsoft OpenAI when:2d"),
+                  ("en", "generative AI data center capex software when:3d"),
+                  ("ko", "인공지능 AI 반도체 빅테크 when:2d")]),
     # ---- 기존 핵심 3개 축 ----
     dict(id="macro", name="거시·글로벌", icon="🌍",
          desc="S&P500·금리·유가·변동성·달러 — 전 시장의 날씨를 정하는 상공 기류",
@@ -993,7 +1000,7 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     entry["cross"] = cross
     secs = entry.setdefault("sectors", {})
     current_ids = {s.get("id") for s in (doc.get("sectors") or []) if s.get("id")}
-    # 같은 기준일 스냅샷을 28개 산업군 체계로 다시 쓸 때는 예전 15개 광역 id 를 걷어낸다
+    # 같은 기준일 스냅샷을 29개 산업군 체계로 다시 쓸 때는 예전 15개 광역 id 를 걷어낸다
     for old_id in [k for k in list(secs) if k not in current_ids]:
         secs.pop(old_id, None)
     for s in doc.get("sectors") or []:
@@ -1390,7 +1397,7 @@ def main():
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
                      "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
                      "yfinance — 최근 분기 EPS 서프라이즈(earnings_history), 애널리스트 목표가·등급 변경(upgrades_downgrades/analyst_price_targets)",
-                     "MarketData.app — 28개 산업군 대표 ETF(중복 공유 26개) 옵션 체인: 만기목록→0DTE 제외 20~45일 대표 월물 1개 만기 → 풋/콜 미결제약정 비율(PCR)·거래량 비율·평균 내재변동성(IV, 현물 ±5% OI 가중)",
+                     "MarketData.app — 29개 산업군 대표 ETF(중복 공유 26개) 옵션 체인: 만기목록→0DTE 제외 20~45일 대표 월물 1개 만기 → 풋/콜 미결제약정 비율(PCR)·거래량 비율·평균 내재변동성(IV, 현물 ±5% OI 가중)",
                      "derivatives-radar — 직교 신호(shadow·점수 미반영): 옵션 벽(콜/풋 벽) 거리·추정 GEX(감마 노출)·공매도 5단계 신호등 (Worker API 하루 1회 캐시 + 공개 스냅샷 폴백. MarketData.app PCR·IV와 겹치는 값 제외)",
                      "quant-investing — 참고 신호(shadow·점수 미반영): GICS 대분류 평균·상위 종목·「한박자 선행」 TOP 5/10·순위 변동 (예언자와 겹치는 기술 지표 점수 가산 없음)"],
             disclaimer="시세는 무료 Yahoo Finance 기준으로 15~20분 지연될 수 있습니다. 미래 전망·뉴스 해석은 참고용이며 투자 권유가 아닙니다.",
@@ -1447,7 +1454,7 @@ def main():
                  "섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · "
                  "yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경 · "
                  "MarketData.app 옵션 체인(섹터 대표 ETF 만기목록→대표 월물 20~45일 1개, 풋/콜 PCR·평균 IV, 총 OI 2,000 미만 thin·중립). "
-                 "28개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
+                 "29개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다.",
         ),
         divergence_summary=dict(
             updated_at=now.isoformat(timespec="seconds"),
