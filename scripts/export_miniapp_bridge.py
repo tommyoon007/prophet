@@ -528,16 +528,67 @@ def _fetch_extra_ticker(ticker):
             "change_pct": round(_pct(last_close, prev) or 0.0, 2), "rsi14": None, "lines": lines}
 
 
+def _radar_doc(path: Path):
+    """radar_cache.json(미니앱 상태 래퍼) 또는 radar.json 원본에서 데이터 본문을 꺼낸다."""
+    raw = read_json(path)
+    if isinstance(raw, dict) and isinstance(raw.get("data"), dict) and isinstance(raw["data"].get("tickers"), dict):
+        return raw["data"]
+    if isinstance(raw, dict) and isinstance(raw.get("tickers"), dict):
+        return raw
+    return None
+
+
+def _radar_doc_key(doc: dict) -> tuple:
+    """최신 우선 비교 키 — generated_at(ISO) → 없으면 종목 asof 최대값."""
+    ts = 0.0
+    g = doc.get("generated_at")
+    if isinstance(g, str) and g:
+        try:
+            ts = dt.datetime.fromisoformat(g.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            ts = 0.0
+    asofs = [str(v.get("asof")) for v in (doc.get("tickers") or {}).values()
+             if isinstance(v, dict) and v.get("asof")]
+    asof = max(asofs) if asofs else ""
+    if ts == 0.0 and asof:
+        try:
+            ts = dt.datetime.fromisoformat(asof + "T00:00:00+00:00").timestamp()
+        except ValueError:
+            ts = 0.0
+    return (ts, asof)
+
+
+def _pick_radar_doc() -> tuple[Path | None, dict | None]:
+    """미니앱 상태 캐시(radar_cache.json)와 리포 radar.json 중 더 최신 데이터를 고른다.
+    미니앱 캐시는 페이지를 열어 /api/load 가 돌아야만 갱신되므로, 캐시가 멈춰 있으면
+    리포의 최신 radar.json 을 쓴다(무조건 캐시를 우선하지 않는다)."""
+    paths: list[Path] = []
+    try:
+        paths.extend(sorted(STATE_ROOT.glob("*/radar_cache.json")))
+    except OSError:
+        pass
+    paths.append(WORKSPACE / "repos" / "stock-radar" / "data" / "radar.json")
+    best = None
+    for p in paths:
+        if not p.is_file():
+            continue
+        doc = _radar_doc(p)
+        if not doc:
+            continue
+        key = _radar_doc_key(doc)
+        if best is None or key > best[0]:
+            best = (key, p, doc)
+    if best is None:
+        return None, None
+    return best[1], best[2]
+
+
 def build_radar(prev_block: dict | None, fetch_extras: bool = True) -> dict | None:
-    cache_path = _find_state_file("radar_cache.json", [WORKSPACE / "repos" / "stock-radar" / "data" / "radar.json"])
-    doc = None
+    cache_path, doc = _pick_radar_doc()
     source = None
-    if cache_path:
-        raw = read_json(cache_path)
-        if isinstance(raw, dict) and isinstance(raw.get("data"), dict):
-            doc, source = raw["data"], f"📡 이평선 레이더 미니앱 상태 ({cache_path.name})"
-        elif isinstance(raw, dict) and isinstance(raw.get("tickers"), dict):
-            doc, source = raw, f"📡 이평선 레이더 ({cache_path.name})"
+    if cache_path and doc:
+        source = (f"📡 이평선 레이더 미니앱 상태 ({cache_path.name})" if cache_path.name == "radar_cache.json"
+                  else f"📡 이평선 레이더 ({cache_path.name})")
     if not doc and prev_block:
         # 네트워크/로컬 파일이 모두 없으면 기존 블록 유지
         return prev_block

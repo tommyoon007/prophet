@@ -1008,6 +1008,11 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         cal = (s.get("future") or {}).get("calibrated") or {}
         cur = secs.get(sid) or {}
         cur.setdefault("price", (s.get("present") or {}).get("price"))
+        # price 를 처음 기록한 그 시점의 대표 심볼(primary)을 함께 고정한다 — price 와 같은 setdefault 규칙이라
+        # 같은 기준일을 다시 써도 짝이 유지된다. 대표 ETF 가 교체된 뒤 승률표가 서로 다른 심볼의 가격을
+        # 비교(가짜 수익률)하지 않도록, 두 스냅샷의 symbol 을 비교해 새 ETF 시계열로 리베이스/제외한다.
+        if s.get("primary"):
+            cur.setdefault("symbol", s.get("primary"))
         cur["weather_score"] = (s.get("weather") or {}).get("score")
         cur["expected_3m_pct"] = cal.get("expected_3m_pct")
         cur["expected_12m_pct"] = cal.get("expected_12m_pct")
