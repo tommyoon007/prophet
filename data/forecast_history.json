@@ -12638,7 +12638,7 @@
           "gex_regime": "neutral",
           "call_wall_dist_pct": 0.71,
           "put_wall_dist_pct": -1.58,
-          "short_level": null,
+          "short_level": 2,
           "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
@@ -12952,9 +12952,9 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 43.4,
-        "expected_3m_pct": 0.49,
-        "expected_12m_pct": 2.09,
-        "direction": "보합",
+        "expected_3m_pct": 0.5,
+        "expected_12m_pct": 2.12,
+        "direction": "상향",
         "smart_money": {
           "options": {
             "symbol": "IBIT",
@@ -13006,7 +13006,7 @@
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.42,
           "put_wall_dist_pct": -9.25,
-          "short_level": null,
+          "short_level": 4,
           "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
@@ -13381,9 +13381,9 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-26",
-        "fetched_at": "2026-12-26T01:45:20+09:00",
+        "fetched_at": "2026-12-26T02:05:26+09:00",
         "symbol_count": 56,
-        "worker_calls": 56,
+        "worker_calls": 0,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -13618,7 +13618,7 @@
             "gex_regime": "neutral",
             "call_wall_dist_pct": 0.71,
             "put_wall_dist_pct": -1.58,
-            "short_level": null,
+            "short_level": 2,
             "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
@@ -13668,7 +13668,7 @@
             "gex_regime": "positive",
             "call_wall_dist_pct": 1.42,
             "put_wall_dist_pct": -9.25,
-            "short_level": null,
+            "short_level": 4,
             "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
@@ -13692,6 +13692,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "AMSC",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "AMZN",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13702,14 +13707,49 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "BMNR",
+            "level": 3,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "BWXT",
+            "level": 2,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "CEG",
+            "level": 2,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "DIS",
             "level": 3,
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "DJT",
+            "level": 3,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "DKNG",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "GFUZ",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "GOOGL",
             "level": 1,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "INTC",
+            "level": 2,
+            "as_of": "2026-11-30"
           },
           {
             "symbol": "KO",
@@ -13727,6 +13767,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "MP",
+            "level": 5,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "MRK",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13735,6 +13780,11 @@
             "symbol": "MSFT",
             "level": 1,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "MSTR",
+            "level": 3,
+            "as_of": "2026-11-30"
           },
           {
             "symbol": "NFLX",
@@ -13760,6 +13810,11 @@
             "symbol": "V",
             "level": 3,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "XRPN",
+            "level": 2,
+            "as_of": "2026-11-30"
           }
         ],
         "shadow": true,
@@ -13769,7 +13824,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-25 11:48 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-26T01:45:20+09:00",
+        "fetched_at": "2026-12-26T02:05:26+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
