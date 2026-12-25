@@ -1291,6 +1291,20 @@ def main():
             else:
                 summary = opt_note
 
+        # --- 🌪️ BTC DVOL 참고 1줄 — crypto 섹터 전용 표시 보조(점수·기대수익률 미반영) ---
+        # 이미 IBIT 옵션 IV를 점수에 쓰므로 DVOL은 이중계상하지 않도록 표기만 한다.
+        dvol_note = ""
+        if sid == "crypto" and mnav_cross:
+            _dv = mnav_cross.get("dvol") or {}
+            if _dv.get("close") is not None and _dv.get("pctile_1y") is not None:
+                dvol_note = f"BTC DVOL {float(_dv['close']):.1f} · 1년 백분위 {round(float(_dv['pctile_1y'])):.0f}% (참고)"
+                opt_note = (opt_note + " · " + dvol_note) if opt_note else dvol_note
+                if summary:
+                    if "DVOL" not in summary:
+                        summary = summary.rstrip() + " " + dvol_note
+                else:
+                    summary = dvol_note
+
         # --- 📰↔📈 뉴스 vs 주가 괴리 신호 — AI 해석 뉴스 심리(현재 오버레이 반영) vs 대표 ETF·종목 5일·1개월 수익률 ---
         news_score = news_sentiment_of(news)
         div = compute_divergence(news_score, pm.get("change_5d_pct"), pm.get("change_1m_pct"))
@@ -1397,6 +1411,7 @@ def main():
                      "Google News RSS — 세계 뉴스 헤드라인(72시간·저신뢰/홍보·중복 제거 필터, 신뢰 매체 가중)",
                      "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
                      "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
+                     "Deribit DVOL — BTC 옵션 내재변동성 지수(mnav ma.json 경유 · crypto 섹터 표기 참고 1줄, 점수 미반영)",
                      "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
                      "Pickle 미니앱 4종 — 🔌 반도체 현물가 추세(semiconductors 온도 보정·cross) · 📡 이평선 레이더 · 🗂️ 종목 뉴스 급증 · 📈 증시 브리핑 심리 (macro cross · miniapp_signals.json)",
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
@@ -1423,7 +1438,7 @@ def main():
             derivatives=dq_cross.get("derivatives"),
             quant_investing=dq_cross.get("quant_investing"),
             errors=list(cross_src.get("errors") or []) + list(dq_cross.get("errors") or []),
-            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav, macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. "
+            note="다른 앱 공개 JSON 교차 지표 — crypto 섹터(cross)에 mnav(+BTC DVOL 표기 참고), macro 섹터(cross)에 stock-radar+미니앱 4종, semiconductors 섹터(cross·온도 보정)에 🔌 반도체 가격 추적 미니앱. "
                  "파생 레이더(옵션 벽·GEX·공매도 5단계)와 퀀트투자(섹터 순위·선행 TOP)는 섹터별 derivatives·quant 블록과 여기 저장되는 shadow 신호로, "
                  "예언자 점수·기대수익률에는 반영하지 않습니다. forecast_history.json 일일 스냅샷에도 함께 기록됩니다.",
         ),

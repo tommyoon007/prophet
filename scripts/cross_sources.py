@@ -130,6 +130,19 @@ def build_mnav_cross(data: dict | None, ma: dict | None, hist: list | None) -> d
             out["mstr_mnav_date"] = last.get("date")
             out["mstr_price"] = _r(last.get("mstr"), 2)
             out["btc_per_share"] = last.get("btcPerShare")
+    # 🌪️ BTC 변동성 지수(DVOL, Deribit) — mnav ma.json 의 dvol 을 그대로 읽는다(표시 전용 참고)
+    dv = ma.get("dvol") if isinstance(ma, dict) else None
+    if isinstance(dv, dict) and dv.get("close") is not None:
+        out["dvol"] = {
+            "date": dv.get("date"),
+            "close": _r(dv.get("close"), 1),
+            "chg7_pct": _r(dv.get("chg7Pct"), 1),
+            "pctile_1y": _r(dv.get("pctile1y"), 1),
+            "pctile_all": _r(dv.get("pctileAll"), 1),
+            "zone": dv.get("zone"),
+            "zone_level": dv.get("zoneLevel"),
+            "source": dv.get("source"),
+        }
     out["summary"] = _mnav_summary(out)
     return out
 
