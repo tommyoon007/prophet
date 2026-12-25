@@ -1301,7 +1301,7 @@ def main():
                 opt_note = (opt_note + " · " + dvol_note) if opt_note else dvol_note
                 if summary:
                     if "DVOL" not in summary:
-                        summary = summary.rstrip() + " " + dvol_note
+                        summary = summary.rstrip() + " · " + dvol_note
                 else:
                     summary = dvol_note
 
