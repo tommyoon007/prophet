@@ -10916,10 +10916,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.56,
-          "put_wall_dist_pct": -1.66,
+          "call_wall_dist_pct": 1.48,
+          "put_wall_dist_pct": -1.74,
           "short_level": 2,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11001,10 +11001,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 0.64,
-          "put_wall_dist_pct": -3.38,
+          "call_wall_dist_pct": 0.54,
+          "put_wall_dist_pct": -3.48,
           "short_level": null,
           "shadow_tilt_pp": -1.0,
           "stale": false,
@@ -11078,10 +11078,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
           "call_wall_dist_pct": 3.15,
-          "put_wall_dist_pct": -2.74,
+          "put_wall_dist_pct": -2.75,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11155,10 +11155,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
           "call_wall_dist_pct": 3.15,
-          "put_wall_dist_pct": -2.74,
+          "put_wall_dist_pct": -2.75,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11232,10 +11232,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 2.96,
-          "put_wall_dist_pct": -0.76,
+          "call_wall_dist_pct": 2.95,
+          "put_wall_dist_pct": -0.77,
           "short_level": null,
           "shadow_tilt_pp": 1.0,
           "stale": false,
@@ -11309,10 +11309,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.18,
-          "put_wall_dist_pct": -3.43,
+          "call_wall_dist_pct": 1.25,
+          "put_wall_dist_pct": -3.37,
           "short_level": 2,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11386,10 +11386,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.18,
-          "put_wall_dist_pct": -3.43,
+          "call_wall_dist_pct": 1.25,
+          "put_wall_dist_pct": -3.37,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11471,10 +11471,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.18,
-          "put_wall_dist_pct": -3.43,
+          "call_wall_dist_pct": 1.25,
+          "put_wall_dist_pct": -3.37,
           "short_level": 1,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11548,12 +11548,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "neutral",
-          "call_wall_dist_pct": 2.84,
-          "put_wall_dist_pct": -0.09,
+          "call_wall_dist_pct": 0.14,
+          "put_wall_dist_pct": -3.39,
           "short_level": 1,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11633,12 +11633,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 2.56,
-          "put_wall_dist_pct": -0.82,
+          "call_wall_dist_pct": 2.24,
+          "put_wall_dist_pct": -1.13,
           "short_level": null,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11710,12 +11710,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 2.56,
-          "put_wall_dist_pct": -0.82,
+          "call_wall_dist_pct": 2.24,
+          "put_wall_dist_pct": -1.13,
           "short_level": 3,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11787,12 +11787,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 2.56,
-          "put_wall_dist_pct": -0.82,
+          "call_wall_dist_pct": 2.24,
+          "put_wall_dist_pct": -1.13,
           "short_level": null,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11864,10 +11864,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 2.59,
-          "put_wall_dist_pct": -9.58,
+          "call_wall_dist_pct": 2.48,
+          "put_wall_dist_pct": -9.68,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -11941,10 +11941,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 3.29,
-          "put_wall_dist_pct": -3.34,
+          "call_wall_dist_pct": 3.04,
+          "put_wall_dist_pct": -1.37,
           "short_level": 1,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -12018,10 +12018,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 4.48,
-          "put_wall_dist_pct": -7.71,
+          "call_wall_dist_pct": 4.28,
+          "put_wall_dist_pct": -7.89,
           "short_level": null,
           "shadow_tilt_pp": -0.5,
           "stale": false,
@@ -12095,12 +12095,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 0.13,
-          "put_wall_dist_pct": -1.66,
+          "call_wall_dist_pct": 1.6,
+          "put_wall_dist_pct": -1.96,
           "short_level": 3,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12172,10 +12172,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "negative",
-          "call_wall_dist_pct": 7.11,
-          "put_wall_dist_pct": -6.71,
+          "call_wall_dist_pct": 6.93,
+          "put_wall_dist_pct": -6.87,
           "short_level": null,
           "shadow_tilt_pp": -0.5,
           "stale": false,
@@ -12249,11 +12249,11 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.07,
-          "put_wall_dist_pct": -4.65,
-          "short_level": 3,
+          "call_wall_dist_pct": 1.08,
+          "put_wall_dist_pct": -4.64,
+          "short_level": 2,
           "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
@@ -12326,10 +12326,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 4.24,
-          "put_wall_dist_pct": -4.69,
+          "call_wall_dist_pct": 4.44,
+          "put_wall_dist_pct": -4.51,
           "short_level": 3,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -12403,10 +12403,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "neutral",
-          "call_wall_dist_pct": 2.3,
-          "put_wall_dist_pct": -3.78,
+          "call_wall_dist_pct": 3.09,
+          "put_wall_dist_pct": -3.04,
           "short_level": 1,
           "shadow_tilt_pp": 0.0,
           "stale": false,
@@ -12480,10 +12480,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
           "call_wall_dist_pct": null,
-          "put_wall_dist_pct": -8.67,
+          "put_wall_dist_pct": -8.44,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -12557,12 +12557,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 0.13,
-          "put_wall_dist_pct": -5.39,
+          "call_wall_dist_pct": 2.52,
+          "put_wall_dist_pct": -5.53,
           "short_level": 3,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12634,12 +12634,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "neutral",
-          "call_wall_dist_pct": 1.06,
-          "put_wall_dist_pct": -1.24,
-          "short_level": 2,
-          "shadow_tilt_pp": 0.0,
+          "call_wall_dist_pct": 0.71,
+          "put_wall_dist_pct": -1.58,
+          "short_level": null,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12711,12 +12711,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 0.07,
-          "put_wall_dist_pct": -4.38,
+          "call_wall_dist_pct": 1.84,
+          "put_wall_dist_pct": -4.8,
           "short_level": null,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12796,12 +12796,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 0.07,
-          "put_wall_dist_pct": -4.38,
+          "call_wall_dist_pct": 1.84,
+          "put_wall_dist_pct": -4.8,
           "short_level": null,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12873,10 +12873,10 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.07,
-          "put_wall_dist_pct": -4.65,
+          "call_wall_dist_pct": 1.08,
+          "put_wall_dist_pct": -4.64,
           "short_level": 3,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -12929,12 +12929,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 0.07,
-          "put_wall_dist_pct": -1.96,
+          "call_wall_dist_pct": 1.32,
+          "put_wall_dist_pct": -1.38,
           "short_level": null,
-          "shadow_tilt_pp": 0.0,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12952,9 +12952,9 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 43.4,
-        "expected_3m_pct": 0.53,
-        "expected_12m_pct": 2.22,
-        "direction": "상향",
+        "expected_3m_pct": 0.49,
+        "expected_12m_pct": 2.09,
+        "direction": "보합",
         "smart_money": {
           "options": {
             "symbol": "IBIT",
@@ -13002,11 +13002,11 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.21,
-          "put_wall_dist_pct": -9.45,
-          "short_level": 4,
+          "call_wall_dist_pct": 1.42,
+          "put_wall_dist_pct": -9.25,
+          "short_level": null,
           "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
@@ -13054,12 +13054,12 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-25",
+          "as_of": "2026-12-26",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 9.79,
-          "put_wall_dist_pct": -4.33,
+          "call_wall_dist_pct": 0.17,
+          "put_wall_dist_pct": -3.78,
           "short_level": null,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -13077,7 +13077,7 @@
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $49,188 · MVRV Z -0.01 (12-24) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 0.69",
+        "summary": "BTC $49,188 · MVRV Z -0.01 (12-24) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 0.67",
         "mvrv_z": -0.008,
         "mvrv_date": "2026-12-24",
         "btc_price": 49187.5,
@@ -13114,11 +13114,11 @@
             "above": true
           }
         },
-        "mstr_mnav": 0.6926,
+        "mstr_mnav": 0.6742,
         "mstr_mnav_date": "2026-12-25",
         "btc_holdings": 855000,
         "adso": 480.293,
-        "fdso": 454.682
+        "fdso": 303.986
       },
       "stock_radar": {
         "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 22/24(92%)·지지테스트 1 · 평균 RSI 55.0",
@@ -13380,10 +13380,10 @@
       },
       "derivatives": {
         "source": "derivatives-radar",
-        "as_of_max": "2026-12-25",
-        "fetched_at": "2026-12-25T17:55:43+09:00",
+        "as_of_max": "2026-12-26",
+        "fetched_at": "2026-12-26T01:45:20+09:00",
         "symbol_count": 56,
-        "worker_calls": 0,
+        "worker_calls": 56,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -13396,8 +13396,8 @@
         "sectors": {
           "energy": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.56,
-            "put_wall_dist_pct": -1.66,
+            "call_wall_dist_pct": 1.48,
+            "put_wall_dist_pct": -1.74,
             "short_level": 2,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13406,8 +13406,8 @@
           },
           "materials": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 0.64,
-            "put_wall_dist_pct": -3.38,
+            "call_wall_dist_pct": 0.54,
+            "put_wall_dist_pct": -3.48,
             "short_level": null,
             "shadow_tilt_pp": -1.0,
             "stale": false,
@@ -13417,7 +13417,7 @@
           "capital-goods": {
             "gex_regime": "positive",
             "call_wall_dist_pct": 3.15,
-            "put_wall_dist_pct": -2.74,
+            "put_wall_dist_pct": -2.75,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13427,7 +13427,7 @@
           "comm-services": {
             "gex_regime": "positive",
             "call_wall_dist_pct": 3.15,
-            "put_wall_dist_pct": -2.74,
+            "put_wall_dist_pct": -2.75,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13436,8 +13436,8 @@
           },
           "transportation": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 2.96,
-            "put_wall_dist_pct": -0.76,
+            "call_wall_dist_pct": 2.95,
+            "put_wall_dist_pct": -0.77,
             "short_level": null,
             "shadow_tilt_pp": 1.0,
             "stale": false,
@@ -13446,8 +13446,8 @@
           },
           "autos": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.18,
-            "put_wall_dist_pct": -3.43,
+            "call_wall_dist_pct": 1.25,
+            "put_wall_dist_pct": -3.37,
             "short_level": 2,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13456,8 +13456,8 @@
           },
           "durables-apparel": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.18,
-            "put_wall_dist_pct": -3.43,
+            "call_wall_dist_pct": 1.25,
+            "put_wall_dist_pct": -3.37,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13466,8 +13466,8 @@
           },
           "consumer-services": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.18,
-            "put_wall_dist_pct": -3.43,
+            "call_wall_dist_pct": 1.25,
+            "put_wall_dist_pct": -3.37,
             "short_level": 1,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13476,48 +13476,48 @@
           },
           "disc-retail": {
             "gex_regime": "neutral",
-            "call_wall_dist_pct": 2.84,
-            "put_wall_dist_pct": -0.09,
+            "call_wall_dist_pct": 0.14,
+            "put_wall_dist_pct": -3.39,
             "short_level": 1,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "staples-retail": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 2.56,
-            "put_wall_dist_pct": -0.82,
+            "call_wall_dist_pct": 2.24,
+            "put_wall_dist_pct": -1.13,
             "short_level": null,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "food-bev": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 2.56,
-            "put_wall_dist_pct": -0.82,
+            "call_wall_dist_pct": 2.24,
+            "put_wall_dist_pct": -1.13,
             "short_level": 3,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "household": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 2.56,
-            "put_wall_dist_pct": -0.82,
+            "call_wall_dist_pct": 2.24,
+            "put_wall_dist_pct": -1.13,
             "short_level": null,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "health-equip": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 2.59,
-            "put_wall_dist_pct": -9.58,
+            "call_wall_dist_pct": 2.48,
+            "put_wall_dist_pct": -9.68,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13526,8 +13526,8 @@
           },
           "pharma-biotech": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 3.29,
-            "put_wall_dist_pct": -3.34,
+            "call_wall_dist_pct": 3.04,
+            "put_wall_dist_pct": -1.37,
             "short_level": 1,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13536,8 +13536,8 @@
           },
           "banks": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 4.48,
-            "put_wall_dist_pct": -7.71,
+            "call_wall_dist_pct": 4.28,
+            "put_wall_dist_pct": -7.89,
             "short_level": null,
             "shadow_tilt_pp": -0.5,
             "stale": false,
@@ -13546,18 +13546,18 @@
           },
           "financial-services": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 0.13,
-            "put_wall_dist_pct": -1.66,
+            "call_wall_dist_pct": 1.6,
+            "put_wall_dist_pct": -1.96,
             "short_level": 3,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "insurance": {
             "gex_regime": "negative",
-            "call_wall_dist_pct": 7.11,
-            "put_wall_dist_pct": -6.71,
+            "call_wall_dist_pct": 6.93,
+            "put_wall_dist_pct": -6.87,
             "short_level": null,
             "shadow_tilt_pp": -0.5,
             "stale": false,
@@ -13566,9 +13566,9 @@
           },
           "software": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.07,
-            "put_wall_dist_pct": -4.65,
-            "short_level": 3,
+            "call_wall_dist_pct": 1.08,
+            "put_wall_dist_pct": -4.64,
+            "short_level": 2,
             "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
@@ -13576,8 +13576,8 @@
           },
           "tech-hardware": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 4.24,
-            "put_wall_dist_pct": -4.69,
+            "call_wall_dist_pct": 4.44,
+            "put_wall_dist_pct": -4.51,
             "short_level": 3,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13586,8 +13586,8 @@
           },
           "semiconductors": {
             "gex_regime": "neutral",
-            "call_wall_dist_pct": 2.3,
-            "put_wall_dist_pct": -3.78,
+            "call_wall_dist_pct": 3.09,
+            "put_wall_dist_pct": -3.04,
             "short_level": 1,
             "shadow_tilt_pp": 0.0,
             "stale": false,
@@ -13597,7 +13597,7 @@
           "telecom": {
             "gex_regime": "positive",
             "call_wall_dist_pct": null,
-            "put_wall_dist_pct": -8.67,
+            "put_wall_dist_pct": -8.44,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13606,48 +13606,48 @@
           },
           "media": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 0.13,
-            "put_wall_dist_pct": -5.39,
+            "call_wall_dist_pct": 2.52,
+            "put_wall_dist_pct": -5.53,
             "short_level": 3,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "utilities": {
             "gex_regime": "neutral",
-            "call_wall_dist_pct": 1.06,
-            "put_wall_dist_pct": -1.24,
-            "short_level": 2,
-            "shadow_tilt_pp": 0.0,
+            "call_wall_dist_pct": 0.71,
+            "put_wall_dist_pct": -1.58,
+            "short_level": null,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "reits": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 0.07,
-            "put_wall_dist_pct": -4.38,
+            "call_wall_dist_pct": 1.84,
+            "put_wall_dist_pct": -4.8,
             "short_level": null,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "realestate-mgmt": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 0.07,
-            "put_wall_dist_pct": -4.38,
+            "call_wall_dist_pct": 1.84,
+            "put_wall_dist_pct": -4.8,
             "short_level": null,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "ai": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.07,
-            "put_wall_dist_pct": -4.65,
+            "call_wall_dist_pct": 1.08,
+            "put_wall_dist_pct": -4.64,
             "short_level": 3,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13656,19 +13656,19 @@
           },
           "macro": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 0.07,
-            "put_wall_dist_pct": -1.96,
+            "call_wall_dist_pct": 1.32,
+            "put_wall_dist_pct": -1.38,
             "short_level": null,
-            "shadow_tilt_pp": 0.0,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "crypto": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.21,
-            "put_wall_dist_pct": -9.45,
-            "short_level": 4,
+            "call_wall_dist_pct": 1.42,
+            "put_wall_dist_pct": -9.25,
+            "short_level": null,
             "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
@@ -13676,10 +13676,10 @@
           },
           "korea": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 9.79,
-            "put_wall_dist_pct": -4.33,
+            "call_wall_dist_pct": 0.17,
+            "put_wall_dist_pct": -3.78,
             "short_level": null,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
@@ -13689,132 +13689,77 @@
           {
             "symbol": "AAPL",
             "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "AMSC",
-            "level": 4,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "AMZN",
             "level": 1,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "AVGO",
             "level": 1,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "BMNR",
-            "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "BWXT",
-            "level": 2,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "CEG",
-            "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "DIS",
-            "level": 1,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "DJT",
             "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "DKNG",
-            "level": 4,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "GFUZ",
-            "level": 4,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "GOOGL",
             "level": 1,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "INTC",
-            "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "KO",
             "level": 3,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "MA",
             "level": 1,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "META",
             "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "MP",
-            "level": 5,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "MRK",
             "level": 1,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "MSFT",
-            "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "MSTR",
-            "level": 3,
-            "as_of": "2026-11-30"
+            "level": 1,
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "NFLX",
             "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "NVDA",
             "level": 1,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "OXY",
             "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "PLTR",
             "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "V",
             "level": 3,
-            "as_of": "2026-11-30"
-          },
-          {
-            "symbol": "XRPN",
-            "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           }
         ],
         "shadow": true,
@@ -13824,7 +13769,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-25 11:48 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-25T17:55:43+09:00",
+        "fetched_at": "2026-12-26T01:45:20+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
