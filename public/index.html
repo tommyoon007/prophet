@@ -296,6 +296,11 @@
   .wk-badge.up{color:var(--up);border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.10)}
   .wk-badge.down{color:var(--down);border-color:rgba(255,92,108,.45);background:rgba(255,92,108,.10)}
   .wk-badge.flat{color:var(--tx2)}
+  .wk-badge.acc{margin-left:0;padding:2px 7px;font-size:10.5px;letter-spacing:-.1px;display:inline-flex;align-items:center;gap:3px}
+  .wk-badge.acc b{font-weight:800}
+  .wk-badge.acc i{font-style:normal;font-weight:800}
+  .wk-acc-cap{margin-top:3px;font-size:10px;line-height:1.4;font-weight:600;color:var(--tx3);word-break:keep-all;overflow-wrap:anywhere}
+  .wk-acc-cap b{color:var(--tx2);font-weight:700}
   .wk-row{display:flex;align-items:baseline;gap:6px 8px;margin-top:2px;min-width:0;flex-wrap:wrap}
   .wk-val{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
   .wk-val small{font-size:10.5px;font-weight:700;color:var(--tx3);margin-left:1px;letter-spacing:0}
@@ -334,6 +339,8 @@
   .wkt-r{margin-top:2px;font-size:11px;font-weight:800;white-space:nowrap}
   .wkt-r .wkb.up{color:var(--up)} .wkt-r .wkb.base{color:#8fb4e6} .wkt-r .wkb.down{color:var(--down)}
   .wkt-s{margin-top:1px;font-size:9.5px;font-weight:600;color:var(--tx3);white-space:nowrap}
+  .wkt-t{margin-top:2px;font-size:10.5px;font-weight:800;white-space:nowrap}
+  .wkt-t i{font-style:normal;font-weight:600;font-size:9.5px;color:var(--tx3)}
   .wk-picks{display:flex;flex-direction:column;gap:5px;margin-top:5px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08)}
   .wk-prow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;min-width:0}
   .wk-pk{font-size:10.5px;font-weight:800;color:var(--tx2);white-space:nowrap;margin-right:1px}
@@ -346,7 +353,7 @@
   /* 모바일: 예언자의 픽 카드·그래프를 화면 가장자리까지 꽉 차게(edge-to-edge) */
   @media(max-width:479px){
     .wkcard.pick{margin-left:-14px;margin-right:-14px;border-radius:0;border-left:0;border-right:0;padding:9px 0 8px}
-    .wkcard.pick > .wk-head,.wkcard.pick > .wk-row,.wkcard.pick > .wk-periods,.wkcard.pick > .wk-picks,.wkcard.pick > .wk-foot,.wkcard.pick > .wk-longcap,.wkcard.pick > .wk-empty{padding-left:12px;padding-right:12px}
+    .wkcard.pick > .wk-head,.wkcard.pick > .wk-acc-cap,.wkcard.pick > .wk-row,.wkcard.pick > .wk-periods,.wkcard.pick > .wk-picks,.wkcard.pick > .wk-foot,.wkcard.pick > .wk-longcap,.wkcard.pick > .wk-empty{padding-left:12px;padding-right:12px}
   }
 </style>
 </head>
@@ -969,6 +976,11 @@
   var MA_NEAR_PCT = 8;           // 150·300일선 근접(저항·지지) 판정 범위 %
   var FUT_SIGMA_K = 0.85;        // 강세/약세 끝값 밴드 = ±0.85σ(60거래일)
   var PK_SIGMA_K = 0.85;         // 🔮 예언자의 픽 1~4주 예상 밴드 = ±0.85σ(같은 규약)
+  var PK_TEMP_PTS_PER_PCT = 50 / 7.0;  // 기상 온도↔기대 톤 비율: (score−50)/50×7.0%p(sectors.json future.calibrated.tone_12m_pct) → 기대 1%p = 7.1 온도점
+  function pkExpectedTemp(basePct, curTemp){
+    if(basePct == null || curTemp == null || isNaN(basePct) || isNaN(curTemp)) return null;
+    return Math.max(0, Math.min(100, curTemp + PK_TEMP_PTS_PER_PCT * basePct));
+  }
   function clampN(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function addBizDays(iso, count){
     var d = new Date(iso + "T00:00:00Z"), out = [];
@@ -1628,6 +1640,91 @@
       '<span>' + esc(s.icon) + '</span><span>' + esc(s.name) + '</span><b>' + (sc == null ? "—" : Math.round(sc)) + '</b>' +
       (eT == null ? '' : '<i>' + pct(eT, 2) + '</i>') + '</button>';
   }
+  /* ---------- 🎯 예언자의 픽 적중률: forecast_history.json 누적 스냅샷 실제 대조 채점 ---------- */
+  var PK_ACC_MIN = 10;           // 채점 표본이 이보다 적으면 % 대신 '집계 중 (n/10)'
+  function pkBizDaysBetween(d0, d1){
+    // d0(제외) ~ d1(포함) 사이 평일(거래일) 수 — 실제로 경과한 거래일이 1 이상인 쌍만 채점
+    var a = String(d0 || "").match(/^(\d{4})-(\d{2})-(\d{2})/), b = String(d1 || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!a || !b) return 0;
+    var t0 = Date.UTC(+a[1], +a[2] - 1, +a[3]), t1 = Date.UTC(+b[1], +b[2] - 1, +b[3]);
+    if(!(t1 > t0)) return 0;
+    var days = 0;
+    for(var t = t0 + 86400000; t <= t1; t += 86400000){
+      var wd = new Date(t).getUTCDay();
+      if(wd !== 0 && wd !== 6) days++;
+    }
+    return days;
+  }
+  function pickAccuracy(){
+    var recs = ((HIST && HIST.length) ? HIST : []).filter(function(e){ return e && e.sectors; }).slice();
+    var dateOf = function(e){ return String(e.data_asof || String(e.recorded_at || "").slice(0, 10)); };
+    recs.sort(function(a, b){ return dateOf(a).localeCompare(dateOf(b)); });
+    var snaps = [], idxOf = {};
+    recs.forEach(function(e){
+      var d = dateOf(e);
+      if(!d) return;
+      if(idxOf[d] != null) snaps[idxOf[d]] = e;   // 같은 날짜는 마지막 기록으로 병합(historySeries 와 같은 규칙)
+      else { idxOf[d] = snaps.length; snaps.push(e); }
+    });
+    var n = 0, hits = 0, pairs = 0, excluded = 0, prevN = 0, prevHits = 0, gapMin = null, gapMax = 0;
+    for(var i = 0; i < snaps.length - 1; i++){
+      var a = snaps[i], b = snaps[i + 1];
+      var gap = pkBizDaysBetween(dateOf(a), dateOf(b));
+      if(gap < 1) continue;                        // 같은 날(0거래일)은 실제 경과가 없어 제외
+      var pn = 0, ph = 0;
+      Object.keys(a.sectors || {}).forEach(function(sid){
+        var ca = a.sectors[sid], cb = (b.sectors || {})[sid];
+        if(!ca || !cb) return;
+        var p0 = num(ca.price), p1 = num(cb.price), e3 = num(ca.expected_3m_pct);
+        if(p0 == null || p1 == null || !(p0 > 0) || !(p1 > 0) || e3 == null) return;
+        var s0 = ca.symbol, s1 = cb.symbol;
+        var ret = (p1 / p0 - 1) * 100;
+        // 대표 ETF 가 바뀐 섹터(리베이스)는 서로 다른 상품의 가격 비교가 되므로 채점 제외
+        if(s0 && s1 && s0 !== s1){ excluded++; return; }
+        if(!(s0 && s1) && Math.abs(ret) > 20){ excluded++; return; }
+        // 예측 방향: expected_3m_pct > 0 이면 상승, <= 0 이면 하락·보합 → 다음 스냅샷까지 실제 가격 등락 방향과 일치하면 적중
+        var hit = e3 > 0 ? (ret > 0) : (ret <= 0);
+        pn++; if(hit) ph++;
+      });
+      if(!pn) continue;
+      pairs++; n += pn; hits += ph;
+      prevN = n - pn; prevHits = hits - ph;        // 직전(마지막 채점 쌍 제외) 누적
+      gapMin = (gapMin == null) ? gap : Math.min(gapMin, gap);
+      gapMax = Math.max(gapMax, gap);
+    }
+    var pctv = n ? Math.round(hits / n * 1000) / 10 : null;
+    var prevPct = prevN ? Math.round(prevHits / prevN * 1000) / 10 : null;
+    return {
+      n: n, hits: hits, pct: pctv, pairs: pairs, excluded: excluded,
+      prevN: prevN, prevHits: prevHits, prevPct: prevPct,
+      delta: (pctv != null && prevPct != null) ? Math.round((pctv - prevPct) * 10) / 10 : null,
+      gapMin: gapMin, gapMax: gapMax, snaps: snaps.length,
+      first: snaps.length ? dateOf(snaps[0]) : "", last: snaps.length ? dateOf(snaps[snaps.length - 1]) : ""
+    };
+  }
+  function pickAccuracyBadge(acc){
+    if(!acc) return {html: "", cap: ""};
+    var gapTxt = acc.gapMin == null ? "" : (acc.gapMin === acc.gapMax ? acc.gapMax + "거래일" : acc.gapMin + "~" + acc.gapMax + "거래일");
+    var tips = "forecast_history.json 스냅샷 " + acc.snaps + "개 중 다음 스냅샷(" + (gapTxt || "1거래일 이상") + " 경과)이 있는 " + acc.pairs + "쌍을 실제 대조 — 스냅샷 쌍×섹터 " + acc.n + "건 채점(대표 ETF 교체 " + acc.excluded + "건 제외). " +
+      "expected_3m_pct > 0 이면 상승, ≤ 0 이면 하락·보합으로 예측해 다음 스냅샷 실제 가격 등락 방향과 일치하면 적중(3개월 기대의 단기 방향 검증).";
+    if(!acc.n){
+      return {html: '<span class="wk-badge acc flat" title="' + esc(tips + " 아직 채점할 스냅샷 쌍이 없습니다.") + '">🎯 적중률 집계 중 (0/' + PK_ACC_MIN + ')</span>',
+              cap: '<div class="wk-acc-cap">🎯 적중률: 다음 스냅샷이 쌓이면 자동으로 실제 대조·채점됩니다</div>'};
+    }
+    if(acc.n < PK_ACC_MIN){
+      tips += " 누적 " + acc.hits + "/" + acc.n + "건. " + PK_ACC_MIN + "건 미만은 극단적인 0%/100% 오해를 막기 위해 % 대신 집계 건수만 표시합니다.";
+      return {html: '<span class="wk-badge acc flat" title="' + esc(tips) + '">🎯 적중률 집계 중 (' + acc.n + '/' + PK_ACC_MIN + ')</span>',
+              cap: '<div class="wk-acc-cap">🎯 적중률 <b>' + acc.hits + '/' + acc.n + '건</b> · 10건 이상부터 % 표시 · 스냅샷 쌍 ' + acc.pairs + '개 × 섹터(ETF 교체 ' + acc.excluded + '건 제외)</div>'};
+    }
+    var pctTxt = oneDec(acc.pct) + "%";
+    var d = fmtDelta(acc.delta, "p");
+    var trend = (acc.delta == null) ? "" : ' <i>' + esc(d.txt) + '</i>';
+    if(acc.prevN) tips += " 누적 " + acc.hits + "/" + acc.n + " = " + pctTxt + " · 직전 " + acc.prevHits + "/" + acc.prevN + " = " + oneDec(acc.prevPct) + "% 대비 " + (acc.delta > 0 ? "+" : "") + oneDec(acc.delta) + "p.";
+    else tips += " 누적 " + acc.hits + "/" + acc.n + " = " + pctTxt + " (첫 채점 쌍)";
+    var html = '<span class="wk-badge acc ' + (acc.delta == null ? "flat" : d.cls) + '" title="' + esc(tips) + '">🎯 적중률 <b>' + pctTxt + '</b>' + trend + '</span>';
+    var cap = '<div class="wk-acc-cap">🎯 적중률 기준: 스냅샷 쌍 <b>' + acc.pairs + '개</b> × 섹터 = <b>' + acc.n + '건</b>(' + esc(String(acc.first).slice(5)) + '~' + esc(String(acc.last).slice(5)) + ') · 3개월 기대 방향을 다음 스냅샷(' + gapTxt + ') 실제 등락과 대조 · ETF 교체 ' + acc.excluded + '건 제외</div>';
+    return {html: html, cap: cap};
+  }
   function renderPickCard(el){
     var T = pickPeriod();
     var pm = pickPeriodMeta(T);
@@ -1642,8 +1739,9 @@
     if(curTemp != null && (!pts.length || String(pts[pts.length - 1].date).slice(0, 10) < todayIso)){
       pts.push({date: todayIso || "오늘", temp: curTemp});
     }
+    var accB = pickAccuracyBadge(pickAccuracy());
     if(!pts.length){
-      el.innerHTML = '<div class="wk-head"><span class="wk-title">🔮 예언자의 픽</span><span class="wk-scope">전체 ' + st.n + '개 종합</span></div>' +
+      el.innerHTML = '<div class="wk-head"><span class="wk-title">🔮 예언자의 픽</span>' + accB.html + '<span class="wk-scope">전체 ' + st.n + '개 종합</span></div>' + accB.cap +
         '<div class="wk-empty">누적 기록 없음 · 매일 자동으로 쌓입니다</div>';
       return;
     }
@@ -1661,8 +1759,10 @@
     perHtml += '</div>';
 
     var h = '<div class="wk-head"><span class="wk-title">🔮 예언자의 픽</span>' +
+      accB.html +
       '<span class="wk-scope" title="전체 ' + st.n + '개 섹터 평균 기준">전체 ' + st.n + '개 종합</span>' +
       '<span class="wk-badge ' + bd.cls + '" title="' + (prev ? '직전 스냅샷(' + esc(prev.date) + ') ' + oneDec(prev.temp) + ' 대비 평균 온도 변화' : '첫 기록') + '">' + esc(bd.txt) + '</span></div>';
+    h += accB.cap;
     h += perHtml;
     h += '<div class="wk-row">' +
       '<span class="wk-val" style="color:' + scoreColor(curTemp) + '">' + oneDec(curTemp) + '<small> /100 평균 온도</small></span>' +
@@ -1855,9 +1955,13 @@
         html = '<div class="wkt-h"><span class="wkt-d">' + esc(locked.date) + '</span> · 평균 온도 <b style="color:' + scoreColor(locked.temp) + '">' + oneDec(locked.temp) + '</b> / 100</div>' +
                '<div class="wkt-s">다시 탭하면 고정 해제</div>';
       } else {
+        var tEst = pkExpectedTemp(locked.base, curTemp);
+        var tEstTip = "현재 평균 온도 " + oneDec(curTemp) + " + " + pm.name + " 기대 " + pct(locked.base, 2) + " × " + PK_TEMP_PTS_PER_PCT.toFixed(1) + "p/%p → 0~100 클램프. 환산 비율은 예언자 보정의 기상온도↔기대 톤 비율(50점 = 7.0%p, sectors.json future.calibrated.tone_12m_pct)과 동일 · 참고용 추정";
+        var tBasis = (tEst == null) ? "" : "현재 " + oneDec(curTemp) + " + 기대×" + PK_TEMP_PTS_PER_PCT.toFixed(1) + "p/%p · ";
         html = '<div class="wkt-h"><span class="wkt-d">' + esc(locked.label) + '</span> · ' + esc(locked.date) + ' 예상</div>' +
                '<div class="wkt-r"><span class="wkb up">강세 ' + pct(locked.bull, 2) + '</span> / <span class="wkb base">기본 ' + pct(locked.base, 2) + '</span> / <span class="wkb down">약세 ' + pct(locked.bear, 2) + '</span></div>' +
-               '<div class="wkt-s">다시 탭하면 고정 해제 · ' + T + '거래일</div>';
+               (tEst == null ? '' : '<div class="wkt-t" title="' + esc(tEstTip) + '">예상 평균 온도 <b style="color:' + scoreColor(tEst) + '">' + oneDec(tEst) + '</b> / 100 <i>(기본 기준 · 추정)</i></div>') +
+               '<div class="wkt-s">' + tBasis + T + '거래일 · 다시 탭하면 고정 해제</div>';
       }
       tipEl.innerHTML = html;
       tipEl.hidden = false;
@@ -1916,7 +2020,7 @@
     foot.push('최근 ' + pts.length + (weekly ? '주' : '일') + ' 실제 → ' + pm.name + ' 기대 <b class="' + clsOf(curE) + '">' + pct(curE, 2) + '</b>' +
       (sig != null ? '·시장 변동성(일 σ ' + (sig * 100).toFixed(2) + '%)' : '') + ' 기반 ' + pm.name + ' 예상 경로(±' + PK_SIGMA_K + 'σ·참고용)');
     foot.push('+' + pm.name + ' 기본 <b class="' + clsOf(fBase[FW]) + '">' + pct(fBase[FW], 2) + '</b> · 강세 <b class="up">' + pct(fBull[FW], 2) + '</b> · 약세 <b class="down">' + pct(fBear[FW], 2) + '</b>');
-    var footTip = pm.name + ' 기대수익률 = sectors.json future.calibrated의 3개월(expected_3m_pct)과 12개월(expected_12m_pct) 보정값을 ' + T + '거래일로 로그 선형 보간한 29개 섹터 평균. 예상 밴드 = 동일가중 일간 로그수익률 표준편차(일 σ) × ±' + PK_SIGMA_K + 'σ × √거래일.';
+    var footTip = pm.name + ' 기대수익률 = sectors.json future.calibrated의 3개월(expected_3m_pct)과 12개월(expected_12m_pct) 보정값을 ' + T + '거래일로 로그 선형 보간한 29개 섹터 평균. 예상 밴드 = 동일가중 일간 로그수익률 표준편차(일 σ) × ±' + PK_SIGMA_K + 'σ × √거래일. 예상 평균 온도 = 현재 평균 온도 ' + oneDec(curTemp) + ' + 기대수익률 × ' + PK_TEMP_PTS_PER_PCT.toFixed(1) + 'p/%p (환산 비율은 예언자 보정의 기상온도↔기대 톤 (score−50)/50×7.0%p, tone_12m_pct와 동일) · 0~100 클램프 · 참고용 추정.';
     var footHtml = '<div class="wk-foot">' + foot.map(function(s, fi){ return '<span class="wk-i"' + (fi === 0 ? ' title="' + esc(footTip) + '"' : '') + '>' + s + '</span>'; }).join('<span class="wk-sep">·</span>') + '</div>';
     el.insertAdjacentHTML("beforeend", pk + footHtml);
   }
