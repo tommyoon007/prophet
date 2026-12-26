@@ -76,7 +76,7 @@
 
 ## 🛡️ 크래시 레이더 연동 & 미래 곡선 낙관 편향 보정
 
-`scripts/update_data.py`는 매 실행마다 **market-crash-alert**(`https://tommyoon007.github.io/market-crash-alert/data.json`)의 최신 위험지수(0~100)를 불러와 `data/sectors.json`의 `crash_radar`에 요약을 저장합니다. `scripts/crash_radar.py`는 market-crash-alert `app.js`의 위험지수 계산식(지표 19개·그룹 4개·수준 55%+백분위 45%·모멘텀 보정)을 순수 Python으로 옮긴 포트로, quickjs 없이 GitHub Actions에서도 동일한 점수를 계산합니다. 호출 실패 시 로컬 사본 → 이전 `crash_radar` 순으로 폴백합니다.
+`scripts/update_data.py`는 매 실행마다 **market-crash-alert**(`https://tommyoon007.github.io/market-crash-alert/data.json`)의 최신 위험지수(0~100)를 불러와 `data/sectors.json`의 `crash_radar`에 요약을 저장합니다. `scripts/crash_radar.py`는 market-crash-alert `app.js`의 위험지수 계산식(지표 21개·그룹 4개·수준 55%+백분위 45%·모멘텀 보정)을 순수 Python으로 옮긴 포트로, quickjs 없이 GitHub Actions에서도 동일한 점수를 계산합니다. 호출 실패 시 로컬 사본 → 이전 `crash_radar` 순으로 폴백합니다.
 
 ```jsonc
 "crash_radar": {
