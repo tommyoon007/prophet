@@ -10952,7 +10952,7 @@
         "symbol": "XLB",
         "weather_score": 50.3,
         "expected_3m_pct": 0.76,
-        "expected_12m_pct": 3.22,
+        "expected_12m_pct": 3.23,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -11029,7 +11029,7 @@
         "symbol": "XLI",
         "weather_score": 56.0,
         "expected_3m_pct": 0.41,
-        "expected_12m_pct": 1.73,
+        "expected_12m_pct": 1.74,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -11106,7 +11106,7 @@
         "symbol": "XLI",
         "weather_score": 53.1,
         "expected_3m_pct": 0.25,
-        "expected_12m_pct": 1.06,
+        "expected_12m_pct": 1.07,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -11422,7 +11422,7 @@
         "symbol": "PEJ",
         "weather_score": 55.3,
         "expected_3m_pct": 0.89,
-        "expected_12m_pct": 3.77,
+        "expected_12m_pct": 3.78,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -11584,7 +11584,7 @@
         "symbol": "XLP",
         "weather_score": 48.2,
         "expected_3m_pct": 0.42,
-        "expected_12m_pct": 1.77,
+        "expected_12m_pct": 1.78,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -11661,7 +11661,7 @@
         "symbol": "PBJ",
         "weather_score": 52.1,
         "expected_3m_pct": 0.25,
-        "expected_12m_pct": 1.05,
+        "expected_12m_pct": 1.06,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -11738,7 +11738,7 @@
         "symbol": "XLP",
         "weather_score": 63.0,
         "expected_3m_pct": 0.64,
-        "expected_12m_pct": 2.7,
+        "expected_12m_pct": 2.71,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -11815,7 +11815,7 @@
         "symbol": "IHI",
         "weather_score": 55.1,
         "expected_3m_pct": 0.66,
-        "expected_12m_pct": 2.81,
+        "expected_12m_pct": 2.82,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -12046,7 +12046,7 @@
         "symbol": "XLF",
         "weather_score": 50.3,
         "expected_3m_pct": 0.36,
-        "expected_12m_pct": 1.5,
+        "expected_12m_pct": 1.51,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -12353,8 +12353,8 @@
         "price": 451.94,
         "symbol": "SMH",
         "weather_score": 49.1,
-        "expected_3m_pct": 0.94,
-        "expected_12m_pct": 4.02,
+        "expected_3m_pct": 0.95,
+        "expected_12m_pct": 4.03,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -12431,7 +12431,7 @@
         "symbol": "IYZ",
         "weather_score": 57.8,
         "expected_3m_pct": 0.7,
-        "expected_12m_pct": 2.97,
+        "expected_12m_pct": 2.98,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -12585,7 +12585,7 @@
         "symbol": "XLU",
         "weather_score": 55.3,
         "expected_3m_pct": 0.76,
-        "expected_12m_pct": 3.23,
+        "expected_12m_pct": 3.24,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -12638,7 +12638,7 @@
           "gex_regime": "neutral",
           "call_wall_dist_pct": 0.71,
           "put_wall_dist_pct": -1.58,
-          "short_level": null,
+          "short_level": 2,
           "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
@@ -12662,7 +12662,7 @@
         "symbol": "XLRE",
         "weather_score": 46.7,
         "expected_3m_pct": 0.44,
-        "expected_12m_pct": 1.85,
+        "expected_12m_pct": 1.86,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -12823,8 +12823,8 @@
         "price": 77.5,
         "symbol": "IGPT",
         "weather_score": 57.5,
-        "expected_3m_pct": 0.87,
-        "expected_12m_pct": 3.72,
+        "expected_3m_pct": 0.88,
+        "expected_12m_pct": 3.73,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -12901,7 +12901,7 @@
         "symbol": "SPY",
         "weather_score": 51.7,
         "expected_3m_pct": 0.46,
-        "expected_12m_pct": 1.94,
+        "expected_12m_pct": 1.95,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -12952,8 +12952,8 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 40.1,
-        "expected_3m_pct": 0.42,
-        "expected_12m_pct": 1.8,
+        "expected_3m_pct": 0.44,
+        "expected_12m_pct": 1.86,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -13006,7 +13006,7 @@
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.42,
           "put_wall_dist_pct": -9.25,
-          "short_level": null,
+          "short_level": 4,
           "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
@@ -13026,7 +13026,7 @@
         "symbol": "^KS11",
         "weather_score": 43.1,
         "expected_3m_pct": 0.78,
-        "expected_12m_pct": 3.3,
+        "expected_12m_pct": 3.31,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -13077,7 +13077,7 @@
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $49,188 · MVRV Z +0.01 (12-25) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 1.04",
+        "summary": "BTC $49,188 · MVRV Z +0.01 (12-25) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 1.03",
         "mvrv_z": 0.014,
         "mvrv_date": "2026-12-25",
         "btc_price": 49187.5,
@@ -13114,7 +13114,7 @@
             "above": true
           }
         },
-        "mstr_mnav": 1.0419,
+        "mstr_mnav": 1.0339,
         "mstr_mnav_date": "2026-12-26",
         "btc_holdings": 855000,
         "adso": 480.293,
@@ -13173,7 +13173,7 @@
         "near_support_total": 4,
         "avg_rsi": 55.0
       },
-      "crash_score": 24,
+      "crash_score": 23,
       "miniapp": {
         "updated_at_kst": "2026-12-26 13:04 KST",
         "semiconductor": {
@@ -13375,9 +13375,9 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-27",
-        "fetched_at": "2026-12-27T00:49:40+09:00",
+        "fetched_at": "2026-12-27T03:34:07+09:00",
         "symbol_count": 56,
-        "worker_calls": 56,
+        "worker_calls": 0,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -13612,7 +13612,7 @@
             "gex_regime": "neutral",
             "call_wall_dist_pct": 0.71,
             "put_wall_dist_pct": -1.58,
-            "short_level": null,
+            "short_level": 2,
             "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
@@ -13662,7 +13662,7 @@
             "gex_regime": "positive",
             "call_wall_dist_pct": 1.42,
             "put_wall_dist_pct": -9.25,
-            "short_level": null,
+            "short_level": 4,
             "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
@@ -13686,6 +13686,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "AMSC",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "AMZN",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13696,14 +13701,49 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "BMNR",
+            "level": 3,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "BWXT",
+            "level": 2,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "CEG",
+            "level": 2,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "DIS",
             "level": 3,
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "DJT",
+            "level": 3,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "DKNG",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
+            "symbol": "GFUZ",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "GOOGL",
             "level": 1,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "INTC",
+            "level": 2,
+            "as_of": "2026-11-30"
           },
           {
             "symbol": "KO",
@@ -13721,6 +13761,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "MP",
+            "level": 5,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "MRK",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13729,6 +13774,11 @@
             "symbol": "MSFT",
             "level": 1,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "MSTR",
+            "level": 3,
+            "as_of": "2026-11-30"
           },
           {
             "symbol": "NFLX",
@@ -13754,6 +13804,11 @@
             "symbol": "V",
             "level": 3,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "XRPN",
+            "level": 2,
+            "as_of": "2026-11-30"
           }
         ],
         "shadow": true,
@@ -13763,7 +13818,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-26 11:40 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-27T00:49:40+09:00",
+        "fetched_at": "2026-12-27T03:34:07+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
