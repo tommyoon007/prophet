@@ -1781,14 +1781,15 @@
     var iw = W - padL - padR, ih = H - padT - padB;
     var xNow = Math.round(padL + iw * 0.44), xEnd = W - padR;
 
-    /* 왼쪽(실선): forecast_history.json 실제 평균 온도 — 자체 눈금 */
+    /* 왼쪽(실선): forecast_history.json 실제 평균 온도 — 정중앙을 오늘 실제 평균 온도(curTemp)에 고정해
+       오른쪽 예측 0% 시작점과 정확히 같은 한 점(cy = padT + ih/2)에서 이어지게 함 */
     var temps = pts.map(function(p){ return p.temp; });
     var tmn = Math.min.apply(null, temps), tmx = Math.max.apply(null, temps);
-    var tspan = tmx - tmn;
-    var tpad = tspan < 0.6 ? 1.5 : Math.max(tspan * 0.35, 0.7);
-    var tlo = Math.floor((tmn - tpad) * 2) / 2, thi = Math.ceil((tmx + tpad) * 2) / 2;
-    if(thi - tlo < 1) thi = tlo + 1;
-    function yT(v){ return padT + ih * (1 - (v - tlo) / (thi - tlo)); }
+    var tCen = curTemp;
+    var tHalf = Math.max(tCen - Math.min(tmn, tCen), Math.max(tmx, tCen) - tCen, 1.5) * 1.18;
+    tHalf = Math.min(tHalf, Math.max(0.5, Math.min(tCen, 100 - tCen))); // 0~100 범위 안에서 위·아래 대칭 유지
+    var tlo = tCen - tHalf, thi = tCen + tHalf;
+    function yT(v){ return padT + ih * (0.5 - (v - tCen) / (2 * tHalf)); }
     function xH(i){ return pts.length === 1 ? xNow : padL + (xNow - padL) * i / (pts.length - 1); }
 
     /* 오른쪽(점선+밴드): 선택 기간 T거래일 — 보정 기대수익률을 로그 선형으로 일별 환산 + 시장 변동성 ±0.85σ√trading days */
@@ -1823,7 +1824,7 @@
     for(var g = 0; g < 3; g++){
       var gy = padT + ih * g / 2;
       svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + xEnd + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,' + (g === 1 ? '.11' : '.07') + ')" stroke-width="1"/>';
-      var tv = g === 0 ? thi : g === 1 ? (thi + tlo) / 2 : tlo;
+      var tv = g === 0 ? thi : g === 1 ? tCen : tlo;
       svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3.3).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#7b8899">' + oneDec(tv) + '</text>';
       var rv = g === 0 ? R : g === 1 ? 0 : -R;
       var rtxt = g === 1 ? '0%' : (rv > 0 ? '+' : '−') + Math.abs(rv) + '%';
@@ -1848,8 +1849,8 @@
       svg += '<path d="' + dT.trim() + '" fill="none" stroke="#4e9bff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     }
     pts.forEach(function(p, i){
-      var last = i === pts.length - 1;
-      svg += '<circle cx="' + xh[i].toFixed(1) + '" cy="' + yh[i].toFixed(1) + '" r="' + (last ? 4.2 : 3.1) + '" fill="' + (last ? scoreColor(p.temp) : "#0f151d") + '" stroke="' + (last ? "#0f151d" : "#4e9bff") + '" stroke-width="' + (last ? 1.5 : 1.8) + '"/>';
+      if(i === pts.length - 1) return; // 오늘 점은 실선→점선 연결점(이중 링)으로 따로 그림
+      svg += '<circle cx="' + xh[i].toFixed(1) + '" cy="' + yh[i].toFixed(1) + '" r="3.1" fill="#0f151d" stroke="#4e9bff" stroke-width="1.8"/>';
     });
     // 온도 값 라벨(포인트 6개 이하 전부, 그 이상은 처음·마지막·최고·최저)
     var labIdx = {};
@@ -1885,7 +1886,9 @@
       }
       svg += '<circle cx="' + mx + '" cy="' + yR(fBase[m.t]).toFixed(1) + '" r="' + (m.t === FW ? 3.2 : 2.7) + '" fill="' + FUT_COLOR + '" stroke="#111923" stroke-width="1.1"/>';
     });
-    svg += '<circle cx="' + xNow + '" cy="' + yR(0).toFixed(1) + '" r="2.8" fill="#111923" stroke="' + FUT_COLOR + '" stroke-width="1.6"/>';
+    // 오늘 경계 단일 연결점: 온도 실선(파랑)→예측 3갈래(점선)가 같은 한 점에서 이어지도록 파랑/초록 이중 링
+    svg += '<circle cx="' + xNow + '" cy="' + yT(curTemp).toFixed(1) + '" r="6.4" fill="#111923" stroke="#4e9bff" stroke-width="1.8"/>';
+    svg += '<circle cx="' + xNow + '" cy="' + yT(curTemp).toFixed(1) + '" r="3.5" fill="' + scoreColor(curTemp) + '" stroke="#111923" stroke-width="1"/>';
     // x축 라벨: 실제 스냅샷 날짜 + 선택 기간 예상 눈금
     var dIdx = pts.length <= 5 ? pts.map(function(_, i){ return i; }) : [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
     dIdx.forEach(function(i){
