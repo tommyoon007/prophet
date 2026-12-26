@@ -315,13 +315,25 @@
   .wk-foot .wk-sep{color:var(--tx3);opacity:.7}
   .wk-empty{padding:10px 0 8px;font-size:11.5px;color:var(--tx3)}
   /* 🔮 예언자의 픽 (전체 요약 상단) */
-  .wkcard.pick{padding:8px 11px 7px}
+  .wkcard.pick{padding:9px 12px 8px}
   .wk-stat{font-size:11.5px;font-weight:700;color:var(--tx2);white-space:nowrap}
   .wk-stat b{font-size:14.5px;font-weight:800;color:var(--tx);margin:0 1px}
   .wk-stat b.up{color:var(--up)} .wk-stat b.down{color:var(--down)}
   .wk-stat .dim{font-size:10px;font-weight:600}
-  .wk-chart.big{height:auto;margin-top:2px}
-  .wk-chart.big svg{display:block;width:auto;max-width:100%;height:auto;margin:0 auto}
+  .wk-periods{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .wk-pbtn{appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--tx2);padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap}
+  .wk-pbtn:active{transform:scale(.97)}
+  .wk-pbtn.on{background:linear-gradient(180deg,#1e3a5a,#172b42);border-color:#4d7fb3;color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .wk-chart.big{position:relative;height:auto;margin:2px 0 0;min-width:0;-webkit-user-select:none;user-select:none}
+  .wk-chart.big svg{display:block;width:100%;height:auto}
+  .wk-longcap{margin-top:4px;font-size:10.5px;font-weight:700;color:var(--amber);line-height:1.4}
+  .wk-tip{position:absolute;z-index:6;max-width:calc(100% - 8px);padding:6px 9px 5px;border-radius:10px;border:1px solid rgba(120,160,210,.5);background:rgba(13,21,31,.97);box-shadow:0 8px 22px rgba(0,0,0,.55);pointer-events:auto;color:var(--tx);line-height:1.35}
+  .wk-tip[hidden]{display:none}
+  .wkt-h{font-size:11.5px;font-weight:800;white-space:nowrap}
+  .wkt-h .wkt-d{color:#9fc3ff}
+  .wkt-r{margin-top:2px;font-size:11px;font-weight:800;white-space:nowrap}
+  .wkt-r .wkb.up{color:var(--up)} .wkt-r .wkb.base{color:#8fb4e6} .wkt-r .wkb.down{color:var(--down)}
+  .wkt-s{margin-top:1px;font-size:9.5px;font-weight:600;color:var(--tx3);white-space:nowrap}
   .wk-picks{display:flex;flex-direction:column;gap:5px;margin-top:5px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08)}
   .wk-prow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;min-width:0}
   .wk-pk{font-size:10.5px;font-weight:800;color:var(--tx2);white-space:nowrap;margin-right:1px}
@@ -331,6 +343,11 @@
   .wk-chip i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--tx3);margin-left:1px}
   .wk-chip.up{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)} .wk-chip.up b{color:var(--up)}
   .wk-chip.down{border-color:rgba(255,92,108,.45);background:rgba(255,92,108,.08)} .wk-chip.down b{color:var(--down)}
+  /* 모바일: 예언자의 픽 카드·그래프를 화면 가장자리까지 꽉 차게(edge-to-edge) */
+  @media(max-width:479px){
+    .wkcard.pick{margin-left:-14px;margin-right:-14px;border-radius:0;border-left:0;border-right:0;padding:9px 0 8px}
+    .wkcard.pick > .wk-head,.wkcard.pick > .wk-row,.wkcard.pick > .wk-periods,.wkcard.pick > .wk-picks,.wkcard.pick > .wk-foot,.wkcard.pick > .wk-longcap,.wkcard.pick > .wk-empty{padding-left:12px;padding-right:12px}
+  }
 </style>
 </head>
 <body>
@@ -353,7 +370,7 @@
   "use strict";
   var DATA = null, CHARTS = null, HIST = null;
   var STORE_KEY = "prophet:sector";
-  var state = { sel: null, range: 252, lock: null };
+  var state = { sel: null, range: 252, lock: null, lockPushed: false };
 
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){
@@ -680,7 +697,7 @@
   }
   function closeOverlays(){
     var closed = false;
-    if(state.lock){ state.lock = null; closed = true; }
+    if(state.lock){ state.lock = null; state.lockPushed = false; closed = true; }
     var list = document.querySelectorAll("dialog[open], .modal.open, .sheet.open, [data-overlay].open");
     for(var i = 0; i < list.length; i++){
       var o = list[i];
@@ -697,9 +714,12 @@
     try { localStorage.setItem(STORE_KEY, id); } catch(e){}
     if(!opts.fromHistory && !opts.init){
       // 지금 해시/엔트리와 다를 때만 새 엔트리 추가 → 같은 화면 중복 스택 방지
-      if(selFromLocation() !== id) writeHistory(id, "push");
-      else if(!history.state || history.state.sel !== id) writeHistory(id, "replace");
+      // 픽 그래프 고정(state.lockPushed)으로 쌓인 엔트리는 새 화면으로 덮어써 뒤로가기 1회로 overview 복귀
+      if(state.lockPushed){ state.lockPushed = false; writeHistory(id, "replace"); }
+      else if(selFromLocation() !== id) writeHistory(id, "push");
+      else if(!history.state || history.state.sel !== id || history.state.lock) writeHistory(id, "replace");
     }
+    if(id !== "overview" && state.lock && state.lock.pick){ state.lock = null; state.lockPushed = false; }
     renderTabs();
     if(id === "overview") renderOverview(); else renderSector(findSector(id));
     renderWeekCard();
@@ -1475,7 +1495,82 @@
   }
   function oneDec(v){ return (Math.round(Number(v) * 10) / 10).toFixed(1); }
 
-  /* ---------- 🔮 예언자의 픽 (전체 요약 상단): 실제 평균 온도 흐름 → 1~4주 예상 궤적 ---------- */
+  /* ---------- 🔮 예언자의 픽 (전체 요약 상단): 실제 평균 온도 흐름 → 기간별(1개월~4분기) 예상 궤적 ---------- */
+  var PK_PERIODS = [
+    {d: 20,  label: "1개월", name: "1개월"},
+    {d: 60,  label: "1분기", name: "1분기"},
+    {d: 120, label: "2분기", name: "2분기"},
+    {d: 180, label: "3분기", name: "3분기"},
+    {d: 240, label: "4분기", name: "4분기(1년)"}
+  ];
+  var PK_PERIOD_KEY = "prophet:pickPeriod";
+  var PK_PERIOD_DEFAULT = 60;
+  function pickPeriodMeta(d){
+    for(var i = 0; i < PK_PERIODS.length; i++) if(PK_PERIODS[i].d === d) return PK_PERIODS[i];
+    return PK_PERIODS[1];
+  }
+  function pickPeriod(){
+    var v = null;
+    try { v = parseInt(localStorage.getItem(PK_PERIOD_KEY), 10); } catch(e){}
+    for(var i = 0; i < PK_PERIODS.length; i++) if(PK_PERIODS[i].d === v) return v;
+    return PK_PERIOD_DEFAULT;
+  }
+  function setPickPeriod(d){
+    var ok = false;
+    for(var i = 0; i < PK_PERIODS.length; i++) if(PK_PERIODS[i].d === d) ok = true;
+    if(!ok) return;
+    try { localStorage.setItem(PK_PERIOD_KEY, String(d)); } catch(e){}
+    if(state.lock && state.lock.pick) clearPickLock(true);
+    renderWeekCard();
+  }
+  function clearPickLock(goBack){
+    var was = !!(state.lock && state.lock.pick);
+    var pushed = state.lockPushed;
+    state.lock = null; state.lockPushed = false;
+    if(goBack && pushed){ try { history.back(); } catch(e){} }
+    return was;
+  }
+  function unlockPickLock(){
+    if(!(state.lock && state.lock.pick)) return false;
+    clearPickLock(true);
+    if(!state.sel || state.sel === "overview") renderWeekCard();
+    return true;
+  }
+  function kstTodayIso(){
+    try { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); } catch(e){ return ""; }
+  }
+  // 보정 기대수익률: 60거래일(expected_3m_pct) · 240거래일(expected_12m_pct)을 실제 앵커로 로그 선형 보간
+  function sectorLogAt(e3, e12, T){
+    if(e3 == null && e12 == null) return null;
+    var L3 = (e3 == null) ? null : Math.log(1 + e3 / 100);
+    var L12 = (e12 == null) ? null : Math.log(1 + e12 / 100);
+    if(T <= 60){
+      if(L3 != null) return L3 * T / 60;
+      return L12 != null ? L12 * T / 240 : null;
+    }
+    if(L3 == null) return L12 != null ? L12 * T / 240 : null;
+    if(L12 == null) return L3 * T / 60;
+    return L3 + (L12 - L3) * (T - 60) / 180;
+  }
+  function sectorExpectedPct(s, T){
+    var c = (s && s.future && s.future.calibrated) || {};
+    var L = sectorLogAt(num(c.expected_3m_pct), num(c.expected_12m_pct), T);
+    return L == null ? null : (Math.exp(L) - 1) * 100;
+  }
+  function pkMilestones(T){
+    if(T === 20)  return [{t: 5, label: "+1주"}, {t: 10, label: "+2주"}, {t: 20, label: "+1개월"}];
+    if(T === 60)  return [{t: 10, label: "+2주"}, {t: 20, label: "+1개월"}, {t: 40, label: "+2개월"}, {t: 60, label: "+1분기"}];
+    if(T === 120) return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}];
+    if(T === 180) return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}, {t: 180, label: "+3분기"}];
+    return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}, {t: 180, label: "+3분기"}, {t: 240, label: "+4분기"}];
+  }
+  function pkAxisTicks(T){
+    if(T === 20)  return [{t: 10, label: "+2주"}, {t: 20, label: "+1개월"}];
+    if(T === 60)  return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}];
+    if(T === 120) return [{t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}];
+    if(T === 180) return [{t: 60, label: "+1분기"}, {t: 180, label: "+3분기"}];
+    return [{t: 120, label: "+2분기"}, {t: 240, label: "+4분기"}];
+  }
   var SIGMA_CACHE = null;
   function marketDailySigma(){
     // charts.json 대표 ETF 종가 → 동일가중 평균 일간 로그수익률 시계열(최근 1년)의 표준편차
@@ -1501,48 +1596,49 @@
     SIGMA_CACHE = Math.sqrt(v);
     return SIGMA_CACHE;
   }
-  function overviewStats(){
+  function overviewStats(T){
     var ss = (DATA && DATA.sectors) || [];
     var tSum = 0, tN = 0, eSum = 0, eN = 0, strong = 0, weak = 0;
     ss.forEach(function(s){
       var sc = num(s.weather && s.weather.score);
       if(sc != null){ tSum += sc; tN++; if(sc >= 60) strong++; if(sc <= 40) weak++; }
-      var e3 = num(s.future && s.future.calibrated && s.future.calibrated.expected_3m_pct);
-      if(e3 != null){ eSum += e3; eN++; }
+      var eT = sectorExpectedPct(s, T);
+      if(eT != null){ eSum += eT; eN++; }
     });
-    var e3Of = function(s){ return num(s.future && s.future.calibrated && s.future.calibrated.expected_3m_pct); };
     var sorted = ss.slice().sort(function(a, b){
       var d = (b.weather.score - a.weather.score);
       if(d !== 0) return d;
-      var ea = e3Of(a), eb = e3Of(b);
+      var ea = sectorExpectedPct(a, T), eb = sectorExpectedPct(b, T);
       return (eb == null ? -999 : eb) - (ea == null ? -999 : ea);
     });
     return {
       n: ss.length,
       temp: tN ? tSum / tN : null,
-      e3: eN ? eSum / eN : null,
+      eT: eN ? eSum / eN : null,
       strong: strong, weak: weak,
       hot: sorted.slice(0, 3),
       cold: sorted.slice(-2).reverse()
     };
   }
-  function pickChip(s, tone){
+  function pickChip(s, tone, T, pLabel){
     var sc = num(s.weather && s.weather.score);
-    var e3 = num(s.future && s.future.calibrated && s.future.calibrated.expected_3m_pct);
-    var tip = s.name + " · 평균 온도 " + (sc == null ? "—" : oneDec(sc)) + " · 3개월 기대 " + pct(e3, 2) + " · 탭하면 상세 예보";
+    var eT = sectorExpectedPct(s, T);
+    var tip = s.name + " · 평균 온도 " + (sc == null ? "—" : oneDec(sc)) + " · " + pLabel + " 기대 " + pct(eT, 2) + " · 탭하면 상세 예보";
     return '<button type="button" class="wk-chip ' + tone + '" data-pick="' + esc(s.id) + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
       '<span>' + esc(s.icon) + '</span><span>' + esc(s.name) + '</span><b>' + (sc == null ? "—" : Math.round(sc)) + '</b>' +
-      (e3 == null ? '' : '<i>' + pct(e3, 2) + '</i>') + '</button>';
+      (eT == null ? '' : '<i>' + pct(eT, 2) + '</i>') + '</button>';
   }
   function renderPickCard(el){
-    var st = overviewStats();
+    var T = pickPeriod();
+    var pm = pickPeriodMeta(T);
+    var st = overviewStats(T);
     var hs = historySeries(null);
     var weekly = hs.weekly;
     var list = hs.list || [];
     var hist = list.filter(function(p){ return p.temp != null && !isNaN(p.temp); });
-    var todayIso = String((DATA && DATA.meta && DATA.meta.data_asof) || "");
+    var todayIso = String((DATA && DATA.meta && DATA.meta.data_asof) || "") || kstTodayIso();
     var pts = hist.map(function(p){ return {date: p.date, temp: p.temp}; });
-    var curTemp = st.temp, curE3 = st.e3;
+    var curTemp = st.temp, curE = st.eT;
     if(curTemp != null && (!pts.length || String(pts[pts.length - 1].date).slice(0, 10) < todayIso)){
       pts.push({date: todayIso || "오늘", temp: curTemp});
     }
@@ -1553,27 +1649,37 @@
     }
     var cur = pts[pts.length - 1];
     if(curTemp == null) curTemp = cur.temp;
-    if(curE3 == null){ for(var i = list.length - 1; i >= 0; i--){ if(list[i].e3 != null){ curE3 = list[i].e3; break; } } }
+    if(curE == null){ for(var i = list.length - 1; i >= 0; i--){ if(list[i].e3 != null){ curE = list[i].e3; break; } } }
     var prev = pts.length > 1 ? pts[pts.length - 2] : null;
     var bd = fmtDelta(prev ? curTemp - prev.temp : null, "p");
+
+    var perHtml = '<div class="wk-periods" role="group" aria-label="예측 기간 선택">';
+    PK_PERIODS.forEach(function(p){
+      var on = p.d === T;
+      perHtml += '<button type="button" class="wk-pbtn' + (on ? ' on' : '') + '" data-period="' + p.d + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + p.d + '거래일 예측">' + esc(p.label) + '</button>';
+    });
+    perHtml += '</div>';
 
     var h = '<div class="wk-head"><span class="wk-title">🔮 예언자의 픽</span>' +
       '<span class="wk-scope" title="전체 ' + st.n + '개 섹터 평균 기준">전체 ' + st.n + '개 종합</span>' +
       '<span class="wk-badge ' + bd.cls + '" title="' + (prev ? '직전 스냅샷(' + esc(prev.date) + ') ' + oneDec(prev.temp) + ' 대비 평균 온도 변화' : '첫 기록') + '">' + esc(bd.txt) + '</span></div>';
+    h += perHtml;
     h += '<div class="wk-row">' +
       '<span class="wk-val" style="color:' + scoreColor(curTemp) + '">' + oneDec(curTemp) + '<small> /100 평균 온도</small></span>' +
-      '<span class="wk-stat">3개월 기대 <b class="' + clsOf(curE3) + '">' + pct(curE3, 2) + '</b></span>' +
+      '<span class="wk-stat">' + esc(pm.name) + ' 기대 <b class="' + clsOf(curE) + '">' + pct(curE, 2) + '</b></span>' +
       '<span class="wk-stat" title="온도 60 이상 강세 ' + st.strong + '개 · 온도 40 이하 주의 ' + st.weak + '개">☀️ 강세 <b>' + st.strong + '</b><span class="dim"> 온도≥60</span></span>' +
       '<span class="wk-prev">기준 ' + esc(String(cur.date).slice(5)) + (prev ? ' · 직전 ' + oneDec(prev.temp) : '') + '</span></div>';
     h += '<div class="wk-chart big" id="wkchart"></div>';
+    if(T >= 180) h += '<div class="wk-longcap">📐 장기일수록 변동성 폭이 넓음 · 참고용</div>';
     el.innerHTML = h;
     var chartEl = $("wkchart");
     if(!chartEl) return;
 
-    var W = Math.max(280, Math.min(Math.floor(chartEl.clientWidth || 320), 560));
-    var H = W > 500 ? 168 : 150, padL = 26, padR = 36, padT = 18, padB = 20;
+    var W = Math.max(280, Math.floor(chartEl.clientWidth || 360));
+    var H = W < 480 ? 220 : 230;
+    var padL = 32, padR = 40, padT = 30, padB = 24;
     var iw = W - padL - padR, ih = H - padT - padB;
-    var xNow = Math.round(padL + iw * 0.46), xEnd = W - padR;
+    var xNow = Math.round(padL + iw * 0.44), xEnd = W - padR;
 
     /* 왼쪽(실선): forecast_history.json 실제 평균 온도 — 자체 눈금 */
     var temps = pts.map(function(p){ return p.temp; });
@@ -1585,10 +1691,10 @@
     function yT(v){ return padT + ih * (1 - (v - tlo) / (thi - tlo)); }
     function xH(i){ return pts.length === 1 ? xNow : padL + (xNow - padL) * i / (pts.length - 1); }
 
-    /* 오른쪽(점선+밴드): 보정 3개월 기대(e3)를 60거래일 로그 선형으로 일별 환산 + 시장 평균 변동성 ±0.85σ */
-    var FW = 20;  // 4주 = 20거래일
+    /* 오른쪽(점선+밴드): 선택 기간 T거래일 — 보정 기대수익률을 로그 선형으로 일별 환산 + 시장 변동성 ±0.85σ√trading days */
+    var FW = T;
     var sig = marketDailySigma();
-    var gDay = (curE3 == null ? 0 : Math.log(1 + curE3 / 100) / 60);
+    var gDay = (curE == null ? 0 : Math.log(1 + curE / 100) / FW);
     var fBase = [], fBull = [], fBear = [];
     for(var t = 0; t <= FW; t++){
       var bp = (Math.exp(gDay * t) - 1) * 100;
@@ -1598,15 +1704,15 @@
     var rmax = 0;
     for(var ti = 0; ti <= FW; ti++) rmax = Math.max(rmax, Math.abs(fBull[ti]), Math.abs(fBear[ti]), Math.abs(fBase[ti]));
     rmax *= 1.12;
-    var NICE = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 10, 12, 15, 20];
-    var R = 20;
+    var NICE = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+    var R = NICE[NICE.length - 1];
     for(var ni = 0; ni < NICE.length; ni++){ if(NICE[ni] >= rmax){ R = NICE[ni]; break; } }
     function yR(v){ return padT + ih * (0.5 - v / (2 * R)); }
     function xF(d){ return xNow + (d / FW) * (xEnd - xNow); }
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="최근 ' + pts.length + '개 스냅샷 평균 온도 ' + oneDec(tmn) + '~' + oneDec(tmx) + ', 1~4주 예상 기대수익률 기본 ' + pct(fBase[FW], 2) + ' 강세 ' + pct(fBull[FW], 1) + ' 약세 ' + pct(fBear[FW], 1) + '">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="최근 ' + pts.length + '개 스냅샷 평균 온도 ' + oneDec(tmn) + '~' + oneDec(tmx) + ', ' + pm.name + ' 예상 기대수익률 기본 ' + pct(fBase[FW], 2) + ' 강세 ' + pct(fBull[FW], 1) + ' 약세 ' + pct(fBear[FW], 1) + ' (참고용)">';
     svg += '<defs>' +
-      '<linearGradient id="pkT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e9bff" stop-opacity=".26"/><stop offset="100%" stop-color="#4e9bff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="pkT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e9bff" stop-opacity=".28"/><stop offset="100%" stop-color="#4e9bff" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="pkF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7aa1d3" stop-opacity=".10"/><stop offset="100%" stop-color="#7aa1d3" stop-opacity=".03"/></linearGradient>' +
       '<linearGradient id="pkBull" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2f9e62" stop-opacity=".05"/><stop offset="100%" stop-color="#2f9e62" stop-opacity=".24"/></linearGradient>' +
       '<linearGradient id="pkBear" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d9534f" stop-opacity=".05"/><stop offset="100%" stop-color="#d9534f" stop-opacity=".24"/></linearGradient>' +
@@ -1616,18 +1722,18 @@
     // 그리드 3줄(위·가운데·아래) + 왼쪽 온도 눈금 / 오른쪽 기대% 눈금
     for(var g = 0; g < 3; g++){
       var gy = padT + ih * g / 2;
-      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + xEnd + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,' + (g === 1 ? '.10' : '.07') + ')" stroke-width="1"/>';
+      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + xEnd + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,' + (g === 1 ? '.11' : '.07') + ')" stroke-width="1"/>';
       var tv = g === 0 ? thi : g === 1 ? (thi + tlo) / 2 : tlo;
-      svg += '<text x="' + (padL - 4) + '" y="' + (gy + 2.7).toFixed(1) + '" text-anchor="end" font-size="7.5" fill="#6b7888">' + oneDec(tv) + '</text>';
+      svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3.3).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#7b8899">' + oneDec(tv) + '</text>';
       var rv = g === 0 ? R : g === 1 ? 0 : -R;
       var rtxt = g === 1 ? '0%' : (rv > 0 ? '+' : '−') + Math.abs(rv) + '%';
-      var rcol = g === 0 ? '#5fae7f' : g === 1 ? '#6b7888' : '#c96e6a';
-      svg += '<text x="' + (xEnd + 4) + '" y="' + (gy + 2.7).toFixed(1) + '" text-anchor="start" font-size="7.5" fill="' + rcol + '">' + rtxt + '</text>';
+      var rcol = g === 0 ? '#5fae7f' : g === 1 ? '#7b8899' : '#c96e6a';
+      svg += '<text x="' + (xEnd + 5) + '" y="' + (gy + 3.3).toFixed(1) + '" text-anchor="start" font-size="9.5" fill="' + rcol + '">' + rtxt + '</text>';
     }
     // 구간 캡션
-    svg += '<text x="' + padL + '" y="' + (padT - 6) + '" font-size="8.3" font-weight="700" fill="#9aa7b6">실제 평균 온도</text>';
-    svg += '<text x="' + xNow + '" y="' + (padT - 6) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#9aa7b6">오늘</text>';
-    svg += '<text x="' + xEnd + '" y="' + (padT - 6) + '" text-anchor="end" font-size="8.3" font-weight="700" fill="' + FUT_COLOR + '">1~4주 예상 경로(%)</text>';
+    svg += '<text x="' + padL + '" y="' + (padT - 9) + '" font-size="10" font-weight="700" fill="#9aa7b6">실제 평균 온도</text>';
+    svg += '<text x="' + xNow + '" y="' + (padT - 9) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9aa7b6">오늘</text>';
+    svg += '<text x="' + xEnd + '" y="' + (padT - 9) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + FUT_COLOR + '">' + esc(pm.name) + ' 예상 경로(%)</text>';
     // 오늘 경계
     svg += '<line x1="' + xNow + '" y1="' + padT + '" x2="' + xNow + '" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 3"/>';
 
@@ -1639,11 +1745,11 @@
     if(pts.length > 1){
       var dArea = dT + "L" + xh[xh.length - 1].toFixed(1) + " " + (padT + ih) + " L" + xh[0].toFixed(1) + " " + (padT + ih) + " Z";
       svg += '<path d="' + dArea + '" fill="url(#pkT)"/>';
-      svg += '<path d="' + dT.trim() + '" fill="none" stroke="#4e9bff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<path d="' + dT.trim() + '" fill="none" stroke="#4e9bff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     }
     pts.forEach(function(p, i){
       var last = i === pts.length - 1;
-      svg += '<circle cx="' + xh[i].toFixed(1) + '" cy="' + yh[i].toFixed(1) + '" r="' + (last ? 3.4 : 2.4) + '" fill="' + (last ? scoreColor(p.temp) : "#0f151d") + '" stroke="' + (last ? "#0f151d" : "#4e9bff") + '" stroke-width="' + (last ? 1.3 : 1.5) + '"/>';
+      svg += '<circle cx="' + xh[i].toFixed(1) + '" cy="' + yh[i].toFixed(1) + '" r="' + (last ? 4.2 : 3.1) + '" fill="' + (last ? scoreColor(p.temp) : "#0f151d") + '" stroke="' + (last ? "#0f151d" : "#4e9bff") + '" stroke-width="' + (last ? 1.5 : 1.8) + '"/>';
     });
     // 온도 값 라벨(포인트 6개 이하 전부, 그 이상은 처음·마지막·최고·최저)
     var labIdx = {};
@@ -1652,8 +1758,8 @@
     Object.keys(labIdx).forEach(function(k){
       var i = Number(k);
       var tx2 = Math.min(Math.max(xh[i], padL + 10), xNow - 10);
-      var ty = Math.max(padT + 8, yh[i] - 6);
-      svg += '<text x="' + tx2.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="' + (i === pts.length - 1 ? scoreColor(temps[i]) : "#8a97a8") + '" stroke="#111923" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">' + oneDec(temps[i]) + '</text>';
+      var ty = Math.max(padT + 11, yh[i] - 8);
+      svg += '<text x="' + tx2.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (i === pts.length - 1 ? scoreColor(temps[i]) : "#93a0b1") + '" stroke="#111923" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + oneDec(temps[i]) + '</text>';
     });
 
     // 예상 궤적: 강세–기본(초록) / 기본–약세(빨강) 밴드 + 점선 3갈래
@@ -1665,41 +1771,153 @@
       for(var t6 = FW; t6 >= 0; t6--) dBandS += "L" + xF(t6).toFixed(1) + " " + yR(fBear[t6]).toFixed(1) + " ";
       svg += '<path d="' + dBandB + 'Z" fill="url(#pkBull)"/>';
       svg += '<path d="' + dBandS + 'Z" fill="url(#pkBear)"/>';
-      svg += '<path d="' + fpath(fBull) + '" fill="none" stroke="' + FUT_BULL + '" stroke-width="1.3" stroke-dasharray="3 2.4" stroke-linecap="round" opacity=".9"/>';
-      svg += '<path d="' + fpath(fBear) + '" fill="none" stroke="' + FUT_BEAR + '" stroke-width="1.3" stroke-dasharray="3 2.4" stroke-linecap="round" opacity=".9"/>';
+      svg += '<path d="' + fpath(fBull) + '" fill="none" stroke="' + FUT_BULL + '" stroke-width="1.5" stroke-dasharray="3.4 2.6" stroke-linecap="round" opacity=".9"/>';
+      svg += '<path d="' + fpath(fBear) + '" fill="none" stroke="' + FUT_BEAR + '" stroke-width="1.5" stroke-dasharray="3.4 2.6" stroke-linecap="round" opacity=".9"/>';
     }
-    svg += '<path d="' + fpath(fBase) + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.45" stroke-dasharray="4.5 2.6" stroke-linecap="round" opacity=".95"/>';
-    // +1주 · +2주 · +4주 지점 도트
-    [5, 10, FW].forEach(function(t7){
+    svg += '<path d="' + fpath(fBase) + '" fill="none" stroke="' + FUT_COLOR + '" stroke-width="1.7" stroke-dasharray="5 2.8" stroke-linecap="round" opacity=".95"/>';
+    // 기간 마일스톤 도트
+    var mst = pkMilestones(T);
+    mst.forEach(function(m){
+      var mx = xF(m.t).toFixed(1);
       if(sig != null){
-        svg += '<circle cx="' + xF(t7).toFixed(1) + '" cy="' + yR(fBull[t7]).toFixed(1) + '" r="1.9" fill="' + FUT_BULL + '"/>';
-        svg += '<circle cx="' + xF(t7).toFixed(1) + '" cy="' + yR(fBear[t7]).toFixed(1) + '" r="1.9" fill="' + FUT_BEAR + '"/>';
+        svg += '<circle cx="' + mx + '" cy="' + yR(fBull[m.t]).toFixed(1) + '" r="2.2" fill="' + FUT_BULL + '"/>';
+        svg += '<circle cx="' + mx + '" cy="' + yR(fBear[m.t]).toFixed(1) + '" r="2.2" fill="' + FUT_BEAR + '"/>';
       }
-      svg += '<circle cx="' + xF(t7).toFixed(1) + '" cy="' + yR(fBase[t7]).toFixed(1) + '" r="' + (t7 === FW ? 2.6 : 2.1) + '" fill="' + FUT_COLOR + '" stroke="#111923" stroke-width="1"/>';
+      svg += '<circle cx="' + mx + '" cy="' + yR(fBase[m.t]).toFixed(1) + '" r="' + (m.t === FW ? 3.2 : 2.7) + '" fill="' + FUT_COLOR + '" stroke="#111923" stroke-width="1.1"/>';
     });
-    svg += '<circle cx="' + xNow + '" cy="' + yR(0).toFixed(1) + '" r="2.2" fill="#111923" stroke="' + FUT_COLOR + '" stroke-width="1.4"/>';
-    // x축 라벨: 실제 스냅샷 날짜 + 예상 주차
+    svg += '<circle cx="' + xNow + '" cy="' + yR(0).toFixed(1) + '" r="2.8" fill="#111923" stroke="' + FUT_COLOR + '" stroke-width="1.6"/>';
+    // x축 라벨: 실제 스냅샷 날짜 + 선택 기간 예상 눈금
     var dIdx = pts.length <= 5 ? pts.map(function(_, i){ return i; }) : [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
     dIdx.forEach(function(i){
-      svg += '<text x="' + xh[i].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="7.8" fill="' + (i === pts.length - 1 ? "#9aa7b6" : "#6b7888") + '">' + esc(String(pts[i].date).slice(5)) + '</text>';
+      svg += '<text x="' + xh[i].toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="9.5" fill="' + (i === pts.length - 1 ? "#9aa7b6" : "#7b8899") + '">' + esc(String(pts[i].date).slice(5)) + '</text>';
     });
-    svg += '<text x="' + xF(5).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7aa1d3">+1주</text>';
-    svg += '<text x="' + xF(10).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7aa1d3">+2주</text>';
-    svg += '<text x="' + xEnd + '" y="' + (H - 6) + '" text-anchor="end" font-size="7.8" font-weight="700" fill="#7aa1d3">+4주</text>';
+    var axt = pkAxisTicks(T);
+    axt.forEach(function(tk, idx2){
+      var lastTick = idx2 === axt.length - 1;
+      svg += '<text x="' + xF(tk.t).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + (lastTick ? "end" : "middle") + '" font-size="9.5" font-weight="700" fill="#8fb0dc">' + esc(tk.label) + '</text>';
+    });
+    // 고정 가이드·강조 점·터치 영역
+    svg += '<line id="wkg" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="4 3" style="display:none"/>';
+    svg += '<g id="wkmk"></g>';
+    svg += '<rect id="wkhit" x="' + padL + '" y="' + padT + '" width="' + (xEnd - padL) + '" height="' + ih + '" fill="transparent" style="cursor:pointer;touch-action:manipulation"/>';
     svg += '</svg>';
-    chartEl.innerHTML = svg;
+    chartEl.innerHTML = svg + '<div class="wk-tip" id="wktip" role="status" aria-live="polite" hidden></div>';
 
-    // 픽 칩(강세 TOP 3 · 주의) — 탭하면 해당 섹터 상세로
+    var svgEl = chartEl.querySelector("svg"), hitEl = chartEl.querySelector("#wkhit"), guideEl = chartEl.querySelector("#wkg"), mkEl = chartEl.querySelector("#wkmk"), tipEl = chartEl.querySelector("#wktip");
+    if(!svgEl || !hitEl || !guideEl || !mkEl || !tipEl) return;
+
+    // 터치 대상: 실제 점(날짜별 평균 온도) + 예측 마일스톤(기간별 강세·기본·약세 %)
+    var fDates = addBizDays(todayIso, T);
+    var targets = [];
+    pts.forEach(function(p, i){ targets.push({kind: "hist", key: i, x: xh[i], y: yh[i], date: String(p.date).slice(0, 10), temp: p.temp}); });
+    mst.forEach(function(m){ targets.push({kind: "fc", key: m.t, x: xF(m.t), y: yR(fBase[m.t]), label: m.label, date: fDates[m.t - 1] || "", base: fBase[m.t], bull: fBull[m.t], bear: fBear[m.t]}); });
+
+    var locked = null;
+    if(state.lock && state.lock.pick && state.lock.period === T){
+      for(var li = 0; li < targets.length; li++) if(targets[li].kind === state.lock.kind && targets[li].key === state.lock.key){ locked = targets[li]; break; }
+      if(!locked) state.lock = null;
+    } else if(state.lock && state.lock.pick){
+      state.lock = null; state.lockPushed = false;
+    }
+
+    var hiddenTexts = [];
+    function restoreTexts(){ for(var i = 0; i < hiddenTexts.length; i++){ hiddenTexts[i].style.display = ""; } hiddenTexts = []; }
+    function hideTextsUnderTip(left, top, bw, bh){
+      restoreTexts();
+      var cr = svgEl.getBoundingClientRect();
+      var tl = cr.left + left, tt = cr.top + top, tr = tl + bw, tb = tt + bh;
+      var ts = svgEl.querySelectorAll("text");
+      for(var i = 0; i < ts.length; i++){
+        var b = ts[i].getBoundingClientRect();
+        if(b.width <= 0 || b.height <= 0) continue;
+        if(Math.min(b.right, tr) - Math.max(b.left, tl) > 0.5 && Math.min(b.bottom, tb) - Math.max(b.top, tt) > 0.5){
+          ts[i].style.display = "none"; hiddenTexts.push(ts[i]);
+        }
+      }
+    }
+    function paintPick(){
+      if(!locked){ guideEl.style.display = "none"; mkEl.innerHTML = ""; tipEl.hidden = true; tipEl.innerHTML = ""; chartEl.classList.remove("locked"); restoreTexts(); return; }
+      var xs = locked.x.toFixed(1);
+      guideEl.setAttribute("x1", xs); guideEl.setAttribute("x2", xs); guideEl.style.display = "";
+      var mk = "";
+      if(locked.kind === "hist"){
+        mk += '<circle cx="' + xs + '" cy="' + locked.y.toFixed(1) + '" r="7" fill="none" stroke="' + scoreColor(locked.temp) + '" stroke-width="1.5" opacity=".8"/>';
+        mk += '<circle cx="' + xs + '" cy="' + locked.y.toFixed(1) + '" r="4.8" fill="' + scoreColor(locked.temp) + '" stroke="#0f151d" stroke-width="1.5"/>';
+      } else {
+        var cols = [FUT_BULL, FUT_COLOR, FUT_BEAR], vals = [locked.bull, locked.base, locked.bear];
+        for(var k = 0; k < 3; k++){
+          mk += '<circle cx="' + xs + '" cy="' + yR(vals[k]).toFixed(1) + '" r="5" fill="' + cols[k] + '" stroke="#0f151d" stroke-width="1.6"/>';
+        }
+      }
+      mkEl.innerHTML = mk;
+      var html;
+      if(locked.kind === "hist"){
+        html = '<div class="wkt-h"><span class="wkt-d">' + esc(locked.date) + '</span> · 평균 온도 <b style="color:' + scoreColor(locked.temp) + '">' + oneDec(locked.temp) + '</b> / 100</div>' +
+               '<div class="wkt-s">다시 탭하면 고정 해제</div>';
+      } else {
+        html = '<div class="wkt-h"><span class="wkt-d">' + esc(locked.label) + '</span> · ' + esc(locked.date) + ' 예상</div>' +
+               '<div class="wkt-r"><span class="wkb up">강세 ' + pct(locked.bull, 2) + '</span> / <span class="wkb base">기본 ' + pct(locked.base, 2) + '</span> / <span class="wkb down">약세 ' + pct(locked.bear, 2) + '</span></div>' +
+               '<div class="wkt-s">다시 탭하면 고정 해제 · ' + T + '거래일</div>';
+      }
+      tipEl.innerHTML = html;
+      tipEl.hidden = false;
+      chartEl.classList.add("locked");
+      var cw = chartEl.clientWidth || W;
+      var sx = locked.x / W * cw;
+      var svgH = svgEl.getBoundingClientRect().height || H;
+      var sy = locked.y / H * svgH;
+      var bw = tipEl.offsetWidth, bh = tipEl.offsetHeight;
+      // 말풍선이 화면 밖·오른쪽 눈금/캡션 영역을 가리지 않게 자동 좌우·상하 정렬
+      var limitR = (bw <= xEnd - 4) ? (xEnd + 2) : (cw - 4);
+      var left = (sx <= cw / 2) ? sx + 12 : sx - bw - 12;
+      if(left + bw > limitR) left = limitR - bw;
+      if(left < 4) left = 4;
+      if(left + bw > cw - 4) left = Math.max(4, cw - bw - 4);
+      var top = sy - bh - 14;
+      if(top < padT - 12) top = sy + 14;
+      if(top + bh > H - 4) top = Math.max(4, H - bh - 4);
+      tipEl.style.left = Math.round(left) + "px";
+      tipEl.style.top = Math.round(top) + "px";
+      hideTextsUnderTip(left, top, bw, bh);
+    }
+
+    hitEl.addEventListener("click", function(ev){
+      var r = svgEl.getBoundingClientRect();
+      if(!r.width) return;
+      var px = (ev.clientX - r.left) / r.width * W;
+      if(px < padL - 8 || px > xEnd + 8) return;
+      var best = null, bdist = 1e9;
+      for(var i = 0; i < targets.length; i++){
+        var dist = Math.abs(targets[i].x - px);
+        if(dist < bdist){ bdist = dist; best = targets[i]; }
+      }
+      if(!best) return;
+      if(locked && best.kind === locked.kind && best.key === locked.key){
+        clearPickLock(true); locked = null; paintPick();
+        return;
+      }
+      locked = best;
+      state.lock = {pick: true, period: T, kind: best.kind, key: best.key};
+      if(!state.lockPushed){
+        try { history.pushState({prophet: true, sel: "overview", lock: "pick"}, "", hashForSel("overview")); state.lockPushed = true; } catch(e){ state.lockPushed = false; }
+      }
+      paintPick();
+    });
+
+    paintPick();
+
+    // 픽 칩(강세 TOP 3 · 주의) — 선택 기간 기대수익률, 탭하면 해당 섹터 상세로
     var pk = '<div class="wk-picks">';
-    pk += '<div class="wk-prow"><span class="wk-pk">🔥 강세 TOP 3</span>' + st.hot.map(function(s){ return pickChip(s, "up"); }).join("") + '</div>';
-    pk += '<div class="wk-prow"><span class="wk-pk">🧊 주의</span>' + st.cold.map(function(s){ return pickChip(s, "down"); }).join("") + '</div>';
+    pk += '<div class="wk-prow"><span class="wk-pk">🔥 강세 TOP 3</span>' + st.hot.map(function(s){ return pickChip(s, "up", T, pm.name); }).join("") + '</div>';
+    pk += '<div class="wk-prow"><span class="wk-pk">🧊 주의</span>' + st.cold.map(function(s){ return pickChip(s, "down", T, pm.name); }).join("") + '</div>';
     pk += '</div>';
 
     var foot = [];
-    foot.push('최근 ' + pts.length + (weekly ? '주' : '일') + ' 실제 → 3개월 기대 <b class="' + clsOf(curE3) + '">' + pct(curE3, 2) + '</b>' +
-      (sig != null ? '·시장 변동성(일 σ ' + (sig * 100).toFixed(2) + '%)' : '') + ' 기반 1~4주 예상 경로(±' + PK_SIGMA_K + 'σ·참고용)');
-    foot.push('+4주 기본 <b class="' + clsOf(fBase[FW]) + '">' + pct(fBase[FW], 2) + '</b> · 강세 <b class="up">' + pct(fBull[FW], 2) + '</b> · 약세 <b class="down">' + pct(fBear[FW], 2) + '</b>');
-    var footHtml = '<div class="wk-foot">' + foot.map(function(s){ return '<span class="wk-i">' + s + '</span>'; }).join('<span class="wk-sep">·</span>') + '</div>';
+    foot.push('최근 ' + pts.length + (weekly ? '주' : '일') + ' 실제 → ' + pm.name + ' 기대 <b class="' + clsOf(curE) + '">' + pct(curE, 2) + '</b>' +
+      (sig != null ? '·시장 변동성(일 σ ' + (sig * 100).toFixed(2) + '%)' : '') + ' 기반 ' + pm.name + ' 예상 경로(±' + PK_SIGMA_K + 'σ·참고용)');
+    foot.push('+' + pm.name + ' 기본 <b class="' + clsOf(fBase[FW]) + '">' + pct(fBase[FW], 2) + '</b> · 강세 <b class="up">' + pct(fBull[FW], 2) + '</b> · 약세 <b class="down">' + pct(fBear[FW], 2) + '</b>');
+    var footTip = pm.name + ' 기대수익률 = sectors.json future.calibrated의 3개월(expected_3m_pct)과 12개월(expected_12m_pct) 보정값을 ' + T + '거래일로 로그 선형 보간한 29개 섹터 평균. 예상 밴드 = 동일가중 일간 로그수익률 표준편차(일 σ) × ±' + PK_SIGMA_K + 'σ × √거래일.';
+    var footHtml = '<div class="wk-foot">' + foot.map(function(s, fi){ return '<span class="wk-i"' + (fi === 0 ? ' title="' + esc(footTip) + '"' : '') + '>' + s + '</span>'; }).join('<span class="wk-sep">·</span>') + '</div>';
     el.insertAdjacentHTML("beforeend", pk + footHtml);
   }
 
@@ -1830,6 +2048,8 @@
       $("foot").innerHTML = '📊 데이터 출처: ' + esc((m.sources || []).join(" / ")) + '<br>⚠️ ' + esc(m.disclaimer || "") + '<br>🔮 예언자 · 글로벌 ' + (m.sector_count || 15) + '개 섹터 · 매일 자동 갱신';
       var wkEl = $("wkcard");
       if(wkEl) wkEl.addEventListener("click", function(ev){
+        var pb = ev.target.closest ? ev.target.closest("[data-period]") : null;
+        if(pb && pb.getAttribute("data-period")){ setPickPeriod(Number(pb.getAttribute("data-period"))); return; }
         var b = ev.target.closest ? ev.target.closest("[data-pick]") : null;
         if(b && b.getAttribute("data-pick")) select(b.getAttribute("data-pick"));
       });
@@ -1855,6 +2075,13 @@
       $("view").innerHTML = '<div class="loadmsg">데이터를 불러오지 못했습니다.<br>' + esc(err.message) + '<br><br><button class="btn" onclick="location.reload()">다시 시도</button></div>';
     });
   }
+  // 픽 그래프 바깥 탭 → 고정 해제
+  document.addEventListener("click", function(ev){
+    if(!state.lock || !state.lock.pick) return;
+    var t = ev.target;
+    if(t && t.closest && (t.closest("#wkchart") || t.closest("[data-pick]") || t.closest("[data-period]") || t.closest(".tab") || t.closest(".scard"))) return;
+    unlockPickLock();
+  });
   window.addEventListener("popstate", function(ev){
     var id = null;
     if(ev.state && ev.state.prophet && ev.state.sel) id = ev.state.sel;
