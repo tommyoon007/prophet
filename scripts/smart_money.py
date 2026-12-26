@@ -13,6 +13,10 @@
        또는 각주 문구) 제외 ② 초소액(주식수 × 주당가 < $25,000) 제외.
        원문에 가격이 없는 거래(보상·증여성)도 값을 산정할 수 없어 소액으로 분류해 제외한다.
        제외 건수는 티커별 planned_10b5_excluded·small_tx_excluded 와 최상위 insider_filter 에 남긴다.
+     - 2026-12-26 보안 종류 필터: securityTitle 이 보통주(Common·Ordinary·Class A/B/C … Capital Stock)인
+       거래만 집계한다. 우선주(Preferred·Series A/B…·Perpetual·STRK/STRF/STRC/STRD)·워런트·전환사채·
+       스톡 유닛(RSU) 등은 P 코드여도 제외 — 예: MSTR 우선주 공모 청약(2025~2026, 31행·$30.8M)을
+       내부자 보통주 매수로 오인하지 않기 위함.
      - SEC 공정 사용(최대 10 req/s)을 지켜 요청 간 0.12초 간격 + User-Agent 연락처 설정
 
   2) 섹터 대표 ETF·대표종목 자금 흐름 근사치 (Chaikin Money Flow 방식)
@@ -187,12 +191,41 @@ def _to_float(s) -> float | None:
 
 _PLAN_10B5_1_RE = re.compile(r"10b5\s*[\-\u2011\u2012\u2013\u2014]?\s*1", re.I)
 
+# Form 4 securityTitle 필터 — 내부자 재량 매매 집계는 보통주만 쓴다.
+# 우선주(Preferred·Series A/B…·Perpetual·STRK/STRF/STRC/STRD)·워런트·전환사채·사채
+# ·스톡 유닛(RSU·디퍼드 유닛)·권리·옵션은 제외한다.
+_FORM4_NON_COMMON_RE = re.compile(
+    r"preferred|perpetual|\bseries\s+[a-z0-9]|warrant|convertible|debenture|"
+    r"\bbonds?\b|\bnotes?\b|\bunits?\b|\bdeferred\b|\brights?\b|\boptions?\b|"
+    r"\b(strk|strf|strc|strd)\b",
+    re.I,
+)
+_FORM4_COMMON_RE = re.compile(r"\bcommon\b|\bordinary\b|capital\s+stock", re.I)
+
+
+def _is_common_stock_title(title: str | None) -> bool:
+    """Form 4 securityTitle 이 보통주인지 판별.
+
+    Common·Ordinary·Class A/B/C … Capital Stock 만 True. 우선주(Preferred·Series·
+    Perpetual·STRK/STRF/STRC/STRD)·워런트·전환사채·사채·스톡 유닛(RSU)·디퍼드 유닛·
+    권리·옵션은 False. 제목이 비어 있어도 보통주로 보지 않는다(보수적).
+    """
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    if not t:
+        return False
+    if _FORM4_NON_COMMON_RE.search(t):
+        return False
+    return bool(_FORM4_COMMON_RE.search(t))
+
 
 def _parse_form4(cik: str, accession: str, doc: str) -> dict | None:
     """Form 4 원문 XML 파싱 → {rows, aff10b5_1, footnote_10b5_1} | None.
 
-    rows: nonDerivativeTransaction 별 {code, shares, price, value, date, acquired_disposed}.
+    rows: nonDerivativeTransaction 별 {code, shares, price, value, date, acquired_disposed,
+       security_title, is_common_stock}.
        price/value 는 <transactionPricePerShare> 가 각주만 가리키는 경우 None.
+       is_common_stock = securityTitle 이 보통주인지(_is_common_stock_title) — 우선주·
+       워런트·전환사채 등 비보통주는 P/S 여도 매수·매도 집계에서 제외한다.
     aff10b5_1: 문서 머리 <aff10b5One> 체크박스(true/1) — 자동 계획 거래 포함 공시.
     footnote_10b5_1: 각주 본문에 Rule 10b5-1 문구가 있는지(체크박스가 빠진 구형 서식 보완).
     """
@@ -233,23 +266,30 @@ def _parse_form4(cik: str, accession: str, doc: str) -> dict | None:
         price = _to_float(_val(_child(amounts, "transactionPricePerShare")))
         ad = _val(_child(amounts, "transactionAcquiredDisposedCode"))
         td = _val(_child(el, "transactionDate"))
+        title_el = _child(el, "securityTitle")
+        title = _val(title_el)
+        if title is None and title_el is not None and title_el.text and title_el.text.strip():
+            title = title_el.text.strip()
         value = (shares * price) if (price is not None and price > 0 and shares > 0) else None
         if code:
             rows.append({"code": code, "shares": shares, "price": price,
-                         "value": value, "date": td, "acquired_disposed": ad})
+                         "value": value, "date": td, "acquired_disposed": ad,
+                         "security_title": title, "is_common_stock": _is_common_stock_title(title)})
     return {"rows": rows, "aff10b5_1": aff10b5_1, "footnote_10b5_1": footnote_10b5_1}
 
 
 def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> dict:
     """미국 상장 티커들의 최근 N일 Form 4 내부자 재량 P/S 거래를 티커별로 집계.
 
-    제외: 비재량 코드(A·F·M·G 등) · Rule 10b5-1 자동 계획 · $25,000 미만(또는 가격 미상) 소액.
+    제외: 비재량 코드(A·F·M·G 등) · 비보통주(우선주·워런트·전환사채 등, P/S 코드라도)
+          · Rule 10b5-1 자동 계획 · $25,000 미만(또는 가격 미상) 소액.
     """
     cmap = _cik_map()
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     out: dict[str, dict] = {}
     errors = 0
+    non_common_excluded_total = 0
     for sym in sorted(set(tickers)):
         cik = cmap.get(_norm_ticker(sym))
         if not cik:
@@ -286,6 +326,11 @@ def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> di
                 code = r.get("code")
                 if code not in ("P", "S"):
                     other += 1
+                    continue
+                if not r.get("is_common_stock"):
+                    # 우선주(Preferred·Series·Perpetual·STRK~STRD)·워런트·전환사채·스톡 유닛 등
+                    # 비보통주 — P/S 코드여도 내부자 매수·매도 집계에서 제외(오인 방지)
+                    non_common_excluded_total += 1
                     continue
                 if is_plan:
                     # 10b5-1 자동 계획 매수/매도 — 재량 판단이 아니므로 제외
@@ -337,7 +382,8 @@ def collect_insider_all(tickers: list[str], days: int = FORM4_WINDOW_DAYS) -> di
             "verdict": verdict,
             "tone": tone,
         }
-    print(f"  · SEC Form 4: {len(out)}종목 조회 · {since}~{today} · 오류 {errors}", flush=True)
+    print(f"  · SEC Form 4: {len(out)}종목 조회 · {since}~{today} · 오류 {errors} · "
+          f"비보통주(우선주·워런트·전환사채 등) 제외 {non_common_excluded_total}건", flush=True)
     return {"since": since, "until": today, "tickers": out, "errors": errors}
 
 
@@ -855,6 +901,8 @@ def collect_smart_money(mk, sectors: list[dict], days: int = FORM4_WINDOW_DAYS,
     _ins_rows = [v for v in (insider_all.get("tickers") or {}).values() if isinstance(v, dict) and v.get("available")]
     insider_filter = {
         "rule": ("SEC EDGAR Form 4 nonDerivativeTransaction 중 재량 시장거래 P(매수)·S(매도)만 집계. "
+                 "보통주(securityTitle 이 Common·Ordinary·Class A/B/C … Capital Stock)만 포함하고 "
+                 "우선주(Preferred·Series A/B…·Perpetual·STRK~STRD)·워런트·전환사채·스톡 유닛은 제외. "
                  "Rule 10b5-1 자동 계획(문서 aff10b5One 또는 각주 문구)·$25,000 미만(또는 가격 미상)·"
                  "비재량 코드(A·F·M·G 등)는 제외"),
         "min_value_usd": FORM4_MIN_VALUE_USD,
