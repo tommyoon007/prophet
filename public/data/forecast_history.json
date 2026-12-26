@@ -10883,10 +10883,10 @@
           },
           "insider": {
             "buys": 0,
-            "sells": 1,
-            "buy_sell_ratio": 0.0,
-            "net_shares": -4790,
-            "verdict": "순매도"
+            "sells": 0,
+            "buy_sell_ratio": null,
+            "net_shares": 0,
+            "verdict": "거래 없음"
           },
           "flow": {
             "symbol": "XLE",
@@ -11515,10 +11515,10 @@
           },
           "insider": {
             "buys": 0,
-            "sells": 3,
-            "buy_sell_ratio": 0.0,
-            "net_shares": -15436,
-            "verdict": "순매도"
+            "sells": 0,
+            "buy_sell_ratio": null,
+            "net_shares": 0,
+            "verdict": "거래 없음"
           },
           "flow": {
             "symbol": "XRT",
@@ -11600,9 +11600,9 @@
           },
           "insider": {
             "buys": 0,
-            "sells": 18,
+            "sells": 15,
             "buy_sell_ratio": 0.0,
-            "net_shares": -287292,
+            "net_shares": -254598,
             "verdict": "순매도"
           },
           "flow": {
@@ -12952,8 +12952,8 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 43.4,
-        "expected_3m_pct": 0.5,
-        "expected_12m_pct": 2.12,
+        "expected_3m_pct": 0.52,
+        "expected_12m_pct": 2.22,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -13077,7 +13077,7 @@
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $49,188 · MVRV Z -0.01 (12-24) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 0.67",
+        "summary": "BTC $49,188 · MVRV Z -0.01 (12-24) · 150주선 -39.4% 아래 · 480주선 +21.9% 위 · MSTR mNAV 1.02",
         "mvrv_z": -0.008,
         "mvrv_date": "2026-12-24",
         "btc_price": 49187.5,
@@ -13114,11 +13114,11 @@
             "above": true
           }
         },
-        "mstr_mnav": 0.6742,
-        "mstr_mnav_date": "2026-12-25",
+        "mstr_mnav": 1.0184,
+        "mstr_mnav_date": "2026-12-26",
         "btc_holdings": 855000,
         "adso": 480.293,
-        "fdso": 303.986
+        "fdso": 454.681
       },
       "stock_radar": {
         "summary": "보유 29종목 · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 22/24(92%)·지지테스트 1 · 평균 RSI 55.0",
@@ -13381,7 +13381,7 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-26",
-        "fetched_at": "2026-12-26T02:05:26+09:00",
+        "fetched_at": "2026-12-26T11:30:46+09:00",
         "symbol_count": 56,
         "worker_calls": 0,
         "pcr_iv_excluded": true,
@@ -13824,7 +13824,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-25 11:48 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-26T02:05:26+09:00",
+        "fetched_at": "2026-12-26T11:30:46+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
