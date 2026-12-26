@@ -1570,14 +1570,14 @@
     return L == null ? null : (Math.exp(L) - 1) * 100;
   }
   function pkMilestones(T){
-    if(T === 20)  return [{t: 5, label: "+1주"}, {t: 10, label: "+2주"}, {t: 20, label: "+1개월"}];
+    if(T === 20)  return [{t: 5, label: "+1주"}, {t: 10, label: "+2주"}, {t: 15, label: "+3주"}, {t: 20, label: "+4주"}];
     if(T === 60)  return [{t: 10, label: "+2주"}, {t: 20, label: "+1개월"}, {t: 40, label: "+2개월"}, {t: 60, label: "+1분기"}];
     if(T === 120) return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}];
     if(T === 180) return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}, {t: 180, label: "+3분기"}];
     return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}, {t: 180, label: "+3분기"}, {t: 240, label: "+4분기"}];
   }
   function pkAxisTicks(T){
-    if(T === 20)  return [{t: 10, label: "+2주"}, {t: 20, label: "+1개월"}];
+    if(T === 20)  return [{t: 5, label: "+1주"}, {t: 10, label: "+2주"}, {t: 15, label: "+3주"}, {t: 20, label: "+4주"}];
     if(T === 60)  return [{t: 20, label: "+1개월"}, {t: 60, label: "+1분기"}];
     if(T === 120) return [{t: 60, label: "+1분기"}, {t: 120, label: "+2분기"}];
     if(T === 180) return [{t: 60, label: "+1분기"}, {t: 180, label: "+3분기"}];
