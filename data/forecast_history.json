@@ -10903,20 +10903,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 25,
-            "up": 1,
+            "actions": 5,
+            "up": 0,
             "down": 0,
-            "pt_raises": 21,
-            "pt_lowers": 3,
-            "target_change_pct": 6.42,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 3,
+            "pt_lowers": 2,
+            "target_change_pct": 8.37,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.48,
           "put_wall_dist_pct": -1.74,
@@ -10988,20 +10988,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 25,
+            "actions": 1,
             "up": 0,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 11,
-            "target_change_pct": 2.36,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 1,
+            "target_change_pct": -6.67,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "negative",
           "call_wall_dist_pct": 0.54,
           "put_wall_dist_pct": -3.48,
@@ -11065,20 +11065,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 24,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 3,
-            "pt_lowers": 20,
-            "target_change_pct": -10.35,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": null,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 3.15,
           "put_wall_dist_pct": -2.75,
@@ -11142,20 +11142,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 17,
-            "up": 2,
+            "actions": 8,
+            "up": 1,
             "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 1,
-            "target_change_pct": 5.63,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 6,
+            "pt_lowers": 0,
+            "target_change_pct": 7.83,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 3.15,
           "put_wall_dist_pct": -2.75,
@@ -11219,20 +11219,20 @@
             "beat_ratio_pct": 66.7
           },
           "analyst": {
-            "actions": 26,
+            "actions": 2,
             "up": 0,
-            "down": 1,
-            "pt_raises": 14,
-            "pt_lowers": 12,
-            "target_change_pct": -0.38,
-            "window_start": "2026-10-06",
-            "window_end": "2026-11-05",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 0,
+            "target_change_pct": 6.05,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 2.95,
           "put_wall_dist_pct": -0.77,
@@ -11296,25 +11296,25 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 47,
-            "up": 3,
-            "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 23,
-            "target_change_pct": -0.7,
-            "window_start": "2026-10-07",
-            "window_end": "2026-11-06",
-            "window_fallback": true
+            "actions": 8,
+            "up": 2,
+            "down": 1,
+            "pt_raises": 5,
+            "pt_lowers": 2,
+            "target_change_pct": 4.85,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.25,
+          "call_wall_dist_pct": 0.83,
           "put_wall_dist_pct": -3.37,
           "short_level": 2,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11373,25 +11373,25 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 20,
+            "actions": 16,
             "up": 0,
-            "down": 2,
+            "down": 0,
             "pt_raises": 2,
-            "pt_lowers": 9,
-            "target_change_pct": -2.12,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_lowers": 13,
+            "target_change_pct": -7.27,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.25,
+          "call_wall_dist_pct": 0.83,
           "put_wall_dist_pct": -3.37,
           "short_level": null,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11458,25 +11458,25 @@
             "beat_ratio_pct": 75.0
           },
           "analyst": {
-            "actions": 53,
+            "actions": 3,
             "up": 0,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 33,
-            "target_change_pct": -4.35,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 1,
+            "target_change_pct": -1.8,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.25,
+          "call_wall_dist_pct": 0.83,
           "put_wall_dist_pct": -3.37,
           "short_level": 1,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11535,25 +11535,25 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 28,
+            "actions": 6,
             "up": 0,
             "down": 0,
-            "pt_raises": 7,
-            "pt_lowers": 14,
-            "target_change_pct": -0.78,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_raises": 2,
+            "pt_lowers": 2,
+            "target_change_pct": 0.8,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
-          "gex_regime": "neutral",
-          "call_wall_dist_pct": 0.14,
+          "as_of": "2026-12-28",
+          "gex_regime": "positive",
+          "call_wall_dist_pct": 1.32,
           "put_wall_dist_pct": -3.39,
           "short_level": 1,
-          "shadow_tilt_pp": -0.5,
+          "shadow_tilt_pp": 0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -11620,23 +11620,23 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 17,
-            "up": 1,
+            "actions": 13,
+            "up": 0,
             "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 1,
-            "target_change_pct": 7.35,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 11,
+            "pt_lowers": 2,
+            "target_change_pct": 6.02,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "negative",
           "call_wall_dist_pct": 2.24,
-          "put_wall_dist_pct": -1.13,
+          "put_wall_dist_pct": -1.7,
           "short_level": null,
           "shadow_tilt_pp": -0.5,
           "stale": false,
@@ -11697,23 +11697,23 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 29,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 19,
-            "pt_lowers": 8,
-            "target_change_pct": 1.36,
-            "window_start": "2026-10-04",
-            "window_end": "2026-11-03",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 4.85,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "negative",
           "call_wall_dist_pct": 2.24,
-          "put_wall_dist_pct": -1.13,
+          "put_wall_dist_pct": -1.7,
           "short_level": 3,
           "shadow_tilt_pp": -0.5,
           "stale": false,
@@ -11774,23 +11774,23 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 46,
+            "actions": 1,
             "up": 1,
             "down": 0,
-            "pt_raises": 41,
-            "pt_lowers": 2,
-            "target_change_pct": 7.82,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 7.22,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "negative",
           "call_wall_dist_pct": 2.24,
-          "put_wall_dist_pct": -1.13,
+          "put_wall_dist_pct": -1.7,
           "short_level": null,
           "shadow_tilt_pp": -0.5,
           "stale": false,
@@ -11851,20 +11851,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 35,
+            "actions": 1,
             "up": 1,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 15,
-            "target_change_pct": -0.59,
-            "window_start": "2026-09-27",
-            "window_end": "2026-10-27",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": 0.0,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 2.48,
           "put_wall_dist_pct": -9.68,
@@ -11928,20 +11928,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 26,
+            "actions": 7,
             "up": 0,
             "down": 0,
-            "pt_raises": 19,
-            "pt_lowers": 6,
-            "target_change_pct": 7.17,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "pt_raises": 6,
+            "pt_lowers": 0,
+            "target_change_pct": 12.28,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 3.04,
           "put_wall_dist_pct": -1.37,
@@ -12005,20 +12005,20 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 29,
-            "up": 2,
-            "down": 0,
-            "pt_raises": 6,
-            "pt_lowers": 20,
-            "target_change_pct": -3.61,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 8,
+            "up": 0,
+            "down": 1,
+            "pt_raises": 1,
+            "pt_lowers": 4,
+            "target_change_pct": -2.6,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "negative",
           "call_wall_dist_pct": 4.28,
           "put_wall_dist_pct": -7.89,
@@ -12082,20 +12082,20 @@
             "beat_ratio_pct": 75.0
           },
           "analyst": {
-            "actions": 44,
+            "actions": 9,
             "up": 1,
-            "down": 1,
-            "pt_raises": 37,
-            "pt_lowers": 6,
-            "target_change_pct": 5.96,
-            "window_start": "2026-10-12",
-            "window_end": "2026-11-11",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 5,
+            "pt_lowers": 1,
+            "target_change_pct": 4.65,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.6,
           "put_wall_dist_pct": -1.96,
@@ -12167,22 +12167,22 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 23,
+            "actions": 3,
             "up": 0,
-            "down": 0,
-            "pt_raises": 14,
-            "pt_lowers": 9,
-            "target_change_pct": 2.88,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "down": 1,
+            "pt_raises": 2,
+            "pt_lowers": 1,
+            "target_change_pct": -2.56,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
-          "gex_regime": "negative",
-          "call_wall_dist_pct": 6.93,
+          "as_of": "2026-12-28",
+          "gex_regime": "neutral",
+          "call_wall_dist_pct": 0.03,
           "put_wall_dist_pct": -6.87,
           "short_level": null,
           "shadow_tilt_pp": -0.5,
@@ -12244,25 +12244,25 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 60,
-            "up": 3,
+            "actions": 32,
+            "up": 0,
             "down": 0,
-            "pt_raises": 44,
-            "pt_lowers": 2,
-            "target_change_pct": 9.28,
-            "window_start": "2026-10-05",
-            "window_end": "2026-11-04",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 25,
+            "target_change_pct": -14.8,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.08,
+          "call_wall_dist_pct": 0.12,
           "put_wall_dist_pct": -4.64,
           "short_level": 2,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12321,23 +12321,23 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 27,
-            "up": 1,
-            "down": 3,
-            "pt_raises": 12,
-            "pt_lowers": 10,
-            "target_change_pct": 0.23,
-            "window_start": "2026-10-12",
-            "window_end": "2026-11-11",
-            "window_fallback": true
+            "actions": 2,
+            "up": 0,
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 0,
+            "target_change_pct": 8.19,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 4.44,
-          "put_wall_dist_pct": -4.51,
+          "put_wall_dist_pct": -3.92,
           "short_level": 3,
           "shadow_tilt_pp": 0.5,
           "stale": false,
@@ -12398,20 +12398,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 33,
-            "up": 1,
-            "down": 9,
-            "pt_raises": 4,
-            "pt_lowers": 16,
-            "target_change_pct": -17.75,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "actions": 6,
+            "up": 0,
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 5,
+            "target_change_pct": -19.48,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "neutral",
           "call_wall_dist_pct": 3.09,
           "put_wall_dist_pct": -3.04,
@@ -12475,22 +12475,22 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 22,
-            "up": 2,
-            "down": 0,
-            "pt_raises": 2,
-            "pt_lowers": 16,
-            "target_change_pct": -5.1,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 2,
+            "up": 1,
+            "down": 1,
+            "pt_raises": 1,
+            "pt_lowers": 1,
+            "target_change_pct": 3.65,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": null,
+          "call_wall_dist_pct": 2.72,
           "put_wall_dist_pct": -8.44,
           "short_level": null,
           "shadow_tilt_pp": 0.5,
@@ -12552,25 +12552,25 @@
             "beat_ratio_pct": 50.0
           },
           "analyst": {
-            "actions": 93,
-            "up": 0,
-            "down": 3,
-            "pt_raises": 29,
-            "pt_lowers": 43,
-            "target_change_pct": -1.16,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 4,
+            "up": 1,
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 7.69,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
-          "gex_regime": "positive",
-          "call_wall_dist_pct": 2.52,
-          "put_wall_dist_pct": -5.53,
+          "as_of": "2026-12-28",
+          "gex_regime": "neutral",
+          "call_wall_dist_pct": 0.82,
+          "put_wall_dist_pct": -3.41,
           "short_level": 3,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12629,20 +12629,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 23,
+            "actions": 3,
             "up": 0,
-            "down": 1,
-            "pt_raises": 4,
-            "pt_lowers": 12,
-            "target_change_pct": -2.79,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 2,
+            "target_change_pct": -0.86,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "neutral",
           "call_wall_dist_pct": 0.71,
           "put_wall_dist_pct": -1.58,
@@ -12706,20 +12706,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 12,
-            "up": 2,
+            "actions": 1,
+            "up": 0,
             "down": 0,
             "pt_raises": 1,
-            "pt_lowers": 6,
-            "target_change_pct": -2.41,
-            "window_start": "2026-10-06",
-            "window_end": "2026-11-05",
-            "window_fallback": true
+            "pt_lowers": 0,
+            "target_change_pct": 12.06,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.84,
           "put_wall_dist_pct": -4.8,
@@ -12791,20 +12791,20 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 10,
+            "actions": 2,
             "up": 0,
             "down": 0,
-            "pt_raises": 1,
-            "pt_lowers": 7,
-            "target_change_pct": -6.44,
-            "window_start": "2026-09-28",
-            "window_end": "2026-10-28",
-            "window_fallback": true
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": null,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.84,
           "put_wall_dist_pct": -4.8,
@@ -12868,25 +12868,25 @@
             "beat_ratio_pct": 60.0
           },
           "analyst": {
-            "actions": 130,
-            "up": 0,
-            "down": 10,
-            "pt_raises": 65,
-            "pt_lowers": 37,
-            "target_change_pct": -0.25,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "actions": 11,
+            "up": 1,
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 4,
+            "target_change_pct": -9.82,
+            "window_start": "2026-11-27",
+            "window_end": "2026-12-27",
+            "window_fallback": false
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
-          "call_wall_dist_pct": 1.08,
+          "call_wall_dist_pct": 0.12,
           "put_wall_dist_pct": -4.64,
           "short_level": 3,
-          "shadow_tilt_pp": 0.5,
+          "shadow_tilt_pp": 0.0,
           "stale": false,
           "stale_reason": null,
           "trading_days": 0
@@ -12937,7 +12937,7 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.32,
           "put_wall_dist_pct": -1.38,
@@ -12960,8 +12960,8 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 37.1,
-        "expected_3m_pct": 0.36,
-        "expected_12m_pct": 1.5,
+        "expected_3m_pct": 0.39,
+        "expected_12m_pct": 1.64,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -13000,17 +13000,17 @@
             "actions": 24,
             "up": 0,
             "down": 1,
-            "pt_raises": 4,
-            "pt_lowers": 14,
-            "target_change_pct": -5.3,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
+            "pt_raises": 1,
+            "pt_lowers": 16,
+            "target_change_pct": -7.58,
+            "window_start": "2026-10-26",
+            "window_end": "2026-11-25",
             "window_fallback": true
           }
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 1.42,
           "put_wall_dist_pct": -9.25,
@@ -13033,8 +13033,8 @@
           "label": "바닥 매집 의심",
           "strength": 54.0,
           "newsScore": 35.0,
-          "price5dPct": 9.39,
-          "price20dPct": 14.39
+          "price5dPct": 3.9,
+          "price20dPct": 7.42
         }
       },
       "korea": {
@@ -13070,7 +13070,7 @@
         },
         "derivatives": {
           "shadow": true,
-          "as_of": "2026-12-27",
+          "as_of": "2026-12-28",
           "gex_regime": "positive",
           "call_wall_dist_pct": 0.17,
           "put_wall_dist_pct": -3.78,
@@ -13093,48 +13093,48 @@
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $49,856 · MVRV Z -0.00 (12-26) · 150주선 -38.6% 아래 · 480주선 +23.5% 위 · MSTR mNAV 1.04",
+        "summary": "BTC $49,298 · MVRV Z -0.00 (12-26) · 150주선 -39.2% 아래 · 480주선 +22.2% 위 · MSTR mNAV 1.02",
         "mvrv_z": -0.004,
         "mvrv_date": "2026-12-26",
-        "btc_price": 49856.13,
+        "btc_price": 49297.64,
         "realized_price": 49421.54,
         "key_weekly": {
           "150": {
-            "sma": 81145.09,
+            "sma": 81141.37,
             "closed_sma": 81134.68,
-            "dist_pct": -38.56,
+            "dist_pct": -39.24,
             "above": false
           },
           "300": {
-            "sma": 57723.69,
+            "sma": 57721.83,
             "closed_sma": 57744.01,
-            "dist_pct": -13.63,
+            "dist_pct": -14.59,
             "above": false
           },
           "480": {
-            "sma": 40355.72,
+            "sma": 40354.56,
             "closed_sma": 40263.69,
-            "dist_pct": 23.54,
+            "dist_pct": 22.16,
             "above": true
           },
           "500": {
-            "sma": 38880.44,
+            "sma": 38879.32,
             "closed_sma": 38785.04,
-            "dist_pct": 28.23,
+            "dist_pct": 26.8,
             "above": true
           },
           "524": {
-            "sma": 37154.28,
+            "sma": 37153.22,
             "closed_sma": 37060.61,
-            "dist_pct": 34.19,
+            "dist_pct": 32.69,
             "above": true
           }
         },
-        "mstr_mnav": 1.0369,
+        "mstr_mnav": 1.0207,
         "mstr_mnav_date": "2026-12-27",
         "btc_holdings": 855000,
         "adso": 480.293,
-        "fdso": 454.681
+        "fdso": 454.682
       },
       "stock_radar": {
         "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 22/24(92%)·지지테스트 1 · 평균 RSI 55.0",
@@ -13366,10 +13366,10 @@
       },
       "derivatives": {
         "source": "derivatives-radar",
-        "as_of_max": "2026-12-27",
-        "fetched_at": "2026-12-27T15:22:36+09:00",
+        "as_of_max": "2026-12-28",
+        "fetched_at": "2026-12-28T01:29:15+09:00",
         "symbol_count": 56,
-        "worker_calls": 0,
+        "worker_calls": 56,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -13432,40 +13432,40 @@
           },
           "autos": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.25,
+            "call_wall_dist_pct": 0.83,
             "put_wall_dist_pct": -3.37,
             "short_level": 2,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "durables-apparel": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.25,
+            "call_wall_dist_pct": 0.83,
             "put_wall_dist_pct": -3.37,
             "short_level": null,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "consumer-services": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.25,
+            "call_wall_dist_pct": 0.83,
             "put_wall_dist_pct": -3.37,
             "short_level": 1,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
           },
           "disc-retail": {
-            "gex_regime": "neutral",
-            "call_wall_dist_pct": 0.14,
+            "gex_regime": "positive",
+            "call_wall_dist_pct": 1.32,
             "put_wall_dist_pct": -3.39,
             "short_level": 1,
-            "shadow_tilt_pp": -0.5,
+            "shadow_tilt_pp": 0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
@@ -13473,7 +13473,7 @@
           "staples-retail": {
             "gex_regime": "negative",
             "call_wall_dist_pct": 2.24,
-            "put_wall_dist_pct": -1.13,
+            "put_wall_dist_pct": -1.7,
             "short_level": null,
             "shadow_tilt_pp": -0.5,
             "stale": false,
@@ -13483,7 +13483,7 @@
           "food-bev": {
             "gex_regime": "negative",
             "call_wall_dist_pct": 2.24,
-            "put_wall_dist_pct": -1.13,
+            "put_wall_dist_pct": -1.7,
             "short_level": 3,
             "shadow_tilt_pp": -0.5,
             "stale": false,
@@ -13493,7 +13493,7 @@
           "household": {
             "gex_regime": "negative",
             "call_wall_dist_pct": 2.24,
-            "put_wall_dist_pct": -1.13,
+            "put_wall_dist_pct": -1.7,
             "short_level": null,
             "shadow_tilt_pp": -0.5,
             "stale": false,
@@ -13541,8 +13541,8 @@
             "trading_days": 0
           },
           "insurance": {
-            "gex_regime": "negative",
-            "call_wall_dist_pct": 6.93,
+            "gex_regime": "neutral",
+            "call_wall_dist_pct": 0.03,
             "put_wall_dist_pct": -6.87,
             "short_level": null,
             "shadow_tilt_pp": -0.5,
@@ -13552,10 +13552,10 @@
           },
           "software": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.08,
+            "call_wall_dist_pct": 0.12,
             "put_wall_dist_pct": -4.64,
             "short_level": 2,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
@@ -13563,7 +13563,7 @@
           "tech-hardware": {
             "gex_regime": "positive",
             "call_wall_dist_pct": 4.44,
-            "put_wall_dist_pct": -4.51,
+            "put_wall_dist_pct": -3.92,
             "short_level": 3,
             "shadow_tilt_pp": 0.5,
             "stale": false,
@@ -13582,7 +13582,7 @@
           },
           "telecom": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": null,
+            "call_wall_dist_pct": 2.72,
             "put_wall_dist_pct": -8.44,
             "short_level": null,
             "shadow_tilt_pp": 0.5,
@@ -13591,11 +13591,11 @@
             "trading_days": 0
           },
           "media": {
-            "gex_regime": "positive",
-            "call_wall_dist_pct": 2.52,
-            "put_wall_dist_pct": -5.53,
+            "gex_regime": "neutral",
+            "call_wall_dist_pct": 0.82,
+            "put_wall_dist_pct": -3.41,
             "short_level": 3,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
@@ -13632,10 +13632,10 @@
           },
           "ai": {
             "gex_regime": "positive",
-            "call_wall_dist_pct": 1.08,
+            "call_wall_dist_pct": 0.12,
             "put_wall_dist_pct": -4.64,
             "short_level": 3,
-            "shadow_tilt_pp": 0.5,
+            "shadow_tilt_pp": 0.0,
             "stale": false,
             "stale_reason": null,
             "trading_days": 0
@@ -13678,11 +13678,6 @@
             "as_of": "2026-12-15"
           },
           {
-            "symbol": "AMSC",
-            "level": 4,
-            "as_of": "2026-11-30"
-          },
-          {
             "symbol": "AMZN",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13695,17 +13690,17 @@
           {
             "symbol": "BMNR",
             "level": 3,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "BWXT",
-            "level": 2,
-            "as_of": "2026-11-30"
+            "level": 3,
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "CEG",
             "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "DIS",
@@ -13714,18 +13709,18 @@
           },
           {
             "symbol": "DJT",
-            "level": 3,
-            "as_of": "2026-11-30"
+            "level": 4,
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "DKNG",
             "level": 4,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "GFUZ",
             "level": 4,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "GOOGL",
@@ -13735,7 +13730,7 @@
           {
             "symbol": "INTC",
             "level": 2,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "KO",
@@ -13755,7 +13750,7 @@
           {
             "symbol": "MP",
             "level": 5,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "MRK",
@@ -13770,7 +13765,7 @@
           {
             "symbol": "MSTR",
             "level": 3,
-            "as_of": "2026-11-30"
+            "as_of": "2026-12-15"
           },
           {
             "symbol": "NFLX",
@@ -13796,11 +13791,6 @@
             "symbol": "V",
             "level": 3,
             "as_of": "2026-12-15"
-          },
-          {
-            "symbol": "XRPN",
-            "level": 2,
-            "as_of": "2026-11-30"
           }
         ],
         "shadow": true,
@@ -13810,7 +13800,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-26 11:40 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-27T15:22:36+09:00",
+        "fetched_at": "2026-12-28T01:29:15+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
