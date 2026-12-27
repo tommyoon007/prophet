@@ -10,7 +10,7 @@ Pickle 미니앱의 데이터·상태는 워크스페이스 안에만 있어 Git
 읽는 곳
   1) 🔌 반도체 가격 추적  `.mini-apps/<id>/semi_prices.db`  chips 표 — DRAM·NAND 현물가/고정가 추세·피벗
   2) 📡 이평선 레이더       `.mini-apps/<id>/radar_cache.json` (없으면 repos/stock-radar/data/radar.json)
-                          29개 보유 종목의 150일·300일·150주·300주선 위치 → 상승 근접 / 하락 근접 / 이탈 / 유지
+                          보유 28종목+관심 1(총 29종목)의 150일·300일·150주·300주선 위치 → 상승 근접 / 하락 근접 / 이탈 / 유지
                           파생 레이더 전용 추가 티커(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD)는 Yahoo 공개 시세로 보강
   3) 🗂️ 종목 뉴스_앨범      `.mini-apps/<id>/news_album.db` news_items — 종목별 일별 뉴스 건수·호악재 급증
   4) 📈 매일 증시_브리핑    `mini-apps/market-briefings/index.html` BRIEFINGS — 최신 마감 브리핑 심리(톤) vs 실제 지수 흐름
@@ -63,7 +63,8 @@ RADAR_HISTORY_MAX = 30
 NEWS_HISTORY_MAX = 45
 SEMI_HISTORY_MAX = 60
 
-EXTRA_TICKERS = ["SPY", "QQQ", "DIA", "IWM", "TSLA", "COIN", "AMD"]  # 파생 레이더 US 종목 중 보유 29종목 밖
+EXTRA_TICKERS = ["SPY", "QQQ", "DIA", "IWM", "TSLA", "COIN", "AMD"]  # 파생 레이더 US 종목 중 보유 28종목+관심 1 밖
+WATCH_ONLY_TICKERS = {"GFUZ"}  # 2026-12-21 전량 매도 — 감시 명단엔 유지, '보유' 집계에서만 제외
 CHART_HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"]
 
 
@@ -625,7 +626,10 @@ def build_radar(prev_block: dict | None, fetch_extras: bool = True) -> dict | No
     def _cnt(c):
         return f"상승근접 {c['S']}·하락근접 {c['H']}·이탈 {c['B']}·유지 {c['U']}"
 
-    summary = (f"이평선 레이더({data_date}) 보유 {len(tickers)}종목 — "
+    watch_only = sum(1 for tk in tickers if tk in WATCH_ONLY_TICKERS)
+    head = (f"보유 {len(tickers) - watch_only}종목+관심 {watch_only}" if watch_only
+            else f"보유 {len(tickers)}종목")
+    summary = (f"이평선 레이더({data_date}) {head} — "
                f"150일선 {_cnt(counts_tickers['d150'])} / 300일선 {_cnt(counts_tickers['d300'])}"
                + (f" · 지수·추가 {len(extra)}종목 보강" if extra else ""))
 
@@ -1111,7 +1115,7 @@ def main() -> int:
                    "추출한 공개 시장 신호 스냅샷. 티커·가격·추세·건수만 담고 보유 수량·평단·계좌 등 개인정보는 담지 않습니다.")
     doc["sources"] = [
         "🔌 반도체 가격 추적 — TrendForce·DRAMeXchange 공개 현물가/고정거래가 추세·피벗",
-        "📡 이평선 레이더 — 보유 29종목 + 지수·추가 7종목(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD) 150/300일·주선 위치",
+        "📡 이평선 레이더 — 보유 28종목+관심 1(총 29종목) + 지수·추가 7종목(SPY·QQQ·DIA·IWM·TSLA·COIN·AMD) 150/300일·주선 위치",
         "🗂️ 종목 뉴스_앨범 — 종목별 일별 뉴스 건수·호악재 급증(제목 유사 중복 기사 제거 후, 최근 45일 히스토리)",
         "📈 매일 증시_브리핑 — 미국장 마감 브리핑 심리 톤 vs 실제 지수·종목 흐름",
     ]

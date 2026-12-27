@@ -16,7 +16,7 @@
 
 데이터 소스 (호출 예산)
   · derivatives-radar Worker API `/api/us?symbol=SYM` · `/api/kr?symbol=SYM` (실시간 계산 결과)
-      → 섹터 대표 ETF 22개 + 보유 29종목 + 섹터 대표 종목 3개(TSLA·MCD·COIN) + 한국 3개(005930·000660·KOSDAQ)
+      → 섹터 대표 ETF 22개 + 보유 28종목+관심 1(총 29종목) + 섹터 대표 종목 3개(TSLA·MCD·COIN) + 한국 3개(005930·000660·KOSDAQ)
       → 하루 최대 57개 · `data/derivatives_cache.json` 의 같은 KST 날짜 캐시로 하루 1회만 호출한다
         (07:30·13:00·18:30 실행이 같은 날 캐시를 공유 → 실제 Worker 호출은 하루 1회).
   · derivatives-radar 공개 스냅샷 `https://derivatives-radar.pages.dev/data/predictions.json`
@@ -24,7 +24,7 @@
         public 사본이라 배포가 늦을 수 있어 1순위로 쓰지 않는다.
   · quant-investing 공개 JSON `https://tommyoon007.github.io/quant-investing/data/quant_data.json`
       → 실패 시 raw.githubusercontent.com → 로컬 형제 레포(data/quant_data.json) 순으로 폴백.
-  · stock-radar `radar.json` → 보유 29종목 목록(보유종목 공매도 잔고 조회 대상).
+  · stock-radar `radar.json` → 보유 28종목+관심 1(총 29종목) 목록(보유종목 공매도 잔고 조회 대상).
 
 실패·지연 시 안전 폴백
   · 어떤 소스가 실패해도 예외를 던지지 않는다. 해당 블록은 None/생략되고 예언자 본체 수집은 계속된다.
@@ -59,7 +59,7 @@ QUANT_RAW_URL = "https://raw.githubusercontent.com/tommyoon007/quant-investing/m
 STOCK_RADAR_URL = "https://tommyoon007.github.io/stock-radar/data/radar.json"
 
 CACHE_FILE = DATA / "derivatives_cache.json"
-WORKER_MAX_CALLS = 64       # 하루 1회(같은 KST 날짜 캐시) 상한 — ETF 22 + 보유 29 + 대표 3 + 한국 3 = 57
+WORKER_MAX_CALLS = 64       # 하루 1회(같은 KST 날짜 캐시) 상한 — ETF 22 + 보유 28+관심 1(29) + 대표 3 + 한국 3 = 57
 SHORT_TTL_DAYS = 10         # FINRA 공매도 잔고는 월 2회 공시 → 10일 캐시(같은 응답에서 재사용)
 FRESH_MAX_TRADING_DAYS = MAX_TRADING_DAYS  # 기준일이 미국 거래일 3거래일을 넘으면 stale — shadow 가상 보정(tilt_pp) 계산·표시에서 제외
 NEAR_WALL_PCT = 1.0         # 콜 벽 아래 1% 이내 = 저항 근접 / 풋 벽 위 1% 이내 = 지지 근접
@@ -744,7 +744,7 @@ def _collect_derivatives(sectors: list[dict], now: dt.datetime, errors: list[str
             "summary": block["summary"],
         }
 
-    # 10) 보유종목 블록 (stock-radar 29종목)
+    # 10) 보유종목 블록 (stock-radar 보유 28+관심 1, 총 29종목)
     holdings_out = []
     for h in holding_order:
         r = records.get(h)

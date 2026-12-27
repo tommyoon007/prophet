@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""🔗 예언자 교차 지표 소스 — mnav(마이크로스트래티지·BTC) · stock-radar(보유 29종목 이평선)
+"""🔗 예언자 교차 지표 소스 — mnav(마이크로스트래티지·BTC) · stock-radar(보유 28종목+관심 1 이평선)
 
 기존 crash_radar.py(market-crash-alert 위험지수) 연동에 더해, 다른 공개 앱의 JSON을 안전하게 읽어온다.
 실패해도 예외를 던지지 않고 None(또는 빈 요약)을 돌려줘 예언자 본체 수집·그래프가 멈추지 않게 한다.
@@ -7,7 +7,7 @@
   - mnav/data.json · mnav/ma.json · mnav/history.json
       BTC MVRV Z-Score·실현가격, 주봉 이동평균(150·300·480·500·524주 등) 현재가 위치, MSTR mNAV
   - stock-radar/data/radar.json
-      보유 29종목의 150일·300일·150주·300주선 위/아래·지지 테스트 비율
+      보유 28종목+관심 1(총 29종목)의 150일·300일·150주·300주선 위/아래·지지 테스트 비율
 
 사용: update_data.py 가 매 실행(fetch_cross_sources)에서 읽고
   - sectors.json 의 crypto 섹터(cross)·macro 섹터(cross) 및 최상위 cross_indicators
@@ -164,9 +164,11 @@ def _mnav_summary(m: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# stock-radar — 보유 29종목 이평선 위치·지지 테스트 비율
+# stock-radar — 보유 28종목+관심 1 이평선 위치·지지 테스트 비율
 # ---------------------------------------------------------------------------
 _LINES = (("d150", "150일선"), ("d300", "300일선"), ("w150", "150주선"), ("w300", "300주선"))
+# 2026-12-21 GFUZ 전량 매도 — 감시 명단(stock-radar)에는 그대로 두고 '보유' 집계에서만 뺀다.
+WATCH_ONLY_TICKERS = {"GFUZ"}
 
 
 def build_radar_cross(radar: dict | None) -> dict | None:
@@ -176,6 +178,8 @@ def build_radar_cross(radar: dict | None) -> dict | None:
     if not isinstance(tickers, dict) or not tickers:
         return None
     total = len(tickers)
+    watch_only = sum(1 for tk in tickers if tk in WATCH_ONLY_TICKERS)
+    count_total = radar.get("count") or total
     lines: dict[str, dict] = {}
     near: list[dict] = []
     rsi_vals = []
@@ -217,7 +221,9 @@ def build_radar_cross(radar: dict | None) -> dict | None:
     out = {
         "source": "stock-radar", "url": STOCK_RADAR_URL,
         "generated_at": radar.get("generated_at"), "generated_at_kst": radar.get("generated_at_kst"),
-        "count": radar.get("count") or total,
+        "count": count_total,
+        "count_held": max(count_total - watch_only, 0),
+        "count_watch_only": watch_only,
         "lines": lines,
         "near_support": near[:20],
         "near_support_total": len(near),
@@ -232,7 +238,13 @@ def build_radar_cross(radar: dict | None) -> dict | None:
 
 def _radar_summary(r: dict) -> str:
     ln = r.get("lines") or {}
-    bits = [f"보유 {r.get('count')}종목"]
+    total = r.get("count")
+    watch_only = r.get("count_watch_only") or 0
+    if total and watch_only:
+        head = f"보유 {r.get('count_held', total - watch_only)}종목+관심 {watch_only} (총 {total}종목)"
+    else:
+        head = f"보유 {total}종목"
+    bits = [head]
     for key in ("d150", "d300", "w150", "w300"):
         c = ln.get(key) or {}
         if c.get("n"):

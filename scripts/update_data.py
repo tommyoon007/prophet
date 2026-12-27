@@ -1325,7 +1325,7 @@ def main():
         eff_score = round(clamp(base_score + crash_adjust + miniapp_adjust, 0, 100), 1)
         tier = weather_tier(eff_score)
 
-        # 🔗 교차 지표 — crypto 섹터에는 mnav(MVRV Z·주봉선·mNAV), macro 섹터에는 stock-radar(보유 29종목 이평선) + 미니앱 4종 신호,
+        # 🔗 교차 지표 — crypto 섹터에는 mnav(MVRV Z·주봉선·mNAV), macro 섹터에는 stock-radar(보유 28종목+관심 1 이평선) + 미니앱 4종 신호,
         #   semiconductors 섹터에는 미니앱 `🔌 반도체 가격 추적`(DRAM·NAND 현물가 추세)
         cross_block = None
         if sid == "crypto" and mnav_cross:
@@ -1412,7 +1412,7 @@ def main():
                      "market-crash-alert — 미국 증시 폭락 조기경보 위험지수(0~100)·VIX·VVIX·HYG·금리차",
                      "mnav — BTC MVRV Z-Score·주봉선(150/300/480/500/524주)·MSTR mNAV (crypto 섹터 cross)",
                      "Deribit DVOL — BTC 옵션 내재변동성 지수(mnav ma.json 경유 · crypto 섹터 표기 참고 1줄, 점수 미반영)",
-                     "stock-radar — 보유 29종목 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
+                     "stock-radar — 보유 28종목+관심 1(총 29종목) 150일/300일/150주/300주선 위치·지지 테스트 비율 (macro 섹터 cross)",
                      "Pickle 미니앱 4종 — 🔌 반도체 현물가 추세(semiconductors 온도 보정·cross) · 📡 이평선 레이더 · 🗂️ 종목 뉴스 급증 · 📈 증시 브리핑 심리 (macro cross · miniapp_signals.json)",
                      "SEC EDGAR Form 4 — 최근 30일 임원 내부자 시장 매수(P)/매도(S) 건수",
                      "Yahoo Finance — ETF·대표종목 거래대금·가격방향 기반 20일 자금 흐름 근사치(Chaikin Money Flow)",
