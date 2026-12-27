@@ -12961,7 +12961,7 @@
         "symbol": "BTC-USD",
         "weather_score": 37.1,
         "expected_3m_pct": 0.36,
-        "expected_12m_pct": 1.5,
+        "expected_12m_pct": 1.51,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -13033,8 +13033,8 @@
           "label": "바닥 매집 의심",
           "strength": 54.0,
           "newsScore": 35.0,
-          "price5dPct": 9.39,
-          "price20dPct": 14.39
+          "price5dPct": 9.41,
+          "price20dPct": 14.41
         }
       },
       "korea": {
@@ -13191,7 +13191,7 @@
       },
       "crash_score": 23,
       "miniapp": {
-        "updated_at_kst": "2026-12-27 13:10 KST",
+        "updated_at_kst": "2026-12-27 15:03 KST",
         "semiconductor": {
           "asof": "2026-12-24",
           "signal": "하락",
@@ -13367,7 +13367,7 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-27",
-        "fetched_at": "2026-12-27T14:58:51+09:00",
+        "fetched_at": "2026-12-27T15:04:34+09:00",
         "symbol_count": 56,
         "worker_calls": 0,
         "pcr_iv_excluded": true,
@@ -13810,7 +13810,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-26 11:40 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-27T14:58:51+09:00",
+        "fetched_at": "2026-12-27T15:04:34+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
