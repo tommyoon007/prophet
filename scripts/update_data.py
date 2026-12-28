@@ -55,6 +55,7 @@ from cross_sources import (build_miniapp_cross, fetch_cross_sources, load_miniap
 from smart_money import KEY_ETF_FLOWS, collect_smart_money  # noqa: E402
 from deriv_quant_cross import (QUANT_NOTE, SHADOW_TILT_RULE, collect_deriv_quant_cross,  # noqa: E402
                                compact_derivatives_history, compact_quant_history)
+from liquidity_regime import fetch_liquidity_regime  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1136,6 +1137,13 @@ def main():
     else:
         print("  · 크래시 레이더 없음 — 애널리스트 낙관 편향 보정만 적용")
 
+    print("[1.55/3] 💧 유동성 체제 배지(표시 전용 · 점수식 미반영) 불러오는 중...")
+    liquidity_regime = None
+    try:
+        liquidity_regime = fetch_liquidity_regime(prev_doc.get("liquidity_regime"))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 유동성 체제 배지 실패(무시): {str(e)[:120]}")
+
     print("[1.6/3] 🔗 교차 지표(mnav · stock-radar) 불러오는 중...")
     cross_src = {"mnav": None, "stock_radar": None, "errors": []}
     try:
@@ -1432,6 +1440,7 @@ def main():
             news_filter=news_filter_summary,
         ),
         crash_radar=crash_radar,
+        liquidity_regime=liquidity_regime,
         cross_indicators=dict(
             updated_at=now.isoformat(timespec="seconds"),
             mnav=mnav_cross, stock_radar=radar_cross, miniapp=miniapp_cross,

@@ -1,0 +1,11 @@
+{
+ "note": "백테스트 기준 스냅샷(2026-12-28) — 유동성 레이더·market-crash-alert 공개 JSON 조회가 모두 실패할 때만 쓰는 마지막 폴백. 표시 전용(점수식 미반영). 출처: work/shadow-v2-liquidity-backtest/out/badge.json",
+ "netLiqChg13Pct": 0.44,
+ "m2YoyPct": 6.16,
+ "sofrIorBMa5Bp": 3.6,
+ "netLiqDate": "2026-12-16",
+ "sofrDate": "2026-12-24",
+ "m2Date": "2026-11-01",
+ "asOf": "2026-12-28",
+ "state": "중립"
+}

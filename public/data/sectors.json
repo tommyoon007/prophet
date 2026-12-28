@@ -33784,5 +33784,22 @@
     "note": "직교 신호만: 옵션 벽 거리·추정 GEX·공매도 5단계. 스마트머니의 MarketData.app PCR·IV와 겹치는 PCR·IV·Max Pain·예측확률은 가져오지 않았고, 점수에는 반영하지 않는다(shadow)."
    }
   }
- ]
+ ],
+ "liquidity_regime": {
+  "state": "중립",
+  "netLiqChg13Pct": 0.44,
+  "m2YoyPct": 6.16,
+  "sofrIorBMa5Bp": 3.6,
+  "netLiqDate": "2026-12-16",
+  "sofrDate": "2026-12-24",
+  "m2Date": "2026-11-01",
+  "asOf": "2026-12-24",
+  "dataAsOf": "2026-12-28",
+  "source": "유동성 레이더 (tommyoon007/liquidity-radar)",
+  "source_url": "https://tommyoon007.github.io/liquidity-radar/data/liquidity.json",
+  "fallback": false,
+  "rule": "확장: NET_LIQ 13주 ≥ +2.0% & M2 YoY ≥ +2.0% & SOFR−IORB MA5 < 0bp · 경색: NET_LIQ 13주 ≤ −2.0% | SOFR−IORB MA5 ≥ +10bp | M2 YoY < 0% · 중립: 그 외",
+  "note": "표시 전용 유동성 체제 배지 — 매매 지시 아님 · 점수식 미반영 · 2014~2026 백테스트 기준",
+  "updated_at": "2026-12-29T04:55:01+09:00"
+ }
 }

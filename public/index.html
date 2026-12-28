@@ -511,6 +511,27 @@
          ' — 미국 증시 폭락 위험지수(0~100)가 높을수록 예언자의 3개월 미래 곡선과 기상 온도에 거시 리스크 드래그가 비례해 반영됩니다.</div>';
     return h + '</div>';
   }
+  // 💧 유동성 체제 배지(확장/중립/경색) — 표시 전용 · 점수식 미반영 · 2014~2026 백테스트 기준
+  function liquidityRegimeHtml(){
+    var lr = DATA && DATA.liquidity_regime;
+    if(!lr || !lr.state) return "";
+    var col = lr.state === "확장" ? "#3ddc97" : lr.state === "경색" ? "#ff5c6c" : "#ffc857";
+    var bits = [];
+    if(lr.netLiqChg13Pct != null && !isNaN(lr.netLiqChg13Pct)) bits.push("NET_LIQ 13주 " + pct(lr.netLiqChg13Pct, 1));
+    if(lr.m2YoyPct != null && !isNaN(lr.m2YoyPct)) bits.push("M2 YoY " + pct(lr.m2YoyPct, 1));
+    if(lr.sofrIorBMa5Bp != null && !isNaN(lr.sofrIorBMa5Bp)){
+      var sf = Number(lr.sofrIorBMa5Bp);
+      bits.push("SOFR−IORB " + (sf > 0 ? "+" : sf < 0 ? "−" : "") + Math.abs(sf).toFixed(1) + "bp");
+    }
+    bits.push("참고용");
+    var tip = "유동성 체제 배지(표시 전용) — " + (lr.note || "매매 지시 아님 · 점수식 미반영 · 2014~2026 백테스트 기준") +
+      " | 규칙: " + (lr.rule || "") + " | 기준일 " + (lr.asOf || "—") + " · 출처 " + (lr.source || "—") + (lr.fallback ? " (폴백)" : "") +
+      " | 지표 기준일 NET_LIQ " + (lr.netLiqDate || "—") + " · SOFR " + (lr.sofrDate || "—") + " · M2 " + (lr.m2Date || "—");
+    var h = '<div class="pills" title="' + esc(tip) + '">';
+    h += '<span class="pill" style="border-color:' + col + '88;color:' + col + '">💧 유동성 체제: ' + esc(lr.state) + ' (' + esc(bits.join(" · ")) + ')</span>';
+    h += '<span class="pill" style="font-size:10.5px;color:var(--tx3)">매매 지시 아님 · 점수식 미반영 · 2014~2026 백테스트 기준' + (lr.asOf ? ' · 기준 ' + esc(lr.asOf) : '') + (lr.fallback ? ' · 폴백' : '') + '</span>';
+    return h + '</div>';
+  }
   function fmtUsdB(v){
     if(v == null || isNaN(v)) return "—";
     var n = Number(v);
@@ -757,6 +778,7 @@
     for(var t = 0; t < 5; t++) if(counts[t]) h += '<span class="pill" style="border-color:' + TIER_COLORS[t] + '55;color:' + TIER_COLORS[t] + '">' + tierNames[t] + " " + counts[t] + '</span>';
     h += '</div>';
     h += crashStripHtml();
+    h += liquidityRegimeHtml();
     var dsum = DATA.divergence_summary;
     if(dsum){
       var dps = [];
