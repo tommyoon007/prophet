@@ -10909,8 +10909,8 @@
             "pt_raises": 3,
             "pt_lowers": 2,
             "target_change_pct": 8.37,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -10994,8 +10994,8 @@
             "pt_raises": 0,
             "pt_lowers": 1,
             "target_change_pct": -6.67,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11071,8 +11071,8 @@
             "pt_raises": 0,
             "pt_lowers": 0,
             "target_change_pct": null,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11148,8 +11148,8 @@
             "pt_raises": 6,
             "pt_lowers": 0,
             "target_change_pct": 7.83,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11225,8 +11225,8 @@
             "pt_raises": 2,
             "pt_lowers": 0,
             "target_change_pct": 6.05,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11302,8 +11302,8 @@
             "pt_raises": 5,
             "pt_lowers": 2,
             "target_change_pct": 4.85,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11379,8 +11379,8 @@
             "pt_raises": 2,
             "pt_lowers": 13,
             "target_change_pct": -7.27,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11464,8 +11464,8 @@
             "pt_raises": 1,
             "pt_lowers": 1,
             "target_change_pct": -1.8,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11541,8 +11541,8 @@
             "pt_raises": 2,
             "pt_lowers": 2,
             "target_change_pct": 0.8,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11626,8 +11626,8 @@
             "pt_raises": 11,
             "pt_lowers": 2,
             "target_change_pct": 6.02,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11703,8 +11703,8 @@
             "pt_raises": 1,
             "pt_lowers": 0,
             "target_change_pct": 4.85,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11780,8 +11780,8 @@
             "pt_raises": 1,
             "pt_lowers": 0,
             "target_change_pct": 7.22,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11857,8 +11857,8 @@
             "pt_raises": 0,
             "pt_lowers": 0,
             "target_change_pct": 0.0,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -11934,8 +11934,8 @@
             "pt_raises": 6,
             "pt_lowers": 0,
             "target_change_pct": 12.28,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12011,8 +12011,8 @@
             "pt_raises": 1,
             "pt_lowers": 4,
             "target_change_pct": -2.6,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12088,8 +12088,8 @@
             "pt_raises": 5,
             "pt_lowers": 1,
             "target_change_pct": 4.65,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12173,8 +12173,8 @@
             "pt_raises": 2,
             "pt_lowers": 1,
             "target_change_pct": -2.56,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12250,8 +12250,8 @@
             "pt_raises": 1,
             "pt_lowers": 25,
             "target_change_pct": -14.8,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12327,8 +12327,8 @@
             "pt_raises": 2,
             "pt_lowers": 0,
             "target_change_pct": 8.19,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12404,8 +12404,8 @@
             "pt_raises": 0,
             "pt_lowers": 5,
             "target_change_pct": -19.48,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12481,8 +12481,8 @@
             "pt_raises": 1,
             "pt_lowers": 1,
             "target_change_pct": 3.65,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12558,8 +12558,8 @@
             "pt_raises": 1,
             "pt_lowers": 0,
             "target_change_pct": 7.69,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12635,8 +12635,8 @@
             "pt_raises": 1,
             "pt_lowers": 2,
             "target_change_pct": -0.86,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12712,8 +12712,8 @@
             "pt_raises": 1,
             "pt_lowers": 0,
             "target_change_pct": 12.06,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12797,8 +12797,8 @@
             "pt_raises": 0,
             "pt_lowers": 0,
             "target_change_pct": null,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12874,8 +12874,8 @@
             "pt_raises": 2,
             "pt_lowers": 4,
             "target_change_pct": -9.82,
-            "window_start": "2026-11-27",
-            "window_end": "2026-12-27",
+            "window_start": "2026-11-28",
+            "window_end": "2026-12-28",
             "window_fallback": false
           }
         },
@@ -12960,8 +12960,8 @@
         "price": 49721.95,
         "symbol": "BTC-USD",
         "weather_score": 37.1,
-        "expected_3m_pct": 0.39,
-        "expected_12m_pct": 1.64,
+        "expected_3m_pct": 0.33,
+        "expected_12m_pct": 1.41,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -13031,18 +13031,18 @@
         "divergence": {
           "flag": "accumulation",
           "label": "바닥 매집 의심",
-          "strength": 54.0,
+          "strength": 46.6,
           "newsScore": 35.0,
-          "price5dPct": 3.9,
-          "price20dPct": 7.42
+          "price5dPct": 1.39,
+          "price20dPct": 4.83
         }
       },
       "korea": {
         "price": 5223.44,
         "symbol": "^KS11",
         "weather_score": 43.3,
-        "expected_3m_pct": 0.78,
-        "expected_12m_pct": 3.33,
+        "expected_3m_pct": 0.76,
+        "expected_12m_pct": 3.24,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -13059,11 +13059,11 @@
           "insider": null,
           "flow": {
             "symbol": "^KS11",
-            "flow_20d_usd_b": -0.189,
-            "flow_ratio_20d_pct": -0.8,
-            "volume_ratio_20d": 0.84,
-            "price_20d_pct": 11.4,
-            "direction": "중립"
+            "flow_20d_usd_b": -1.152,
+            "flow_ratio_20d_pct": -5.1,
+            "volume_ratio_20d": 0.82,
+            "price_20d_pct": 5.5,
+            "direction": "유출"
           },
           "earnings": null,
           "analyst": null
@@ -13083,17 +13083,17 @@
         "divergence": {
           "flag": "accumulation",
           "label": "바닥 매집 의심",
-          "strength": 54.3,
+          "strength": 47.1,
           "newsScore": 32.5,
-          "price5dPct": 1.8,
-          "price20dPct": 11.69
+          "price5dPct": 0.72,
+          "price20dPct": 10.11
         }
       }
     },
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $49,298 · MVRV Z -0.00 (12-26) · 150주선 -39.2% 아래 · 480주선 +22.2% 위 · MSTR mNAV 1.02",
+        "summary": "BTC $49,298 · MVRV Z -0.00 (12-26) · 150주선 -39.2% 아래 · 480주선 +22.2% 위 · MSTR mNAV 1.04",
         "mvrv_z": -0.004,
         "mvrv_date": "2026-12-26",
         "btc_price": 49297.64,
@@ -13130,8 +13130,8 @@
             "above": true
           }
         },
-        "mstr_mnav": 1.0207,
-        "mstr_mnav_date": "2026-12-27",
+        "mstr_mnav": 1.0388,
+        "mstr_mnav_date": "2026-12-28",
         "btc_holdings": 855000,
         "adso": 480.293,
         "fdso": 454.682
@@ -13367,9 +13367,9 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-28",
-        "fetched_at": "2026-12-28T01:29:15+09:00",
+        "fetched_at": "2026-12-28T11:17:11+09:00",
         "symbol_count": 56,
-        "worker_calls": 56,
+        "worker_calls": 0,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -13678,6 +13678,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "AMSC",
+            "level": 4,
+            "as_of": "2026-11-30"
+          },
+          {
             "symbol": "AMZN",
             "level": 1,
             "as_of": "2026-12-15"
@@ -13791,6 +13796,11 @@
             "symbol": "V",
             "level": 3,
             "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "XRPN",
+            "level": 2,
+            "as_of": "2026-11-30"
           }
         ],
         "shadow": true,
@@ -13800,7 +13810,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-26 11:40 KST",
         "as_of": "2026-12-24",
-        "fetched_at": "2026-12-28T01:29:15+09:00",
+        "fetched_at": "2026-12-28T11:17:11+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
