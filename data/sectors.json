@@ -2,8 +2,8 @@
  "meta": {
   "app": "🔮 예언자",
   "version": "1.0",
-  "updated_at": "2026-12-29T13:15:42+09:00",
-  "updated_at_kst": "2026-12-29 13:15 KST",
+  "updated_at": "2026-12-29T13:23:07+09:00",
+  "updated_at_kst": "2026-12-29 13:23 KST",
   "data_asof": "2026-12-28",
   "sources": [
    "Yahoo Finance (yfinance) — 시세·기술지표·밸류에이션·애널리스트 전망",
@@ -90,14 +90,14 @@
   "sector_count": 29,
   "news_filter": {
    "sectors": 29,
-   "collected": 2138,
+   "collected": 2142,
    "kept": 883,
-   "filtered_out": 1255,
+   "filtered_out": 1259,
    "filtered_old": 0,
-   "filtered_low_trust": 419,
+   "filtered_low_trust": 418,
    "filtered_clickbait": 32,
-   "filtered_duplicate": 35,
-   "over_limit": 769,
+   "filtered_duplicate": 36,
+   "over_limit": 773,
    "fallback_sectors": [],
    "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
   }
@@ -133,7 +133,7 @@
   "obs_age_trading_days": 1,
   "updated_at": "2026-12-29T03:43:44+00:00",
   "updated_at_kst": "2026-12-29 12:43 KST",
-  "fetched_at": "2026-12-29T13:12:43+09:00",
+  "fetched_at": "2026-12-29T13:20:06+09:00",
   "live": true,
   "stale": false,
   "stale_reason": null,
@@ -154,15 +154,15 @@
   "fallback": false,
   "rule": "확장: NET_LIQ 13주 ≥ +2.0% & M2 YoY ≥ +2.0% & SOFR−IORB MA5 < 0bp · 경색: NET_LIQ 13주 ≤ −2.0% | SOFR−IORB MA5 ≥ +10bp | M2 YoY < 0% · 중립: 그 외",
   "note": "표시 전용 유동성 체제 배지 — 매매 지시 아님 · 점수식 미반영 · 2014~2026 백테스트 기준",
-  "updated_at": "2026-12-29T13:12:43+09:00"
+  "updated_at": "2026-12-29T13:20:06+09:00"
  },
  "cross_indicators": {
-  "updated_at": "2026-12-29T13:15:42+09:00",
+  "updated_at": "2026-12-29T13:23:07+09:00",
   "mnav": {
    "source": "mnav",
    "data_url": "https://tommyoon007.github.io/mnav/data.json",
    "ma_url": "https://tommyoon007.github.io/mnav/ma.json",
-   "fetched_at": "2026-12-29T13:12:44+09:00",
+   "fetched_at": "2026-12-29T13:20:07+09:00",
    "updated_at": "2026-12-28T21:51:06.692161+00:00",
    "as_of": "2026-12-21",
    "btc_holdings": 855000,
@@ -448,7 +448,7 @@
    "avg_rsi": 55.0,
    "rsi_overbought": 1,
    "rsi_oversold": 1,
-   "fetched_at": "2026-12-29T13:12:44+09:00",
+   "fetched_at": "2026-12-29T13:20:07+09:00",
    "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 22/24(92%)·지지테스트 1 · 평균 RSI 55.0"
   },
   "miniapp": {
@@ -597,7 +597,7 @@
     "summary": "종목 뉴스 앨범(기준 2026-12-29, 최근 10일): 추적 29종목 · 급증 7종목 · 중복 기사 105건 제거 · 당일 DIS 9건(호재 우위)",
     "stale": false
    },
-   "fetched_at": "2026-12-29T13:12:44+09:00",
+   "fetched_at": "2026-12-29T13:20:07+09:00",
    "summary": "반도체 현물 2026-12-29: 하락 (점수 -1.00) · DDR5 하락 (-6.4%·-1회 연속) · DDR4 하락 (-5.6%·-1회 연속) · NAND 데이터 12-21 기준(노후) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-29) 심리 '혼조' (-0.14) · 지수 평균 -0.25% · VIX +4.1% · 일치 · 매크로 ETF 자금 유입(+130.8B$) | 종목 뉴스 앨범(기준 2026-12-29, 최근 10일): 추적 29종목 · 급증 7종목 · 중복 기사 105건 제거 · 당일 DIS 9건(호재 우위)"
   },
   "derivatives": {
@@ -606,7 +606,7 @@
    "worker_api": "https://derivatives-radar-api.tommyoon007.workers.dev/api/us?symbol=...",
    "snapshot_url": "https://derivatives-radar.pages.dev/data/predictions.json",
    "snapshot_updated_at": "2026-12-29T03:56:29.202Z",
-   "fetched_at": "2026-12-29T13:12:44+09:00",
+   "fetched_at": "2026-12-29T13:20:07+09:00",
    "as_of_max": "2026-12-29",
    "symbol_count": 56,
    "worker_calls": 0,
@@ -1451,7 +1451,7 @@
    "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
    "generated_at": "2026-12-29 08:02 KST",
    "as_of": "2026-12-28",
-   "fetched_at": "2026-12-29T13:12:44+09:00",
+   "fetched_at": "2026-12-29T13:20:07+09:00",
    "universe": 545,
    "weights_default": {
     "quality": 40,
@@ -1612,12 +1612,8 @@
      "lead_score": 66.22
     }
    ],
-   "top5_new": [
-    "CVX"
-   ],
-   "top5_out": [
-    "JBL"
-   ],
+   "top5_new": [],
+   "top5_out": [],
    "leader_changed": false,
    "sector_avgs": {
     "에너지": {
@@ -2090,17 +2086,13 @@
     "EOG",
     "CVX"
    ],
-   "top5_new": [
-    "CVX"
-   ],
-   "top5_out": [
-    "JBL"
-   ],
+   "top5_new": [],
+   "top5_out": [],
    "leader_changed": false
   }
  },
  "smart_money": {
-  "updated_at": "2026-12-29T04:14:31+00:00",
+  "updated_at": "2026-12-29T04:21:53+00:00",
   "window_days": 30,
   "etf_flows": {
    "XLK": {
@@ -2391,7 +2383,7 @@
    }
   },
   "options": {
-   "updated_at": "2026-12-29T13:13:55+09:00",
+   "updated_at": "2026-12-29T13:21:19+09:00",
    "cache_date": "2026-12-29",
    "source": "MarketData.app — 만기목록(/options/expirations) → 대표 월물 1개 만기 체인(/options/chain?expiration=) · 풋/콜 PCR·평균 IV",
    "api_key_available": true,
@@ -2400,13 +2392,13 @@
    "daily_call_budget": 52,
    "unique_symbols": 26,
    "quota_headers_first": {
-    "remaining": 98717,
+    "remaining": 97489,
     "limit": 100000,
     "consumed": 1,
     "reset": 1798554600
    },
    "quota_headers_last": {
-    "remaining": 97490,
+    "remaining": 96262,
     "limit": 100000,
     "consumed": 19,
     "reset": 1798554600
@@ -2427,7 +2419,7 @@
   "note": "스마트머니 — SEC EDGAR Form 4(재량 시장 매수 P·매도 S, 최근 30일 — Rule 10b5-1 자동계획·$25k 미만 제외) · 섹터 대표 ETF·종목 20일 누적 달러 자금 흐름(고가·저가·종가·거래량 기반 Chaikin Money Flow) · yfinance 실적 서프라이즈·애널리스트 목표가/등급 변경 · MarketData.app 옵션 체인(섹터 대표 ETF 만기목록→대표 월물 20~45일 1개, 풋/콜 PCR·평균 IV, 총 OI 2,000 미만 thin·중립). 29개 산업군 각각의 smart_money 필드와 forecast_history.json 스냅샷에 저장됩니다."
  },
  "divergence_summary": {
-  "updated_at": "2026-12-29T13:15:42+09:00",
+  "updated_at": "2026-12-29T13:23:07+09:00",
   "rule": "뉴스 심리(0~100, AI 해석 뉴스 impact 가중 평균: 실질 호재 +2 ~ 실질 악재 −2)와 주가 모멘텀(대표 ETF·종목의 5거래일·1개월 수익률)을 비교합니다. 뉴스 42 이하(악재 우위)인데 5일 −0.5% 이상· 1개월 −2% 이상으로 버티면 '바닥 매집 의심', 뉴스 58 이상(호재 우위)인데 5일 +0.5% 이하· 1개월 +2% 이하로 둔화하면 '고점 물량 소화 주의'입니다.",
   "accumulation": [
    {
@@ -2504,8 +2496,8 @@
     "label": "바닥 매집 의심",
     "strength": 49.0,
     "newsScore": 37.5,
-    "price5dPct": 4.58,
-    "price20dPct": 3.68,
+    "price5dPct": 4.63,
+    "price20dPct": 3.74,
     "note": "악재 속 주가 버팀 — 뉴스 심리 38점인데 주가 5일 +4.6%·1개월 +3.7% (세력 매집 의심)"
    }
   ],
@@ -2846,6 +2838,15 @@
    ],
    "raw_news": [
     {
+     "title": "Fervo Energy Brings Two More Utah Geothermal Plants Online Early - Crude Oil Prices Today | OilPrice.com",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcy1adFpDYVY0anZlN2dhR2JMT0hIVC1KSHJlWHhVNUtsRTB0UGJvUTh6bm1iWEhMbXRabFVCSWl5d1JEUlA0MnhCNWd0a19YSVlka0J1OUpXVG52aGIwNDNWUS1rbXI3SjlSTnNUT3k1V0FvOGRKd2tzaDZ1d01TOURJMW1DS3pKVjBWWFRuc3hkSjRHRE0wckhYTE1ZN21odlF1M01B0gGrAUFVX3lxTE5QNFpRUG80Q3RDYUF4Z055cmVGeTRvRjlJdVhxU005WkJLRTJhNHNVQmRlRW9yX0dpU3B3dGVBck9WdnNqMEoxV3BWQlBCaHV4bnJ6eFdmSUNoNW5TQTBSQ1Z6cUJfOEp0YTNZeGM1NFJXNlAyZW1uNG16d3lSUTQ4M080b2JZdXZadnRsY055N184OXJyM0RfMkFxMzBtSENiRjZSWmxqRFpKRQ?oc=5",
+     "source": "Crude Oil Prices Today | OilPrice.com",
+     "published": "2026-12-29T13:00+09:00",
+     "published_utc": "2026-12-29T04:00:00+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "산업부 “내년 1월까지 원유 도입물량 전년 평균 대비 90% 확보” - M이코노미뉴스",
      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ENWhFaDhoLTVRLS1IZG9waEZJYzU2LUhmblotOVY3RHBxNzBzNDNGb2pKMEJvaTBQcnZ2d0hZQXhpbjAxWHEzbnlIYXRSRXloc0o4MEcxMVI4NkZuLThaVnVDd05aWUE?oc=5",
      "source": "M이코노미뉴스",
@@ -3071,15 +3072,6 @@
      "trust": "standard"
     },
     {
-     "title": "국제유가, 미국 쿠바공습에 하락⋯WTI 1%대 내려 배럴당80달러 밑으로 - 포커스온경제",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE82X2NheWp6TzQwcTh5RGM4SllFWUxyNHFHNjRUblBlM2JLdFBJOUN6X2FMXzV4eVVJdjhnRThOTkF5endpMllwWjVsZEswTXdHc0QyeDg5ZjRkQUp3dW5USw?oc=5",
-     "source": "포커스온경제",
-     "published": "2026-12-29T07:18+09:00",
-     "published_utc": "2026-12-28T22:18:20+00:00",
-     "lang": "ko",
-     "trust": "standard"
-    },
-    {
      "title": "국제유가, 미국의 쿠바 공격에도 시선은 이란에‥WTI 1.3%↓ - MBC 뉴스",
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLR0pqWFQ1UElyLVNUWGp2MnFjU2xySmFwVEFXUVBOTEctcEpRSWJXTXJuUWF4S3M4djNUOV9zMnhHVDBvM2p2UzA4bUxzNk1XN1p5RGR5SXZJR3IzMTlMOGd5SW9wei1obmhpQTk3a21CbG5FZGfSAXZBVV95cUxOMnVYZ09tX0JNYVlxLXBLQ3J1bUlhdTUxbXFEVGtKZ0c3U1FjSHpzdzQtOHV2eHFZQ2Rkcmp6U3NfQU1rblMyN0lUWldwaE1MSkJnY2YwN1hnS190NEdzcGZtMlBtejJCaGNnSEF1ckZLQk9fY0xR?oc=5",
      "source": "MBC 뉴스",
@@ -3171,14 +3163,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 116,
+    "collected": 117,
     "kept": 36,
-    "filtered_out": 80,
+    "filtered_out": 81,
     "filtered_old": 0,
     "filtered_low_trust": 10,
     "filtered_clickbait": 1,
     "filtered_duplicate": 3,
-    "over_limit": 66,
+    "over_limit": 67,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -3420,7 +3412,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLE",
@@ -3527,7 +3519,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "에너지",
@@ -3627,10 +3619,7 @@
     },
     "summary": "에너지 평균 62.3 (22종목) | 상위 PSX 80.1 · VLO 79.5 · APA 78.9 | 구성종목 XOM 65.3 · CVX 70.0 · OXY 67.5",
     "shadow": true,
-    "note": "퀀트투자 참고(shadow·점수 미반영): 이평선·RSI·MACD 등 기술 지표가 예언자와 겹쳐 점수에 더하지 않는다. GICS 대분류 평균(기본 가중 퀄리티 40·모멘텀 35·어닝 25), 상위 종목, 「한박자 선행」 TOP 5/10 과 순위 변동만 기록한다.",
-    "top5_new": [
-     "CVX"
-    ]
+    "note": "퀀트투자 참고(shadow·점수 미반영): 이평선·RSI·MACD 등 기술 지표가 예언자와 겹쳐 점수에 더하지 않는다. GICS 대분류 평균(기본 가중 퀄리티 40·모멘텀 35·어닝 25), 상위 종목, 「한박자 선행」 TOP 5/10 과 순위 변동만 기록한다."
    }
   },
   {
@@ -4529,7 +4518,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLB",
@@ -4588,7 +4577,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "소재",
@@ -5619,7 +5608,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLI",
@@ -5678,7 +5667,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "산업재",
@@ -5983,12 +5972,12 @@
      "revenue_growth_pct": 4.4,
      "eps_growth_pct": 2.4,
      "profit_margin_pct": 27.2,
-     "target_mean": 118.73,
-     "target_upside_pct": 4.2,
+     "target_mean": 118.5,
+     "target_upside_pct": 4.0,
      "target_high": 150.0,
      "target_low": 96.0,
      "recommendation": "hold",
-     "analysts": 15,
+     "analysts": 16,
      "dividend_yield_pct": 418.0,
      "beta": 0.78,
      "market_cap": 40553295872,
@@ -6472,7 +6461,7 @@
        "pt_lowers_30d": 0,
        "target_change_pct_30d": 7.95,
        "target_revisions_30d": 2,
-       "consensus_upside_pct": 4.2,
+       "consensus_upside_pct": 4.0,
        "latest_action_date": "2026-12-07"
       }
      },
@@ -6559,7 +6548,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLI",
@@ -6618,7 +6607,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "산업재",
@@ -7538,7 +7527,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IYT",
@@ -7596,7 +7585,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "산업재",
@@ -8671,7 +8660,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLY",
@@ -8778,7 +8767,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "경기소비재",
@@ -9202,15 +9191,6 @@
    ],
    "raw_news": [
     {
-     "title": "Why AB Fashion And Retail (NSEI:ABFRL) Bears Were Right Before A 58% Drop - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQVhaQS1Cdy1FbU1wdzlGa3RJTzNqakItbWxIWHRiOVY2bEQ4d0ktR1lNVFU0aU5kSlZqOWdnUlhNQWR5ZXhsUWxWTHZPdkxKMWpHREdqSXdDTF9Lb25lNTJGQVZBcTM4bnRjcWZWemVWSUhHRkp3U2hYOHVickZZcmxGU2E1T3FiLXJjQWdCbFNwZVB3TWc?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-29T11:06+09:00",
-     "published_utc": "2026-12-29T02:06:00+00:00",
-     "lang": "en",
-     "trust": "trusted"
-    },
-    {
      "title": "Japanese fashion retailer Uniqlo wins back South Korean shoppers 7 years after boycott - The Straits Times",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNanp3Q2plaWlvTTlCbVBDaXBLWU1QdVdTR0ZvQ0xpa3NsUnVhNjBVeGthSEFzUTk4enJEU2FoTEgxNkVBNXpqQTVHS3puZTl3bWhFbkkydFg1dWsxTHlWODBQaG1CcjdPNEN3MHJaakxqc1FBNE0zWVJJdDFZUXhEYjBMMVRva2ZPRnRvODBFVlJFdTF6VTlWTlpJUUtfWmM1N3o2U0NrQ3pNSzlONkw5UHptSi1TaXhVNUZ5d29YSFV5UQ?oc=5",
      "source": "The Straits Times",
@@ -9524,6 +9504,15 @@
      "published_utc": "2026-12-27T12:00:00+00:00",
      "lang": "en",
      "trust": "standard"
+    },
+    {
+     "title": "Best extended Boxing Day sales in Canada — these deals from Amazon, Michael Kors, Walmart, Arc'teryx & more are still going strong - Yahoo Lifestyle Canada",
+     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOMnZyMms4UFh3RzkyVEdPdHliMkxER040WDFCWlM4U3I0dUJ0alE0bHBXREFNRU9CWGU4TXI3YmpJa3ZWSWpDWXI1SFlFUDlMdGhvZDN3OVV1cVJXajQ1SGFfWWxKYjZONjhzazFRZ2lBWTA1azR2aWRLM2h1RFZyaGNEZG9KY2JCcHVEc1ZEc2YtSzUtR216Tm4ydXBXQS1uVXh2UUFURjhsM3NpbTF4ZnMtUUszRmFIQXJWdVdxMUN1MVNkOVBxM2M1SjJMSE9IV3V6TEFERE9UNW1j?oc=5",
+     "source": "Yahoo Lifestyle Canada",
+     "published": "2026-12-27T20:44+09:00",
+     "published_utc": "2026-12-27T11:44:46+00:00",
+     "lang": "en",
+     "trust": "standard"
     }
    ],
    "raw_news_meta": {
@@ -9531,10 +9520,10 @@
     "kept": 36,
     "filtered_out": 36,
     "filtered_old": 0,
-    "filtered_low_trust": 22,
+    "filtered_low_trust": 23,
     "filtered_clickbait": 0,
     "filtered_duplicate": 0,
-    "over_limit": 14,
+    "over_limit": 13,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -9779,7 +9768,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLY",
@@ -9837,7 +9826,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "경기소비재",
@@ -10755,7 +10744,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLY",
@@ -10862,7 +10851,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "경기소비재",
@@ -11277,6 +11266,15 @@
    ],
    "raw_news": [
     {
+     "title": "Save up to 20% on gift cards from Uber, Grubhub, more at Amazon - Mashable",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMXV3RkdvRm5yUkdKbXhGYmZUTnRjN0VEMDQyWGlYUkVTcnlRaGtScmd6R0MteGk2ZGhNX0dHMXlyMWhPLVFVS1BZZV9CNi04dGowMWg4TWtaVmV5T0FtaDZsUmhnUUdOb08zSXc2V0pHZU5wZjB1MVhWdFhPNTh2RWRFc2U5dkphdWJVT3RIaHZUZEJsZmtSWmJHdw?oc=5",
+     "source": "Mashable",
+     "published": "2026-12-29T11:28+09:00",
+     "published_utc": "2026-12-29T02:28:18+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "Ulta Beauty, Birkenstock and Steve Madden Join TikTok Shop as Creators Drive $1B Holiday Frenzy - Fashion Times UK",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRC1qMWtLd1BwUjRnNDJYc0tSNHVNdC1aT0FndTlBaUhjUktrYjBDeEtCMWdjNGFXWG41aktiaG5LMURkcVQ4TmNzdkZZOGVGWlRzbnppRXhRR2hkM3JqSG5Hby1zUVhBSkYySFZtdTZFdkdKX2tNS1c2cTMzdzdZc1NFVGpkakctQjliay1Ccw?oc=5",
      "source": "Fashion Times UK",
@@ -11513,15 +11511,6 @@
     {
      "title": "Best Black Friday home improvement deals: DeWalt, Dreo, Govee, and more - Mashable",
      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAxNWhhV0ZQY2daRk0xbU8wQzU5S0Q2NXNhZ1RyV1ZkLUhpWUJiaHlaUzVITmt3ZUk4eExmaUpuNFdsZUJHTnJhUlRoRW9xTXA2MHZyclVfOE1OWlZhMXBvZVA1Y0N5QVZpWWc3VG5EUGY5YWRDY1dSYWVpaw?oc=5",
-     "source": "Mashable",
-     "published": "2026-12-28T17:00+09:00",
-     "published_utc": "2026-12-28T08:00:00+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "Ruggable Labor Day sale 2026: Take up to 40% off rugs for all rooms - Mashable",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1Ta0xOb0E5OG5tQjNkQVBEZ1Q3OTZBRVdMZTJSYldJR1ZuamtmN1E4eURoZzBLTmRzMmQteTRuWFhwNFEyeDcxWVVjNk03UGRZMFFtbkZsQ0p3SEU0MHhTV0lndmQ5cjRScWZydTh3Z3lSaEU?oc=5",
      "source": "Mashable",
      "published": "2026-12-28T17:00+09:00",
      "published_utc": "2026-12-28T08:00:00+00:00",
@@ -11852,7 +11841,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XRT",
@@ -11961,7 +11950,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "경기소비재",
@@ -12560,15 +12549,6 @@
      "trust": "standard"
     },
     {
-     "title": "From party dips to frozen pizza: 8 grocery store foods we ranked in 2026 - Cleveland.com",
-     "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSEZiMkEtYUpQUGZpVXVGTVFzUWlvekxwU2x6ajMwYXdaTEZ1OFBEQUkyUXpDZTFBVVpkNXF4cmRqVUl5eGs4NEl5TWlFeWhZSHc1Sjg0REhxV09LUFBWWXlERWQ0WUVNYkF0WjRpekgxc3NzYnBVb0ZZeE1iY3hhQ2lTTWpyR191N3JrMFIxdVF3dmRac3N4clczbDBiRUpha2pldjhudnRkbzctc0tfbTJSalh2eUVMaVJHekJudUNXMEtWMjJ2RU1obnBtOUU?oc=5",
-     "source": "Cleveland.com",
-     "published": "2026-12-29T00:01+09:00",
-     "published_utc": "2026-12-28T15:01:00+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
      "title": "Amid economic struggles, Iran promises salary increase for public employees - The Jerusalem Post",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83TUtiR1BUMzNYN3p2clJIVXU1a1dtUDZpU0cxb2JCeHBaYktyN1ZMalp5VFJOUTJLeXE5YVVxbURZOE92alJ3czMtdW15UXk2QnlaZUZMZkRaSEo4YkNGVlh3d0xkM2NKU2c?oc=5",
      "source": "The Jerusalem Post",
@@ -12592,6 +12572,15 @@
      "source": "NewsBreak: Local News & Alerts",
      "published": "2026-12-28T22:45+09:00",
      "published_utc": "2026-12-28T13:45:53+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
+     "title": "Hawaii loses its only location of Japanese grocery chain after more than 9 years - NewsBreak: Local News & Alerts",
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdl9NNUxxQzdvVDdUdVMzdEt3bFFnd010RExfRkhtN3NuS3E4Y1l3dUtKa2xvVml6R3BONVhZN1E5WXJXVUxkN2lRc05GQkZRS2x2ZVdFd0c2M1RZS0p4dzNZU3FONFZsUEdxOGZWUDZmM3NyUVp6RE5WUFNXUTRnUGdsM2c0NHptaWdTVEU5bGhKYzlBWWQ5MnA4NU42amFCQkozQUV0eUtNc1pqT0cw?oc=5",
+     "source": "NewsBreak: Local News & Alerts",
+     "published": "2026-12-28T22:27+09:00",
+     "published_utc": "2026-12-28T13:27:31+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -12704,6 +12693,15 @@
      "trust": "standard"
     },
     {
+     "title": "Local News & Breaking News - Find out what’s happening in your neighborhood and across the country - NewsBreak: Local News & Alerts",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50aXpFUktPZHowQTVWV0FNQWZTLXpzLWppeEhvcHUxSS1LTEgwblJtbFc0em1DLW9aQ25VWDh5d25LVGZXQXRJdWRXSkpLMEp2SThIMnUxZ3NvTnV5Nmd3cmdQWUlLek9vdWloTzE2MDg?oc=5",
+     "source": "NewsBreak: Local News & Alerts",
+     "published": "2026-12-28T01:58+09:00",
+     "published_utc": "2026-12-27T16:58:04+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "Three popular food spots leaving Universal Studios Hollywood’s CityWalk - NewsBreak: Local News & Alerts",
      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPY2FVeXczZDluLWFmb2VOVm5DMk1hWDJBbTZFRE4tR3JHUjZJbzhHcGNjeFFzTEdyM2k2UDdGNlZoTTFpUm9iUlR5aDhWTC0ySTNPcUpKTjZtVXE5N3FFdDg4bnVQSzVhMDdYckhubU9hdkdUWk4tQUNiMmxlODhJUnhFU2NVY2Y1Y3JBcnFVLXFNeGNBWWtPaFZXSUt0WUd5RHItNGtGb0M2dzF3X1RDYUVfY3k1Y0J0OHNSZC03MVhUZFA0S3VuYlpBVDRlcUxndndmcA?oc=5",
      "source": "NewsBreak: Local News & Alerts",
@@ -12720,26 +12718,17 @@
      "published_utc": "2026-12-27T15:46:12+00:00",
      "lang": "en",
      "trust": "standard"
-    },
-    {
-     "title": "Millions of Americans need food aid. Pantries struggle to keep up - Lee News Central",
-     "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNcEwtWnMtX0tZWDc3UHR4RmtreVlvM0l4Nl9qVnFLcjFzYkQ4MGZyUEdkZUVlQnJ6ZXVPSkpGYm5lU3VkSXhrTXBFaUczblpSQXVMamgtMk44UlhrNDZoVFh1TXJaWm1qcFp4MjV2Q29CV2Z0VzJ4RnhEcThMOExoU0oyNk1GeC1UajFhcHZNdlVYYVo1RlpqRkNKcHR1ZG43UC1kQXNQMkVIR1R2emd4QzFVdEZ5OU90WWJWUm9aR1pOWUd3N2FlMDE0WmhKUC1FT1ZiSC03YWFOYThod2szNjR4WTUyUFBzVjl1SldyQzItYjdiNzNOTmpmdklJRG1ZQ2lUcUlyUQ?oc=5",
-     "source": "Lee News Central",
-     "published": "2026-12-27T21:30+09:00",
-     "published_utc": "2026-12-27T12:30:00+00:00",
-     "lang": "en",
-     "trust": "standard"
     }
    ],
    "raw_news_meta": {
-    "collected": 60,
+    "collected": 61,
     "kept": 36,
-    "filtered_out": 24,
+    "filtered_out": 25,
     "filtered_old": 0,
     "filtered_low_trust": 3,
     "filtered_clickbait": 0,
     "filtered_duplicate": 0,
-    "over_limit": 21,
+    "over_limit": 22,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -13019,7 +13008,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLP",
@@ -13075,7 +13064,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "필수소비재",
@@ -13436,7 +13425,7 @@
      "target_low": 175.0,
      "recommendation": "buy",
      "analysts": 16,
-     "dividend_yield_pct": 347.0,
+     "dividend_yield_pct": 345.0,
      "beta": 0.39,
      "market_cap": 289442332672,
      "quote_type": "EQUITY"
@@ -13922,7 +13911,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLP",
@@ -14027,7 +14016,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "필수소비재",
@@ -14206,7 +14195,7 @@
    },
    "future": {
     "forward_pe": 23.5,
-    "trailing_pe_avg": 31.8,
+    "trailing_pe_avg": 31.7,
     "eps_growth_pct": 152.0,
     "revenue_growth_pct": 4.3,
     "target_upside_pct": 10.8,
@@ -14336,7 +14325,7 @@
      "dist_ma300_pct": 9.46,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
-     "trailing_pe": 37.2,
+     "trailing_pe": 37.0,
      "forward_pe": 23.4,
      "price_to_book": 264.42,
      "revenue_growth_pct": 4.6,
@@ -14528,15 +14517,6 @@
      "trust": "standard"
     },
     {
-     "title": "Sheets Laundry Club Shark Tank Update – Shark Tank Season 13 - Shark Tank Blog",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9qSld0SEhSd00zRWozNmdfZWo1emdubG5KNGRLSy11ekFmdGlDRUNlOVlIZllEYTVvRG9qUEFFZFcxLV9VV2VPUVItdGZCcXU5S1NVb0t6anJtNlVueEpPXy0zdTR1MV9UMnNJ?oc=5",
-     "source": "Shark Tank Blog",
-     "published": "2026-12-29T01:19+09:00",
-     "published_utc": "2026-12-28T16:19:36+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
      "title": "How India Sweet House Is Building a 60-Store Network Around India's Traditional Sweets Heritage - Indian Retailer",
      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbm1nYmJjNFA2YVh5MjNOV21Qdm1WcE9VejJKSmtCZDBXcVlhcTRCeHhEZ1d5Mk5MQWI1RXQxSDhLQ0RwWlozbUlIS3NQRk1XVk9vUndPUnlocUt5aDg1R2U5Q2xyTmQ2VUpKWmtSX045OWNxOEJqUnk4RXRXRTFITFBYb05oOXZXaDctVldwWGR4eHJMWUt4MUVXVEU4dHMwRGM3WTdXM2hsVGVlY2IxbU1SZkx0aGxscDA3WG1HcVM?oc=5",
      "source": "Indian Retailer",
@@ -14663,6 +14643,15 @@
      "trust": "standard"
     },
     {
+     "title": "Unilever Competitors: The Rivals Unilever Names (2026) - FourWeekMBA",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9oTFF0cnpHTTY4M1Q1bC1abzdTVHVQUXFSNTF0eWpFLWdvOWZfc0NzQXpFVS1EUzA4Zkdha3BWT3ZYQUFrSWc2dnB3SVVmSWMyb1YwbUctUDk?oc=5",
+     "source": "FourWeekMBA",
+     "published": "2026-12-27T19:38+09:00",
+     "published_utc": "2026-12-27T10:38:45+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "India’s consumer economy in 2027: Five shifts set to redefine the sector - The Economic Times",
      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWDhUQVQ5bU9ldC1sc2p5d05QTW44LVpWVlZvczRiWjBsalRIUWsxeDExaDZNeWJBT1ZCa1BmOGxDUFEyVDhBc29MbFNjbnF2c2NNSGVoaExEV0pXTzkxN1RLQWRsU0ZXaEFMMU9nMmwyZktmSWVsdU01UWU5SUljb0w4eG9WMGpxMnk4cG9maUNjNTluM2NZV2Ezc3Z0bzdKZGhKV2w2RFlQVElpdkZ6cVl2MkgxUGpCT2toOTBhMHF3VmRkbHllekZTNzdVZ3pvbkdGeGhTRk1QZmN5dk9FdHRGNTYteEduX3pJMdIB7AFBVV95cUxPWDhUQVQ5bU9ldC1sc2p5d05QTW44LVpWVlZvczRiWjBsalRIUWsxeDExaDZNeWJBT1ZCa1BmOGxDUFEyVDhBc29MbFNjbnF2c2NNSGVoaExEV0pXTzkxN1RLQWRsU0ZXaEFMMU9nMmwyZktmSWVsdU01UWU5SUljb0w4eG9WMGpxMnk4cG9maUNjNTluM2NZV2Ezc3Z0bzdKZGhKV2w2RFlQVElpdkZ6cVl2MkgxUGpCT2toOTBhMHF3VmRkbHllekZTNzdVZ3pvbkdGeGhTRk1QZmN5dk9FdHRGNTYteEduX3pJMQ?oc=5",
      "source": "The Economic Times",
@@ -14727,11 +14716,11 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 34,
+    "collected": 33,
     "kept": 26,
-    "filtered_out": 8,
+    "filtered_out": 7,
     "filtered_old": 0,
-    "filtered_low_trust": 8,
+    "filtered_low_trust": 7,
     "filtered_clickbait": 0,
     "filtered_duplicate": 0,
     "over_limit": 0,
@@ -15011,7 +15000,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLP",
@@ -15067,7 +15056,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "필수소비재",
@@ -15554,6 +15543,15 @@
      "trust": "standard"
     },
     {
+     "title": "Viatris Receives FDA Approval of KLADGLO™ for Adults with Moderate-to-Severe Acute Pain, Strengthening Its Leadership Position in Non-Opioid Pain Management - Orthopedics This Week",
+     "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQTFBuRkV2MlN5SHZFcnVNLXZUSi1BRlFSbkJ4UEpWZUZRTUUwOGJJMEhUWUpYa0dUc0tFcWt0ZWhlclNIaDlvZ1lZX2JoVkxoSTByOFpwLV9JRUprTlJWaTdBNG5yVktuTGtzc3F6Y2xWaHIyT29iNTgyWmlDdEpqNVdJc0x5THgxdmhQOTFtNVRDWFlYdHQyZUVDNW90VFJ6R2VQSHZGa1NLeTZINW11S2hTQ0ZWZnFMamg4WTlrYkZkX3pzeVEwdU50Y3dERWFhU3pVUUUxaDRvWHJHeG9ZMGM5bU5JaFZCelhhNjBXaFhNVEt0VG5EbWl3QjhWX281bkpJcGhMbGFfbG5UTFJZ?oc=5",
+     "source": "Orthopedics This Week",
+     "published": "2026-12-29T10:06+09:00",
+     "published_utc": "2026-12-29T01:06:23+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "India’s Rs 2.3 lakh crore medtech boom: 2 newly listed device makers growing up to 25% - The Financial Express",
      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVnIzQW5UNG9hZnlQTjlib2otN2FuSk9GRGhjSXpuQXBrZWl1eTlsZVFBMGtPRUQ3NTRzY0g2N0NYbXYydjBMYnpTbDJScW5DXzNlN1JGdDgxUzFLenNnSXpJTlc1QXVjNlNsYlBMb2lNVW1faGxDSjBReDAyaHY3dVJwUEl4Zlo3SzVkVWZGN2hvenExM2hmLXYzMlRCMy0yd29vSm1SNTF4c3V6RDRScFNlSEl3clRIdnJMaFlKZklMZUJWTjY2NjBhTlUxVnl5eE5mUXQ5QWJFLVhvMnU3OdIB5wFBVV95cUxNSjBLbnhXem9jZUJaV0JsTXl4ajNXNl8zYjRJalNmVHBsUDhZS1BHSmtHbVQ5cno2NVJSQmFGX0ZCdEFWcWVHOEZlLXFfVlZRRmlPN2pJUGVNNHJ0Y1VZbTlZY0VtNlgzcmVJb2FjaUVucVRCM0EweTdHYURWeloxR0R2dnQxQXpCZjE3MG85bF9xU2FHalVJMVFkSm5PRllvZTlmdmlRWDNncWxEeXZJeGVmR2Q2dzVNcUk0S1hjQk8zYmZaUmRmenpRdklMYzZSM1o4UWtRd1NuSHdlcjRwYy1RVE9hRTQ?oc=5",
      "source": "The Financial Express",
@@ -15568,15 +15566,6 @@
      "source": "Washington Examiner",
      "published": "2026-12-29T07:55+09:00",
      "published_utc": "2026-12-28T22:55:16+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "Viatris Receives FDA Approval of KLADGLO™ for Adults with Moderate-to-Severe Acute Pain, Strengthening Its Leadership Position in Non-Opioid Pain Management - Orthopedics This Week",
-     "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQTFBuRkV2MlN5SHZFcnVNLXZUSi1BRlFSbkJ4UEpWZUZRTUUwOGJJMEhUWUpYa0dUc0tFcWt0ZWhlclNIaDlvZ1lZX2JoVkxoSTByOFpwLV9JRUprTlJWaTdBNG5yVktuTGtzc3F6Y2xWaHIyT29iNTgyWmlDdEpqNVdJc0x5THgxdmhQOTFtNVRDWFlYdHQyZUVDNW90VFJ6R2VQSHZGa1NLeTZINW11S2hTQ0ZWZnFMamg4WTlrYkZkX3pzeVEwdU50Y3dERWFhU3pVUUUxaDRvWHJHeG9ZMGM5bU5JaFZCelhhNjBXaFhNVEt0VG5EbWl3QjhWX281bkpJcGhMbGFfbG5UTFJZ?oc=5",
-     "source": "Orthopedics This Week",
-     "published": "2026-12-29T07:31+09:00",
-     "published_utc": "2026-12-28T22:31:23+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -15653,6 +15642,15 @@
      "trust": "trusted"
     },
     {
+     "title": "Becton Dickinson (NYSE:BDX): After A 35% Rally In 2026, Can Earnings Grow Twice As Fast As Revenue? - Stocks Down Under",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5wS1p3NFVsWnByaGZJZVNKMC1wN1lsTGNhSThQTVNJUmF6T1NPMzhvbjQyZzFFbWE1aFZYM2J5emtFSWo1akpYZGp4MTBlMjR6akJjU1ZnbFJyWEZvZktEcFVDWQ?oc=5",
+     "source": "Stocks Down Under",
+     "published": "2026-12-29T03:18+09:00",
+     "published_utc": "2026-12-28T18:18:02+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "FDA Advisory No.2026-0769-A || Lifting the Advisory on the Notified Cosmetic Product “SCENT THERAPY PH EAU DE PARFUM FRUITY ALMOND” under FDA Advisory No. 2026-0769 “Public Health Warning Against the Purchase and Use of Unauthorized C - https://www.fda.gov.ph/",
      "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTW4zMTNhbmdnR3ROZllGVlZWUV9USjcwUXlFUTMwVkt6bTFIYi1NajhXRkpoZmpwY3JxU3hDZFN0QUFFOGx4TnJjcUNuaENTaG9LeFF2eDdIS1lEM0h4d3pMMjV1M2MxTjZJOVRraG4zaS1QSzE0N3hXUUxrQ09uUUhkTkJKaXlQa0pZZXJkelI3VFV1Wno4MXMxMjhiZjc0VEg1bTJRTnd2WTZ1R0s0T1lTSVcweXRNNDdydEF1dUR0VVItLW03NTFaYWE3dVF1M3VZdVZ3ZGpiNHZUbWV0NHcyajZVcGg1enhGeEVYSDBRWmYxQWpleklfZlgzRFotS0VFVWZqZWV3WmpVR1UxZE9NNXN3WHlfakMzMzFn?oc=5",
      "source": "https://www.fda.gov.ph/",
@@ -15685,15 +15683,6 @@
      "source": "WashU Medicine",
      "published": "2026-12-29T01:03+09:00",
      "published_utc": "2026-12-28T16:03:53+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "Toxic glow: FDA bans 3 more mercury-laced skin ‘whiteners’ - BusinessMirror",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY01hbWRNX0dTdHFOSWFzdEZmVDBDdjJMMktjQTR0emluQURURVlSZTdqU3FGZy1VODNjN1FKcEZhY2FzMXBaNFhjU3ItSWRLSnNYcnlkNE1rZkRncFdJTEs1WS10b2daRkFPSjZibGNqTnlYYnVRZ0VSQ0wzcnQ5cndaS1VBVkx2UWUxUVNqUG5zbFZob2M0SktEWUNPUQ?oc=5",
-     "source": "BusinessMirror",
-     "published": "2026-12-29T01:02+09:00",
-     "published_utc": "2026-12-28T16:02:00+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -15834,11 +15823,11 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 91,
+    "collected": 92,
     "kept": 36,
-    "filtered_out": 55,
+    "filtered_out": 56,
     "filtered_old": 0,
-    "filtered_low_trust": 22,
+    "filtered_low_trust": 23,
     "filtered_clickbait": 4,
     "filtered_duplicate": 0,
     "over_limit": 29,
@@ -16086,7 +16075,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IHI",
@@ -16144,7 +16133,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "헬스케어",
@@ -16855,6 +16844,15 @@
      "trust": "standard"
     },
     {
+     "title": "Indian Pharma Industry Looks Beyond Generics in 2027, Bets on Research, Peptides, Complex Therapies - Medical Dialogues",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZ0VwNWxoeXBCMi1lYVVoTzlPMXVDNFNkMDB1eF9DMlZoenZaMUVnczJCTmM2RnpZVXktTHdHQXlfdnIwb1liUHZ6a3JBSEhTYWdRMVBtWFF2RzBXWlpYZ0xzOEIydk1iU1RCbnYtN09ZSktXRHlMcUpLX0pxVkJzQ3dkcUNSZWozNjQ2eTlRNS1MNnhyalFJRmoyWTVBTXNFS3p1YzdpemdsSlVVVXdXVER3YkM3OUtEQ29CMWgxR2tpSTRaVkhkRllTNjBWR0VlT1B0Rmo1dndxMmZoWWNzU3kwVGdHaF9WYlBZd9IB7AFBVV95cUxQZ0VwNWxoeXBCMi1lYVVoTzlPMXVDNFNkMDB1eF9DMlZoenZaMUVnczJCTmM2RnpZVXktTHdHQXlfdnIwb1liUHZ6a3JBSEhTYWdRMVBtWFF2RzBXWlpYZ0xzOEIydk1iU1RCbnYtN09ZSktXRHlMcUpLX0pxVkJzQ3dkcUNSZWozNjQ2eTlRNS1MNnhyalFJRmoyWTVBTXNFS3p1YzdpemdsSlVVVXdXVER3YkM3OUtEQ29CMWgxR2tpSTRaVkhkRllTNjBWR0VlT1B0Rmo1dndxMmZoWWNzU3kwVGdHaF9WYlBZdw?oc=5",
+     "source": "Medical Dialogues",
+     "published": "2026-12-28T20:49+09:00",
+     "published_utc": "2026-12-28T11:49:43+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "Lee Young-shin, KRPIA Vice Chair: Valuation Framework for Innovative New Drugs Must Be Reestablished - 뉴스1",
      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KSmRtbnhkR0h5ajdwek55ZzJiWlA0cHp2d2JDYldadnNGOUIxb0NONDk2eE8taTJHUm1KRHVJQjNpUUZCQjJINVlLRUt3UG1ISENORnpB?oc=5",
      "source": "뉴스1",
@@ -16882,15 +16880,6 @@
      "trust": "trusted"
     },
     {
-     "title": "美서 2년 걸린 임상 1상 9개월만에…화이자는 中신약 ‘베팅’ - 서울경제",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1nWWtaOGgxX0p4RFRTWGNFWXhuOFVGOEdhUFZKZmVBeDQ3T2JwQmFsUTF6ZTRsd0duV2ZyczJ4SVJnZ1hLQlVSRktqMnFNRno3TmfSAVNBVV95cUxOMEJac1YzdkVpNVlHLUN4R2wyUWYxcDl4S09nMTVIT3VDb2ZyZHAtNEtlT3JZcklnMTJtZU94a2V2SzQ1X0tmekd2OGdCVml3cUFFZw?oc=5",
-     "source": "서울경제",
-     "published": "2026-12-27T17:55+09:00",
-     "published_utc": "2026-12-27T08:55:06+00:00",
-     "lang": "ko",
-     "trust": "trusted"
-    },
-    {
      "title": "글로벌 임상 장악한 중국…바이오 ‘제2 희토류’ 되나 - 서울경제",
      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBazQySkFPMkxHVVA5dHE3dFp0NTQzMjd0X29wYXhfYzNRYVJYbjZSY1NnckFhakFWUEl5U1dVUGNtY19TSFVuT2l6SzZ3WDhybGfSAVNBVV95cUxPYTJpVW9nY0R4N1lPUGxSVFZDSE5vTVZIWXktclU4SEZzUExiVzVoNlhYNHU5bXg2enZIWEdudFpWM2lkaUFhLUNWUnRSTkdUdkYtYw?oc=5",
      "source": "서울경제",
@@ -16901,14 +16890,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 114,
+    "collected": 113,
     "kept": 36,
-    "filtered_out": 78,
+    "filtered_out": 77,
     "filtered_old": 0,
     "filtered_low_trust": 31,
     "filtered_clickbait": 1,
     "filtered_duplicate": 4,
-    "over_limit": 42,
+    "over_limit": 41,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -17151,7 +17140,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLV",
@@ -17258,7 +17247,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "헬스케어",
@@ -17699,6 +17688,15 @@
    ],
    "raw_news": [
     {
+     "title": "Quantitative Easing Lowers Mortgage Rates – Other Fed Bond Buying Doesn’t - Money Crashers",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9GSm5CM2RfVklrRTh0cGlEclIwUW1pYjJHWjN5ajdCd3Y1RU9tLWNoaHVINEpDT3NjeF93dXNxVEYyRm1xa0diY296UlhRRzZFc2dWeERLSDQ2OWhGUVN0ckhfODNweUd0UWlIZ1d0V2owNVE?oc=5",
+     "source": "Money Crashers",
+     "published": "2026-12-29T11:20+09:00",
+     "published_utc": "2026-12-29T02:20:00+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "같은 금리 인상, 다른 은행주 성적표…2016년엔 웃고 2022년엔 운 까닭 - 한국경제",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01WkVMQjJYSlo0SDliT0N4Z2pOd1pVdWswRGJEZ1dIeEdGRGdNVjFTcm1obDRDbWNqbzNVNW5qdUVCNHFOcDVYZnJidGcyTnRhYzJnZDdtYUd3dw?oc=5",
      "source": "한국경제",
@@ -17812,15 +17810,6 @@
      "source": "95.5 WSB",
      "published": "2026-12-28T23:00+09:00",
      "published_utc": "2026-12-28T14:00:16+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "Elon Musk to every manager: Treat AI Agents like you just hired super smart, dedicated employees, not as - The Times of India",
-     "link": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQQjRRR2Y4eGJiT185U25oNFVWVW4wVVRzRjNSaGw4NVFjTHJqR2lLdmFwLWtDWVUwWUx4S1lzaUdvR0dBakg0aHplR3Njb19NTmppb1hwRHNTWS1nNlZtTk02dDdRZFFmTi1UT1RhQ3hhNEVNZWYwSlRGWmhlbVhqeVI5S2VuN2NBOTZLNk1EVkxpaE05TTlzSFlnamwwWXhYSW5Ba1U2d2FMemxUYmNvR0dfY0g2WUVvY0J6dEYzWm1qdVBMYjgwN2hpVU1uY3NJNEdabEpSWmNHMkg1Ym1fZ21PaEJJazRIN0M2Q2NEWE52RUhWTncxdlNXcm1iOHk4MVFmWVdpcjZJd3dMR21FQ0txQTlKQU5CYUlYOWdwYk9heXVjQ3NUTFc2cG5yekhBR2tEamh6YWRkdndoeVHSAcMCQVVfeXFMUF9QMEg1VGtaZ1BHU1ZnWTQyODB5QXU4VkRra3BkZGdNcmtJWVZWQWwyVTdXZ1EwbHRqdl85dGRWdmlTZDMtc0JvYS14bS1Yc3UyWW93V0Jmemw1MVZRRjVPWEtTYkRJS3BZU0pfek5McGxpU2NNZFNvT3UwRGZaY2kzNGZHQjdmQ1RKc0ZlLUhJODdVZkZhOTYxSDB1N2Rjem9WRmtJQlItQW5uTnBLbmdxYWg5V3p6NVp5cy0yaUxVUTJiR0c4ZG1NYXRGZ2twVVJ4UUdRMHRwcVQxQWFuQUdBamdaN2NBeS1QUmdFV0JjNjg4dUpfUk1scDdFeUJOQ25LODMxS2Rnek5vVC1taUhzUEMtcGtPckEzcHZQVVlFd0xFUEZvM3RJYUZndl85c2FUZ0xDeGdSWFVHdHY5cU5PN00?oc=5",
-     "source": "The Times of India",
-     "published": "2026-12-28T22:46+09:00",
-     "published_utc": "2026-12-28T13:46:00+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -18278,7 +18267,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "KBE",
@@ -18336,7 +18325,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "금융",
@@ -19404,7 +19393,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLF",
@@ -19546,7 +19535,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "금융",
@@ -20323,7 +20312,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IAK",
@@ -20379,7 +20368,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "금융",
@@ -20525,7 +20514,7 @@
     },
     "computed": {
      "score": 64.0,
-     "fundamental": 86.1,
+     "fundamental": 86.2,
      "momentum": 53.8,
      "news_sentiment": 50.0
     },
@@ -20558,7 +20547,7 @@
    },
    "future": {
     "forward_pe": 15.0,
-    "trailing_pe_avg": 22.1,
+    "trailing_pe_avg": 21.9,
     "eps_growth_pct": 22.5,
     "revenue_growth_pct": 28.2,
     "target_upside_pct": 45.6,
@@ -20688,7 +20677,7 @@
      "dist_ma300_pct": -27.72,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
-     "trailing_pe": 20.1,
+     "trailing_pe": 19.7,
      "forward_pe": 10.8,
      "price_to_book": 4.84,
      "revenue_growth_pct": 37.6,
@@ -21461,7 +21450,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IGV",
@@ -21602,7 +21591,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "정보기술",
@@ -22184,6 +22173,15 @@
      "trust": "standard"
     },
     {
+     "title": "Airtel extends pact with Ericsson for deployment of 5G-ready radio network - HT Tech",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdDVJRThqZVp6S0FDcHBaOUh5OVRTRVJsOXRTZlBaX21Tb3IzZHdkRzJOSk9uY00xZTR3Q1otVy1JU0ZaSC0wTUZhZ25HRVRLenRienFySVczZmxHMU5FR2x3d283TDNwUG15eU1ZUjJYS3J5SWQ4XzFGNGlUMGhncVk5Yy1TRGxFUEZqczhkS0ZDZ3BaUGFRQ0poM2FDV2o3bTZ5dHlBOWJ6cUtxTVpyTmZYVUdacEVIUFpuRVpVREJQX2VKLUpXaXFJdw?oc=5",
+     "source": "HT Tech",
+     "published": "2026-12-28T23:09+09:00",
+     "published_utc": "2026-12-28T14:09:46+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "아이폰 18 프로 색상: 코스믹 오렌지는 이제 안녕, 체리 럭셔리 컬러는 새롭게 | 폰그램 - آي-فون إسلام",
      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSnZ5Z2U4cGFiajcydGc0bWdsNVJRV1NjejZKQzlkR0VGdXl1RC16Q2RRTUtzR0tabTQ0anNENVRYZFRDMzM3ZHBNdnk0dUV4a0xzNlJBVEhkMm4yaHcxTnhFbjdscThjbEZHQzJMZnotRW5MNE95em53M3NXUWlJWmNsaFJheklUSldXeWVLaXlZdXc3OEh5aFhpN2JGOUo2cDhUaGozVldRdlJHMXROeFRzZmEtdGM?oc=5",
      "source": "آي-فون إسلام",
@@ -22373,15 +22371,6 @@
      "trust": "standard"
     },
     {
-     "title": "애플이 접었던 햅틱 버튼, 20주년 아이폰 프로 모델에 들어갈까 - 디지털투데이",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDUzRmWjh5VDdMZXJuODZhZGVEVXV3ak9Rd1BRdUhzZEFNbDJwZHViTUFpamUxZkJVTnNaSHBFVldXOVlUTDV5LUJSZTFsZ3BZTmRIZ0dwTUxuMlNEeWY2UnNtOVlpR2NjWGJXSzRKLVVrS1E?oc=5",
-     "source": "디지털투데이",
-     "published": "2026-12-28T11:34+09:00",
-     "published_utc": "2026-12-28T02:34:26+00:00",
-     "lang": "ko",
-     "trust": "standard"
-    },
-    {
      "title": "화면 균열 논란에 '조심조심 다뤄라' [여의도 Pick!] - MTN 머니투데이방송",
      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5RVWVGX3VNNlZocm5KaTFzeFZYVG9BaUFvZUpId3h6SDQtaEhoRERRdlNzdGFYYUZhanVGXzByMmppYlQtTVZWVGZvVzA2VWxYanNJeEVEVHNvTnUwZDRn?oc=5",
      "source": "MTN 머니투데이방송",
@@ -22392,14 +22381,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 82,
+    "collected": 83,
     "kept": 36,
-    "filtered_out": 46,
+    "filtered_out": 47,
     "filtered_old": 0,
     "filtered_low_trust": 13,
     "filtered_clickbait": 0,
     "filtered_duplicate": 0,
-    "over_limit": 33,
+    "over_limit": 34,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -22678,7 +22667,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLK",
@@ -22785,7 +22774,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "정보기술",
@@ -23898,14 +23887,14 @@
     "source": "pickle-miniapps",
     "url": "https://prophet-383.pages.dev/data/miniapp_signals.json",
     "updated_at_kst": "2026-12-29 13:11 KST",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "weather_adjust": -3.0
    },
    "cross_summary": "반도체 현물 2026-12-29: 하락 (점수 -1.00) · DDR5 하락 (-6.4%·-1회 연속) · DDR4 하락 (-5.6%·-1회 연속) · NAND 데이터 12-21 기준(노후) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환)",
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "SMH",
@@ -24064,7 +24053,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "정보기술",
@@ -24532,6 +24521,15 @@
      "trust": "standard"
     },
     {
+     "title": "Musk Says the Rest of Telecom Will Lag SpaceX’s Growth. Even Ericsson’s CEO Seems to Agree - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTFhhUW55V3FIc3g1eWVETHE5ZUpBby05QVJ1VlVGa0NrR0dHekFiQjFuMkJPWXg4Z3hrcVVMVmtsaHJZRS1MUjNVUnUyM0FpYWlyQWV3XzY4YjM2N3lJc2tDb0d5Rk5majdSMGx0T190N2FaZHhSZTB4RTk3U1JuZ2p6Rlo1Sk9kNEtndnJ6Nng?oc=5",
+     "source": "Yahoo Finance",
+     "published": "2026-12-29T00:28+09:00",
+     "published_utc": "2026-12-28T15:28:18+00:00",
+     "lang": "en",
+     "trust": "trusted"
+    },
+    {
      "title": "Nvidia's AI Boom Could Benefit These Telecom Stocks - SOFTBANK GRP UNSP/ADR by Softbank Group Corp (OTC:S - Benzinga",
      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORHlFWXpPYmt3M2lZeFB6MVhHcjBsUzR5TVlZUG5VamROUDktOVJkVHFVRkhDeXhXZ3NJQU9JS2hrS2ZkeUFUbTN4cG5RSTM4SGk5MTV0UWZRY3BBbFFLX0x2Tm9TOXZlUnpDcnlwdFQ2Q2s5OG9JemNXaEh0cW92Mk5fVGZQb0tjc25ldC1KOHFfN1U?oc=5",
      "source": "Benzinga",
@@ -24732,10 +24730,10 @@
    ],
    "raw_news_meta": {
     "collected": 65,
-    "kept": 29,
-    "filtered_out": 36,
+    "kept": 30,
+    "filtered_out": 35,
     "filtered_old": 0,
-    "filtered_low_trust": 28,
+    "filtered_low_trust": 27,
     "filtered_clickbait": 3,
     "filtered_duplicate": 5,
     "over_limit": 0,
@@ -24981,7 +24979,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IYZ",
@@ -25039,7 +25037,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "커뮤니케이션",
@@ -25344,8 +25342,8 @@
      "revenue_growth_pct": 24.7,
      "eps_growth_pct": -26.2,
      "profit_margin_pct": 50.0,
-     "target_mean": 391.76,
-     "target_upside_pct": 35.0,
+     "target_mean": 393.44,
+     "target_upside_pct": 35.6,
      "target_high": 500.0,
      "target_low": 300.0,
      "recommendation": "strong_buy",
@@ -25494,15 +25492,6 @@
    ],
    "raw_news": [
     {
-     "title": "NDTV Profit Live TV: Watch Business News & Stock Market Live - NDTV Profit",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4tNm5pUjkzYi15SHdrYW5vd3J1OGF1ZmVUdmtDd3J5am1FVk42UGY2R1B6WjcwcGpHMzBrVnh2b3BTSmRvMlViLThB?oc=5",
-     "source": "NDTV Profit",
-     "published": "2026-12-29T12:06+09:00",
-     "published_utc": "2026-12-29T03:06:26+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
      "title": "Stocks slip after strikes on Cuba, pullback in Big Tech stocks - Los Angeles Times",
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcDZVZE5PM0J5VHUtNWVINkYwYlc2TjIwc3RCZDR5eThXa1NQcEZtWFBRTjI4SjkwMkJmTWRBSUp1ZjZyRi1fWTVPVk83UUY4MlJ2SWk1UXdOTTNqWEVZV1NYTVB6TVpaVUhoWklqQlhMWm5VZ0dtOUsyRkdjSFlGbnlxcnIxSDlTbUVJZlRkOUxsRmNNb01ZLUFDazc0WmgyY1cyc3JucFV4RTN5bHpEM3hXYTZvUQ?oc=5",
      "source": "Los Angeles Times",
@@ -25621,8 +25610,8 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 25,
-    "kept": 14,
+    "collected": 24,
+    "kept": 13,
     "filtered_out": 11,
     "filtered_old": 0,
     "filtered_low_trust": 11,
@@ -25907,7 +25896,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLC",
@@ -26117,7 +26106,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "커뮤니케이션",
@@ -27125,7 +27114,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLU",
@@ -27232,7 +27221,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "유틸리티",
@@ -27646,6 +27635,15 @@
    ],
    "raw_news": [
     {
+     "title": "IGB Commercial REIT Remains Outlier In Competitive KL Office Space - BusinessToday Malaysia",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOV0NQeVZxTmVvZTVwOFh6aGtvaV9tT2NBdGJmY3M2SC1DaWVrTkduZE8yTzIwbVpVdTZITEoyM3RzMi1TMl9aSHNYQ1ZNVlVxTVpDWkRrdmxNM1hzMTRlNTZSSm4td2VON2kzZWJweENnaDZWWHU2azd4Q1BxdThYclkxQi1JaEFHdnpmVmdjNDRWZjk2dkFRS2Q5WWk3MEZyeXZNekRnaTZ2SktudGFRRA?oc=5",
+     "source": "BusinessToday Malaysia",
+     "published": "2026-12-29T13:15+09:00",
+     "published_utc": "2026-12-29T04:15:40+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "RHB raises IGB Commercial Reit's earnings forecasts on stronger occupancy, rental reversions - KLSE Screener",
      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQy1obzcybEZrc0ZBRG1LakVlcmdyUk5HTFpqckN2ZERQSFNXcGFxUjR1V3c5NWRNZ1RNR3EzN1N3UDl5UFB0ZUxnWVhHTWgtMEszLV9RYTZwVlJ4NHVfWUV6eGZqZTUxM3VIa2gwR0JfZGlVRnhDRTZueWd4c1JlbUNmdlQtV1FjYlJDX25oNkM1cUd0amw2OUlTeFBibU9PS3p6bkozSmpKMHBGSkxvTHNXSFV4SU9pOXJ5WTdDRFJQSkZDUHRmaXRnOExNajFRdC1zYnVZTVU?oc=5",
      "source": "KLSE Screener",
@@ -27664,9 +27662,9 @@
      "trust": "trusted"
     },
     {
-     "title": "Retire on Dividends Alone: The 4 ‘Forever’ Stocks Boomers Are Quietly Hoarding - AOL.ca",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYlBuOE1UdVc4LVZjTGlMWlFBNHpLeEpHTlVkNnlKaHZnWFFKRF9tVEdoZk5VS3k0c0tNQmEybG9feWpVS21mZjRNMERpaW5zTjhjT2NrV3VKMjk5WW9iN0phank5SG90amJQXzJ3Z1hPRHNPemJKVWdqSS1hVVBIeQ?oc=5",
-     "source": "AOL.ca",
+     "title": "Retire on Dividends Alone: The 4 ‘Forever’ Stocks Boomers Are Quietly Hoarding - AOL.com",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQlNvdTdyX0hzT2Y0b3YtLWx4cUVLVkM2N0JzdC16bGkwWnYxTkpCZUFhS0tqVjZPM1hGNXR3WUs1RVNzWV9ReGpsZUtGSkh4ZTNsT1ZuSW8xOGJUZ2tRQlFnWWZwbE5FY2VESzZPYlVJbDZjMjlTX3BDeW5RX3lOaTVR?oc=5",
+     "source": "AOL.com",
      "published": "2026-12-29T00:31+09:00",
      "published_utc": "2026-12-28T15:31:06+00:00",
      "lang": "en",
@@ -27698,15 +27696,6 @@
      "published_utc": "2026-12-28T08:44:36+00:00",
      "lang": "en",
      "trust": "standard"
-    },
-    {
-     "title": "META_TITLE_SECTORS - Yahoo Finance",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nSERQQVRveU9INHo3SS1sSXV6MEFLSnRtb2c5TDJMbGQ2V05RUHZRUGEwU3dPSVN4RkUyanJwWTBMU01CNW11NWtkcjNDbDAyN0dibVVCYWZRUQ?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-28T10:48+09:00",
-     "published_utc": "2026-12-28T01:48:49+00:00",
-     "lang": "en",
-     "trust": "trusted"
     },
     {
      "title": "Stoneweg Europe Stapled Trust Receives SGX Approval in Principle for Internalisation-Related Securities Listing - TipRanks",
@@ -28016,7 +28005,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLRE",
@@ -28074,7 +28063,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "부동산",
@@ -28333,7 +28322,7 @@
      "target_upside_pct": 22.0,
      "target_high": 200.0,
      "target_low": 141.0,
-     "recommendation": "buy",
+     "recommendation": "none",
      "analysts": 12,
      "dividend_yield_pct": null,
      "beta": 1.19,
@@ -28413,7 +28402,7 @@
      "target_upside_pct": 18.1,
      "target_high": 496.0,
      "target_low": 335.0,
-     "recommendation": "buy",
+     "recommendation": "none",
      "analysts": 10,
      "dividend_yield_pct": null,
      "beta": 1.26,
@@ -28510,11 +28499,11 @@
    ],
    "raw_news": [
     {
-     "title": "Ayala Land strengthens recurring-income base, eyes strategic residential expansion in 2027 - Bilyonaryo Business",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWDdzQWRBX19nci0wUjZ3M01qUnI2cW9veDcwenFJcmo3V3phTEJYanRYNnFhcVV4NGRGZUZwa096ZHU0ci11Ni1Hc2FCRkhpRWl2dEc0cjhTTVVoUDlxUFkzSDVvSjJfZGdWWGNnSkJ3dHpsOVBrdUdLdnFMY0VZeGRJN0RGUjEwM1R6VXVqd3BFSWdOQWxrSXp2WGFfM200RXM5OGdkQU01OHlqM3B1ZUdxOA?oc=5",
-     "source": "Bilyonaryo Business",
-     "published": "2026-12-29T13:03+09:00",
-     "published_utc": "2026-12-29T04:03:34+00:00",
+     "title": "Developers Bet Big On Tier-2 Cities As Housing Prices Climb 5.5% - BW Businessworld",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb3pyUEdfQVViU21GUTljZTMyMXUyQXc1ZnNyZmhVR0JJLV90amxNcG5oV29TQTExcDFNZHh5MGUtYk1ud29yd0s4ekJXa1dFUm92S2RzSjk3S19VNjZzQTNWckx2bXF3aGRYN3RyUVhRY1RmMVE4VnhIQ3FSWlFvRTZMb1VzNlJjUFNTTWx3QXI3NHNlYTg5cUpyTmstVXJSV1gzcjVFNUd6ZnM?oc=5",
+     "source": "BW Businessworld",
+     "published": "2026-12-29T13:04+09:00",
+     "published_utc": "2026-12-29T04:04:30+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -29101,7 +29090,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "XLRE",
@@ -29159,7 +29148,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "부동산",
@@ -29322,12 +29311,12 @@
     "trailing_pe_avg": 24.2,
     "eps_growth_pct": 107.7,
     "revenue_growth_pct": 26.1,
-    "target_upside_pct": 35.0,
+    "target_upside_pct": 35.6,
     "recommendation": null,
     "calibrated": {
-     "expected_3m_pct": 0.75,
-     "expected_12m_pct": 3.19,
-     "analyst_12m_pct": 9.3,
+     "expected_3m_pct": 0.76,
+     "expected_12m_pct": 3.24,
+     "analyst_12m_pct": 9.4,
      "analyst_conf": 0.97,
      "tone_12m_pct": 0.99,
      "trend_12m_pct": -4.26,
@@ -29495,8 +29484,8 @@
      "revenue_growth_pct": 24.7,
      "eps_growth_pct": -26.2,
      "profit_margin_pct": 50.0,
-     "target_mean": 391.76,
-     "target_upside_pct": 35.0,
+     "target_mean": 393.44,
+     "target_upside_pct": 35.6,
      "target_high": 500.0,
      "target_low": 300.0,
      "recommendation": "strong_buy",
@@ -29979,14 +29968,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 87,
+    "collected": 88,
     "kept": 36,
-    "filtered_out": 51,
+    "filtered_out": 52,
     "filtered_old": 0,
     "filtered_low_trust": 11,
     "filtered_clickbait": 2,
     "filtered_duplicate": 0,
-    "over_limit": 38,
+    "over_limit": 39,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -30298,7 +30287,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IGV",
@@ -30541,7 +30530,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [
      {
       "gics_ko": "정보기술",
@@ -30920,24 +30909,24 @@
     {
      "symbol": "DX-Y.NYB",
      "name": "ICE US Dollar Index - Index - C",
-     "price": 106.45,
+     "price": 106.43,
      "unit": "",
      "date": "2026-12-28",
-     "change_1d_pct": 0.37,
-     "change_5d_pct": 0.15,
-     "change_1m_pct": 2.69,
-     "change_6m_pct": 5.29,
-     "change_1y_pct": 8.65,
+     "change_1d_pct": 0.35,
+     "change_5d_pct": 0.13,
+     "change_1m_pct": 2.66,
+     "change_6m_pct": 5.26,
+     "change_1y_pct": 8.62,
      "high_52w": 106.62,
      "low_52w": 96.22,
-     "drawdown_52w_pct": -0.16,
-     "rsi14": 66.2,
-     "ma50": 103.78,
+     "drawdown_52w_pct": -0.18,
+     "rsi14": 66.0,
+     "ma50": 103.77,
      "ma150": 101.52,
      "ma200": 100.88,
      "ma300": 100.12,
-     "dist_ma150_pct": 4.86,
-     "dist_ma300_pct": 6.33,
+     "dist_ma150_pct": 4.84,
+     "dist_ma300_pct": 6.3,
      "vs_ma150": "▲",
      "vs_ma300": "▲",
      "trailing_pe": null,
@@ -31053,7 +31042,7 @@
     },
     {
      "title": "안전자산 금의 역설…주가 따라 떨어지고 미 지방채는 인기 - 아시아투데이",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1LbHB4bC16S3FjZzl5NFNPZjNKWFF1RnlOV2xXRWdlaW93aDBPZmI5bHE3RzJJM2Vwa3Y1blBvb091SkFNa1hmc1pTNXVRUGY0VHNTQXp2RVN1R01ORS1xVzRrejZDZjQyanJ2LQ?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hcUxUYk5ONjQ3NEdEYnV1ZDhLVHEzYUhTTVp6M1A2U1Q1UkdWbUZRQTRObFoyOURkdF9GMV9VbnhxdVFuei12UzRURDBDOVFRNFgyams1S2JDUUxHeUVLdHdWeXBzN1lPM2cwV0l3?oc=5",
      "source": "아시아투데이",
      "published": "2026-12-29T12:52+09:00",
      "published_utc": "2026-12-29T03:52:45+00:00",
@@ -31187,6 +31176,15 @@
      "trust": "standard"
     },
     {
+     "title": "$100,000 CD vs. $100,000 high-yield savings account: Which will earn more in 2027? - CBS News",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QSnhKT1NDWWlqWjd2LTV4T3dEc3N0R1RBNUYyYlhtbFBEWms5LWhGQVhOTUVHUE1kbE1Kanc1MXlCMWJBN3Ewa3F0blN3OEtnVzU2aThBdUlCX3BCUUg1aThyMnhmZ09mN01mWUI2b2dFenJHUWV0VlhzdGxaR3c?oc=5",
+     "source": "CBS News",
+     "published": "2026-12-28T23:50+09:00",
+     "published_utc": "2026-12-28T14:50:04+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
      "title": "Treasury Yields Top 5% as Bitcoin Weakness Raises Stock Risks - cwibc.co.id",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE95aHRrZDMweFpWRkxGS1ktU2JyUGJINWpCN2FEbFdWbXdFSUdjZDdmcVlTUzFsN1BWaWd4b1hUZjZrd3NHeGwwam9ULUF1UmJLNnVvNHNMVUdoUjBPaVJmeTFRcmJxLWlZaVE?oc=5",
      "source": "cwibc.co.id",
@@ -31233,10 +31231,19 @@
     },
     {
      "title": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You. - The Globe and Mail",
-     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPVTlJd0VTSUpMS3NJcmZLQ3NhM3psbmotdHZyRVRvM21tNWVaamZLekJkZ3hGS0hyQS1sU2lqb2h0d012ZEhZTDZSMmljM0s2Wm5JeHBjU1cxbXJqcURvclFWU05vdWlrcnc3Um9hd1NkeHZ3ZEZFRkhtcWZvdnEyaDJTaExaNG9pVjNfRFZSdXZYakFkcVVHTGc4MWNxVy10TUV3R2ZkN0hGbDBBUUM3U09BWWstVkhEQ0thSDhQT1dhSUdCamJLZ0E5dkNOWGQwNWp0RmZPb3dkVFE0Yjgxb0Fmbm5fM0gy?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQcnhrZnJaTDVPc0RGR3ZZc1hnLW1sMDdobUlkNk9VY09EUjJYT2I3UnF5TGoyczZIYkpTdC1FZkFocktZNzhXNFBkQ3hUM3dBZDE4LWN4bHJ4WnNVbnpzNkxqcEVld3lhclZiSTVuc18tbXlwSXlFLXhQTnFaTHZNMTdrelRWWndpMU9RQUpxMFJLMU5jNDFSZk5Qa3ZDLVVsSV9iWG5FeFYyY1BRUENMcE9zRjgwdGM0eml5Y2tJQzcwRWxHTFF5NEVNZHNTd0hZazRBcURnRGdoX3Q1Skl4alRuc01jTzd0dlBoTmRDa2I?oc=5",
      "source": "The Globe and Mail",
-     "published": "2026-12-28T20:13+09:00",
-     "published_utc": "2026-12-28T11:13:08+00:00",
+     "published": "2026-12-28T20:12+09:00",
+     "published_utc": "2026-12-28T11:12:30+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
+     "title": "US Treasury yields slip as 10-year yield stays above 5%, Fed meeting minutes in focus | Hindustan Times - Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVHk4UUo1ZFJIN1dFVVdVc01EenVGWGRLcWNiYWZvZ3RUN0xXQk1hZXZJZGxUOXA2c0ROR1BfeTZmNGlXRWVjOVlDVGtVVE9NU2x0UzJWa09URDhTWmxlaEhQQVpHUHlKZkE3cG9hRTNDLWc5ZnB2M2ctTlBsZXpQSWRWTjF4Y0pBdF9SN01icF9XdnBrNWJmQ3NrN1doQTctWFM1RERFQzUzWUFzVnZVVDRadGlIclZiM1dwNWY3VnFGVVAxX2x1a09YaW5vcm41QVlFanhqMk5Db2xaUzZQQ0N3b19mV3puWEHSAe8BQVVfeXFMTmtBdGRBdWdXTFpBc2RaNE5sLUg5aVkwOEkxbzk1OWxVRUdWMlVtN2xwaWlhTEUyaXNQWUxJOGVKTUxMMEg0bXhGbHlFc0s4Y283YVNiVjVVUjViLWNvRjl2V0sySk1uZExCSUtFTl9PdHJNSno4cFZpaHNDUnRNbXc3cldhMl9ZekRySWJIbDduaUFTTnJkQXBneXA1dHEtN0NCWjBfbC1qUHJkX0tRdEtRX210TVJhcTJ3ZkR6YWpJSV9pSVExWkM2UGxrNHZiV1AyaEtNcDQ5cjJEdHBJVGVEV0Y0ZUJ1NTNfR2pvRms?oc=5",
+     "source": "Hindustan Times",
+     "published": "2026-12-28T20:11+09:00",
+     "published_utc": "2026-12-28T11:11:02+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -31295,24 +31302,6 @@
      "trust": "standard"
     },
     {
-     "title": "Nasdaq 100 forecast: US tech stocks extend decline as AI concerns intensify - Forex.com",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSm5NazNweENaYWFkNXB5cTgtRGdOVTVfM3JkY0xVT2xBaGUxQ1ZONVM4Q3hWUjRTRG00a1FWVEV6SFpNU1g0dkxWaloxUjczS1lzRFJqQk1yS25xakJmcVlrcEN0Mm91bFRldDZ5MmVJSHA5X0trSjNKRTRoQ1ZGR3lQRGlubVN4c3FKTUdiVkZpUmJYTmN5Rnc2LWNaZ25kbUl4VFdYSkhhLTI5ZHB0eDk0SmRFWGh2ZGF1c0Jn?oc=5",
-     "source": "Forex.com",
-     "published": "2026-12-28T18:01+09:00",
-     "published_utc": "2026-12-28T09:01:02+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "Inflation Is Heating Up Again. Here's What History Says Warren Buffett Would Recommend to Investors Right Now. - AOL.co.uk",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNjBHMm1zS2NuWGo0dmRqeWE4Y0hyS3pZOER4ZTBiNDZBNC1QNEZQSmNmN3E0TUpqQnQ2VTRxNHRxWFBXaTU1U1ZwN2lJNEZfZTRPRDNJUW9xQVoxTHo2WGkzbFpNUzh2WnNob0JTbVktaGRydjFYcFhiZWMyZ1hPdllGZ3ZUYkVIUmJR?oc=5",
-     "source": "AOL.co.uk",
-     "published": "2026-12-28T17:20+09:00",
-     "published_utc": "2026-12-28T08:20:02+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
      "title": "21년 만에 연준 1월 금리 인상하나…월가 ‘오버킬’ 경계주의보[마켓무버] - 서울경제",
      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvZkRremJ4UUlyLTF0NFB3ZXZfM1o1TzRIQ183ajJrc3Bra3R0Q0k5MUh6X0hlTnVDRU40bU1lRzN4TFpTTFVvUjlhUnRHaUd0dmfSAVNBVV95cUxPOERVaGZ6VFNQRmQ2RXpmYlNaWEE5eVNSVndQcXpVbHpaaTdoNmRiVDA0VzdzU0NaWDZNdHhBYW5hMl92MjlKbU9qQW1YUEdJQWNkSQ?oc=5",
      "source": "서울경제",
@@ -31359,14 +31348,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 91,
+    "collected": 93,
     "kept": 36,
-    "filtered_out": 55,
+    "filtered_out": 57,
     "filtered_old": 0,
-    "filtered_low_trust": 17,
+    "filtered_low_trust": 16,
     "filtered_clickbait": 2,
     "filtered_duplicate": 0,
-    "over_limit": 36,
+    "over_limit": 39,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -31555,7 +31544,7 @@
     "avg_rsi": 55.0,
     "rsi_overbought": 1,
     "rsi_oversold": 1,
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 22/24(92%)·지지테스트 1 · 평균 RSI 55.0",
     "miniapp": {
      "market_briefing": {
@@ -31704,7 +31693,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "SPY",
@@ -31806,18 +31795,18 @@
     }
    },
    "past": {
-    "return_1y_pct": -35.22,
-    "return_6m_pct": -37.76,
-    "return_1m_pct": 3.68,
+    "return_1y_pct": -35.19,
+    "return_6m_pct": -37.72,
+    "return_1m_pct": 3.74,
     "high_52w": 86602.91,
     "low_52w": 43018.34,
-    "drawdown_52w_pct": -43.25
+    "drawdown_52w_pct": -43.22
    },
    "present": {
-    "price": 49149.44,
-    "rsi14": 47.3,
-    "dist_ma150_pct": -29.66,
-    "dist_ma300_pct": -29.56,
+    "price": 49176.39,
+    "rsi14": 47.4,
+    "dist_ma150_pct": -29.62,
+    "dist_ma300_pct": -29.52,
     "vs_ma150": "▼",
     "vs_ma300": "▼",
     "trailing_pe": null
@@ -31830,7 +31819,7 @@
     "target_upside_pct": 147.1,
     "recommendation": null,
     "calibrated": {
-     "expected_3m_pct": 0.23,
+     "expected_3m_pct": 0.24,
      "expected_12m_pct": 0.99,
      "analyst_12m_pct": 11.13,
      "analyst_conf": 0.8,
@@ -31894,24 +31883,24 @@
     {
      "symbol": "BTC-USD",
      "name": "Bitcoin USD",
-     "price": 49149.44,
+     "price": 49176.39,
      "unit": "",
      "date": "2026-12-29",
-     "change_1d_pct": -0.18,
-     "change_5d_pct": 4.58,
-     "change_1m_pct": 3.68,
-     "change_6m_pct": -37.76,
-     "change_1y_pct": -35.22,
+     "change_1d_pct": -0.12,
+     "change_5d_pct": 4.63,
+     "change_1m_pct": 3.74,
+     "change_6m_pct": -37.72,
+     "change_1y_pct": -35.19,
      "high_52w": 86602.91,
      "low_52w": 43018.34,
-     "drawdown_52w_pct": -43.25,
-     "rsi14": 47.3,
-     "ma50": 55036.72,
-     "ma150": 69872.22,
-     "ma200": 68250.56,
-     "ma300": 69770.69,
-     "dist_ma150_pct": -29.66,
-     "dist_ma300_pct": -29.56,
+     "drawdown_52w_pct": -43.22,
+     "rsi14": 47.4,
+     "ma50": 55037.26,
+     "ma150": 69872.39,
+     "ma200": 68250.69,
+     "ma300": 69770.78,
+     "dist_ma150_pct": -29.62,
+     "dist_ma300_pct": -29.52,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
      "trailing_pe": null,
@@ -31928,7 +31917,7 @@
      "analysts": null,
      "dividend_yield_pct": null,
      "beta": null,
-     "market_cap": 989626630144,
+     "market_cap": 990384029696,
      "quote_type": "CRYPTOCURRENCY"
     },
     {
@@ -32232,15 +32221,6 @@
      "trust": "standard"
     },
     {
-     "title": "비트코인 8% 상승…트럼프 ‘대폭’ 금리인하 촉구, 연준 응할까 - BeInCrypto",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tbGFMa1g4SURIcHQ5ZTNQNVYzNk1PUTJFTlNPTkJtQUE2dnNQN3dyQ1lmVlZkMEtvWDlmWVNPU082Nkh3NUQ2Tl84X2wyWExRY3JtMFV5c003QzFNTlZBanVxYXBndk0?oc=5",
-     "source": "BeInCrypto",
-     "published": "2026-12-29T04:51+09:00",
-     "published_utc": "2026-12-28T19:51:53+00:00",
-     "lang": "ko",
-     "trust": "standard"
-    },
-    {
      "title": "COIN, MSTR, and MARA Crypto Stocks Plunge as Bitcoin Weakness Weighs on Sentiment - CoinGape",
      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObDg5MF9sMjBraXFUbkdnNmxIYzFQSGxFRVV5bXVsbS1kaF80dU1WZF9vZFRHUGR5SVpZMTBJWjloSFI2SC0xckZPNF80dkM3X2lhLWhCdWRLT1Zaajd2NDFQTGpXNjZ3bVN1RG5rZl9vaEU2bUxqOHpvbmRzdURLRlZGRW4yc1BFdWc1LTFEcmZza0FjVmIxeEUxbFdMNW1uNndJ?oc=5",
      "source": "CoinGape",
@@ -32264,15 +32244,6 @@
      "source": "CoinMarketCap",
      "published": "2026-12-29T03:50+09:00",
      "published_utc": "2026-12-28T18:50:53+00:00",
-     "lang": "en",
-     "trust": "standard"
-    },
-    {
-     "title": "ASST Short Interest Nearly Doubled In December – Then The Bitcoin Stock Rallied 47% - Stocktwits",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSS1mdFA1MDVBREFzNExVazR6X1FnS05IcDZDS0RaMm1VVmgtZDVNR3lEYWhhbGRtZHlPeDdqT1UtcUdueU1oR2ZtYS1kbmdOcE1heHllS2c4ZXdvQ1pXcnlTaXpIcGVDa21IOWhKcU5NR0ZsNUNQdVZfZk9JNjJNNTllZHRZUU1JdzhOYjExMlV1TFJzTW1vMXI0UHdPWUVZbXY4TVByZDljM0pnd0RNR1V1RWpOcGg3bWsxYURqOA?oc=5",
-     "source": "Stocktwits",
-     "published": "2026-12-29T02:50+09:00",
-     "published_utc": "2026-12-28T17:50:10+00:00",
      "lang": "en",
      "trust": "standard"
     },
@@ -32385,6 +32356,24 @@
      "trust": "standard"
     },
     {
+     "title": "Strategy Inc Shares Decline Amid Broader Cryptocurrency Market Pressure - 재경일보",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MVEMwYzFWTnlUZ0t6a0I2MlowMTlRSFJuZGZWT29YV3BMb2JnLXZCWFd6ajlhdjh4dnhRdEpXejlYV3had1pTRFRPNG5xbkgxbnlHeFl4bmctNW4tX1dyQU9R?oc=5",
+     "source": "재경일보",
+     "published": "2026-12-29T00:10+09:00",
+     "published_utc": "2026-12-28T15:10:00+00:00",
+     "lang": "en",
+     "trust": "standard"
+    },
+    {
+     "title": "크립토 공포와 탐욕 지수 13으로 하락, 비트코인 4만8300달러 근처 - FinanceFeeds",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1PYkdiR0I0UUJOWUxxbGk3SXhlRnl3LXZSdnRCWF9iYTRsdDhlUDgxZFVPajlmdnJhcWw1dWpWNUNOTHdtYnBacy14ZXI0NnJQT0lQYzJxc3VFMUJ6dGZqeGU1NV9wTEk3dmwxQ2N4QndMM1drS0E?oc=5",
+     "source": "FinanceFeeds",
+     "published": "2026-12-29T00:06+09:00",
+     "published_utc": "2026-12-28T15:06:31+00:00",
+     "lang": "ko",
+     "trust": "standard"
+    },
+    {
      "title": "Why Strategy Stock Tracks Bitcoin Weakness More Than Its Latest Capital Moves - Yahoo Finance",
      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUXhiYl8tcVRxWmZYVkFGV2R0RHNjQ18yZ2JNdGRrWWxNc3ZLT0tIak1uQlZrSmJtRmJ0X21jTkQ3d2VHcWQxaDJUdG0yVFE1b1VLUUUzQkdIdTJYZHJGYVpyTDl5dnQ3Nm04YkthMFZBVXZJVFRrTUhtVDY0MDhjOFNsdmFNb3Y0T1VIdnd1bEJqM3JMTlVIR2p2bWlMak0?oc=5",
      "source": "Yahoo Finance",
@@ -32413,13 +32402,13 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 104,
+    "collected": 105,
     "kept": 36,
-    "filtered_out": 68,
+    "filtered_out": 69,
     "filtered_old": 0,
     "filtered_low_trust": 10,
     "filtered_clickbait": 1,
-    "filtered_duplicate": 0,
+    "filtered_duplicate": 1,
     "over_limit": 57,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
@@ -32623,15 +32612,15 @@
     "label": "바닥 매집 의심",
     "strength": 49.0,
     "newsScore": 37.5,
-    "price5dPct": 4.58,
-    "price20dPct": 3.68,
+    "price5dPct": 4.63,
+    "price20dPct": 3.74,
     "note": "악재 속 주가 버팀 — 뉴스 심리 38점인데 주가 5일 +4.6%·1개월 +3.7% (세력 매집 의심)"
    },
    "cross": {
     "source": "mnav",
     "data_url": "https://tommyoon007.github.io/mnav/data.json",
     "ma_url": "https://tommyoon007.github.io/mnav/ma.json",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "updated_at": "2026-12-28T21:51:06.692161+00:00",
     "as_of": "2026-12-21",
     "btc_holdings": 855000,
@@ -32837,7 +32826,7 @@
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "IBIT",
@@ -32978,7 +32967,7 @@
     "url": "https://tommyoon007.github.io/quant-investing/data/quant_data.json",
     "generated_at": "2026-12-29 08:02 KST",
     "as_of": "2026-12-28",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "gics": [],
     "matched": [
      {
@@ -33077,15 +33066,15 @@
     }
    },
    "past": {
-    "return_1y_pct": 30.53,
-    "return_6m_pct": -41.55,
-    "return_1m_pct": 6.19,
+    "return_1y_pct": 30.54,
+    "return_6m_pct": -41.54,
+    "return_1m_pct": 6.2,
     "high_52w": 9114.55,
     "low_52w": 3994.51,
-    "drawdown_52w_pct": -42.73
+    "drawdown_52w_pct": -42.72
    },
    "present": {
-    "price": 5220.19,
+    "price": 5220.39,
     "rsi14": 50.0,
     "dist_ma150_pct": -20.4,
     "dist_ma300_pct": -10.33,
@@ -33098,7 +33087,7 @@
     "trailing_pe_avg": null,
     "eps_growth_pct": 331.8,
     "revenue_growth_pct": 227.4,
-    "target_upside_pct": 133.2,
+    "target_upside_pct": 133.5,
     "recommendation": null,
     "calibrated": {
      "expected_3m_pct": 0.77,
@@ -33125,19 +33114,19 @@
     {
      "symbol": "^KS11",
      "name": "KOSPI Composite Index",
-     "price": 5220.19,
+     "price": 5220.39,
      "unit": "",
      "date": "2026-12-29",
      "change_1d_pct": 1.58,
-     "change_5d_pct": -1.33,
-     "change_1m_pct": 6.19,
-     "change_6m_pct": -41.55,
-     "change_1y_pct": 30.53,
+     "change_5d_pct": -1.32,
+     "change_1m_pct": 6.2,
+     "change_6m_pct": -41.54,
+     "change_1y_pct": 30.54,
      "high_52w": 9114.55,
      "low_52w": 3994.51,
-     "drawdown_52w_pct": -42.73,
+     "drawdown_52w_pct": -42.72,
      "rsi14": 50.0,
-     "ma50": 5277.34,
+     "ma50": 5277.35,
      "ma150": 6558.04,
      "ma200": 6479.26,
      "ma300": 5821.81,
@@ -33165,23 +33154,23 @@
     {
      "symbol": "^KQ11",
      "name": "Kosdaq Composite Index",
-     "price": 753.28,
+     "price": 753.33,
      "unit": "",
      "date": "2026-12-29",
-     "change_1d_pct": 2.11,
-     "change_5d_pct": -0.78,
+     "change_1d_pct": 2.12,
+     "change_5d_pct": -0.77,
      "change_1m_pct": 6.25,
      "change_6m_pct": -15.15,
      "change_1y_pct": -17.77,
      "high_52w": 1226.18,
      "low_52w": 635.45,
-     "drawdown_52w_pct": -38.57,
+     "drawdown_52w_pct": -38.56,
      "rsi14": 56.6,
      "ma50": 715.23,
      "ma150": 816.8,
      "ma200": 898.39,
      "ma300": 922.29,
-     "dist_ma150_pct": -7.78,
+     "dist_ma150_pct": -7.77,
      "dist_ma300_pct": -18.32,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
@@ -33205,24 +33194,24 @@
     {
      "symbol": "005930.KS",
      "name": "SamsungElec",
-     "price": 180700.0,
+     "price": 180600.0,
      "unit": "",
      "date": "2026-12-29",
-     "change_1d_pct": 1.12,
-     "change_5d_pct": -2.64,
-     "change_1m_pct": 0.89,
-     "change_6m_pct": -48.67,
-     "change_1y_pct": 80.27,
+     "change_1d_pct": 1.06,
+     "change_5d_pct": -2.69,
+     "change_1m_pct": 0.84,
+     "change_6m_pct": -48.69,
+     "change_1y_pct": 80.17,
      "high_52w": 355930.22,
      "low_52w": 103654.0,
-     "drawdown_52w_pct": -49.23,
+     "drawdown_52w_pct": -49.26,
      "rsi14": 46.0,
-     "ma50": 195378.0,
-     "ma150": 247346.2,
-     "ma200": 238991.7,
-     "ma300": 201516.02,
-     "dist_ma150_pct": -26.94,
-     "dist_ma300_pct": -10.33,
+     "ma50": 195376.0,
+     "ma150": 247345.54,
+     "ma200": 238991.2,
+     "ma300": 201515.68,
+     "dist_ma150_pct": -26.98,
+     "dist_ma300_pct": -10.38,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
      "trailing_pe": null,
@@ -33232,7 +33221,7 @@
      "eps_growth_pct": 458.4,
      "profit_margin_pct": 35.8,
      "target_mean": 422388.88,
-     "target_upside_pct": 133.8,
+     "target_upside_pct": 133.9,
      "target_high": 690000.0,
      "target_low": 213000.0,
      "recommendation": "strong_buy",
@@ -33245,24 +33234,24 @@
     {
      "symbol": "000660.KS",
      "name": "SK hynix",
-     "price": 1169000.0,
+     "price": 1167000.0,
      "unit": "",
      "date": "2026-12-29",
-     "change_1d_pct": 3.09,
-     "change_5d_pct": -6.26,
-     "change_1m_pct": 5.32,
-     "change_6m_pct": -59.14,
-     "change_1y_pct": 125.34,
+     "change_1d_pct": 2.91,
+     "change_5d_pct": -6.42,
+     "change_1m_pct": 5.14,
+     "change_6m_pct": -59.21,
+     "change_1y_pct": 124.95,
      "high_52w": 2862937.5,
-     "low_52w": 535416.56,
-     "drawdown_52w_pct": -59.17,
-     "rsi14": 46.6,
-     "ma50": 1217118.71,
-     "ma150": 1655092.04,
-     "ma200": 1538778.42,
-     "ma300": 1245600.8,
-     "dist_ma150_pct": -29.37,
-     "dist_ma300_pct": -6.15,
+     "low_52w": 535416.62,
+     "drawdown_52w_pct": -59.24,
+     "rsi14": 46.4,
+     "ma50": 1217078.71,
+     "ma150": 1655078.7,
+     "ma200": 1538768.42,
+     "ma300": 1245594.14,
+     "dist_ma150_pct": -29.49,
+     "dist_ma300_pct": -6.31,
      "vs_ma150": "▼",
      "vs_ma300": "▼",
      "trailing_pe": null,
@@ -33272,14 +33261,14 @@
      "eps_growth_pct": 205.1,
      "profit_margin_pct": 70.1,
      "target_mean": 2719844.8,
-     "target_upside_pct": 132.7,
+     "target_upside_pct": 133.1,
      "target_high": 4300000.0,
      "target_low": 1350000.0,
      "recommendation": "strong_buy",
      "analysts": 39,
      "dividend_yield_pct": 200.0,
      "beta": 2.48,
-     "market_cap": 823642455801856,
+     "market_cap": 822232095916032,
      "quote_type": "EQUITY"
     }
    ],
@@ -33468,7 +33457,7 @@
     },
     {
      "title": "코스피, 저가매수에 1%대 상승…코스닥도 강세(종합) - 연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HUG1SWEJCUVRnTExvbFpvN2QwaktrZGt6SHJ2RVczSG8yajRFYmlyVnloOENURmJWZkd1SmpOTW9pZTExTWhmdThpMUI3cTRzeXFZbGJ6V24yTVHSAWBBVV95cUxQWHZXWTN2dmM4VE5TSU0wVElQN1BocHBxU2hkQmNabWpkeUpvYWJpOGN2TThrTDJJRHlySTZReHJ2ZHlqYXZWbkUwT3dOR185VUR1VTdIUDlpSEpVRVRSRUc?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYdldZM3Z2YzhUTlNJTTBUSVA3UGhwcHFTaGRCY1ptamR5Sm9hYmk4Y3ZNOGtMMklEeXJJNlF4cnZkeWphdlZuRTBPd05HXzlVRHVVN0hQOWlISlVFVFJFR9IBYEFVX3lxTFBYdldZM3Z2YzhUTlNJTTBUSVA3UGhwcHFTaGRCY1ptamR5Sm9hYmk4Y3ZNOGtMMklEeXJJNlF4cnZkeWphdlZuRTBPd05HXzlVRHVVN0hQOWlISlVFVFJFRw?oc=5",
      "source": "연합뉴스",
      "published": "2026-12-29T09:48+09:00",
      "published_utc": "2026-12-29T00:48:11+00:00",
@@ -33684,14 +33673,14 @@
     }
    ],
    "raw_news_meta": {
-    "collected": 97,
+    "collected": 96,
     "kept": 36,
-    "filtered_out": 61,
+    "filtered_out": 60,
     "filtered_old": 0,
     "filtered_low_trust": 4,
     "filtered_clickbait": 0,
     "filtered_duplicate": 0,
-    "over_limit": 57,
+    "over_limit": 56,
     "fallback_used": false,
     "rules": "72시간 초과 컷 · 저신뢰/홍보 매체·의견 칼럼·리테일 광고성 제목 제외 · 유사 제목(토큰 Jaccard≥0.62) 중복 제거 · 신뢰 매체 가중치 우선 · 최소 3건 안전장치"
    },
@@ -33723,7 +33712,7 @@
     "flow": {
      "window_days": 20,
      "used_days": 20,
-     "flow_20d_usd_b": -2.804,
+     "flow_20d_usd_b": -2.793,
      "flow_ratio_20d_pct": -12.3,
      "volume_ratio_20d": 0.82,
      "price_20d_pct": -0.0,
@@ -33731,7 +33720,7 @@
      "tone": "sell",
      "as_of": "2026-12-29",
      "symbol": "^KS11",
-     "summary": "^KS11 20일 자금 −$2.80B (유출 -12.3%) · 거래량 0.82x · 가격 -0.0%"
+     "summary": "^KS11 20일 자금 −$2.79B (유출 -12.3%) · 거래량 0.82x · 가격 -0.0%"
     },
     "earnings": null,
     "analyst": null,
@@ -33766,21 +33755,21 @@
      "related": []
     },
     "tickers": {},
-    "summary": "^KS11 20일 자금 −$2.80B (유출 -12.3%) · 거래량 0.82x · 가격 -0.0% | EWY 옵션(12-24 기준·01-22 만기) — 풋/콜 OI 비율 0.53(콜 우위) · 평균 IV 44.3%"
+    "summary": "^KS11 20일 자금 −$2.79B (유출 -12.3%) · 거래량 0.82x · 가격 -0.0% | EWY 옵션(12-24 기준·01-22 만기) — 풋/콜 OI 비율 0.53(콜 우위) · 평균 IV 44.3%"
    },
    "divergence": {
     "flag": null,
     "label": null,
     "strength": null,
     "newsScore": 48.8,
-    "price5dPct": -1.33,
-    "price20dPct": 6.19,
+    "price5dPct": -1.32,
+    "price20dPct": 6.2,
     "note": null
    },
    "derivatives": {
     "source": "derivatives-radar",
     "url": "https://derivatives-radar.pages.dev/",
-    "fetched_at": "2026-12-29T13:12:44+09:00",
+    "fetched_at": "2026-12-29T13:20:07+09:00",
     "as_of": "2026-12-29",
     "as_of_max": "2026-12-29",
     "primary_symbol": "EWY",

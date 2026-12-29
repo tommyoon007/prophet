@@ -14085,9 +14085,7 @@
             "VLO",
             "APA"
           ],
-          "top5_new": [
-            "CVX"
-          ],
+          "top5_new": null,
           "top5_out": null
         }
       },
@@ -15975,8 +15973,8 @@
         "price": 76.46,
         "symbol": "IGPT",
         "weather_score": 56.9,
-        "expected_3m_pct": 0.75,
-        "expected_12m_pct": 3.19,
+        "expected_3m_pct": 0.76,
+        "expected_12m_pct": 3.24,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -16104,7 +16102,7 @@
         "price": 48618.16,
         "symbol": "BTC-USD",
         "weather_score": 37.5,
-        "expected_3m_pct": 0.23,
+        "expected_3m_pct": 0.24,
         "expected_12m_pct": 0.99,
         "direction": "보합",
         "smart_money": {
@@ -16177,8 +16175,8 @@
           "label": "바닥 매집 의심",
           "strength": 49.0,
           "newsScore": 37.5,
-          "price5dPct": 4.58,
-          "price20dPct": 3.68
+          "price5dPct": 4.63,
+          "price20dPct": 3.74
         }
       },
       "korea": {
@@ -16203,7 +16201,7 @@
           "insider": null,
           "flow": {
             "symbol": "^KS11",
-            "flow_20d_usd_b": -2.804,
+            "flow_20d_usd_b": -2.793,
             "flow_ratio_20d_pct": -12.3,
             "volume_ratio_20d": 0.82,
             "price_20d_pct": -0.0,
@@ -16425,7 +16423,7 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-29",
-        "fetched_at": "2026-12-29T13:12:44+09:00",
+        "fetched_at": "2026-12-29T13:20:07+09:00",
         "symbol_count": 56,
         "worker_calls": 0,
         "pcr_iv_excluded": true,
@@ -16868,7 +16866,7 @@
         "source": "quant-investing",
         "generated_at": "2026-12-29 08:02 KST",
         "as_of": "2026-12-28",
-        "fetched_at": "2026-12-29T13:12:44+09:00",
+        "fetched_at": "2026-12-29T13:20:07+09:00",
         "universe": 545,
         "leaders": {
           "quality": {
@@ -16920,12 +16918,8 @@
             "lead_score": 70.47
           }
         ],
-        "top5_new": [
-          "CVX"
-        ],
-        "top5_out": [
-          "JBL"
-        ],
+        "top5_new": [],
+        "top5_out": [],
         "leader_changed": false,
         "shadow": true,
         "applied_to_score": false
