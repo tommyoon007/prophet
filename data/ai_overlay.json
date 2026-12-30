@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T13:05:00+09:00",
+  "updated_at": "2026-12-30T13:12:00+09:00",
   "model": "pickle",
   "sectors": {
     "semi-ai": {
@@ -1092,93 +1092,48 @@
       }
     },
     "energy": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 63.3,
+        "score": 47.6,
         "breakdown": {
-          "fundamental": 72,
-          "momentum": 66,
-          "news_sentiment": 50.0
+          "fundamental": 58,
+          "momentum": 48,
+          "news_sentiment": 35.0
         },
-        "summary": "☀️ 맑음/강세 — XLE 62.08(+0.88%·12/24 종가·5일 +6.48%)로 150일선(+2.7%)·300일선(+12.3%) 위. OPEC은 2027년 수요 1억820만 배럴 반등을 전망했고 호르무즈 리스크로 1분기 유가 80달러↑ 전망이 나온다. 다만 WTI는 $81 안팎 약보합·브렌트는 $88대 초반으로 밀리고, UAE 증산(내년 500만 bpd+)·국내 기름값 32주 하락·XLE 20일 자금 −$6.66B·옵션 PCR 2.35(풋 우위)가 부담."
+        "summary": "⛅ 구름조금(지정학 긴장 vs 미 재고 증가) — 호르무즈 해협 유조선 피격 등 중동 긴장에도 불구하고, 예상 밖 미 원유 재고 증가와 달러·미 국채금리 강세가 맞물리며 WTI가 $78선으로 하락했다. 공급 차질 헤지 수요보다 경기·재고 펀더멘털이 유가 상단을 누르는 국면이다."
       },
       "notes": {
         "past": "유가·정제마진 강세로 1년 +43.2%, 6개월 +16.8% 강세.",
-        "present": "XLE 62.08(+0.88%·12/24 종가·5일 +6.48%·1개월 +3.38%), RSI 54.9, 150일선 +2.72%·300일선 +12.29%. XOM 160.16(+0.62%)·CVX 209.73(+0.59%)·OXY 52.54(+1.17%). WTI $81 안팎(12/28 낮 약보합)·브렌트 $88.3·달러인덱스 106.3. XLE 20일 자금 −$6.66B(유출 −18.7%)·옵션 PCR 2.35(풋 우위)·IV 21.4%, 실적 3/3 비트(+14.1%)·목표가 변경 5건 평균 +8.37%.",
-        "future": "OPEC의 2027년 수요 반등 전망과 호르무즈·카리브해 지정학 리스크가 하방을 받치지만, IEA의 UAE 증산(내년 500만 bpd+)과 브렌트 $88대 약세·국내 기름값 32주 하락이 상단을 제한. 1월 OPEC+ 회의와 호르무즈 정세가 관건."
+        "present": "12/29 WTI $78선 하락 마감(나흘 연속 약세 후 보합), 브렌트유 $87~$89대. 천연가스(NG=F) 1월물 만기 롤오버·온난 예보로 -9.22%.",
+        "future": "호르무즈 실제 통항 차질 여부와 미 주간 원유 재고 추이가 $75~$85 박스권 돌파 여부를 가름."
       },
       "news": [
         {
-          "title": "OPEC Sees Oil Demand Rebounding to 108.2 Million Barrels a Day in 2027, but Refining Is the Tight Spot - Energy News Beat",
-          "source": "Energy News Beat",
-          "published": "2026-12-28T10:05+09:00",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ0xZVXllRktsRUhNeUJRaGh5Tm55aXZjQzh1M3NzMUE2aFZycWl0T0RJcUxJQTZzR2ZPQkJzQ3lvRVhKQzNnSjN2UXZsZ0RPSTZtSXI4V2VhN2NBQUZ3R0t3QURpTWZwdHM3TTZxaGMxdExxUmdBYnk0WkNUdkZIMkZjNEhVY0M1NUNsb1lTUnZBSFFZNGZYNkN4VWhXU0Z0U0g1aGRhcjlMV29nMTZQTk5YWG5hYkE2ZDJWeWJTQjg2cXJQWUE3TW9FUjdDeGZCNktVWQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "OPEC은 2027년 세계 원유 수요가 하루 1억820만 배럴로 반등한다고 전망했다 — 정제 능력이 병목이라는 지적은 정제마진엔 오히려 우호적이다."
+          "title": "WTI slips below $78.50 on surprise US inventory build despite Strait of Hormuz risks - FXStreet",
+          "source": "FXStreet",
+          "published": "2026-12-30T10:46+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNM3ZkYTVaQjNKSWhwb2p3ZUNfQ0x1MEdnV2x0TmZGdV9Nc3EzSXQ1UXhKQXVFb3N1eXJVT1JjQzZhTzRMbFBhOTUtQkxxTENjcUZpcmhNc0pFTXMwUmFJWmswQUItOW9OU25pcVY1WHFiQkR6cy1nUkRuRlk3Rks4b3I5Z1RGbEl5QlZDeng2dTNyb2ZYYVkxVTNqWllLVFRhTEY2V25PZ09PdHczTVBsUjRzcE5HYWdmRElJdmFmYUNidUE?oc=5",
+          "surface": "부정",
+          "impact": -20,
+          "nuance": "호르무즈 리스크 프리미엄이 가격에 선반영된 상태에서 재고 증가가 확인되며 차익실현 매물이 쏟아졌다."
         },
         {
-          "title": "[인포맥스 POLL] 호르무즈 위험에 내년 1Q 유가 80달러↑ - 연합인포맥스",
-          "source": "연합인포맥스",
-          "published": "2026-12-28T08:03+09:00",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPaFdOYk5SSFhiMVhKa2ZiY3ZKUjBzVUZlTldGUFpqUFA3LW1VTWp5NU1fYXdvM0IyaWE1ZWM2Mms4YTJ3VEdXTDMwMzRFUS1DMXpPd01Xck1oZXE4MUpjQXl2TWRiWnVsM1U1LVl0Smw?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "기관 설문에서 호르무즈 위험 때문에 내년 1분기 유가가 배럴당 80달러를 웃돌 것이라는 전망이 나왔다 — 지정학 프리미엄이 유지되는 구간."
-        },
-        {
-          "title": "[국제유가] 트럼프 이란 발언 소화하며 혼조…WTI 0.44% 하락 - 굿모닝경제",
+          "title": "[국제유가] 중동 유조선 피격에도 하락…WTI 78달러선으로 후퇴 - 굿모닝경제",
           "source": "굿모닝경제",
-          "published": "2026-12-28T10:20+09:00",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBpN3lMaDgtbkI1WHI0b1AxeU1hNTBOV1FlN1lLWUJ1MERJS3hLYlkya3A0WkIzQWc0YkY3UTRJajFFOXZBVXlzNGthZW80Yzh5T3N3eS1hTHFuYzdMdWtRWEE2dGhRSmFsLXBNeA?oc=5",
+          "published": "2026-12-30T10:01+09:00",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBULW5BMHc1NUFQSEFWejhtQkRIZUF4TG42dTU3bUNNcTNPd09WTWhITzNUdkFsYmpBZ3R0ZkVHYjZfZ0QxRGNYTktuOGlqS2xlVXZZdEswVWt3WlNmN3lSUWZxOUtJWnJtRlhiYw?oc=5",
           "surface": "중립",
-          "impact": "중립",
-          "nuance": "트럼프의 이란 관련 발언을 소화하며 국제유가가 혼조 — 28일 낮 WTI는 $81 안팎 약보합, 브렌트는 $88대 초반으로 밀렸다."
+          "impact": -10,
+          "nuance": "실질 원유 수출 차질이 확인되지 않자 지정학 헤드라인의 가격 견인력이 약해졌음을 보여 준다."
         },
         {
-          "title": "Easing Supply Concerns Knock Crude Oil Prices Lower - Nasdaq",
-          "source": "Nasdaq",
-          "published": "2026-12-28T06:43+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0d0cGJOZnVLMFBJbTFRT2ZuZmlJbmp2NWFMbHFtb0Rac3FEMEV1cUFCV05KOXVfNWd1bEREZ05PMlB4Zl9BRzhvdWc2b1I3ZWl2dVZzX0JmdVBsQktYU242My1WRlFtX09yanVNMWJkRm54OTF1YmFxN2Z0amU0QXd4UVc1dTY0Szlj?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "공급 우려가 완화되며 유가가 하락 — 중동 리스크 프리미엄이 다시 빠질 수 있다는 신호."
-        },
-        {
-          "title": "UAE’s Post‑OPEC Expansion Push to Lift Oil Output Above 5 million Bpd Next year, IEA Says - EnergyNow.com",
-          "source": "EnergyNow.com",
-          "published": "2026-12-26T18:24+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYVhWV0dBMjNucnZ6RkhPZWhhZnNBZWVpZXN4WGdoUkFGYkEwODRnYUNqRlZ5LUxqcGp3VnBlelBFLXVhMTY4YlNBZVRvY1JPMERKeTEyazZqTkpnLXhxbVRfOHgtWnptakdkcmpaN2FYd2I5WGhxMnhBclp1VzVGTWxjOU1oSVdiU3hnWGQ5RjZEMHdMZy1qaUVRamN6bEVralBYLU9NUGFnVlBhZk4zaDB6TXA3dmtRTXc?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "IEA는 UAE가 OPEC을 떠난 뒤 증산에 나서 내년 산유량이 하루 500만 배럴을 넘을 것으로 봤다 — 내년 글로벌 공급 과잉 논리에 무게가 실린다."
-        },
-        {
-          "title": "'32주째 내리막' 주유소 기름값 - 프라임경제",
-          "source": "프라임경제",
-          "published": "2026-12-28T10:22+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5HYTFrTFNENjBBaGF0dTN5Qm1kWm9tamhhdEYwWGl6Ri16QU9OTHdkTGtERzN4TGplSlFTdVQ2akZuRHo0TlA2Y214d0dWbmpxbGhYVjVvb2NmRDhYYVBWcQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "국내 주유소 기름값이 32주 연속 내리막 — 소비엔 순풍이지만 정유사 정제마진과 최고가격제 재정 부담(2조 돌파)엔 부담."
-        },
-        {
-          "title": "카리브해 긴장 고조…국제유가·해운주까지 영향 미칠까 - 핀포인트뉴스",
-          "source": "핀포인트뉴스",
-          "published": "2026-12-28T04:48+09:00",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tRWt1Y3hSSk9nU1otYk50TXBEU3FZc3Zsb1FMdW0wbkpOQWh3c0w4RDdFZlliT1lqQkFhLV9VaVd3Y2p3YUhyWkdWZHVNVTZsS0d3UnJIcVNzY0JQbnpzOHlIbzR2OXhra3Z1U1lSSWlGOWPSAXdBVV95cUxQd01pa3IxM3c1Y2tlUEhUeFVZNHJkSU4tUS1UdXhkOGxrT0QxZy0xUUxxUzdzYmVvOVZ6R1ZoTVRvVHJOdWxVRS1wSWJqSFJYdXVIMVd0VUJraTFxMEkzdWZNaHRaRnFqbDBTc25KVXFfcGpaUW1jaw?oc=5",
-          "surface": "중립",
-          "impact": "중립",
-          "nuance": "미 급유기 22대의 플로리다 집결·쿠바 긴장 등 카리브해 리스크가 유가·해운에 번질지 주목 — 아직 유가 영향은 제한적."
-        },
-        {
-          "title": "Oil Majors Face Growing Investor Interest in New Projects as Combined Cash Holdings Reach $138.6 Billion - Yahoo Finance",
-          "source": "Yahoo Finance",
-          "published": "2026-12-25T20:14+09:00",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSDlGbXpINm5TV0hzTVBxdGR0M280SktabmJhWTN4SEIzb09WXzJhaVZQdEFXd1RsTnp4ZGJ0QlRuaGFYZmVEb1piRGg3UXd1WjhIbUJlRnVISFd6RDlpVHBndm5HWjRwVE9hTWFHVGZKZ09uYXhtWG1yLU56c0Q4X1d0dlllWVhpTDdNWW02Qm1kN3M?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "메이저 석유사들의 합산 현금이 1,386억달러에 달하며 신규 프로젝트 투자 관심이 커지고 있다 — 자본규율과 주주환원 여력을 갖춘 쪽이 유리하다."
+          "title": "美 국채‧달러화 강세 등에 12월29일 국제유가 하락 - 에너지신문",
+          "source": "에너지신문",
+          "published": "2026-12-30T11:35+09:00",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1LTDFteVMtVXZtaFZ1ckt6SmROZGxFUU5wdWE5YmttOHlpbXNxcW96Ukd1ZUFHWTN1SnpJUzRnX3lSU0lwMEsxRFFSSEhXNWRTbGJlcGdWOTNSVkRiY3RSWGVramdsaVQ3NDdjN3BvbW9pZw?oc=5",
+          "surface": "부정",
+          "impact": -15,
+          "nuance": "강달러와 고금리가 원자재 전반의 금융 수요를 위축시켜 유가 반등을 제한했다."
         }
       ],
       "outlook": {
@@ -1203,84 +1158,57 @@
       }
     },
     "materials": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 51.7,
+        "score": 57.5,
         "breakdown": {
           "fundamental": 58,
-          "momentum": 48,
-          "news_sentiment": 48.6
+          "momentum": 56,
+          "news_sentiment": 58.8
         },
-        "summary": "⛅ 구름조금 — 중국 MIIT의 희토류 쿼터 위반 제재에 이어 칩법 보복 카드로 수출 금지 검토가 재부각되며 비중국 희토류 테마(MP·에너지퓨얼스 +14~20%, 국내 희토류주 상한가)가 급등했다. 마이크론 30억달러 공급망 확보도 우호적이나, 중국 A주 희토류 자석 하락과 무자석 모터 같은 대체 기술은 부담. XLB 49.73(+0.85%·12/24)는 300일선(+1.6%) 위·20일 자금 −$1.43B."
+        "summary": "⛅ 구름조금(미·중 희토류 보복 경계·수혜 부각) — 1/2 미국 반도체 수출통제법 자동 발효에 맞서 중국이 희토류·핵심 자석 공급망 통제를 저울질한다는 보도가 이어지며 희토류 관련주(MP 등)가 반등했다. 미·쿠바 단교로 걸프 해운·원자재 물류 리스크 경계감도 높아졌다."
       },
       "notes": {
         "past": "관세·희토류 통제 뉴스에 민감하게 등락. XLB 1년 +11.0%, 6개월 -2.4%로 박스권.",
-        "present": "XLB 49.73(+0.85%·12/24 종가·5일 +3.45%·1개월 −0.06%), RSI 49.6, 150일선 −1.69%·300일선 +1.61%. LIN 508.25·FCX 51.18(1개월 +7.2%)·NEM 108.69(1개월 +9.3%). XLB 20일 자금 −$1.43B(유출 −12.5%)·옵션 PCR 1.12(표본 적음)·IV 20.4%, 실적 3/3 비트(+6.9%)·내부자 매도 1건($0.5M).",
-        "future": "중국 희토류 수출 금지가 현실화되면 비중국 공급망(MP·USAR·에너지퓨얼스·일본 해저)은 구조적 수혜, 반대로 글로벌 제조업 원가와 XLB 대형 화학 수요엔 부담. 1/2 칩법 자동 발효와 중국의 실제 보복 발표가 분수령."
+        "present": "12/29 정규장에서 MP +1.62% 등 희토류·전략광물 종목이 기술주 약세 속 방어적 반등.",
+        "future": "중국 상무부의 실제 희토류 수출 허가 강화 여부와 미국 내 자체 정제 지원책이 다음 촉매."
       },
       "news": [
         {
-          "title": "Rare Earth Stocks Swing on Trump's Words, Hit Limit-Up Again - Seoul Economic Daily",
+          "title": "China Weighs Rare Earths, Robots, Law to Counter U.S. Chip Act - Seoul Economic Daily",
           "source": "Seoul Economic Daily",
-          "published": "2026-12-28T09:49+09:00",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRXY3aEFpQjlEdGgxQUtKNnc5X25hLXFHX2Y2bU9qdkVGWXIyemkwRFZZbkJNMUhycGpkZUhERFZ3aTV6T3ZyTl9JdjVXZDFHNkI3eW9xdFE2bGFGTWFoT2hGbTM4VENvekstcVNHby02VThETFFCNGtRMkRrQzNxeEZKbXg1bE1WdkxFeHZLV0NEa0ZEN1BsWEJleFNtZ2NS?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "트럼프의 칩법 서명 거부로 중국 희토류 보복 가능성이 재부각되며 희토류주가 다시 상한가로 — 정책 헤드라인에 따라 급등락이 반복된다."
+          "published": "2026-12-30T05:53+09:00",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYklOSGZmWHkxZlROXzltTjF0bWlpMHJiV09RTUN5MWZCcUVmZmtGRXV2aGVESENvc3FpdnV4QWE5TnVQNENWYVRaMHlQMXBDR1MyejBxX3NVd2EzdzNUVEhtNWVnbW54ZU9hM002V3pGY2Ftdkg0b21xRGVaV3MzY1ZreUZTR1czc0VtbVlzN2s0NERyRVJNaF80VTlpM2M?oc=5",
+          "surface": "긍정",
+          "impact": 25,
+          "nuance": "중국의 보복 카드로 희토류가 다시 거론되면서 비중국 공급망(MP 등)의 전략적 가치가 재부각됐다."
         },
         {
-          "title": "Korean rare earth stocks rise amid US-China chip tensions - Chosunbiz",
-          "source": "Chosunbiz",
-          "published": "2026-12-28T09:34+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNb2hWX0tzS1N4QzB5MjRYZFRhOUlJUzZOdWNuMGJfZF92a3NEalFWd0szMWt5cm1FYzdUY0JpeFVCX3VHdnFqU2JTU2U5UWlNRzlrLU9xcHNLMVBWaTN4OHprNTRXZG92RXRzOFlPcUc0Nk1YU3FPVnFpUkJ0REJQa9IBlAFBVV95cUxNdks1MUR6UXFEdnBCQV9pQ0pFQUVRR3ZlSU5vcFpMbHRQMEJfUTlkTGlKQVFfclpQMmpqbWZmVVVldjJIalczc0tJdE5kYlQtVE83QW95NUJFZk5ZYWlSbHR5RTUtUVR6RkRrTXBlYnE4S3RlU003eU4yZ1B1a0F6THl0THFrQlNWV1RKNDJvVzlueWFK?oc=5",
-          "surface": "호재",
-          "impact": "표면 호재 → 단기 과열 주의",
-          "nuance": "미·중 반도체 긴장에 국내 희토류 관련주가 급등 — 유니온머티리얼 +29.9% 상한가·LS에코에너지 +14.4%. 테마성 급등이라 추격 매수는 변동성에 주의."
+          "title": "Trump's Overnight Cuba Strike Puts Detroit on Edge: GM and Ford Say Nothing's Broken Yet, but Analysts Warn Gulf Shipping and Rare Earths Could Be Next - Auto Spies",
+          "source": "Auto Spies",
+          "published": "2026-12-30T11:25+09:00",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91YWJsSzFIMlVqSTNZTzBpSlBmV0JOb1M3UElLREdrZjNOTzdsTF9HbndaZDlRQXd4SVpBVDlmZ3BpcjljLU1RdVV4alJKWDdUUThud1pzbGJ2ck9TUlhGSmNWS3NOakt6dGVWUF9B?oc=5",
+          "surface": "부정",
+          "impact": -15,
+          "nuance": "미·쿠바 군사 긴장이 걸프 해운·자동차 소재 공급망에 파급될 수 있다는 경계감을 키웠다."
         },
         {
-          "title": "Reuters: China weighs rare earth export ban over US chip legislation - Digg",
-          "source": "Digg",
-          "published": "2026-12-27T22:21+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "중국이 칩법 대응 카드로 희토류 수출 금지까지 검토 중 — 비중국 공급망엔 기회지만 글로벌 제조업 원가엔 위협."
+          "title": "Rare-earth stocks rally as US-China chip restrictions revive fears over China’s grip on critical magnet supplies - Tekedia",
+          "source": "Tekedia",
+          "published": "2026-12-30T05:02+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOY1EwZndRbzBzR292aHV4TFpFR3htUi1ZZ3cwb3pNVTNTWnNTUXI3dlZfbVJvaEJCMnlDRDJJenRyWmtlMEZVWDRrSjJnZGFCeDJqeVZOUmp0eUgyV1c3dHRCUFRtV3ItVVB6VEdtNDNwcjN1S3dPaEtVZVNKbl9odkZDWEFxcEpIeWRkMzg0ajZRbmZya0dBUmtncHRrRmN0ZGVCVVFzQjFYYncybjk1cEdBTXBiaWh2RDZOODVVZEd0eVlweTB5UmRDRzd0RTVYSWc?oc=5",
+          "surface": "긍정",
+          "impact": 20,
+          "nuance": "미·중 기술 갈등이 재점화될 때마다 희토류 테마로 단기 헤지 자금이 유입되는 패턴이 반복된다."
         },
         {
-          "title": "China's A-share benchmarks open lower; rare earth permanent magnets and lithography machine sectors lead declines - finance.biggo.com",
-          "source": "finance.biggo.com",
-          "published": "2026-12-28T10:55+09:00",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE02OVZKNHBfc21kSjZSRExhNTEzMDc1N2Q1NEswNnNoTDhBOVpuMHdDc25QdmtXbmxIS1BzeHVvODV3VE5zNEh2bXo5WkNRSWlLN2VyVnNvR25jTzRJMXhfNXZNYUMxYnhkYlVMYnZfdTNxNXd4Tnc?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "중국 A주에서 희토류 영구자석·노광장비 섹터가 하락을 주도 — 중국의 수출 통제가 자국 기업 매출에도 부담이라는 신호."
-        },
-        {
-          "title": "A US Chip Blockade Invites China’s “Chokehold on Rare Earths.” Micron’s $3 Billion Supply-Chain Plan Looks Like Smart Insurance - Yahoo Finance",
-          "source": "Yahoo Finance",
-          "published": "2026-12-27T20:25+09:00",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSWxRYjNjN0R3QUd1R1BMVVRXbVdqc3NESnpHMnhzVFRGQVdqT3RsWWlDbjVqWkRNRmk4Q2NremVwd2JtR21xbjc0OTBPVU51amlHQnpNVnRObnhFY1RpN1JXUU1USG5pQXlxYnAtZURJN2xaaGFMMmFJNVYzekFWaHRKVUVnVDc4N095UUJ3MEdYc0RNaVFydDNzdw?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "마이크론의 30억달러 희토류 공급망 확보가 '스마트한 보험'으로 평가됐다 — 비중국 희토류 수요·투자 확대 논리를 키운다."
-        },
-        {
-          "title": "Brushless, magnet-free electric motor could reduce reliance on rare earth materials - Technology Org",
-          "source": "Technology Org",
-          "published": "2026-12-28T00:00+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMVB1TWtxT01jUE9lVFBBN3Q5WEFRZnBEQzhiUXlucktDMWFaQkpQcEU1bUpSZVVDNXM2dEV0cHRneThrb0NzM29wZ2p6Yno4S0RBU2FGQnhsSkZrenh3V1p2UWVvd2x5b04tblZ1ZWtzY25wc3NObE94ZlBOOVZzRQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "희토류를 쓰지 않는 무자석 모터 기술 — 장기적으로 희토류 수요를 대체할 수 있는 기술 리스크."
-        },
-        {
-          "title": "Why Energy Fuels Stock Rocketed 14.2% Higher This Week - AOL.com",
-          "source": "AOL.com",
-          "published": "2026-12-27T06:05+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeDVFOEdWNXpyeXliRGZ1NzUzSDJaSXJpN2s5OHhMX1U3V01naElwVmxIQ2dxMFV6YWVLV3RRT1BaclNCZEc1MDRISW5oZkM5NHNLcjVsX3J0RlNsbTJkbWJ0X2JOd2VlQlZDWklUbTl2UHNha24yMVliT2RmTWN4eg?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "에너지퓨얼스가 희토류 공급 계약과 중국 헤드라인에 이번 주 14.2% 급등 — 비중국 희토류 랠리가 확산 중."
+          "title": "How Japan got 10 times more of a key rare earth than China says it exported - South China Morning Post",
+          "source": "South China Morning Post",
+          "published": "2026-12-30T10:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSUJCcWlMQlhkUUNYamM2eVdsQmpHQU1pMldMT0lsR1NfMTV1QVpRTmhBcm9qQTB3T0s3cFZCWWRBb2o4RDdHWE1Mbnd4U3FHMl9BYndyYnBmSWdsMi1MOHlOU1diaVlva2pzU0FnY1RmNFk2eXh4SXZoellUSlU1LS1Ibjh3VFVWYmtzU0VjOWZkNjUwNnJRNGdEeEpfZTBTRUhjaW16djNjYlFka2pTNVg1TEw0TVpyVmxPdFFHXzVNZmZGWUHSAcYBQVVfeXFMTjVXbm43X2dzeXhneXV5TlIzbE90QnBJNFhwMlc0YVlqcGllUml6cU9hN2wxb3ZIMEU4X2pSZFNhSXREWUdoeEdWOVZBMS1fVjAyVW9SVzIxNXBnNG9UQ0Jvd1l0cDI1R1J4MmJXTktUZ3U3NjM2US00bklUT0FaR0wxQ3duc2FGNEVENDF2NW16QUxJblBqMFM4Skt0Z1l0T1hxQ3RGMENRTHVSNDM4X2p6bVNZZkVhazUtb3lJSm9GTG92ZnFR?oc=5",
+          "surface": "중립",
+          "impact": 5,
+          "nuance": "공식 통계 외 우회 확보 경로가 존재함은 단기 공급 충격 공포를 일부 완화하는 요인이다."
         }
       ],
       "outlook": {
@@ -2929,93 +2857,66 @@
       }
     },
     "semiconductors": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 51.3,
+        "score": 49.4,
         "breakdown": {
-          "fundamental": 62,
-          "momentum": 44,
-          "news_sentiment": 47.5
+          "fundamental": 60,
+          "momentum": 40,
+          "news_sentiment": 48.0
         },
-        "summary": "⛅ 구름조금(정책 불확실성 vs HBM4E) — SMH 448.65(−0.67%·12/24 종가)로 300일선(−5.9%) 아래. 트럼프가 수출통제 현대화법에 서명하지 않겠다면서도 거부권을 행사하지 않아 1/2 자동 발효가 확정됐고, 12/31 만료되는 삼성·SK하이닉스 중국 공장 장비 반입 허가가 단기 최대 변수로 떠오르며 코스피가 장중 −0.9%(삼전 −1.5%·하이닉스 −1.9%) 하락했다. SK하이닉스 HBM4E 8단 조기 양산·내년 HBM 공급가 50~90% 상승 전망·삼성 점유율 선두 도전이 하방을 받친다."
+        "summary": "⛅ 구름조금(반도체 현물 하락·수출통제) — 12/29 마감에서 SOX 계열(SOXX -1.85%·SMH -1.74%)이 약세였고, 미니앱 반도체 현물도 12/30 기준 하락(-1.00·DDR5 -5.5%/DDR4 -4.5%)으로 전환됐다. 마이크론 사상 최대 실적에도 2027년 중국발(CXMT)·공급 리스크와 1/2 수출통제 현대화법 자동 발효 경계가 차익실현을 불렀다. 반면 HBM 7세대(HBM4E) 주도권 경쟁과 삼성전자 점유율 회복 전망은 중장기 하방을 지지한다."
       },
       "notes": {
         "past": "AI 인프라 수요로 6월 고점까지 급등 후 정책·수익성 논란으로 150일선 아래(-18%) 조정.",
-        "present": "SMH 448.65(-0.67%·12/24 종가)·5일 -3.94%·1개월 +5.41%, RSI 48.9, 150일선 -18.36%·300일선 -5.86%. NVDA 141.83(1일 +0.72%·5일 +2.95%·1개월 -8.57%, 150일선 -28.5%)·AVGO 398.38(1개월 +32.56%)·TSM 348.11(-0.5%). SMH 20일 자금 +$21.56B(유입 +26.3%)·옵션 PCR 1.09(중립)·IV 39.5%, 실적 3/3 비트(+4.0%)·목표가 변경 5건 평균 −19.5%, 내부자 순매도(매도 $25.9M).",
-        "future": "12/28(월) 코스피 반도체 약세로 출발 — 12/31 만료되는 중국 공장 미국산 장비 반입 허가 연장 여부와 1/2 수출통제 현대화법 자동 발효가 연말·연초 방향을 가른다. SK하이닉스 HBM4E 8단 조기 양산·HBM 공급가 50~90% 상승 전망 vs D램 현물가 하락(DDR5 −8.9%)·미 장비 규제가 맞선다."
+        "present": "SMH -1.74%·SOXX -1.85%(12/29). 현물 DDR5 -5.5%·DDR4 -4.5%(12/30 하락 전환), 고정가 DDR5 +2.0%·NAND -8.0%.",
+        "future": "12/31 삼성·SK하이닉스 중국 공장 장비 반입 허가 만료 및 1/2 미 수출통제법 자동 발효가 단기 핵심 분기점. 현물가 하락이 고정가 하락으로 번지는지 확인 필요."
       },
       "news": [
         {
-          "title": "트럼프, 대중 반도체 통제법 서명 거부… 법 시행은 허용 - IT조선",
-          "source": "IT조선",
-          "published": "2026-12-28T08:55+09:00",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mOG16OHZkUEdKV1V1LVNhOGJIVXBjVVd1b3lERE05QldzZ2wwakFsY0tDNHJqY2lRc2Nqal9rRkVGd1k1LUpJcGtkWE5uZTlPczYtSmRuLXFtVmQ5M2ZSSTFjVERNQmJFT1hGd05zTW7SAXRBVV95cUxOV3c4LXFpd29OT3BQLXpiTWJfQUx1Vkdhc1A5Znd4MkJtdE52RTNKTmQzcC00bURzcGJUYmpLT2g2VDMtcGdMRXA5WEZxM0FHRnFhSFFVQlBiVVZIYS1HU2Z0SnZoS0c2X2FyN2g4aDhjOEwyOQ?oc=5",
-          "surface": "악재",
-          "impact": "실질 악재",
-          "nuance": "트럼프가 12/27(현지) 수출통제 현대화법(매치법·반도체보안법 포함)에 서명하지 않겠다며 거부권은 행사하지 않기로 했다 — 송부 10일 시한(1/1)이 지나면 1/2 자동 발효된다. Blackwell 대중 판매 금지·동맹국 장비 통제·위치검증 의무화가 법제화돼 정책 불확실성이 재확대됐다(동맹 협의 150일·안보 면제 90일 조항으로 실제 시행은 늦춰질 여지)."
+          "title": "Micron Posts Record Profits as Investors Weigh Chip Market Risks - Demokratis.co.id",
+          "source": "Demokratis.co.id",
+          "published": "2026-12-30T10:12+09:00",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ScVFOYkszVHN6Z2RLbHV0WHp0NWJMRk84UzBHZC04WFc3bkNTeFZaRElKaUFGNWlCcWl1S3FVRHNSSmJZdzlnYlRxYnR0VVZsRGsxNnNpRkdQTzc0b1FoWlQ0bmc4Qy1BTnNHVkdubWI2NTlPQXc?oc=5",
+          "surface": "중립",
+          "impact": 0,
+          "nuance": "사상 최대 이익을 냈음에도 시장은 이미 2027년 피크아웃·공급 과잉 리스크를 선반영하며 주가 차익실현으로 반응했다."
         },
         {
-          "title": "Reuters: China weighs rare earth export ban over US chip legislation - Digg",
-          "source": "Digg",
-          "published": "2026-12-27T22:21+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "중국이 칩법 보복 카드로 희토류 수출 금지를 검토 중 — 법 발효가 다가오며 희토류·소재 보복 가능성이 한 단계 높아졌다."
+          "title": "마이크론 7일 연속 추락…삼성전자·SK하이닉스에 중국발 '경고등' - 핀포인트뉴스",
+          "source": "핀포인트뉴스",
+          "published": "2026-12-30T06:43+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VTWlEcFJmVkJiRmNyS1dDOWtEVlhFVWJhSFNoVjhKZTVSR2p6Si1OTno5dlZkZTVtNDZXTDBRTTRqcFg3Y1F1dm5ZZ2dBOWd4a0twV1ozZTk2Uk5iNzhlcDZEeUt5V2pTelpCcG9UMlVGVGM?oc=5",
+          "surface": "부정",
+          "impact": -30,
+          "nuance": "AI 메모리 호실적과 반대로 단기 수급·중국발 경고가 겹치며 국내 메모리 대형주(삼성전자·SK하이닉스) 투자심리도 위축됐다."
         },
         {
-          "title": "코스피, 美 반도체 규제 여파 속 5,200선 후퇴…삼전·닉스 동반 약세 - 뉴스투데이",
-          "source": "뉴스투데이",
-          "published": "2026-12-28T10:16+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5sUEUxRl9JSnI4WlJOMmllcGVZV19ZSjItVGZLRDVmV0xHN0o4US1kT3FIdHFNTkdrRjlkVmF3a2pBOG9rMmFGY3RnLU5jdmM0ekVobHFBTDhfZmVVTWc?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "코스피가 美 반도체 규제 여파에 5,200선으로 후퇴하고 삼성전자·SK하이닉스가 동반 약세 — 12/31 만료되는 중국 공장 미국산 장비 반입 허가 연장 여부가 단기 최대 변수다."
+          "title": "‘12단 정공법’ vs ‘8단 속도전’… 7세대 HBM 주도권 싸움 팽팽 - 세계일보",
+          "source": "세계일보",
+          "published": "2026-12-30T06:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBEYWgycy14UHMwRFV4dVVoRlZnWDFfOFlXQ0ZiSjkwMGl3UjlRU01rT2N1TTR3UlFSQTM0NGY3dnhDTDRGcDFoWXJ2OVhIY1hscTZ5VnBhOW3SAVdBVV95cUxQV25uN2lTSjlkMkZrbm80OXhma21Zb1RZTTB2SjFWejlxSS10NENCQ1NRM0lfMmdrWk4zMjc2VVRCRFJzTFdZdUNfYUtDQmFFQ2RfVnU1STQ?oc=5",
+          "surface": "긍정",
+          "impact": 20,
+          "nuance": "12단 정공법 vs 8단 속도전 경쟁은 곧 HBM4E 세대에서도 AI 메모리 단가·마진 방어력이 유지된다는 신호다."
         },
         {
-          "title": "Micron Faces AI Growth and Memory Market Risks - cwibc.co.id",
-          "source": "cwibc.co.id",
-          "published": "2026-12-28T07:59+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE51VEpCVEl0UTk3R21PX3N5Vk11Ymp4d3ZXaXhhWnJWNDNNdi14OHZobzFrVTdjZXdyOXQ3b1BDalY5MjRRUHo1c1RaenFyRkpIRWpHTWpjQXMzRm5TWmtBTGhnM2I?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "마이크론이 AI 성장과 메모리 시장 리스크에 직면 — D램 현물가 하락(DDR5 −8.9%)이 단기 가격 부담으로 이어진다."
+          "title": "CXMT’s five-year market impact on Samsung, SK Hynix and Micron - Investing.com Nigeria",
+          "source": "Investing.com Nigeria",
+          "published": "2026-12-30T05:55+09:00",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMS0wT3FsM281d0VkV1R4OFZpUUF4aXFsZnJxaU9EUGpJM1k1Q213TktSLUMwT2JuWlkyVER2QV9WUmdzdWhYZm93ZHdENU5laWJhS2xTUmdTZlg5WUJpSm1lMnhQckxiMVpfVFpTNWNFV0RjTXJoREtFTEw4ZTgyakhrdk81RnlTREFjT3Rsd21zR2FDUG1iS1M1bTVIbGRqMzhtODNGYVBhZko4Vm91bURzMmotbEdqQUNWQg?oc=5",
+          "surface": "부정",
+          "impact": -25,
+          "nuance": "중국 CXMT의 추격이 범용 D램 가격과 중장기 점유율에 주는 구조적 압력이 다시 부각됐다."
         },
         {
-          "title": "삼성 추격에 ‘맞불’… 하이닉스, 7세대 HBM4E 양산 시작 - 조선일보",
-          "source": "조선일보",
-          "published": "2026-12-28T00:31+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOM0YwWjNGOXZ0Yl95VWNhNlpTS0p4OWVPXzdBRVB1c1NHTmR4d0cxaUxJWElqWGhsRk5QR0RhcmVzbzl5RGF0V1FCZy1UZEwtZExmd0t5SlZLcWlUTHBpY3FJTWE5Qkp1SEVCY1I5OHRWQ2VjLWZaSnJFMEp1WG9lT1F4SQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "SK하이닉스가 7세대 HBM4E 8단 양산을 시작하며 삼성전자의 추격에 맞불 — 차세대 AI 메모리 주도권 경쟁이 본격화됐다."
-        },
-        {
-          "title": "＂HBM 내년에도 고공비행＂...공급가격 50~90% 상승 전망 - 토요경제",
-          "source": "토요경제",
-          "published": "2026-12-27T20:12+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9mcS1zNWdUOU4xcmpNOVVRNG44cmtjVmZUdXU2MG56TUxUZUFIakRidWRGSm5ETDJTRDhtVVpZdzRKUjVfZWdkb2M4MWhoWEllVmFMSnRWcldnemY5OVRyNtIBb0FVX3lxTFBXMkFkQWtrNHNEa2lMQ0g2cjJBSFhBLS1HZnhhU1pYM1dXeFV1WC0tQlNVN2FLSC1oMG9uMXZIRnd1bWgtR2Y4WWsta21uVE02ejkxTk91T3Q2cVd2TXRnMzQ0Tno5WWEwMTc4Z0VuWQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "내년 HBM 공급가격이 50~90% 오를 것이라는 전망 — 메모리 호황의 이익 레버리지가 크다."
-        },
-        {
-          "title": "삼성, HBM 공급 다각화…\"내년 시장 점유율 선두\" - 한국경제",
-          "source": "한국경제",
-          "published": "2026-12-27T17:19+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE95WjdCNnhiZmZLRTMtSkVvX1UzbHpTWG4temtZZHdYZGtEMjJRSXJIVlJ5NjMyaElnM0JCN0Z2Y1JUZy1mdHd1TmFsaFpBaUFpVmxGOTRSeEpUQQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "삼성이 HBM 공급을 다각화하며 내년 점유율 선두를 노린다 — 엔비디아 과반 구도가 흔들리며 경쟁 구도가 재편된다."
-        },
-        {
-          "title": "삼성·SK하이닉스 영업익 1000조 시대…불붙는 HBM 패권 경쟁 - 블로터",
-          "source": "블로터",
-          "published": "2026-12-28T11:12+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE05MndSRUFYVmVyUWp5MDZNMG5OUVBpRkJxZHBBdzR6aWRWcnZrZzh1XzZCb3h1TVo2SXBfVlh6YWpMc0VzN0U1enBHQU5VMG82cXVHUTc1YVIzZ3FtZW00Y1BFTVpjNEZS0gFsQVVfeXFMT1Y3bkFYaHlzTE9fb0psN1UydlhFUXFVV242LTVSWHFzS1dEVzhPN3pINWM1dnl4WlhRVFJUaFpaQXU3SWhXeU14ZXZydlBLaExhU3ZLclZzS0MtZm52SHVCYW5fUGJlUkFyeHBu?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "삼성·SK하이닉스 영업익 1000조 시대 — AI 메모리 슈퍼사이클의 실적 레버리지가 확인되고 있다."
+          "title": "삼성전자, 2027년 HBM 출하량 점유율 1위 전망 - 재경일보",
+          "source": "재경일보",
+          "published": "2026-12-30T05:22+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4yVzE4akRRLXdpZFgwVUpUQmNPMEJJcGhHTl9YQlhqb3R2Z2pscHBDVnZzQXdLQlNOQ3lVYWxETlk5NUdVSEZBX1A1OA?oc=5",
+          "surface": "긍정",
+          "impact": 25,
+          "nuance": "2027년 HBM 출하 점유율 1위 전망은 엔비디아·빅테크 납품 다변화 기대를 뒷받침한다."
         }
       ],
       "outlook": {
@@ -3502,84 +3403,66 @@
       }
     },
     "ai": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 57.1,
+        "score": 54.5,
         "breakdown": {
-          "fundamental": 86,
-          "momentum": 44,
-          "news_sentiment": 38.6
+          "fundamental": 82,
+          "momentum": 42,
+          "news_sentiment": 37.0
         },
-        "summary": "⛅ 구름조금(정책·신용 리스크) — IGPT 77.14(5일 −1.71%·1개월 +10.55%)로 300일선(+0.4%) 위. FT 보도로 오라클 5년 CDS가 420bp·스페이스X 300bp·소프트뱅크 600bp로 사상 최고를 찍고 JP모건은 AI 빅테크의 9,300억 달러 현금흐름 공백을 짚었다. 수출통제 현대화법 1/2 자동 발효와 중국 희토류 보복 검토가 겹친 가운데, SK하이닉스 HBM4E 조기 양산·엔비디아의 AI 안전 포럼 참여가 하방을 지지한다."
+        "summary": "⛅ 구름조금(자체 칩 경쟁·빅테크 CapEx 부채 부담) — AI 빅테크의 대규모 데이터센터 차입('돈맥경화') 우려가 채권시장에서 계속 소화되는 가운데, 구글·MS 등의 자체 AI 칩 독립 움직임이 엔비디아 독주 프리미엄에 제동을 걸고 있다. 다만 전력기기(HD현대일렉트릭·효성중공업 등) 인프라 수혜와 2월 하원 AI 청문회 등 정책 프레임 정비 기대가 공존한다."
       },
       "notes": {
         "past": "IGPT 1년 +31% 강세 뒤 6개월 −21.4%, 52주 고점(107.32) 대비 −28.1% 조정.",
-        "present": "IGPT 77.14(+0.30%·12/24 종가)·5일 -1.71%·1개월 +10.55%, RSI 52.2, 150일선 −14.04%·300일선 +0.39%. 20일 자금 +$0.10B(유입 +42.3%), IGV 옵션 PCR 1.25(풋 우위)·IV 26.2%. META 736.89(150일선 +16.5%, RSI 68.7)·PLTR 208.16(1개월 +26.8%)가 끌고, NVDA 141.83(150일선 −28.5%)·GOOGL 292.91(−11.7%)는 부진.",
-        "future": "12/28(월) FT의 AI 부채 CDS 사상 최고 보도와 칩법 자동 발효가 겹쳐 차익실현 압력. HBM4E 양산·HBM 가격 인상(50~90% 전망)이 메모리 실적을 받치지만, AI CAPEX의 차입 의존도가 금리 상승과 만나면 밸류에이션 부담으로 번질 수 있다. 1월 CES·빅테크 실적이 수익화 검증대."
+        "present": "12/29 AI 소프트웨어·인프라 차익실현 지속. 구글 제미나이 모델 유출 이슈·미 의회 AI 규제 청문회(2/9) 일정 부각.",
+        "future": "2027년 상반기 빅테크 실적에서 AI CapEx 대비 실제 현금흐름·매출 전환율(ROI) 입증 여부가 섹터 재평가의 핵심."
       },
       "news": [
         {
-          "title": "AI 투자에 빚 늘린 빅테크⋯오라클 부도 대비 비용 사상 최고 - 포커스온경제",
+          "title": "빅테크 '칩 독립' 속도…엔비디아 독주 흔들리나 - 아이뉴스24",
+          "source": "아이뉴스24",
+          "published": "2026-12-30T11:50+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9NTHRPRHFaNFM4SlNmOW1YMlRvNkJpSGQ4MWJTYU5hMmJKLWtuRXVBOF80Vl9zTFFpc2xOc1h6aEdCOTJuclZkdVM5Yw?oc=5",
+          "surface": "부정",
+          "impact": -20,
+          "nuance": "클라우드 빅테크가 자체 ASIC 비중을 높이면서 엔비디아의 장기 마진 독점력에 대한 할인 요인으로 작용한다."
+        },
+        {
+          "title": "“조 단위 빚냈는데 수익은 언제?”…AI 빅테크 ‘돈맥경화’ 우려에 채권 시장 ‘술렁’ - 더퍼블릭",
+          "source": "더퍼블릭",
+          "published": "2026-12-30T11:15+09:00",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FaVIxMGdkZnc3MUVEUnd6eVZueFo1dF9YczJDUmd2NUVBUUswalp6TV90WlhzekZHWXpjb3lPTWdYaFJQRi1EbnU5M2lBYlZmTFVXUU1fTjJwaXh4LWN6a1RlbEVXM1dTRFRZ0gFvQVVfeXFMUHJTakd0RU52QXB5YUxZSHRwNGFXZVk4R3dHeE4yM3o4U05vQUZ2YzdHRmc3ZjAzZWIxeTMyUXF6LUVqclVMN2JkelAtdk4xNDZQMzF0V1dZcHpQZjZzbE1BUFdOMk5ZTDBYdF84VUdF?oc=5",
+          "surface": "부정",
+          "impact": -35,
+          "nuance": "조 단위 차입으로 데이터센터를 짓지만 수익화 시점이 늦어질 수 있다는 크레딧 우려가 채권·주식 모두의 변동성을 키운다."
+        },
+        {
+          "title": "미국 민주당 AI 규제 강화 나서, 올트먼·머스크 등 빅테크 CEO 5명 2월9일 하원 청문회 - Howl.Link",
+          "source": "Howl.Link",
+          "published": "2026-12-30T10:42+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1OOWZsMTk3RGlrUElXTHlaM0JwdGxKazZsVmJLaFdvb1V5MGNoOEZhQW9TeXF4VFdYRVdN?oc=5",
+          "surface": "부정",
+          "impact": -15,
+          "nuance": "알트먼·머스크 등 빅테크 CEO 5인이 출석하는 하원 청문회는 단기 규제 불확실성을 키우지만 제도권 편입 수순이기도 하다."
+        },
+        {
+          "title": "데이터센터 짓는데 빚까지 동원…HD현대일렉트릭·효성중공업 눈여겨 봐라 - 핀포인트뉴스",
+          "source": "핀포인트뉴스",
+          "published": "2026-12-30T11:05+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1UZVhiRnRYQ1JzNkhBeURBck9FTDc4Z2F6NHJJQkp4ajVFdkhaWmVhbWtkSTgyQVhjS3RsTFl3a0F5ZVdyZUh1UWtTLVdIcEc4N2NwQzNkT3UxdmhOQk1NV1J3djMycmVmb2tmaHJXN1BzcWM?oc=5",
+          "surface": "긍정",
+          "impact": 15,
+          "nuance": "빅테크의 자금 부담 논란과 달리 전력망·변압기 등 물리적 인프라 발주는 이미 진행형이라 수혜주 차별화가 뚜렷하다."
+        },
+        {
+          "title": "젠슨 황 돌아왔지만⋯엔비디아 큰손들, 구글·AMD 칩에 눈길 - 포커스온경제",
           "source": "포커스온경제",
-          "published": "2026-12-28T10:01+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBmcnpIbnN5eHdud09vZGJFcDdNLXRkSUxQUklDUngtWFFVaVR6WlZPRFByOFdfcmUzWUF1cGp1Q2Vucm40bzVoRGEzdmJzd09ZYnB6MFI4aHFkM3dZUTYw?oc=5",
-          "surface": "악재",
-          "impact": "실질 악재",
-          "nuance": "FT 보도로 오라클 5년 CDS가 이달 420bp를 처음 넘어섰고 스페이스X도 300bp, 소프트뱅크는 600bp(2009년 이후 최고)로 치솟았다. 모건스탠리는 AI 관련 채무 발행이 내년 9,400억달러에 달할 것으로 봤다 — AI CAPEX의 차입 의존도가 신용시장의 새 뇌관으로 부상했다."
-        },
-        {
-          "title": "[AI 고속도로] 빚으로 짓는 AI 데이터센터…빅테크 투자에 '경고등' - 지디넷코리아",
-          "source": "지디넷코리아",
-          "published": "2026-12-28T09:57+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAzanZHS3RBYmVYRkVEdDNESDhVOWpKWUVZWmRmSmFTNEVLeXNqbVgtcmtmU0dHQ0tiQjRUQkZPaUZkT0ppM1V3TVdha2Z6MzRXUEc2bU13?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "CDS 급등과 함께 빅테크의 차입 기반 데이터센터 투자에 경고등이 켜졌다 — 투자 회수(수익화)가 확인되기 전까지 금리 상승이 조달비용을 키운다."
-        },
-        {
-          "title": "트럼프, 대중 반도체 통제법 서명 거부… 법 시행은 허용 - IT조선",
-          "source": "IT조선",
-          "published": "2026-12-28T08:55+09:00",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mOG16OHZkUEdKV1V1LVNhOGJIVXBjVVd1b3lERE05QldzZ2wwakFsY0tDNHJqY2lRc2Nqal9rRkVGd1k1LUpJcGtkWE5uZTlPczYtSmRuLXFtVmQ5M2ZSSTFjVERNQmJFT1hGd05zTW7SAXRBVV95cUxOV3c4LXFpd29OT3BQLXpiTWJfQUx1Vkdhc1A5Znd4MkJtdE52RTNKTmQzcC00bURzcGJUYmpLT2g2VDMtcGdMRXA5WEZxM0FHRnFhSFFVQlBiVVZIYS1HU2Z0SnZoS0c2X2FyN2g4aDhjOEwyOQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "서명은 거부했지만 거부권 없이 1/2 자동 발효 — 대중 AI칩 접근 제한은 그대로 법제화됐고, 트럼프의 '대만도 중국 안' 발언으로 지정학 변수가 커졌다."
-        },
-        {
-          "title": "JPMorgan Chase: AI Giants Face $930B Cash Flow Black Hole — Could SpaceX Be the Unexpected Solution to Plug This Massive Gap? - 36Kr",
-          "source": "36Kr",
-          "published": "2026-12-28T09:41+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBvLVg5VW1zeTBIS3J1NnpTbkd4ejlkbTVfSVF0YUo3ZWRmd0JrQ3g2TUxIbWlTYWNvWXRJWXBtbUwwQi16cU5lZDlNT2tsVzgtTlV3?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "JP모건이 AI 빅테크의 현금흐름 공백을 9,300억달러로 추산 — 스페이스X 같은 대형 비상장 자금이 메우는 구도라 자금 조달 구조가 취약하다."
-        },
-        {
-          "title": "SK하이닉스, HBM4E 양산 개시…'삼전닉스' 7세대 경쟁 본격화 - 머니투데이",
-          "source": "머니투데이",
-          "published": "2026-12-28T08:36+09:00",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5LT3VmSF9uZ1EyeU1YbkRjWE9IUXdST1pOMTg0dXRZS3FCRXFnZFk1b1FYeG9ncmQtRlg0YjZzNDdhTnlfNXZIMEN1bHFXZDhGbnBRVEJqeGU4QmZPd0IyY3lkdmVHREp2eDdFQdIBckFVX3lxTE5lVGUwVzdxNXVEYTJVSkxPWUNiMjBfUXFCU3JHZmFaX085VklfcGt0Q2NuVS0yOVZwRGpMYUFEa3hTVi1NRjJ6RTJXMG9PWDNIaGlpdGhzdzlDSEM5THY5RWNuLWJuaHJqYUxJVWlXdjZnQQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "SK하이닉스가 7세대 HBM4E 8단 양산을 시작하고 삼성전자가 맞불 — AI 메모리 병목이 풀리며 내년 AI 인프라 증설 사이클을 받친다."
-        },
-        {
-          "title": "The Great Rotation Into Old-Economy Stocks Is a Myth - The Globe and Mail",
-          "source": "The Globe and Mail",
-          "published": "2026-12-28T03:55+09:00",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUFppTFNwajRvYjRyZ2ppY2MzdXktcmZsMEhGb3pCVmJYeFV2eGt4UEVJSGpjMWFDNl95d0NDYXMwT3RaOUg5WXk2S0tyWWJobDZNWEJtLWVkZmZpRWhWLU1vVG9COXlmX091SWxkZ2Zlbm5TZTdMYkZpWmJrZ1FPbnhvaXVYUGh6ZmlwUGZJcG5DcjdNOWhPWWxVLTlXYWRoWWMtYWVxM1pnY3NOUzQwSERXZE5RdmV4VXNqVjJjYVY0cE9FV1dHMVdxa0pHTWVjSDZiVGFn?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "구경제로의 대순환론은 신화라는 반론 — AI·대형 기술주 쏠림이 유지된다는 시각은 AI 자금 흐름엔 우호적이다."
-        },
-        {
-          "title": "Nvidia and SpaceX Join AI Safety Forum as Competition Grows - Peradaban.id",
-          "source": "Peradaban.id",
-          "published": "2026-12-28T07:27+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE50Zkx0M2l1eng3UVEtX1JPcG1yb1pSZDg1dlpoYTd6cWx5ZFQwNVBrOTl1OURqUzZiNjFhaExXNjk4TmdUMmR5SXQxWm92QWhCQzV2em5reDdaVDU5UnBXelo4VQ?oc=5",
+          "published": "2026-12-30T09:58+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4zU1hLQ2ZRdV9kNXhYNk5vLXItZW5hc1ZGYzFFQXZfOTZjMHlkSXMxaV9QZlVsSTdIYklNTWhlNmZfWG1aSnlkbnJROGdsT2Naa29vSi15UjJOV3RQRC1v?oc=5",
           "surface": "중립",
-          "impact": "중립",
-          "nuance": "엔비디아와 스페이스X가 AI 안전 포럼에 합류 — 규제 리스크를 선제적으로 관리하려는 움직임."
+          "impact": -10,
+          "nuance": "기관 자금이 엔비디아 단일 집중에서 구글·AMD 등 대안 생태계로 분산되는 포트폴리오 리밸런싱 흐름을 시사한다."
         }
       ],
       "outlook": {
@@ -3606,93 +3489,57 @@
       }
     },
     "macro": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 52.1,
+        "score": 49.7,
         "breakdown": {
-          "fundamental": 68,
-          "momentum": 54,
-          "news_sentiment": 31.2
+          "fundamental": 65,
+          "momentum": 46,
+          "news_sentiment": 36.2
         },
-        "summary": "⛅ 구름조금(고금리·Fed 정치 리스크) — S&P500(SPY 740.23, +0.79%·12/24 종가)이 3일째 오르고 VIX 14.82로 진정됐지만, 10년물 5.04%·근원 PCE 3.4%가 부담. 트럼프가 12/27 연준을 ‘중·러보다 위험한 적’으로 지목하며 금리 인하를 압박한 가운데 이번 주 12월 FOMC 의사록·중국 PMI·한국 수출이 연말 랠리의 시험대다. 모기지 20개월 최고·월가 2027 전망 하향과 유럽으로의 머니무브도 겹쳤다."
+        "summary": "⛅ 구름조금(국채금리 5.06%·S&P500 200일선 하회) — 12/29 미국 정규장이 S&P500 7,393.40(-0.34%·200일선 아래)·나스닥 -0.61%로 이틀째 하락했다. 미·쿠바 단교 및 호르무즈 긴장 속에서도 안전자산 쏠림이 약해 미 10년물 금리가 5.06~5.10%대를 유지한 점이 밸류에이션 상단을 누르고 있으며, 12/31 새벽(04:00 KST) 12월 FOMC 의사록과 시카고 PMI가 연말 방향을 가른다."
       },
       "notes": {
         "past": "금리·유가·달러가 방향을 갈랐고, 12월 초 급락(-8개월 저점) 뒤 3거래일 반등.",
-        "present": "S&P500(SPY 740.23, +0.79%·12/24 종가)·5일 +3.27%·1개월 +3.32%, RSI 57.5, 150일선 -0.96%·300일선 +3.79%. VIX 14.82(-5.48%), 10년물 5.03~5.04%, 달러인덱스 106.3(RSI 62.8). WTI $81 안팎, 3Q GDP +4.3%, 근원 PCE 3.4%. SPY 20일 자금 +$140.24B·옵션 PCR 0.39(콜 우위)·IV 12.1%.",
-        "future": "트럼프의 연준 공격과 1/2 칩법 자동 발효가 겹친 가운데 이번 주 12월 FOMC 의사록(30일)·중국 제조업 PMI·한국 12월 수출이 연말 랠리의 방향을 가른다. 10년물 5%대와 1월 금리 인상 경계가 상단을 제한."
+        "present": "12/29 정규장 다우 50,455.94(-0.05%)·S&P500 7,393.40(-0.34%, 200일선 하회)·나스닥 24,936.33(-0.61%), VIX 15.55(+0.78%), 미 10년물 5.06%.",
+        "future": "12/30 밤 시카고 PMI와 12/31 04:00 KST FOMC 의사록에서 연준 위원들의 2027년 금리 경로 인식이 최대 변수. 10년물 5%대 안착 여부가 1월 첫 5거래일 반등 강도를 좌우."
       },
       "news": [
         {
-          "title": "트럼프 “미국 금리, 세계에서 가장 낮아야…연준은 중·러 보다 위험한 적” - 이코노미블록",
-          "source": "이코노미블록",
-          "published": "2026-12-28T07:40+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE12WVZBeUNLNjlmTG9wVnV1ak1ZbkZ5MDRVem5GMW1Wa3drcWhzc0I4WlBIMnM5OWx0U0VxQk9HbUwwVWRib1pvWmdBTUJxMVJ5?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "트럼프가 12/27(현지) 트루스소셜에서 연준을 '미국 최대·최위험한 적'으로 지목하며 금리 인하를 압박했다. 연준은 12/9 25bp 인상(4.00~4.25%)했고 11월 물가 3.7%로 목표를 웃돈다 — 단기 정책 변화 가능성은 낮지만 중앙은행 독립성·기간프리미엄 리스크를 키운다."
+          "title": "Global Market Today: Asian equities decline, Treasuries hold losses - The Economic Times",
+          "source": "The Economic Times",
+          "published": "2026-12-30T09:58+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNTUJGYnZzRGVTT0FhS1R1c0tBdmR1dlV4V2otNEJJNDB4LWhwLVcwN21nczJiTW5qVVZQd0hoN1k0c01YM0k3N2hWZjBPWXQ1T2xDMV93dkd2a3BLZm04bk05WjJ6QUZLc0FQeUZsNFBHVmI1T051eWxNR01xa1BlUC1YQUNyaGtpYmEzZ0h6OXE5QTRGblJoelpxeXJoVEtoTFN2OVVlbUp4czdVajZVcHpBblQtb1RobVBkWWlLWkxDZVJCbHRNbDJuYkxCMG44Z2YyYzR3Szd0d9IB3wFBVV95cUxOVXNaRVpqWFQ2OVFxSmkxUE9ZY19LMWtobVprVERLb191SWRVVWRBZWQtMkZuZWdtTWVOMDBiLXFmdksyYzNPd3FPN1FvM2dtTjBsLUVOajN1WDJLbzBibFV1dC1feERBTzE5ZGJCNTBSOWJiNGNJWVZXNVdXUEJGZGxsaDVxMXhNS0xndTFjZjd2alRMQ3hJX0l4a2JvN2pmNkp6N3VWYkJ3UU05TnpXTUMtVWZMNE56RkZkVHBWZlNKVFZ1eEszUWh0U1R2Yl96NTBOVlNtbE5kSTRGNzRV?oc=5",
+          "surface": "부정",
+          "impact": -25,
+          "nuance": "미 국채 약세·금리 고공행진 여파가 아시아 증시 전반으로 번지며 연말 위험자산 회피 심리를 자극했다."
         },
         {
-          "title": "미국 10년물 국채금리 5.04%, 물가 기대만 오른 걸까요? - 네이버 프리미엄콘텐츠",
-          "source": "네이버 프리미엄콘텐츠",
-          "published": "2026-12-27T21:32+09:00",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNy1PUVJtVm90bThxUkowSDVEeW5Ld09kcFNIQzdHMXM0eDgyMnFMWjZtSXpNWmM3OENJUGlCZUJpWmZNSXBBTVJodEJmbTFzR29SSEZqek9RS05JSG1ua21scEQ3SW9OVk9JaWJQbFFKLU5BRGtxWEZsSDZzR015XzJFaVRoZHBRMXhFcWhoRlE?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "10년물이 5.04%로 5%대에 재진입 — 물가기대(손익분기) 상승이 실질금리 하락을 상쇄하며 모기지·회사채 조달비용을 누른다. 밸류에이션 상단을 제한하는 핵심 변수."
+          "title": "뉴욕증시, 국채금리 상승에 기술주 휘청…이틀 연속 하락 - 직썰",
+          "source": "직썰",
+          "published": "2026-12-30T08:54+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBfQXZOaXJFX2dsY2tES1FybE9PUGNWMnpVYzVibzAtT09DR045eEVaUjBvMVQwWTJGRnY5aS00bjBqNzhNLW8xTk1ZbWtObWlzS0V4RFBwYTBfOEZBaFNYMXRjMnpvVmVf0gFsQVVfeXFMTlpVY0VhNm1TbURmMU5wUExDZk4wNDA2TVdiemVjMmd0SlhSdFBxY3hZcE5CanpSOXNCVlJfV2tXWVdwbU5Ed0Q0d0U4eWNDa3hPbExtRW1Yak9Fdk9EV2hLNDl6eTdJUWFWSzdX?oc=5",
+          "surface": "부정",
+          "impact": -30,
+          "nuance": "이틀 연속 하락의 본질은 실적 훼손보다 할인율(금리) 부담 재확대다. 고밸류 기술주가 가장 민감하게 반응했다."
         },
         {
-          "title": "[2027 미국 증시 전망] AI 수익성 의구심에 긴축 부담까지…월가, 내년 증시 전망 줄하향 - 투데이신문",
-          "source": "투데이신문",
-          "published": "2026-12-28T09:19+09:00",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4VFl3RklKWklHY3YxUGtIam1PVkhGWmZLcEttakdSWE0xRUJ4OXIxdkpPbml5eUhxVk41WXlKTmRtWkw0M21tekdfVnctY2V3cDFueTF2cU9hcEdzd1U0QlBydmswZHREbTln0gFvQVVfeXFMTy10R3lDMXdmaWNWczc2WG9xbnlnbDFCMkRiV1NzTHk2OXpqOEJGOGZMaVlrbE9TaVF1cVZtdlRwRzlzZTBjNkdIdkg4MmpudVRVUzZjU1p4Wlp5aGMwTnVINjE1eTI1ZG5MUGhuQ3c0?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "AI 수익성 의구심과 긴축 부담으로 월가의 2027년 지수 목표가 잇따라 하향 — S&P 7,430 부근의 고점 랠리를 연장하려면 이익 성장 확인이 필요하다."
+          "title": "미국 인플레이션 완화, 골드만삭스 금리 4회 인하 전망 - IDNFinancials",
+          "source": "IDNFinancials",
+          "published": "2026-12-30T10:00+09:00",
+          "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxOSlRWWWI0SlNnd3UyUUQ1eWlNQlFiMjFtVWVBU3BlaGVkbjZlQ2ZhWkx1b1FzNS1LRnljUzNDZXRTelpMUlB6b00yMHNFaUwtMWZWQ01IN0dSbFk1YncxY3dXYjBiNWUzUnF3cG5TN2NwWGlaUWNrMFFxaXZIQmhaX2F1MG5LX21JSTk0SWlQMlhXdmNLLUR1dWdGYkt4QzVIWjNWeUItb1JhQnhRN2dUMWFxam1GS21idktYZ2pSTlBHNWIzWkROQVl3OTVzaWV3MU9qM1NfNmx6dmk0aWVXd1NDaGxrRFFFZTVxSjc1b3BMU2FUMDRaYU51MmNZdFRtdU1EYXhZcXFtc2xhSjg1bVdqczFwWXlzWENQTFdsLTNCSTU2UUxvYUlrcW5ZWlphTVFsQkhsWlNHVDF6bjlIUWZhR1hyanVCMjdSUld6dHhTTDl1bnpaVmVRbWJJdw?oc=5",
+          "surface": "긍정",
+          "impact": 25,
+          "nuance": "일부 매파 시각(인상 경계)과 달리 인플레 둔화를 근거로 4회 인하를 보는 하우스 전망도 공존해 2027년 금리 기대 양극화가 크다."
         },
         {
-          "title": "美 추가 인상론에 글로벌 머니무브…유럽으로 몰린다 - 이데일리",
-          "source": "이데일리",
-          "published": "2026-12-28T04:00+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcjNuUG5XZmkwanNxVGZ5OFh4WFZLbFJlS2drV1lrZTQ2RE52TVI5RXMtZENRb1dOMk5zbTVpdzlUQ01rRHBsQml6Vklpa19jRHpLUEd1aU1EdmY2REZVRm1UbGpqWkNVQnExN1l2MEVoVWpwbUZGT0RkVmVSdW92Qw?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "미 추가 인상론에 글로벌 자금이 유럽·일본·인도로 이동 중 — 미 금리 5%가 자본 유입을 막으면 고밸류 성장주에 부담."
-        },
-        {
-          "title": "VIX 2개월래 최저·‘산타 랠리’ 기대 속… 美 증시 가로막은 ‘근원 PCE 3.4%’와 AI 칩 규제 - 이로운넷",
-          "source": "이로운넷",
-          "published": "2026-12-28T08:55+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsb2YwaUExNGs3M3V5eGM3TzVhb2FTWmlTbE5xNV96dndid1RHSDRCQjZvX2J5OGVlZk5VYzNMTWlSNDlLVUdCWTNwVmVtVzZ3QlRSUXdXT0dzTlpqUk1oQjhhTTdCSkU?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "VIX 14.8로 2개월 최저지만 근원 PCE 3.4%와 AI 칩 규제가 반등 폭을 제한 — 위험선호는 살아있으나 거시·정책 역풍이 상단을 막는다."
-        },
-        {
-          "title": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters",
-          "source": "Reuters",
-          "published": "2026-12-28T10:28+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5",
-          "surface": "중립",
-          "impact": "중립",
-          "nuance": "이번 주 12월 FOMC 의사록이 연말 변동성의 분수령 — 인상 경로에 대한 단서가 나오면 연초 수급이 갈린다."
-        },
-        {
-          "title": "美증시 산타 랠리 이미 시작됐나…월가 \"내년 상반기 박스권 전망\" - KB Think",
-          "source": "KB Think",
-          "published": "2026-12-28T09:56+09:00",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5XUGxWT0x1X3hjMmtqdHlLRGgwODQ4dUVydzBhLWYzTy1SbXkxNG9oQ24yTDR4T29scndDRUhydDR4c1RNRXpIQmUzSlhMY2VLSTBLZENZNjBhUW1WMkRadGtLclF4TWhsWjFTTnB3em1PZw?oc=5",
-          "surface": "중립",
-          "impact": "중립",
-          "nuance": "산타 랠리 기대와 '내년 상반기 박스권' 전망이 공존 — 방향성보다 업종 순환매 장세라는 시각."
-        },
-        {
-          "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight - AP News",
-          "source": "AP News",
-          "published": "2026-12-26T18:00+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5",
-          "surface": "중립",
-          "impact": "중립",
-          "nuance": "연휴로 짧아진 이번 주의 핵심 일정은 연준 의사록 — 인플레와의 전쟁에서 향후 경로를 가늠한다."
+          "title": "연준 추가 금리 인상 확률 85%…반도체·AI 성장주 흔들리나 - 핀포인트뉴스",
+          "source": "핀포인트뉴스",
+          "published": "2026-12-30T08:48+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5GSU1MaFdVTkNqbmF5NV9vS19SNDNwUDFBcGctbEJ4TUdKbnVzbGxJVjBuSlo0Z0V3dmI5WDU0ZTN0a185dGhZcGNMN3hKRDBjQWRqRWFWOG1HTEZkNEU2Umhtcm1JZk5pUVBPODBOcTcyNDQ?oc=5",
+          "surface": "부정",
+          "impact": -25,
+          "nuance": "단기 금리 선물에 매파 경계감이 잔존해 반도체·AI 성장주의 밸류에이션 멀티플 상단을 제약하고 있다."
         }
       ],
       "outlook": {
@@ -3717,93 +3564,66 @@
       }
     },
     "crypto": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 37.8,
+        "score": 40.9,
         "breakdown": {
           "fundamental": 42,
-          "momentum": 34,
-          "news_sentiment": 37.5
+          "momentum": 32,
+          "news_sentiment": 50.0
         },
-        "summary": "🌧️ 흐림/불안(약세장 연장) — BTC $48.4k(13시 기준, 12/26 종가 대비 −1.7%)로 5만 달러를 다시 내줬다. 28일 새벽 1시간 7% 급등($50,127)은 숏 청산(59%)에 기댄 연휴 유동성 스퀴즈였고 곧 반납됐다. 약세장 425일 사상 최장·미 ETF 첫 연간 순유출($7.45B)·채굴 난이도 첫 연간 하락·스트래티지 6.3억달러 주식 매각이 부담. 다만 JP모건의 MSTR 베팅 50% 확대·7년 묵은 43,079 BTC 이동은 매도 압력 완화 신호로 읽힌다."
+        "summary": "🌧️ 흐림/불안(BTC $48.2k·연간 -45% 약세장) — 비트코인이 12/29 종가 기준 $48,225(-1.51%)로 밀리며 4만 8천 달러 공방을 이어가고 있다. 2022년 이후 최악의 한 해·데드크로스 경계감·기요사키 전량 매도 보도 등 투심이 차갑지만, 피델리티 ETF 유입($7.69억) 보도와 카자흐스탄 전략 채굴 준비금 편입 등 저가 매수·국가 채택 신호도 혼재한다."
       },
       "notes": {
         "past": "사상 첫 2년 연속 하락 마감 눈앞 — 52주 고점 대비 −42.2%.",
-        "present": "BTC $48,400(12/28 13시·12/26 종가 $49,297 대비 −1.7%)·5일 +0.8%·1개월 +4.3%, RSI 52.3, 150일선 −30.8%·300일선 −30.7%. IBIT 28.10(12/24 · 1일 +5.36%·1개월 −16.77%)·MSTR 65.90·COIN 101.72. IBIT 20일 자금 +$1.11B(중립)·옵션 PCR 0.51(콜 우위)·IV 58.9%, 내부자 매도 4건·목표가 변경 23건 평균 −7.58%.",
-        "future": "새벽 $50k 숏 스퀴즈가 반납되며 $48k선 회귀 — 12/30 공개되는 12월 FOMC 의사록과 1월 금리 인상 경계가 $50,000 안착의 관문. 약세장 425일·ETF 순유출·채굴 스트레스가 이어지는 가운데 '1월 말 바닥 확인' 논쟁이 지속된다."
+        "present": "12/29 BTC $48,225(-1.51%)·MSTR $62.61(-1.56%). 12/31 04:00 KST FOMC 의사록 대기.",
+        "future": "FOMC 의사록의 금리 톤과 $48k/$45k 지지력 테스트가 관건. 1월 초 연초 자금 유입이 숏 청산을 유도할지 주목."
       },
       "news": [
         {
-          "title": "비트코인, 1시간 만에 7% 급등해 5만 달러 탈환…숏 청산 59% - 블록체인투데이",
-          "source": "블록체인투데이",
-          "published": "2026-12-28T07:34+09:00",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Ra3Z1c1RHSHFMd0x0WXR3ZWgwNUhXcnFtV2JjbXRMLUNnczQ0RldTMXAwWE55UFZGWmY2YTFlOXVTeV95VmJqWm9DMEEzYkRhekdhM2ktN1F0QzRyNW1lOUFoak9tZjctSzJSM1U3ZlY?oc=5",
-          "surface": "호재",
-          "impact": "표면 호재 → 단기 과열 주의",
-          "nuance": "28일 오전 3시30분(한국시간) 비트코인이 1시간 만에 7% 급등해 $50,127을 찍고 24시간 청산의 59%가 숏이었다. 다만 뚜렷한 촉매 없이 얇은 연휴 유동성에 밀린 급등이라 6시엔 $49,477, 낮에는 $48.4k까지 되밀리며 힘을 잃었다."
-        },
-        {
-          "title": "비트코인 약세장 425일로 역대 최장…종전 기록보다 19일 길어 - 이코노미블록",
-          "source": "이코노미블록",
-          "published": "2026-12-28T08:41+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83WXlQckx4ZjN5YjM0aVdEbXpmRURyMm9CbXEtbnFWeVQ5b0VNQzIxSlcySS0wT0xNaExmQ1lDU3hPS1NWc3Uxc2FObVpwdmhH?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "약세장이 425일로 사상 최장 기록을 경신 — 길어진 만큼 '1월 말 바닥 확인'이 고비라는 시각이 힘을 얻는다."
-        },
-        {
-          "title": "[밤사이 외신] 주피터 보상 반토막…비트코인은 5만 달러 앞 '공포' - 코인리더스",
+          "title": "비트코인 2022년 이후 최악의 한 해…데드크로스 위험까지 덮쳤다 - 코인리더스",
           "source": "코인리더스",
-          "published": "2026-12-28T06:04+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9XRTBvSTZRRmxGMW1aemt4VzRnN05vQkJQVmZlS19sU3RiZlo4b1JiNE1GbG9vSjZmTjk1ZzQ0T2hvZG1La1ZZdWZB?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "공포·탐욕 지수 16(극단적 공포)에 5만 달러 문턱에서 다시 밀렸다 — 심리 지표는 아직 바닥 다지기 구간."
+          "published": "2026-12-30T08:59+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5UMER6U3hpZXpLSUZPeGdmRzZOOHExVTBkekZ3TmRmbzI0T2gxRFlDZXlzTjVDNUJhNVpsWEZjampBWGUwQ0tsQWZn?oc=5",
+          "surface": "부정",
+          "impact": -35,
+          "nuance": "연말 세금 손실 확정 매도와 데드크로스 경계가 겹쳐 기술적 반등이 번번이 눌리는 전형적인 약세장 후반 패턴이다."
         },
         {
-          "title": "US Bitcoin ETFs Head for First Year of Net Outflows as Investors Pull $7.45 Billion - Crypto Adventure",
-          "source": "Crypto Adventure",
-          "published": "2026-12-27T21:39+09:00",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcWxPQUFrZUs5dXdOeEV0bm96T0lYZGZ1Tmo0ZGNfSDZ3NWxhY0JKNWJ5bG5EYlpsUDJWVFlMTHctTklqZ0lPdTUtd0RReHc2QjBfLVRvWDA1YkxuRkNoLWwxNVVOa1J1d3Q2REEyT3RDWUNNMGlia2Q5eVdpSjlBTmdjZTk3UzAxVkRFaGpUc2ttWGpvUlRMSENvSk1UZF8tdmZ2WDJBMVY2ck5BeHN6LQ?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "미 비트코인 ETF가 출시 이후 첫 연간 순유출($7.45B)을 눈앞에 — 기관 자금이 빠지는데 현물 가격은 $48k선에서 버티는 구도."
-        },
-        {
-          "title": "Saylor Rules Out New Bonds as Strategy Sells $629.5M of Stock - Altcoin Buzz",
-          "source": "Altcoin Buzz",
-          "published": "2026-12-28T00:07+09:00",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE45QjNSb2pHdlFUQkJXWG5teDA3angtYVd2Mlp2VXZyd0l4dmYyWjE0cE05dl9ueFBEdW1MWWp0ZGhYc3NwVVBHTlpLaVIwOEVmaVFDUkdMWXk0MGJmZW5YMzc0WnZUMHktNWNiclJR?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "스트래티지가 6.3억달러 주식을 팔고 새 전환사채 발행은 배제 — BTC 매수 자금줄이 자본조달 쪽으로 기울었고 주당 BTC 비율은 올해 −8.7%로 뒷걸음쳤다."
-        },
-        {
-          "title": "비트코인 채굴 난이도, 사상 첫 연간 하락 전망 - 블루밍비트",
-          "source": "블루밍비트",
-          "published": "2026-12-27T18:43+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB4RDhqb3JXckNyTmI0ZUYyU2hRaDNtRDJ1dGlkaW42R2VmNnhENHFpcjVaTy1jRHNsTnJ3cG1QLW9YVHA1RHlfLV9XUENyNzRY?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "비트코인 채굴 난이도가 사상 처음 연간 하락할 전망 — 해시레이트 급감·채굴업자 매도 압력과 맞물려 공급 측 스트레스가 이어진다."
-        },
-        {
-          "title": "JPMorgan Increases Bet on World's Largest Bitcoin Treasury Firm by 50% - Cryptonews.net",
-          "source": "Cryptonews.net",
-          "published": "2026-12-28T02:41+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yenFmZHhXcG8zdk1hN1lJaXJBWndOeEVfcEtDRVdma0hpQU1BdGxIcnN4UmowWndtbW5ScEF6bERGcDJXeDljSHpid0k2eTNhRjhTZFVWdzc?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "JP모건이 세계 최대 비트코인 보유 기업 스트래티지에 대한 베팅을 50% 늘렸다 — 대형 은행의 신용·커스터디 관계가 유지된다는 시그널."
-        },
-        {
-          "title": "7년 묵은 비트코인 4만3079개 이동…매도 압력 줄었나 - 디지털투데이",
+          "title": "비트코인 현물 매수세 돌아오나…실현 시총은 '뚝' - 디지털투데이",
           "source": "디지털투데이",
-          "published": "2026-12-28T10:45+09:00",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBQS1BCTTBjTjg4NDhqQVB2RW1GSzhoT21DM3Nvd3ZlMnJqcm40NDN0ZXRULUFCVV8xTTRUUXg2YTJyUEFoeEVxT0c4UXRXeEstN1hxUUphUnFXb292ZWZDcnpkZ3dIeFkwLThoN3pTdUdtTkU?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "7년 묵은 43,079 BTC가 이동 — 장기 휴면 물량이 움직였지만 즉각 매도보다는 압력 완화 신호로 읽는 시각도 있다."
+          "published": "2026-12-30T10:11+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3SlFWSDRaRXBLX0Z6QWRmTFFVMUJtS3ptS1NKZXNveU9oVjVaNXY4aFo5WFRkanpoSlBvQnVhX0VEandRWHFMNzJwUEZDU0tkNnUycmZESE5CQU1yWEJSbDdpOEIxaVN0ajFYTW5DQWd4eHc?oc=5",
+          "surface": "중립",
+          "impact": 5,
+          "nuance": "현물 매수 유입 조짐은 긍정적이나 실현 시총 감소가 동반돼 아직 본격 추세 전환으로 보긴 이르다."
+        },
+        {
+          "title": "투자자, 피델리티 비트코인 ETF에 7.69억 달러 유입…연준 금리 인상 - BeInCrypto",
+          "source": "BeInCrypto",
+          "published": "2026-12-30T07:03+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUOHRfSmRsRG1uRkp6T1QxRUJPbnRoNHk1cUJOOEEwMzJZdk5hdE5zRHJIS3lnUjVJeFp1UkI0REdhMHQ1UmQ3X2tWU3hyOXlncmYzTTN4Vlp6MXF1WWRqdFJsMnE2RHlhUld2TnltTnBBa0E?oc=5",
+          "surface": "긍정",
+          "impact": 30,
+          "nuance": "연준 매파 경계 속에서도 대형 기관 창구(FBTC)로 저가 매수 자금이 유입되며 하단 방어력을 확인시켰다."
+        },
+        {
+          "title": "비트코인 직접 캐서 국가 자산으로…카자흐스탄, 전략 비축 시동 - 디지털투데이",
+          "source": "디지털투데이",
+          "published": "2026-12-30T08:31+09:00",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5mQVVGZ0NBMVVLRFRobjNEMWpvemlaQTVGcTFUWDVzbS1tR1dQUE5ud01ndk5la1ZRU25PMk12ek9qeTl2Wi12TUhYV0I5QW9CZWFPUzNlek5BRE1iR1RUQmgteWVkeEJ5RW0tVktiVFVZOEE?oc=5",
+          "surface": "긍정",
+          "impact": 20,
+          "nuance": "자국 채굴분을 국가 준비금으로 편입하는 움직임은 장기적 국가 단위 비트코인 수요 다변화 신호다."
+        },
+        {
+          "title": "Peter Schiff Sees a Disaster Brewing at MicroStrategy After Latest Bitcoin Move - BeInCrypto",
+          "source": "BeInCrypto",
+          "published": "2026-12-30T03:28+09:00",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9VdlA1aS1RUTRlYUk0WElTeWdicV9vMV9jaFY3emdUVGpKanh3NmxGbGpjaURfQVdmMHpTcGZUQTI2c3B2TnFnZTJIaDFobmFXS0ZkcUFPUnBfRzVCOVFuMTMwb3pFempjc0JZcVowTmIwUk9MMXVoLTFPVQ?oc=5",
+          "surface": "부정",
+          "impact": -20,
+          "nuance": "BTC 급락 시 MSTR 레버리지 구조에 대한 전통 비관론자들의 경고가 반복되며 변동성을 자극한다."
         }
       ],
       "outlook": {
@@ -3828,93 +3648,48 @@
       }
     },
     "korea": {
-      "updated_at": "2026-12-28T13:05:00+09:00",
+      "updated_at": "2026-12-30T13:12:00+09:00",
       "weather_ai": {
-        "score": 48.2,
+        "score": 42.9,
         "breakdown": {
           "fundamental": 52,
-          "momentum": 44,
-          "news_sentiment": 48.8
+          "momentum": 42,
+          "news_sentiment": 33.3
         },
-        "summary": "⛅ 구름조금 — 코스피 5,198(−0.91%·13시 기준)로 5,200선 아래, 코스닥은 742(+0.7%)로 반등했다. 트럼프가 서명을 거부해도 1/2 수출통제 현대화법은 자동 발효되고, 12/31 만료되는 삼성·SK하이닉스 중국 공장 미국산 장비 반입 허가가 최대 변수로 부상해 삼전 −1.5%·하이닉스 −1.9%·현대차 −6%대. 외국인 연간 232조 순매도·29일 배당락 부담 속에서도 바이오·희토류·로봇 순환매와 개인 저가 매수가 지수를 받쳤다."
+        "summary": "⛅ 구름조금(2026 폐장일 혼조·반도체 약세) — 올해 마지막 거래일(12/30) 코스피는 미 반도체주 약세·외국인/기관 매도에 1%대 하락(5,150선 후퇴)한 반면, 코스닥은 +1% 가까이 오르며 뚜렷한 차별화를 보였다. 12/31 휴장 이후 2027년 1월에는 1/2 미 수출통제법 발효·중국 공장 허가 만료 이슈가 첫 시험대다."
       },
       "notes": {
         "past": "외국인 이탈로 150일선 아래(-20.3%) 조정, 최근 1개월 +11.7% 반등.",
-        "present": "KOSPI 5,198(−0.91%·12/28 13시 장중)·5일 +1.2%·1개월 +10.4%, RSI 48.7, 150일선 −21.1%·300일선 −10.8%. KOSDAQ 742(+0.7%)·삼성전자 180,400원(−1.8%)·SK하이닉스 1,146,000원(−2.7%)·현대차 −6%대. EWY 옵션 PCR 0.52(콜 우위)·IV 45.6%, ^KS11 20일 자금 −$1.15B.",
-        "future": "29일 배당락(대신증권 추정 −60p)과 31일 만료되는 삼성·SK하이닉스 중국 장비 반입 허가가 연말 3거래일의 관문. 기관·외국인 순매수 전환과 바이오·희토류 순환매가 버팀목이나 빚투 26조·외국인 배당 역송금($53억)이 부담."
+        "present": "12/30 한국 증시 폐장일 장중 코스피 -1.38%~-1.6%(삼성전자·SK하이닉스 약세) vs 코스닥 +0.97% 강세. 12/31 연말 휴장.",
+        "future": "새해 개장 전 12/31 중국 공장 미국산 장비 허가 만료 결론과 1/2 미 수출통제법 발효 영향이 1월 첫 주 외국인 수급을 결정."
       },
       "news": [
         {
-          "title": "코스피, 1.4% 하락 후 낙폭 축소…코스닥은 상승 전환 - 뉴스핌",
-          "source": "뉴스핌",
-          "published": "2026-12-28T10:31+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5SX3N3SkpKSXExNlFseFVXcmJDRkNTTXFLb2FMRmlyc0doT3Nkbmx2a0lWZ1Jla1BiRVVLSEJvbEtwdDNkTEM3NWNtX1lCRXMxYmt2TGpweEt0ZWVF?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "코스피가 1.4% 하락해 5,173으로 출발한 뒤 낙폭을 줄여 5,200선 부근 공방, 코스닥은 상승 전환 — 미국發 반도체 수출통제 우려가 개장을 눌렀다."
-        },
-        {
-          "title": "코스피 장중 미국 반도체 수출통제 우려에 5190선 하락, 코스닥은 상승 전환 - 비즈니스포스트",
-          "source": "비즈니스포스트",
-          "published": "2026-12-28T10:29+09:00",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92SHUtcEFETHRjTVlqazF1VktBM3M2bE1xZzhtWGw3U2xCRDR0SktkQjAtVEw1ZFFha0pRbVVUMDZscTF0UTF5UVhXS0xIeXRJVkxqRXRreEFuQWVGRzlVQVhiS0RMTGE3WjdfNHh2bm02SFE?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "미국 반도체 수출통제 우려에 코스피가 장중 5,190선까지 하락 — 12/31 만료되는 삼성전자·SK하이닉스 중국 공장의 미국산 장비 반입 허가 연장 여부가 단기 최대 변수다."
-        },
-        {
-          "title": "Foreigners Net Sell 232 Trillion Won This Year as Individuals Buy What They Sold - 조선일보",
-          "source": "조선일보",
-          "published": "2026-12-28T09:00+09:00",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQLXJJTGREUUxTc0J1dldLMk5vcWtKTWpTVnlEc0RBWVNoQ1BlNEpyUS15UzV3UjlydXRnR1hhT0pDT3BJR3dSZmtEdUl3dVhLYWE2LUVaZ1huTnFiZ3BxS3ExcW0tOHdkWXZKMXhxMjE2TGZSVU5wanh5WnI5V251VlZvWEVWVmhXZjBJaW5n?oc=5",
-          "surface": "악재",
-          "impact": "미묘한 악재",
-          "nuance": "올해 외국인이 코스피에서 232조원을 순매도한 반면 개인 88.8조·기관 53.7조·기타법인 89.3조가 받아냈다 — 외국인 이탈이 구조적인지가 내년 수급의 열쇠."
-        },
-        {
-          "title": "[시황발자국] 12월 28일(월) 오전 10시 20분 현재 장중시황 : 코스피 5,203(-0.82%) vs 코스닥 742(+0.74%) 반등! 희토류·로봇·바이오시밀러 강세 - 네이버 프리미엄콘텐츠",
-          "source": "네이버 프리미엄콘텐츠",
-          "published": "2026-12-28T10:26+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcmh3NkZJT2lNRHVUbWpmbXE3SWYyVGoyaTlXUWR0Uzdjd295RHN1S2NOY2xsSXdpVHl5bFFNWERQcnZiRVl4ZE5fTHpzakxDbGVFSXB0M2kxdW9rYTBUXzN3RDl3MlFTZ19QaXNqWGxPNnFpZTVxOGZJTHhVa0s3aEl0MnVTRDgw?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "장중 10시20분 코스피 5,203(−0.82%) vs 코스닥 742(+0.74%) — 희토류·로봇·바이오시밀러가 반등을 이끌며 순환매가 넓어지고 있다."
-        },
-        {
-          "title": "Biotech stocks rally as chip shares lose momentum; JPM Healthcare Conference puts AI in the spotlight - 머니투데이",
-          "source": "머니투데이",
-          "published": "2026-12-28T10:37+09:00",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yaWlBV2xoaUJ5NGhtWmVnRFQ3V1psMDJ2VEtGMk8xb2FWekpscDRTMkFScENmQk1ncnRPRjFGMkNkTmZzM3V2cFRyQV9NQ2tmV3k5Q256WjRDNGpCdzNOTmFLUUJWLU1aUlA4bw?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "반도체가 쉬는 사이 바이오가 랠리 — 셀트리온 +4.25%·삼성바이오로직스 +2.25%. 1월 JP모건 헬스케어 컨퍼런스가 기술수출 모멘텀을 자극한다."
-        },
-        {
-          "title": "Korean rare earth stocks rise amid US-China chip tensions - Chosunbiz",
-          "source": "Chosunbiz",
-          "published": "2026-12-28T09:34+09:00",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNb2hWX0tzS1N4QzB5MjRYZFRhOUlJUzZOdWNuMGJfZF92a3NEalFWd0szMWt5cm1FYzdUY0JpeFVCX3VHdnFqU2JTU2U5UWlNRzlrLU9xcHNLMVBWaTN4OHprNTRXZG92RXRzOFlPcUc0Nk1YU3FPVnFpUkJ0REJQa9IBlAFBVV95cUxNdks1MUR6UXFEdnBCQV9pQ0pFQUVRR3ZlSU5vcFpMbHRQMEJfUTlkTGlKQVFfclpQMmpqbWZmVVVldjJIalczc0tJdE5kYlQtVE83QW95NUJFZk5ZYWlSbHR5RTUtUVR6RkRrTXBlYnE4S3RlU003eU4yZ1B1a0F6THl0THFrQlNWV1RKNDJvVzlueWFK?oc=5",
-          "surface": "호재",
-          "impact": "표면 호재 → 단기 과열 주의",
-          "nuance": "미·중 반도체 긴장의 반사이익 기대에 국내 희토류주가 급등 — 유니온머티리얼 상한가(+29.9%)·LS에코에너지 +14.4%. 테마성 급등이라 추격은 변동성에 주의."
-        },
-        {
-          "title": "국민연금 매도 폭탄 터질까 걱정했는데…증권가 '반전 전망' - 한국경제",
-          "source": "한국경제",
-          "published": "2026-12-28T08:41+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUQ0dpbVZ6dnMyVXJ4NnJLMTZ2azJqYmJRZVdVckpIek5HeUJlLUhGYzlIUHhnNG0wQ0thbWhEYkM4TTVKMy1ka0ZjVzFWRkNkcWo5WUhWejJpQQ?oc=5",
-          "surface": "호재",
-          "impact": "미묘한 호재",
-          "nuance": "국민연금 리밸런싱 매도 우려가 컸지만 증권가는 오히려 반전을 점친다 — 수급 공포가 과도했다는 시각."
-        },
-        {
-          "title": "Three Trading Days Left in Year: KOSPI Faces 'Supply-Demand Test' on Ex-Dividend Date - 뉴스1",
-          "source": "뉴스1",
-          "published": "2026-12-27T06:05+09:00",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TYVpsLWlkV1NaSTRRQUJnRE5ZeGpIOHN5Z2g5bzBTNzJfZHVQUUlXdWM2UkRKMUpTdVYzVFpJOVU4ZURKTVg5bG5QRllqN2ZSVjFUZQ?oc=5",
+          "title": "[오늘의 증시] 코스피 1.38% 하락·코스닥 0.97% 상승…올해 마지막 거래일 혼조세 - 잡포스트",
+          "source": "잡포스트",
+          "published": "2026-12-30T10:35+09:00",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SZmVHNnVBbjg2VTRlcXF0STgzWHgzWVlIWFRtY2N6aGpWbjJFcWJRcjZWQUhNeS00TUV3T2NpTnJWS2YzN19TVzhBQ2lEUkJUcDFXNS1Ta2pXX1QxQTgyc25GUWtoOHZVTG1GdVVB0gFyQVVfeXFMTWlrZXE1M3J5MkxUdjVpQjREeDhmaHJld3BlUVRqV1p2TFM2OVBKWU1UYWotOXplaGhlRmdrTkloZm9icnVfd3VTS240dzE5V3d2V3k3eWQ3T0FtQ1RtS3YtdnBIejljZUZqREhLR1l5OEFB?oc=5",
           "surface": "중립",
-          "impact": "중립",
-          "nuance": "연말 3거래일을 남기고 29일 배당락이 수급 시험대 — 대신증권은 배당락 조정만 약 60포인트로 추정했고, 31일 삼성전자 배당기준일까지 매수 수요가 이어진다."
+          "impact": -10,
+          "nuance": "대형 반도체 차익실현으로 코스피는 눌렸지만, 중소형 성장·테마주 순환매가 코스닥을 받치는 연말 전형적 장세다."
+        },
+        {
+          "title": "코스피, '마지막 거래일' 1%대 하락 출발…코스닥 강세(종합) - 연합뉴스",
+          "source": "연합뉴스",
+          "published": "2026-12-30T09:28+09:00",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE44Y1hNdnVVN0trcDZuQkNNREIzNGtzcEphZFNGRFZPOVpxTGkwM3g2LTNseDFLeE5UMnJqSGQ4ZmptYklZaEJCLUR3OHBFVnJZS3pBcFNvZHJoVWvSAWBBVV95cUxQd2c2b2dLVmpsbXhjdjBGeTFvYm14b1ptVGxScUZ3UlRVZUl1ODNfWHMzblhuWk14VkJkVnd0X21QSmlXRWd5R3BrZHdyLThpLVcyMjZVenJsT0hZVEZaU3Q?oc=5",
+          "surface": "부정",
+          "impact": -15,
+          "nuance": "폐장일 외국인·기관 동반 매도는 연초 미국 정책 변수(칩 수출통제)를 앞둔 리스크 오프 성격을 띤다."
+        },
+        {
+          "title": "Breaking: KOSPI Opens 1.49% Lower on Weak U.S. Semiconductor Stocks - 조선일보",
+          "source": "조선일보",
+          "published": "2026-12-30T09:41+09:00",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUXJDa3ZPWi0tRnM0a2liU2F2TVNsT3c3MUw4TUF1OC1GUnlENkU4di1jSVAwakg3eVBlZjhOOHhEWkNVbTZRRXd4NFVTdlhmM1R4ZzU0WnNudkhPS3JTUTNfVVluNzdBdmRTeWEyeUNsVG10a3hmUHVqYzNBM3BQY25FVE04b3U4YUxFaTVB?oc=5",
+          "surface": "부정",
+          "impact": -25,
+          "nuance": "전일 밤 마이크론·SOXX 약세가 시가부터 국내 반도체 대형주에 직결되며 지수 상단을 막았다."
         }
       ],
       "outlook": {
