@@ -20188,10 +20188,10 @@
       "energy": {
         "price": 62.69,
         "symbol": "XLE",
-        "weather_score": 47.3,
-        "expected_3m_pct": 0.55,
-        "expected_12m_pct": 2.33,
-        "direction": "상향",
+        "weather_score": 47.2,
+        "expected_3m_pct": 0.5,
+        "expected_12m_pct": 2.11,
+        "direction": "보합",
         "smart_money": {
           "options": {
             "symbol": "XLE",
@@ -20213,10 +20213,10 @@
           },
           "flow": {
             "symbol": "XLE",
-            "flow_20d_usd_b": -2.299,
-            "flow_ratio_20d_pct": -6.6,
-            "volume_ratio_20d": 0.84,
-            "price_20d_pct": 0.0,
+            "flow_20d_usd_b": -2.227,
+            "flow_ratio_20d_pct": -6.3,
+            "volume_ratio_20d": 0.85,
+            "price_20d_pct": -0.0,
             "direction": "유출"
           },
           "earnings": {
@@ -20226,15 +20226,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 25,
-            "up": 1,
+            "actions": 5,
+            "up": 0,
             "down": 0,
-            "pt_raises": 21,
-            "pt_lowers": 3,
-            "target_change_pct": 6.42,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 3,
+            "pt_lowers": 2,
+            "target_change_pct": 8.37,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20252,7 +20252,7 @@
         "quant": {
           "shadow": true,
           "gics": "에너지",
-          "avg_base": 62.9,
+          "avg_base": 62.7,
           "top3": [
             "PSX",
             "APA",
@@ -20265,9 +20265,9 @@
       "materials": {
         "price": 49.37,
         "symbol": "XLB",
-        "weather_score": 57.1,
-        "expected_3m_pct": 0.81,
-        "expected_12m_pct": 3.46,
+        "weather_score": 57.0,
+        "expected_3m_pct": 0.75,
+        "expected_12m_pct": 3.18,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -20290,10 +20290,10 @@
           },
           "flow": {
             "symbol": "XLB",
-            "flow_20d_usd_b": -1.308,
-            "flow_ratio_20d_pct": -12.3,
-            "volume_ratio_20d": 0.91,
-            "price_20d_pct": -3.7,
+            "flow_20d_usd_b": -1.508,
+            "flow_ratio_20d_pct": -13.9,
+            "volume_ratio_20d": 0.93,
+            "price_20d_pct": -4.2,
             "direction": "유출"
           },
           "earnings": {
@@ -20303,15 +20303,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 25,
+            "actions": 1,
             "up": 0,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 11,
-            "target_change_pct": 2.36,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 1,
+            "target_change_pct": -6.67,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20329,7 +20329,7 @@
         "quant": {
           "shadow": true,
           "gics": "소재",
-          "avg_base": 48.8,
+          "avg_base": 48.7,
           "top3": [
             "NUE",
             "NEM",
@@ -20342,9 +20342,9 @@
       "capital-goods": {
         "price": 167.84,
         "symbol": "XLI",
-        "weather_score": 55.7,
-        "expected_3m_pct": 0.3,
-        "expected_12m_pct": 1.28,
+        "weather_score": 55.5,
+        "expected_3m_pct": 0.21,
+        "expected_12m_pct": 0.9,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20367,10 +20367,10 @@
           },
           "flow": {
             "symbol": "XLI",
-            "flow_20d_usd_b": 0.899,
-            "flow_ratio_20d_pct": 3.6,
-            "volume_ratio_20d": 0.91,
-            "price_20d_pct": -1.0,
+            "flow_20d_usd_b": 0.847,
+            "flow_ratio_20d_pct": 3.4,
+            "volume_ratio_20d": 0.92,
+            "price_20d_pct": -0.9,
             "direction": "유입"
           },
           "earnings": {
@@ -20380,15 +20380,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 24,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 3,
-            "pt_lowers": 20,
-            "target_change_pct": -10.35,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": null,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20406,7 +20406,7 @@
         "quant": {
           "shadow": true,
           "gics": "산업재",
-          "avg_base": 49.6,
+          "avg_base": 49.7,
           "top3": [
             "EXPD",
             "URI",
@@ -20419,9 +20419,9 @@
       "comm-services": {
         "price": 167.84,
         "symbol": "XLI",
-        "weather_score": 52.8,
-        "expected_3m_pct": 0.06,
-        "expected_12m_pct": 0.24,
+        "weather_score": 52.7,
+        "expected_3m_pct": 0.01,
+        "expected_12m_pct": 0.04,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20444,10 +20444,10 @@
           },
           "flow": {
             "symbol": "XLI",
-            "flow_20d_usd_b": 0.899,
-            "flow_ratio_20d_pct": 3.6,
-            "volume_ratio_20d": 0.91,
-            "price_20d_pct": -1.0,
+            "flow_20d_usd_b": 0.847,
+            "flow_ratio_20d_pct": 3.4,
+            "volume_ratio_20d": 0.92,
+            "price_20d_pct": -0.9,
             "direction": "유입"
           },
           "earnings": {
@@ -20457,15 +20457,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 17,
-            "up": 2,
+            "actions": 8,
+            "up": 1,
             "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 1,
-            "target_change_pct": 5.63,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 6,
+            "pt_lowers": 0,
+            "target_change_pct": 7.83,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20483,7 +20483,7 @@
         "quant": {
           "shadow": true,
           "gics": "산업재",
-          "avg_base": 49.6,
+          "avg_base": 49.7,
           "top3": [
             "EXPD",
             "URI",
@@ -20496,9 +20496,9 @@
       "transportation": {
         "price": 80.01,
         "symbol": "IYT",
-        "weather_score": 49.6,
-        "expected_3m_pct": 0.36,
-        "expected_12m_pct": 1.5,
+        "weather_score": 49.4,
+        "expected_3m_pct": 0.3,
+        "expected_12m_pct": 1.25,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20521,10 +20521,10 @@
           },
           "flow": {
             "symbol": "IYT",
-            "flow_20d_usd_b": -0.083,
-            "flow_ratio_20d_pct": -9.1,
-            "volume_ratio_20d": 0.65,
-            "price_20d_pct": -4.1,
+            "flow_20d_usd_b": -0.096,
+            "flow_ratio_20d_pct": -10.3,
+            "volume_ratio_20d": 0.66,
+            "price_20d_pct": -4.3,
             "direction": "유출"
           },
           "earnings": {
@@ -20534,15 +20534,15 @@
             "beat_ratio_pct": 66.7
           },
           "analyst": {
-            "actions": 26,
+            "actions": 2,
             "up": 0,
-            "down": 1,
-            "pt_raises": 14,
-            "pt_lowers": 12,
-            "target_change_pct": -0.38,
-            "window_start": "2026-10-06",
-            "window_end": "2026-11-05",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 0,
+            "target_change_pct": 6.05,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20560,7 +20560,7 @@
         "quant": {
           "shadow": true,
           "gics": "산업재",
-          "avg_base": 49.6,
+          "avg_base": 49.7,
           "top3": [
             "EXPD",
             "URI",
@@ -20573,9 +20573,9 @@
       "autos": {
         "price": 88.1,
         "symbol": "CARZ",
-        "weather_score": 52.9,
-        "expected_3m_pct": 0.26,
-        "expected_12m_pct": 1.1,
+        "weather_score": 52.7,
+        "expected_3m_pct": 0.12,
+        "expected_12m_pct": 0.51,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20599,10 +20599,10 @@
           "flow": {
             "symbol": "CARZ",
             "flow_20d_usd_b": 0.0,
-            "flow_ratio_20d_pct": 6.9,
+            "flow_ratio_20d_pct": 2.5,
             "volume_ratio_20d": 0.42,
-            "price_20d_pct": -0.8,
-            "direction": "유입"
+            "price_20d_pct": -2.4,
+            "direction": "중립"
           },
           "earnings": {
             "avg_surprise_pct": 9.28,
@@ -20611,15 +20611,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 47,
-            "up": 3,
-            "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 23,
-            "target_change_pct": -0.7,
-            "window_start": "2026-10-07",
-            "window_end": "2026-11-06",
-            "window_fallback": true
+            "actions": 7,
+            "up": 1,
+            "down": 1,
+            "pt_raises": 4,
+            "pt_lowers": 2,
+            "target_change_pct": 1.25,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20637,7 +20637,7 @@
         "quant": {
           "shadow": true,
           "gics": "경기소비재",
-          "avg_base": 47.0,
+          "avg_base": 47.1,
           "top3": [
             "HAS",
             "SN",
@@ -20650,9 +20650,9 @@
       "durables-apparel": {
         "price": 117.86,
         "symbol": "XLY",
-        "weather_score": 33.2,
-        "expected_3m_pct": 0.06,
-        "expected_12m_pct": 0.23,
+        "weather_score": 33.1,
+        "expected_3m_pct": -0.0,
+        "expected_12m_pct": -0.0,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20675,10 +20675,10 @@
           },
           "flow": {
             "symbol": "XLY",
-            "flow_20d_usd_b": -0.562,
-            "flow_ratio_20d_pct": -3.8,
-            "volume_ratio_20d": 0.78,
-            "price_20d_pct": -2.7,
+            "flow_20d_usd_b": -0.584,
+            "flow_ratio_20d_pct": -3.9,
+            "volume_ratio_20d": 0.79,
+            "price_20d_pct": -2.8,
             "direction": "유출"
           },
           "earnings": {
@@ -20688,15 +20688,15 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 20,
+            "actions": 16,
             "up": 0,
-            "down": 2,
+            "down": 0,
             "pt_raises": 2,
-            "pt_lowers": 9,
-            "target_change_pct": -2.12,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_lowers": 13,
+            "target_change_pct": -7.27,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20714,7 +20714,7 @@
         "quant": {
           "shadow": true,
           "gics": "경기소비재",
-          "avg_base": 47.0,
+          "avg_base": 47.1,
           "top3": [
             "HAS",
             "SN",
@@ -20726,18 +20726,18 @@
         "divergence": {
           "flag": "accumulation",
           "label": "바닥 매집 의심",
-          "strength": 40.2,
+          "strength": 38.6,
           "newsScore": 23.3,
-          "price5dPct": -0.19,
-          "price20dPct": -1.8
+          "price5dPct": -0.34,
+          "price20dPct": -1.94
         }
       },
       "consumer-services": {
         "price": 69.1,
         "symbol": "PEJ",
-        "weather_score": 55.0,
-        "expected_3m_pct": 0.74,
-        "expected_12m_pct": 3.17,
+        "weather_score": 54.8,
+        "expected_3m_pct": 0.69,
+        "expected_12m_pct": 2.93,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -20761,8 +20761,8 @@
           "flow": {
             "symbol": "PEJ",
             "flow_20d_usd_b": -0.0,
-            "flow_ratio_20d_pct": -0.7,
-            "volume_ratio_20d": 1.04,
+            "flow_ratio_20d_pct": -0.6,
+            "volume_ratio_20d": 1.06,
             "price_20d_pct": 0.9,
             "direction": "중립"
           },
@@ -20773,15 +20773,15 @@
             "beat_ratio_pct": 75.0
           },
           "analyst": {
-            "actions": 53,
+            "actions": 3,
             "up": 0,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 33,
-            "target_change_pct": -4.35,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 1,
+            "target_change_pct": -1.8,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20799,7 +20799,7 @@
         "quant": {
           "shadow": true,
           "gics": "경기소비재",
-          "avg_base": 47.0,
+          "avg_base": 47.1,
           "top3": [
             "HAS",
             "SN",
@@ -20812,9 +20812,9 @@
       "disc-retail": {
         "price": 83.8,
         "symbol": "XRT",
-        "weather_score": 48.6,
-        "expected_3m_pct": 0.45,
-        "expected_12m_pct": 1.91,
+        "weather_score": 48.5,
+        "expected_3m_pct": 0.38,
+        "expected_12m_pct": 1.62,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20837,10 +20837,10 @@
           },
           "flow": {
             "symbol": "XRT",
-            "flow_20d_usd_b": -0.599,
-            "flow_ratio_20d_pct": -9.1,
-            "volume_ratio_20d": 0.92,
-            "price_20d_pct": -4.9,
+            "flow_20d_usd_b": -0.775,
+            "flow_ratio_20d_pct": -11.5,
+            "volume_ratio_20d": 0.94,
+            "price_20d_pct": -5.5,
             "direction": "유출"
           },
           "earnings": {
@@ -20850,15 +20850,15 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 28,
+            "actions": 5,
             "up": 0,
             "down": 0,
-            "pt_raises": 7,
-            "pt_lowers": 14,
-            "target_change_pct": -0.78,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
-            "window_fallback": true
+            "pt_raises": 2,
+            "pt_lowers": 1,
+            "target_change_pct": 1.15,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20876,7 +20876,7 @@
         "quant": {
           "shadow": true,
           "gics": "경기소비재",
-          "avg_base": 47.0,
+          "avg_base": 47.1,
           "top3": [
             "HAS",
             "SN",
@@ -20890,8 +20890,8 @@
         "price": 88.43,
         "symbol": "XLP",
         "weather_score": 48.0,
-        "expected_3m_pct": 0.35,
-        "expected_12m_pct": 1.47,
+        "expected_3m_pct": 0.33,
+        "expected_12m_pct": 1.4,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20914,10 +20914,10 @@
           },
           "flow": {
             "symbol": "XLP",
-            "flow_20d_usd_b": -3.012,
-            "flow_ratio_20d_pct": -12.6,
-            "volume_ratio_20d": 0.83,
-            "price_20d_pct": -1.3,
+            "flow_20d_usd_b": -3.435,
+            "flow_ratio_20d_pct": -14.1,
+            "volume_ratio_20d": 0.85,
+            "price_20d_pct": -1.7,
             "direction": "유출"
           },
           "earnings": {
@@ -20927,15 +20927,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 17,
-            "up": 1,
+            "actions": 11,
+            "up": 0,
             "down": 0,
-            "pt_raises": 13,
-            "pt_lowers": 1,
-            "target_change_pct": 7.35,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 9,
+            "pt_lowers": 2,
+            "target_change_pct": 4.44,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -20953,7 +20953,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 49.9,
+          "avg_base": 50.1,
           "top3": [
             "TGT",
             "CLX",
@@ -20966,9 +20966,9 @@
       "food-bev": {
         "price": 45.53,
         "symbol": "PBJ",
-        "weather_score": 52.0,
-        "expected_3m_pct": 0.21,
-        "expected_12m_pct": 0.88,
+        "weather_score": 51.9,
+        "expected_3m_pct": 0.19,
+        "expected_12m_pct": 0.81,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -20992,9 +20992,9 @@
           "flow": {
             "symbol": "PBJ",
             "flow_20d_usd_b": 0.002,
-            "flow_ratio_20d_pct": 18.6,
-            "volume_ratio_20d": 0.48,
-            "price_20d_pct": -0.9,
+            "flow_ratio_20d_pct": 17.0,
+            "volume_ratio_20d": 0.49,
+            "price_20d_pct": -1.3,
             "direction": "유입"
           },
           "earnings": {
@@ -21004,15 +21004,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 29,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 19,
-            "pt_lowers": 8,
-            "target_change_pct": 1.36,
-            "window_start": "2026-10-04",
-            "window_end": "2026-11-03",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 4.85,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21030,7 +21030,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 49.9,
+          "avg_base": 50.1,
           "top3": [
             "TGT",
             "CLX",
@@ -21043,9 +21043,9 @@
       "household": {
         "price": 88.43,
         "symbol": "XLP",
-        "weather_score": 62.6,
-        "expected_3m_pct": 0.66,
-        "expected_12m_pct": 2.79,
+        "weather_score": 62.5,
+        "expected_3m_pct": 0.64,
+        "expected_12m_pct": 2.7,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21068,10 +21068,10 @@
           },
           "flow": {
             "symbol": "XLP",
-            "flow_20d_usd_b": -3.012,
-            "flow_ratio_20d_pct": -12.6,
-            "volume_ratio_20d": 0.83,
-            "price_20d_pct": -1.3,
+            "flow_20d_usd_b": -3.435,
+            "flow_ratio_20d_pct": -14.1,
+            "volume_ratio_20d": 0.85,
+            "price_20d_pct": -1.7,
             "direction": "유출"
           },
           "earnings": {
@@ -21081,14 +21081,14 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 46,
-            "up": 1,
+            "actions": 29,
+            "up": 2,
             "down": 0,
-            "pt_raises": 41,
-            "pt_lowers": 2,
-            "target_change_pct": 7.82,
-            "window_start": "2026-10-11",
-            "window_end": "2026-11-10",
+            "pt_raises": 27,
+            "pt_lowers": 1,
+            "target_change_pct": 7.01,
+            "window_start": "2026-10-31",
+            "window_end": "2026-11-30",
             "window_fallback": true
           }
         },
@@ -21107,7 +21107,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 49.9,
+          "avg_base": 50.1,
           "top3": [
             "TGT",
             "CLX",
@@ -21120,9 +21120,9 @@
       "health-equip": {
         "price": 57.03,
         "symbol": "IHI",
-        "weather_score": 56.4,
-        "expected_3m_pct": 0.65,
-        "expected_12m_pct": 2.77,
+        "weather_score": 56.3,
+        "expected_3m_pct": 0.62,
+        "expected_12m_pct": 2.64,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21145,10 +21145,10 @@
           },
           "flow": {
             "symbol": "IHI",
-            "flow_20d_usd_b": -0.149,
-            "flow_ratio_20d_pct": -4.9,
-            "volume_ratio_20d": 0.91,
-            "price_20d_pct": 1.2,
+            "flow_20d_usd_b": -0.154,
+            "flow_ratio_20d_pct": -5.0,
+            "volume_ratio_20d": 0.92,
+            "price_20d_pct": 1.3,
             "direction": "유출"
           },
           "earnings": {
@@ -21158,15 +21158,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 35,
+            "actions": 1,
             "up": 1,
-            "down": 1,
-            "pt_raises": 13,
-            "pt_lowers": 15,
-            "target_change_pct": -0.59,
-            "window_start": "2026-09-27",
-            "window_end": "2026-10-27",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": 0.0,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21184,11 +21184,11 @@
         "quant": {
           "shadow": true,
           "gics": "헬스케어",
-          "avg_base": 52.3,
+          "avg_base": 52.5,
           "top3": [
             "REGN",
             "HUM",
-            "LLY"
+            "MCK"
           ],
           "top5_new": null,
           "top5_out": null
@@ -21197,9 +21197,9 @@
       "pharma-biotech": {
         "price": 181.12,
         "symbol": "XLV",
-        "weather_score": 57.3,
-        "expected_3m_pct": 0.69,
-        "expected_12m_pct": 2.93,
+        "weather_score": 57.2,
+        "expected_3m_pct": 0.66,
+        "expected_12m_pct": 2.8,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21222,10 +21222,10 @@
           },
           "flow": {
             "symbol": "XLV",
-            "flow_20d_usd_b": -2.871,
-            "flow_ratio_20d_pct": -8.2,
-            "volume_ratio_20d": 0.94,
-            "price_20d_pct": 0.6,
+            "flow_20d_usd_b": -3.378,
+            "flow_ratio_20d_pct": -9.5,
+            "volume_ratio_20d": 0.96,
+            "price_20d_pct": 0.4,
             "direction": "유출"
           },
           "earnings": {
@@ -21235,15 +21235,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 26,
+            "actions": 6,
             "up": 0,
             "down": 0,
-            "pt_raises": 19,
-            "pt_lowers": 6,
-            "target_change_pct": 7.17,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "pt_raises": 5,
+            "pt_lowers": 0,
+            "target_change_pct": 13.56,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21261,11 +21261,11 @@
         "quant": {
           "shadow": true,
           "gics": "헬스케어",
-          "avg_base": 52.3,
+          "avg_base": 52.5,
           "top3": [
             "REGN",
             "HUM",
-            "LLY"
+            "MCK"
           ],
           "top5_new": null,
           "top5_out": null
@@ -21274,9 +21274,9 @@
       "banks": {
         "price": 56.35,
         "symbol": "KBE",
-        "weather_score": 38.6,
-        "expected_3m_pct": 0.23,
-        "expected_12m_pct": 0.99,
+        "weather_score": 38.5,
+        "expected_3m_pct": 0.16,
+        "expected_12m_pct": 0.67,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -21299,10 +21299,10 @@
           },
           "flow": {
             "symbol": "KBE",
-            "flow_20d_usd_b": -0.563,
-            "flow_ratio_20d_pct": -14.3,
-            "volume_ratio_20d": 1.84,
-            "price_20d_pct": -10.4,
+            "flow_20d_usd_b": -0.64,
+            "flow_ratio_20d_pct": -15.8,
+            "volume_ratio_20d": 1.89,
+            "price_20d_pct": -10.6,
             "direction": "유출"
           },
           "earnings": {
@@ -21312,15 +21312,15 @@
             "beat_ratio_pct": 33.3
           },
           "analyst": {
-            "actions": 29,
-            "up": 2,
-            "down": 0,
-            "pt_raises": 6,
-            "pt_lowers": 20,
-            "target_change_pct": -3.61,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 5,
+            "up": 0,
+            "down": 1,
+            "pt_raises": 1,
+            "pt_lowers": 4,
+            "target_change_pct": -2.6,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21338,7 +21338,7 @@
         "quant": {
           "shadow": true,
           "gics": "금융",
-          "avg_base": 47.9,
+          "avg_base": 47.8,
           "top3": [
             "CBOE",
             "AIZ",
@@ -21351,9 +21351,9 @@
       "financial-services": {
         "price": 55.58,
         "symbol": "XLF",
-        "weather_score": 48.7,
-        "expected_3m_pct": 0.17,
-        "expected_12m_pct": 0.71,
+        "weather_score": 48.6,
+        "expected_3m_pct": 0.11,
+        "expected_12m_pct": 0.46,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -21376,10 +21376,10 @@
           },
           "flow": {
             "symbol": "XLF",
-            "flow_20d_usd_b": -3.043,
-            "flow_ratio_20d_pct": -7.8,
-            "volume_ratio_20d": 0.95,
-            "price_20d_pct": -1.8,
+            "flow_20d_usd_b": -3.628,
+            "flow_ratio_20d_pct": -9.1,
+            "volume_ratio_20d": 0.96,
+            "price_20d_pct": -2.1,
             "direction": "유출"
           },
           "earnings": {
@@ -21389,15 +21389,15 @@
             "beat_ratio_pct": 75.0
           },
           "analyst": {
-            "actions": 44,
-            "up": 1,
-            "down": 1,
-            "pt_raises": 37,
-            "pt_lowers": 6,
-            "target_change_pct": 5.96,
-            "window_start": "2026-10-12",
-            "window_end": "2026-11-11",
-            "window_fallback": true
+            "actions": 8,
+            "up": 0,
+            "down": 0,
+            "pt_raises": 5,
+            "pt_lowers": 1,
+            "target_change_pct": 4.65,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21415,7 +21415,7 @@
         "quant": {
           "shadow": true,
           "gics": "금융",
-          "avg_base": 47.9,
+          "avg_base": 47.8,
           "top3": [
             "CBOE",
             "AIZ",
@@ -21436,9 +21436,9 @@
       "insurance": {
         "price": 144.81,
         "symbol": "IAK",
-        "weather_score": 51.1,
-        "expected_3m_pct": 0.3,
-        "expected_12m_pct": 1.28,
+        "weather_score": 51.0,
+        "expected_3m_pct": 0.24,
+        "expected_12m_pct": 1.02,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -21461,9 +21461,9 @@
           },
           "flow": {
             "symbol": "IAK",
-            "flow_20d_usd_b": -0.134,
-            "flow_ratio_20d_pct": -37.5,
-            "volume_ratio_20d": 1.07,
+            "flow_20d_usd_b": -0.138,
+            "flow_ratio_20d_pct": -38.0,
+            "volume_ratio_20d": 1.08,
             "price_20d_pct": -3.4,
             "direction": "유출"
           },
@@ -21474,15 +21474,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 23,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 14,
-            "pt_lowers": 9,
-            "target_change_pct": 2.88,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 1.62,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21500,7 +21500,7 @@
         "quant": {
           "shadow": true,
           "gics": "금융",
-          "avg_base": 47.9,
+          "avg_base": 47.8,
           "top3": [
             "CBOE",
             "AIZ",
@@ -21513,9 +21513,9 @@
       "software": {
         "price": 106.43,
         "symbol": "IGV",
-        "weather_score": 56.6,
-        "expected_3m_pct": 1.27,
-        "expected_12m_pct": 5.45,
+        "weather_score": 56.5,
+        "expected_3m_pct": 1.2,
+        "expected_12m_pct": 5.15,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21538,11 +21538,11 @@
           },
           "flow": {
             "symbol": "IGV",
-            "flow_20d_usd_b": -0.369,
-            "flow_ratio_20d_pct": -2.5,
-            "volume_ratio_20d": 0.85,
-            "price_20d_pct": 6.6,
-            "direction": "중립"
+            "flow_20d_usd_b": -0.592,
+            "flow_ratio_20d_pct": -4.0,
+            "volume_ratio_20d": 0.86,
+            "price_20d_pct": 5.8,
+            "direction": "유출"
           },
           "earnings": {
             "avg_surprise_pct": 10.02,
@@ -21551,15 +21551,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 60,
-            "up": 3,
+            "actions": 30,
+            "up": 0,
             "down": 0,
-            "pt_raises": 44,
-            "pt_lowers": 2,
-            "target_change_pct": 9.28,
-            "window_start": "2026-10-05",
-            "window_end": "2026-11-04",
-            "window_fallback": true
+            "pt_raises": 1,
+            "pt_lowers": 24,
+            "target_change_pct": -14.83,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21577,10 +21577,10 @@
         "quant": {
           "shadow": true,
           "gics": "정보기술",
-          "avg_base": 51.0,
+          "avg_base": 50.9,
           "top3": [
-            "MU",
             "DELL",
+            "MU",
             "HPE"
           ],
           "top5_new": null,
@@ -21590,9 +21590,9 @@
       "tech-hardware": {
         "price": 165.94,
         "symbol": "XLK",
-        "weather_score": 63.1,
-        "expected_3m_pct": 0.17,
-        "expected_12m_pct": 0.71,
+        "weather_score": 63.0,
+        "expected_3m_pct": 0.11,
+        "expected_12m_pct": 0.48,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -21608,17 +21608,17 @@
           },
           "insider": {
             "buys": 0,
-            "sells": 3,
+            "sells": 1,
             "buy_sell_ratio": 0.0,
-            "net_shares": -111177,
+            "net_shares": -1177,
             "verdict": "순매도"
           },
           "flow": {
             "symbol": "XLK",
-            "flow_20d_usd_b": 5.991,
-            "flow_ratio_20d_pct": 17.1,
-            "volume_ratio_20d": 0.97,
-            "price_20d_pct": 0.4,
+            "flow_20d_usd_b": 5.782,
+            "flow_ratio_20d_pct": 16.0,
+            "volume_ratio_20d": 1.0,
+            "price_20d_pct": -0.0,
             "direction": "유입"
           },
           "earnings": {
@@ -21628,15 +21628,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 27,
-            "up": 1,
-            "down": 3,
-            "pt_raises": 12,
-            "pt_lowers": 10,
-            "target_change_pct": 0.23,
-            "window_start": "2026-10-12",
-            "window_end": "2026-11-11",
-            "window_fallback": true
+            "actions": 2,
+            "up": 0,
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 0,
+            "target_change_pct": 8.19,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21654,10 +21654,10 @@
         "quant": {
           "shadow": true,
           "gics": "정보기술",
-          "avg_base": 51.0,
+          "avg_base": 50.9,
           "top3": [
-            "MU",
             "DELL",
+            "MU",
             "HPE"
           ],
           "top5_new": null,
@@ -21667,9 +21667,9 @@
       "semiconductors": {
         "price": 438.87,
         "symbol": "SMH",
-        "weather_score": 46.0,
-        "expected_3m_pct": 0.65,
-        "expected_12m_pct": 2.77,
+        "weather_score": 45.8,
+        "expected_3m_pct": 0.56,
+        "expected_12m_pct": 2.37,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21692,10 +21692,10 @@
           },
           "flow": {
             "symbol": "SMH",
-            "flow_20d_usd_b": 15.29,
-            "flow_ratio_20d_pct": 20.4,
-            "volume_ratio_20d": 0.87,
-            "price_20d_pct": -5.8,
+            "flow_20d_usd_b": 14.481,
+            "flow_ratio_20d_pct": 18.8,
+            "volume_ratio_20d": 0.89,
+            "price_20d_pct": -6.1,
             "direction": "유입"
           },
           "earnings": {
@@ -21705,15 +21705,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 33,
-            "up": 1,
-            "down": 9,
-            "pt_raises": 4,
-            "pt_lowers": 16,
-            "target_change_pct": -17.75,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "actions": 6,
+            "up": 0,
+            "down": 0,
+            "pt_raises": 0,
+            "pt_lowers": 5,
+            "target_change_pct": -19.48,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21731,10 +21731,10 @@
         "quant": {
           "shadow": true,
           "gics": "정보기술",
-          "avg_base": 51.0,
+          "avg_base": 50.9,
           "top3": [
-            "MU",
             "DELL",
+            "MU",
             "HPE"
           ],
           "top5_new": null,
@@ -21744,9 +21744,9 @@
       "telecom": {
         "price": 44.43,
         "symbol": "IYZ",
-        "weather_score": 58.4,
-        "expected_3m_pct": 0.62,
-        "expected_12m_pct": 2.62,
+        "weather_score": 58.3,
+        "expected_3m_pct": 0.58,
+        "expected_12m_pct": 2.45,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21769,10 +21769,10 @@
           },
           "flow": {
             "symbol": "IYZ",
-            "flow_20d_usd_b": 0.109,
-            "flow_ratio_20d_pct": 15.2,
-            "volume_ratio_20d": 0.77,
-            "price_20d_pct": 12.4,
+            "flow_20d_usd_b": 0.108,
+            "flow_ratio_20d_pct": 14.2,
+            "volume_ratio_20d": 0.82,
+            "price_20d_pct": 12.3,
             "direction": "유입"
           },
           "earnings": {
@@ -21782,15 +21782,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 22,
-            "up": 2,
-            "down": 0,
-            "pt_raises": 2,
-            "pt_lowers": 16,
-            "target_change_pct": -5.1,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 2,
+            "up": 1,
+            "down": 1,
+            "pt_raises": 1,
+            "pt_lowers": 1,
+            "target_change_pct": 3.65,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21808,7 +21808,7 @@
         "quant": {
           "shadow": true,
           "gics": "커뮤니케이션",
-          "avg_base": 54.2,
+          "avg_base": 53.9,
           "top3": [
             "FOX",
             "FOXA",
@@ -21821,9 +21821,9 @@
       "media": {
         "price": 114.73,
         "symbol": "XLC",
-        "weather_score": 59.7,
-        "expected_3m_pct": 0.92,
-        "expected_12m_pct": 3.91,
+        "weather_score": 59.5,
+        "expected_3m_pct": 0.86,
+        "expected_12m_pct": 3.68,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21846,10 +21846,10 @@
           },
           "flow": {
             "symbol": "XLC",
-            "flow_20d_usd_b": -0.067,
-            "flow_ratio_20d_pct": -0.5,
-            "volume_ratio_20d": 0.87,
-            "price_20d_pct": 3.8,
+            "flow_20d_usd_b": -0.166,
+            "flow_ratio_20d_pct": -1.2,
+            "volume_ratio_20d": 0.9,
+            "price_20d_pct": 3.6,
             "direction": "중립"
           },
           "earnings": {
@@ -21859,15 +21859,15 @@
             "beat_ratio_pct": 50.0
           },
           "analyst": {
-            "actions": 93,
-            "up": 0,
-            "down": 3,
-            "pt_raises": 29,
-            "pt_lowers": 43,
-            "target_change_pct": -1.16,
-            "window_start": "2026-10-03",
-            "window_end": "2026-11-02",
-            "window_fallback": true
+            "actions": 3,
+            "up": 1,
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 0,
+            "target_change_pct": 15.38,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21885,7 +21885,7 @@
         "quant": {
           "shadow": true,
           "gics": "커뮤니케이션",
-          "avg_base": 54.2,
+          "avg_base": 53.9,
           "top3": [
             "FOX",
             "FOXA",
@@ -21898,9 +21898,9 @@
       "utilities": {
         "price": 43.1,
         "symbol": "XLU",
-        "weather_score": 54.6,
-        "expected_3m_pct": 0.8,
-        "expected_12m_pct": 3.41,
+        "weather_score": 54.5,
+        "expected_3m_pct": 0.75,
+        "expected_12m_pct": 3.18,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -21923,10 +21923,10 @@
           },
           "flow": {
             "symbol": "XLU",
-            "flow_20d_usd_b": -0.91,
-            "flow_ratio_20d_pct": -5.5,
-            "volume_ratio_20d": 0.7,
-            "price_20d_pct": -1.0,
+            "flow_20d_usd_b": -1.166,
+            "flow_ratio_20d_pct": -6.9,
+            "volume_ratio_20d": 0.72,
+            "price_20d_pct": -1.2,
             "direction": "유출"
           },
           "earnings": {
@@ -21936,15 +21936,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 23,
+            "actions": 3,
             "up": 0,
-            "down": 1,
-            "pt_raises": 4,
-            "pt_lowers": 12,
-            "target_change_pct": -2.79,
-            "window_start": "2026-10-10",
-            "window_end": "2026-11-09",
-            "window_fallback": true
+            "down": 0,
+            "pt_raises": 1,
+            "pt_lowers": 2,
+            "target_change_pct": -0.86,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -21962,10 +21962,10 @@
         "quant": {
           "shadow": true,
           "gics": "유틸리티",
-          "avg_base": 47.5,
+          "avg_base": 47.6,
           "top3": [
-            "VST",
             "NRG",
+            "VST",
             "CEG"
           ],
           "top5_new": null,
@@ -21975,9 +21975,9 @@
       "reits": {
         "price": 44.49,
         "symbol": "XLRE",
-        "weather_score": 48.8,
-        "expected_3m_pct": 0.38,
-        "expected_12m_pct": 1.63,
+        "weather_score": 48.6,
+        "expected_3m_pct": 0.34,
+        "expected_12m_pct": 1.44,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -22000,10 +22000,10 @@
           },
           "flow": {
             "symbol": "XLRE",
-            "flow_20d_usd_b": -0.294,
-            "flow_ratio_20d_pct": -5.4,
-            "volume_ratio_20d": 0.84,
-            "price_20d_pct": 3.1,
+            "flow_20d_usd_b": -0.43,
+            "flow_ratio_20d_pct": -7.7,
+            "volume_ratio_20d": 0.86,
+            "price_20d_pct": 2.7,
             "direction": "유출"
           },
           "earnings": {
@@ -22013,15 +22013,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 12,
-            "up": 2,
+            "actions": 1,
+            "up": 0,
             "down": 0,
             "pt_raises": 1,
-            "pt_lowers": 6,
-            "target_change_pct": -2.41,
-            "window_start": "2026-10-06",
-            "window_end": "2026-11-05",
-            "window_fallback": true
+            "pt_lowers": 0,
+            "target_change_pct": 12.06,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -22039,11 +22039,11 @@
         "quant": {
           "shadow": true,
           "gics": "부동산",
-          "avg_base": 44.9,
+          "avg_base": 45.0,
           "top3": [
             "KIM",
             "DOC",
-            "SPG"
+            "EQIX"
           ],
           "top5_new": null,
           "top5_out": null
@@ -22051,18 +22051,18 @@
         "divergence": {
           "flag": "accumulation",
           "label": "바닥 매집 의심",
-          "strength": 30.2,
+          "strength": 25.5,
           "newsScore": 40.0,
-          "price5dPct": 0.55,
-          "price20dPct": 2.81
+          "price5dPct": 0.11,
+          "price20dPct": 2.36
         }
       },
       "realestate-mgmt": {
         "price": 102.22,
         "symbol": "IYR",
-        "weather_score": 52.4,
-        "expected_3m_pct": 0.59,
-        "expected_12m_pct": 2.51,
+        "weather_score": 52.2,
+        "expected_3m_pct": 0.52,
+        "expected_12m_pct": 2.2,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -22085,11 +22085,11 @@
           },
           "flow": {
             "symbol": "IYR",
-            "flow_20d_usd_b": -0.137,
-            "flow_ratio_20d_pct": -1.8,
-            "volume_ratio_20d": 0.66,
-            "price_20d_pct": 2.6,
-            "direction": "중립"
+            "flow_20d_usd_b": -0.38,
+            "flow_ratio_20d_pct": -4.7,
+            "volume_ratio_20d": 0.69,
+            "price_20d_pct": 2.2,
+            "direction": "유출"
           },
           "earnings": {
             "avg_surprise_pct": 16.01,
@@ -22098,15 +22098,15 @@
             "beat_ratio_pct": 100.0
           },
           "analyst": {
-            "actions": 9,
+            "actions": 1,
             "up": 0,
             "down": 0,
-            "pt_raises": 1,
-            "pt_lowers": 6,
-            "target_change_pct": -6.58,
-            "window_start": "2026-09-28",
-            "window_end": "2026-10-28",
-            "window_fallback": true
+            "pt_raises": 0,
+            "pt_lowers": 0,
+            "target_change_pct": null,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -22124,11 +22124,11 @@
         "quant": {
           "shadow": true,
           "gics": "부동산",
-          "avg_base": 44.9,
+          "avg_base": 45.0,
           "top3": [
             "KIM",
             "DOC",
-            "SPG"
+            "EQIX"
           ],
           "top5_new": null,
           "top5_out": null
@@ -22137,9 +22137,9 @@
       "ai": {
         "price": 74.9,
         "symbol": "IGPT",
-        "weather_score": 54.1,
-        "expected_3m_pct": 0.6,
-        "expected_12m_pct": 2.56,
+        "weather_score": 53.9,
+        "expected_3m_pct": 0.52,
+        "expected_12m_pct": 2.19,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -22162,10 +22162,10 @@
           },
           "flow": {
             "symbol": "IGPT",
-            "flow_20d_usd_b": 0.087,
-            "flow_ratio_20d_pct": 34.8,
-            "volume_ratio_20d": 0.93,
-            "price_20d_pct": -3.2,
+            "flow_20d_usd_b": 0.084,
+            "flow_ratio_20d_pct": 32.9,
+            "volume_ratio_20d": 0.96,
+            "price_20d_pct": -3.5,
             "direction": "유입"
           },
           "earnings": {
@@ -22175,15 +22175,15 @@
             "beat_ratio_pct": 60.0
           },
           "analyst": {
-            "actions": 130,
-            "up": 0,
-            "down": 10,
-            "pt_raises": 65,
-            "pt_lowers": 37,
-            "target_change_pct": -0.25,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
-            "window_fallback": true
+            "actions": 9,
+            "up": 1,
+            "down": 0,
+            "pt_raises": 2,
+            "pt_lowers": 4,
+            "target_change_pct": -11.46,
+            "window_start": "2026-12-01",
+            "window_end": "2026-12-31",
+            "window_fallback": false
           }
         },
         "derivatives": {
@@ -22201,10 +22201,10 @@
         "quant": {
           "shadow": true,
           "gics": "정보기술",
-          "avg_base": 51.0,
+          "avg_base": 50.9,
           "top3": [
-            "MU",
             "DELL",
+            "MU",
             "HPE"
           ],
           "top5_new": null,
@@ -22214,9 +22214,9 @@
       "macro": {
         "price": 731.56,
         "symbol": "SPY",
-        "weather_score": 49.4,
-        "expected_3m_pct": 0.26,
-        "expected_12m_pct": 1.09,
+        "weather_score": 49.3,
+        "expected_3m_pct": 0.2,
+        "expected_12m_pct": 0.84,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -22233,10 +22233,10 @@
           "insider": null,
           "flow": {
             "symbol": "SPY",
-            "flow_20d_usd_b": 97.359,
-            "flow_ratio_20d_pct": 13.8,
-            "volume_ratio_20d": 0.99,
-            "price_20d_pct": -0.7,
+            "flow_20d_usd_b": 87.836,
+            "flow_ratio_20d_pct": 12.0,
+            "volume_ratio_20d": 1.02,
+            "price_20d_pct": -1.0,
             "direction": "유입"
           },
           "earnings": null,
@@ -22258,9 +22258,9 @@
       "crypto": {
         "price": 48655.8,
         "symbol": "BTC-USD",
-        "weather_score": 40.4,
-        "expected_3m_pct": 0.19,
-        "expected_12m_pct": 0.79,
+        "weather_score": 40.2,
+        "expected_3m_pct": 0.2,
+        "expected_12m_pct": 0.83,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -22283,10 +22283,10 @@
           },
           "flow": {
             "symbol": "IBIT",
-            "flow_20d_usd_b": 2.635,
-            "flow_ratio_20d_pct": 5.9,
-            "volume_ratio_20d": 1.72,
-            "price_20d_pct": -19.5,
+            "flow_20d_usd_b": 2.157,
+            "flow_ratio_20d_pct": 4.8,
+            "volume_ratio_20d": 1.74,
+            "price_20d_pct": -20.2,
             "direction": "유입"
           },
           "earnings": {
@@ -22299,11 +22299,11 @@
             "actions": 24,
             "up": 0,
             "down": 1,
-            "pt_raises": 4,
-            "pt_lowers": 14,
-            "target_change_pct": -5.3,
-            "window_start": "2026-10-13",
-            "window_end": "2026-11-12",
+            "pt_raises": 1,
+            "pt_lowers": 16,
+            "target_change_pct": -7.58,
+            "window_start": "2026-10-26",
+            "window_end": "2026-11-25",
             "window_fallback": true
           }
         },
@@ -22313,7 +22313,7 @@
           "gex_regime": "negative",
           "call_wall_dist_pct": 5.34,
           "put_wall_dist_pct": -5.56,
-          "short_level": 3,
+          "short_level": 4,
           "shadow_tilt_pp": -0.5,
           "stale": false,
           "stale_reason": null,
@@ -22331,10 +22331,10 @@
       "korea": {
         "price": 5238.44,
         "symbol": "^KS11",
-        "weather_score": 42.5,
-        "expected_3m_pct": 0.58,
-        "expected_12m_pct": 2.46,
-        "direction": "상향",
+        "weather_score": 42.3,
+        "expected_3m_pct": 0.48,
+        "expected_12m_pct": 2.01,
+        "direction": "보합",
         "smart_money": {
           "options": {
             "symbol": "EWY",
@@ -22350,10 +22350,10 @@
           "insider": null,
           "flow": {
             "symbol": "^KS11",
-            "flow_20d_usd_b": -2.19,
-            "flow_ratio_20d_pct": -9.5,
-            "volume_ratio_20d": 0.84,
-            "price_20d_pct": 0.3,
+            "flow_20d_usd_b": -1.341,
+            "flow_ratio_20d_pct": -5.9,
+            "volume_ratio_20d": 0.83,
+            "price_20d_pct": -2.0,
             "direction": "유출"
           },
           "earnings": null,
@@ -22376,7 +22376,7 @@
     "crash_stale": false,
     "cross": {
       "mnav": {
-        "summary": "BTC $48,965 · MVRV Z -0.04 (12-29) · 150주선 -39.6% 아래 · 480주선 +21.1% 위 · MSTR mNAV 1.01",
+        "summary": "BTC $48,965 · MVRV Z -0.04 (12-29) · 150주선 -39.6% 아래 · 480주선 +21.1% 위 · MSTR mNAV 0.93",
         "mvrv_z": -0.041,
         "mvrv_date": "2026-12-29",
         "btc_price": 48965.03,
@@ -22413,11 +22413,11 @@
             "above": true
           }
         },
-        "mstr_mnav": 1.0072,
-        "mstr_mnav_date": "2026-12-30",
+        "mstr_mnav": 0.9287,
+        "mstr_mnav_date": "2026-12-31",
         "btc_holdings": 855000,
         "adso": 485.166,
-        "fdso": 459.555
+        "fdso": 459.554
       },
       "stock_radar": {
         "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 1 · 300일선 위 12/29(41%)·지지테스트 2 · 150주선 위 19/26(73%)·지지테스트 1 · 300주선 위 21/24(88%)·지지테스트 1 · 평균 RSI 53.4",
@@ -22472,7 +22472,7 @@
         "near_support_total": 5,
         "avg_rsi": 53.4
       },
-      "crash_score": 27,
+      "crash_score": 28,
       "miniapp": {
         "updated_at_kst": "2026-12-30 13:11 KST",
         "semiconductor": {
@@ -22584,9 +22584,9 @@
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2026-12-31",
-        "fetched_at": "2026-12-31T02:14:07+09:00",
+        "fetched_at": "2026-12-31T11:54:17+09:00",
         "symbol_count": 56,
-        "worker_calls": 56,
+        "worker_calls": 0,
         "pcr_iv_excluded": true,
         "stale_sector_count": 0,
         "stale_sectors": [],
@@ -22871,7 +22871,7 @@
             "gex_regime": "negative",
             "call_wall_dist_pct": 5.34,
             "put_wall_dist_pct": -5.56,
-            "short_level": 3,
+            "short_level": 4,
             "shadow_tilt_pp": -0.5,
             "stale": false,
             "stale_reason": null,
@@ -22915,6 +22915,11 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "BWXT",
+            "level": 3,
+            "as_of": "2026-12-15"
+          },
+          {
             "symbol": "CEG",
             "level": 2,
             "as_of": "2026-12-15"
@@ -22925,13 +22930,28 @@
             "as_of": "2026-12-15"
           },
           {
+            "symbol": "DJT",
+            "level": 4,
+            "as_of": "2026-12-15"
+          },
+          {
             "symbol": "DKNG",
+            "level": 4,
+            "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "GFUZ",
             "level": 4,
             "as_of": "2026-12-15"
           },
           {
             "symbol": "GOOGL",
             "level": 1,
+            "as_of": "2026-12-15"
+          },
+          {
+            "symbol": "INTC",
+            "level": 2,
             "as_of": "2026-12-15"
           },
           {
@@ -23005,63 +23025,67 @@
       },
       "quant_investing": {
         "source": "quant-investing",
-        "generated_at": "2026-12-30 12:02 KST",
-        "as_of": "2026-12-29",
-        "fetched_at": "2026-12-31T02:14:07+09:00",
-        "universe": 546,
+        "generated_at": "2026-12-31 08:06 KST",
+        "as_of": "2026-12-30",
+        "fetched_at": "2026-12-31T11:54:17+09:00",
+        "universe": 545,
         "leaders": {
           "quality": {
             "ticker": "APA",
             "name": "APA Corporation",
-            "score": 88.5,
+            "score": 88.4,
             "sector": "에너지",
-            "price": 43.11
+            "price": 42.95
           },
           "momentum": {
             "ticker": "PANW",
             "name": "Palo Alto Networks, Inc.",
-            "score": 98.7,
+            "score": 98.8,
             "sector": "정보기술",
-            "price": 507.71
+            "price": 522.92
           },
           "earnings": {
             "ticker": "NBIS",
             "name": "Nebius Group N.V.",
             "score": 98.6,
             "sector": "커뮤니케이션",
-            "price": 91.11
+            "price": 88.2
           }
         },
         "top5": [
           {
+            "ticker": "COP",
+            "base": 72.6,
+            "lead_score": 72.39
+          },
+          {
             "ticker": "EOG",
-            "base": 73.1,
-            "lead_score": 72.18
+            "base": 72.9,
+            "lead_score": 71.98
           },
           {
             "ticker": "CVX",
-            "base": 70.6,
-            "lead_score": 71.14
+            "base": 70.5,
+            "lead_score": 70.96
           },
           {
             "ticker": "JBL",
-            "base": 67.6,
-            "lead_score": 69.46
+            "base": 68.8,
+            "lead_score": 70.69
           },
           {
             "ticker": "OXY",
-            "base": 68.3,
-            "lead_score": 68.63
-          },
-          {
-            "ticker": "WDC",
-            "base": 66.6,
-            "lead_score": 67.68
+            "base": 67.7,
+            "lead_score": 68.05
           }
         ],
-        "top5_new": [],
-        "top5_out": [],
-        "leader_changed": false,
+        "top5_new": [
+          "COP"
+        ],
+        "top5_out": [
+          "WDC"
+        ],
+        "leader_changed": true,
         "shadow": true,
         "applied_to_score": false
       }
@@ -23069,167 +23093,166 @@
     "divergence": {
       "accumulation": [
         "durables-apparel",
-        "financial-services",
         "reits"
       ],
       "distribution": [],
       "counts": {
-        "accumulation": 3,
+        "accumulation": 2,
         "distribution": 0
       }
     },
     "etf_flows": {
       "XLK": {
-        "flow_20d_usd_b": 5.991,
-        "flow_ratio_20d_pct": 17.1,
-        "volume_ratio_20d": 0.97,
+        "flow_20d_usd_b": 5.782,
+        "flow_ratio_20d_pct": 16.0,
+        "volume_ratio_20d": 1.0,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "XLF": {
-        "flow_20d_usd_b": -3.043,
-        "flow_ratio_20d_pct": -7.8,
-        "volume_ratio_20d": 0.95,
+        "flow_20d_usd_b": -3.628,
+        "flow_ratio_20d_pct": -9.1,
+        "volume_ratio_20d": 0.96,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLE": {
-        "flow_20d_usd_b": -2.299,
-        "flow_ratio_20d_pct": -6.6,
-        "volume_ratio_20d": 0.84,
+        "flow_20d_usd_b": -2.227,
+        "flow_ratio_20d_pct": -6.3,
+        "volume_ratio_20d": 0.85,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLV": {
-        "flow_20d_usd_b": -2.871,
-        "flow_ratio_20d_pct": -8.2,
-        "volume_ratio_20d": 0.94,
+        "flow_20d_usd_b": -3.378,
+        "flow_ratio_20d_pct": -9.5,
+        "volume_ratio_20d": 0.96,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLI": {
-        "flow_20d_usd_b": 0.899,
-        "flow_ratio_20d_pct": 3.6,
-        "volume_ratio_20d": 0.91,
+        "flow_20d_usd_b": 0.847,
+        "flow_ratio_20d_pct": 3.4,
+        "volume_ratio_20d": 0.92,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "ITA": {
-        "flow_20d_usd_b": 0.132,
-        "flow_ratio_20d_pct": 5.5,
-        "volume_ratio_20d": 0.64,
+        "flow_20d_usd_b": 0.14,
+        "flow_ratio_20d_pct": 5.6,
+        "volume_ratio_20d": 0.66,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "SOXX": {
-        "flow_20d_usd_b": 15.171,
-        "flow_ratio_20d_pct": 16.4,
-        "volume_ratio_20d": 1.02,
+        "flow_20d_usd_b": 14.762,
+        "flow_ratio_20d_pct": 15.7,
+        "volume_ratio_20d": 1.03,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "IBIT": {
-        "flow_20d_usd_b": 2.635,
-        "flow_ratio_20d_pct": 5.9,
-        "volume_ratio_20d": 1.72,
+        "flow_20d_usd_b": 2.157,
+        "flow_ratio_20d_pct": 4.8,
+        "volume_ratio_20d": 1.74,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "SMH": {
-        "flow_20d_usd_b": 15.29,
-        "flow_ratio_20d_pct": 20.4,
-        "volume_ratio_20d": 0.87,
+        "flow_20d_usd_b": 14.481,
+        "flow_ratio_20d_pct": 18.8,
+        "volume_ratio_20d": 0.89,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "XLY": {
-        "flow_20d_usd_b": -0.562,
-        "flow_ratio_20d_pct": -3.8,
-        "volume_ratio_20d": 0.78,
+        "flow_20d_usd_b": -0.584,
+        "flow_ratio_20d_pct": -3.9,
+        "volume_ratio_20d": 0.79,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLP": {
-        "flow_20d_usd_b": -3.012,
-        "flow_ratio_20d_pct": -12.6,
-        "volume_ratio_20d": 0.83,
+        "flow_20d_usd_b": -3.435,
+        "flow_ratio_20d_pct": -14.1,
+        "volume_ratio_20d": 0.85,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLB": {
-        "flow_20d_usd_b": -1.308,
-        "flow_ratio_20d_pct": -12.3,
-        "volume_ratio_20d": 0.91,
+        "flow_20d_usd_b": -1.508,
+        "flow_ratio_20d_pct": -13.9,
+        "volume_ratio_20d": 0.93,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLU": {
-        "flow_20d_usd_b": -0.91,
-        "flow_ratio_20d_pct": -5.5,
-        "volume_ratio_20d": 0.7,
+        "flow_20d_usd_b": -1.166,
+        "flow_ratio_20d_pct": -6.9,
+        "volume_ratio_20d": 0.72,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLRE": {
-        "flow_20d_usd_b": -0.294,
-        "flow_ratio_20d_pct": -5.4,
-        "volume_ratio_20d": 0.84,
+        "flow_20d_usd_b": -0.43,
+        "flow_ratio_20d_pct": -7.7,
+        "volume_ratio_20d": 0.86,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XRT": {
-        "flow_20d_usd_b": -0.599,
-        "flow_ratio_20d_pct": -9.1,
-        "volume_ratio_20d": 0.92,
+        "flow_20d_usd_b": -0.775,
+        "flow_ratio_20d_pct": -11.5,
+        "volume_ratio_20d": 0.94,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "IGV": {
-        "flow_20d_usd_b": -0.369,
-        "flow_ratio_20d_pct": -2.5,
-        "volume_ratio_20d": 0.85,
-        "direction": "중립",
+        "flow_20d_usd_b": -0.592,
+        "flow_ratio_20d_pct": -4.0,
+        "volume_ratio_20d": 0.86,
+        "direction": "유출",
         "as_of": "2026-12-30"
       },
       "KBE": {
-        "flow_20d_usd_b": -0.563,
-        "flow_ratio_20d_pct": -14.3,
-        "volume_ratio_20d": 1.84,
+        "flow_20d_usd_b": -0.64,
+        "flow_ratio_20d_pct": -15.8,
+        "volume_ratio_20d": 1.89,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "IYT": {
-        "flow_20d_usd_b": -0.083,
-        "flow_ratio_20d_pct": -9.1,
-        "volume_ratio_20d": 0.65,
+        "flow_20d_usd_b": -0.096,
+        "flow_ratio_20d_pct": -10.3,
+        "volume_ratio_20d": 0.66,
         "direction": "유출",
         "as_of": "2026-12-30"
       },
       "XLC": {
-        "flow_20d_usd_b": -0.067,
-        "flow_ratio_20d_pct": -0.5,
-        "volume_ratio_20d": 0.87,
+        "flow_20d_usd_b": -0.166,
+        "flow_ratio_20d_pct": -1.2,
+        "volume_ratio_20d": 0.9,
         "direction": "중립",
         "as_of": "2026-12-30"
       },
       "SPY": {
-        "flow_20d_usd_b": 97.359,
-        "flow_ratio_20d_pct": 13.8,
-        "volume_ratio_20d": 0.99,
+        "flow_20d_usd_b": 87.836,
+        "flow_ratio_20d_pct": 12.0,
+        "volume_ratio_20d": 1.02,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "QQQ": {
-        "flow_20d_usd_b": 86.872,
-        "flow_ratio_20d_pct": 16.3,
-        "volume_ratio_20d": 0.9,
+        "flow_20d_usd_b": 85.587,
+        "flow_ratio_20d_pct": 15.7,
+        "volume_ratio_20d": 0.92,
         "direction": "유입",
         "as_of": "2026-12-30"
       },
       "IWM": {
-        "flow_20d_usd_b": -5.1,
-        "flow_ratio_20d_pct": -4.4,
-        "volume_ratio_20d": 0.85,
+        "flow_20d_usd_b": -6.49,
+        "flow_ratio_20d_pct": -5.5,
+        "volume_ratio_20d": 0.87,
         "direction": "유출",
         "as_of": "2026-12-30"
       }
