@@ -61,6 +61,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PUBLIC_DATA = ROOT / "public" / "data"
 KST = dt.timezone(dt.timedelta(hours=9))
+try:
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")   # 미국 동부(EST/EDT 반영) — 마감 시각 판정용
+except Exception:  # noqa: BLE001
+    ET = dt.timezone(dt.timedelta(hours=-5))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
@@ -960,6 +965,50 @@ def _compact_smart_money(sm: dict | None) -> dict | None:
     }
 
 
+def us_early_close(d: dt.date) -> bool:
+    """NYSE 조기 폐장일(13:00 ET) — 추수감사절 다음 날(블랙 프라이데이) · 7/3 · 12/24.
+    파생 레이더 snapshot.mjs usCloseHourET 와 같은 규칙(다음 날이 평일이면 그날은 거래일로 본다)."""
+    if d.month == 11:
+        # 11월 넷째 목요일(추수감사절) 다음 날
+        first_wd = dt.date(d.year, 11, 1).weekday()
+        fourth_thu = 1 + ((3 - first_wd + 7) % 7) + 21
+        if d.day == fourth_thu + 1:
+            return True
+    if (d.month == 7 and d.day == 3) or (d.month == 12 and d.day == 24):
+        return (d + dt.timedelta(days=1)).weekday() < 5
+    return False
+
+
+def us_session_complete(asof, now_kst: dt.datetime) -> bool | None:
+    """data_asof(미국 동부 거래일) 일봉이 마감까지 끝났는지.
+
+    True  = 확정 일봉(마감 뒤 세션) — 마감 시각(정규 16:00 ET, 조기 폐장 13:00 ET) + 5분 뒤부터
+    False = 장중 부분봉(진행 중인 세션)
+    None  = 판정 불가(날짜 형식 오류 등)
+    """
+    try:
+        d = dt.date.fromisoformat(str(asof)[:10])
+    except Exception:  # noqa: BLE001
+        return None
+    try:
+        et = now_kst.astimezone(ET)
+    except Exception:  # noqa: BLE001
+        return None
+    if d < et.date():
+        return True
+    if d > et.date():
+        return False
+    # 미 국채 공휴일·주말 — 진행 중인 세션이 없다(휴장일)
+    try:
+        from freshness import is_trading_day
+        if not is_trading_day(d):
+            return True
+    except Exception:  # noqa: BLE001
+        pass
+    close_h = 13 if us_early_close(d) else 16
+    return (et.hour, et.minute) >= (close_h, 5)
+
+
 def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     """data/forecast_history.json — data_asof 별 일일 기준점 스냅샷 1건을 기록·병합한다.
     기존 스냅샷의 필드(recorded_at·base/bull/bear 등)는 보존하고, 교차 지표(cross)와
@@ -988,11 +1037,28 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
     }
     entry = next((e for e in hist if isinstance(e, dict) and e.get("data_asof") == asof), None)
     verb = "병합"
-    if entry is None:
+    is_new = entry is None
+    if is_new:
         entry = {"recorded_at": now.isoformat(timespec="seconds"), "data_asof": asof,
                  "crash_risk": crash_risk, "sectors": {}}
         hist.append(entry)
         verb = "신규"
+    # F4(2027-01-01) — 같은 data_asof 재실행 보호:
+    #   · closed True  : 이번 실행이 마감 뒤 확정 일봉 → 먼저 적힌 장중 부분봉 값을 확정값으로 승격
+    #   · closed False : 이번 실행이 장중 부분봉 → 이미 저장된 장중가·weather·direction·기대수익률을 덮어쓰지 않는다
+    #   · closed None  : 판정 불가 → 보수적으로 기존 스냅샷 값 보존
+    #   단 --force-history (또는 PROPHET_FORCE_HISTORY=1)이면 항상 덮어쓴다.
+    forced = ("--force-history" in sys.argv) or bool(os.environ.get("PROPHET_FORCE_HISTORY"))
+    closed = us_session_complete(asof, now)
+    stored_complete = entry.get("session_complete")
+    update_core = bool(forced or is_new or closed is True)
+    # price·symbol 은 "처음 기록한 짝"을 유지한다(대표 ETF 교체 뒤 다른 심볼 가격과 섞이지 않게).
+    # 단, 장중 부분봉으로 먼저 적힌 기록(또는 마감 여부를 모르는 옛 기록)은 마감 뒤 확정값으로 갈아 준다.
+    upgrade_price = bool(forced or is_new or (closed is True and stored_complete is not True))
+    if is_new:
+        entry["session_complete"] = closed
+    elif closed is True and stored_complete is not True:
+        entry["session_complete"] = True
     if entry.get("crash_risk") is None:
         entry["crash_risk"] = crash_risk
     entry["crash_stale"] = crash_stale
@@ -1008,16 +1074,21 @@ def update_forecast_history(doc: dict, now: dt.datetime) -> str:
         sid = s.get("id")
         cal = (s.get("future") or {}).get("calibrated") or {}
         cur = secs.get(sid) or {}
-        cur.setdefault("price", (s.get("present") or {}).get("price"))
-        # price 를 처음 기록한 그 시점의 대표 심볼(primary)을 함께 고정한다 — price 와 같은 setdefault 규칙이라
+        new_price = (s.get("present") or {}).get("price")
+        # price 를 처음 기록한 그 시점의 대표 심볼(primary)을 함께 고정한다 — price 와 같은 규칙이라
         # 같은 기준일을 다시 써도 짝이 유지된다. 대표 ETF 가 교체된 뒤 승률표가 서로 다른 심볼의 가격을
         # 비교(가짜 수익률)하지 않도록, 두 스냅샷의 symbol 을 비교해 새 ETF 시계열로 리베이스/제외한다.
+        if "price" not in cur:
+            cur["price"] = new_price
+        elif upgrade_price and s.get("primary") and cur.get("symbol") in (None, s.get("primary")):
+            cur["price"] = new_price   # 장중 부분봉 → 마감 확정값 승격(같은 대표 심볼일 때만)
         if s.get("primary"):
             cur.setdefault("symbol", s.get("primary"))
-        cur["weather_score"] = (s.get("weather") or {}).get("score")
-        cur["expected_3m_pct"] = cal.get("expected_3m_pct")
-        cur["expected_12m_pct"] = cal.get("expected_12m_pct")
-        cur["direction"] = cal.get("direction")
+        if update_core or "weather_score" not in cur:
+            cur["weather_score"] = (s.get("weather") or {}).get("score")
+            cur["expected_3m_pct"] = cal.get("expected_3m_pct")
+            cur["expected_12m_pct"] = cal.get("expected_12m_pct")
+            cur["direction"] = cal.get("direction")
         sm_snap = _compact_smart_money(s.get("smart_money"))
         if sm_snap:
             cur["smart_money"] = sm_snap

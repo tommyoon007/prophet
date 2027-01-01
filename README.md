@@ -129,6 +129,7 @@
 | `stock-radar/data/radar.json` | 보유 29종목의 150일·300일·150주·300주선 위/아래·지지 테스트(선 위 0~+3%) 비율, 평균 RSI | `sectors.json` → `macro.cross`(+`cross_summary`), 최상위 `cross_indicators.stock_radar` |
 
 `data/forecast_history.json`(일일 기준점 스냅샷, `data_asof` 별 1건)은 `update_data.py`가 직접 기록·병합하며, 각 항목의 `cross`에 `mnav`·`stock_radar` 요약과 `crash_score`가, 섹터별 `expected_3m_pct`·`expected_12m_pct`·`direction`이 함께 남습니다(기존 `recorded_at`·`base/bull/bear` 키는 보존). `public/data/forecast_history.json` 사본도 같이 갱신됩니다. 각 섹터 스냅샷에는 `price`와 함께 그 가격을 기록한 대표 심볼 `symbol`(섹터 `primary`)이 `price` 와 같은 `setdefault` 규칙으로 고정 저장되어, 대표 ETF 가 교체된 뒤에도 승률표가 서로 다른 심볼의 가격을 비교(가짜 수익률)하지 않고 새 ETF 시계열로 리베이스/제외할 수 있습니다(2026-12-25 추가, 기존 스냅샷에도 `symbol` 백필). 기존 `ai_overlay.json` 우선 적용과 3갈래 그래프 로직은 바뀌지 않았습니다.
+- **장중 부분봉 덮어쓰기 보호(F4, 2027-01-01)**: 같은 `data_asof`를 다시 쓰는 실행이 미국 정규장 마감(16:00 ET, 조기 폐장일 13:00 ET + 5분) 전이면 장중 부분봉으로 보고, 이미 저장된 스냅샷의 `price`·`weather_score`·`expected_3m_pct`·`expected_12m_pct`·`direction` 값을 덮어쓰지 않는다(새 `data_asof` 를 처음 기록할 때만 기록). 마감 뒤 실행은 확정 일봉 추이로 판정해 장중에 먼저 적힌 부분봉 기록을 확정값으로 승격한다(`session_complete: false→true`, `price` 도 같은 대표 심볼이면 확정 종가로 교체; 확정 뒤에는 `price`·`symbol` 짝 고정). 강제로 덮어쓰려면 `--force-history` 또는 환경변수 `PROPHET_FORCE_HISTORY=1`.
 
 ## 🛰️📊 파생 레이더 · 퀀트투자 비중복 교차 (shadow, 2026-12-23)
 
