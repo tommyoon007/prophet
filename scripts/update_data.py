@@ -63,9 +63,10 @@ PUBLIC_DATA = ROOT / "public" / "data"
 KST = dt.timezone(dt.timedelta(hours=9))
 try:
     from zoneinfo import ZoneInfo
-    ET = ZoneInfo("America/New_York")   # 미국 동부(EST/EDT 반영) — 마감 시각 판정용
+    US_ET = ZoneInfo("America/New_York")   # 미국 동부(EST/EDT 반영) — 마감 시각 판정용
+    # 주의: ET 라는 이름은 xml.etree.ElementTree 별칭(import ... as ET)이므로 쓰면 안 된다(RSS 파싱이 깨짐)
 except Exception:  # noqa: BLE001
-    ET = dt.timezone(dt.timedelta(hours=-5))
+    US_ET = dt.timezone(dt.timedelta(hours=-5))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
@@ -991,7 +992,7 @@ def us_session_complete(asof, now_kst: dt.datetime) -> bool | None:
     except Exception:  # noqa: BLE001
         return None
     try:
-        et = now_kst.astimezone(ET)
+        et = now_kst.astimezone(US_ET)
     except Exception:  # noqa: BLE001
         return None
     if d < et.date():
