@@ -23272,11 +23272,11 @@
     "crash_risk": 28,
     "sectors": {
       "energy": {
-        "price": 62.57,
+        "price": 62.74,
         "symbol": "XLE",
-        "weather_score": 46.8,
-        "expected_3m_pct": 0.24,
-        "expected_12m_pct": 1.01,
+        "weather_score": 46.6,
+        "expected_3m_pct": 0.17,
+        "expected_12m_pct": 0.73,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23341,21 +23341,19 @@
           "avg_base": 62.5,
           "top3": [
             "PSX",
-            "VLO",
-            "APA"
+            "APA",
+            "VLO"
           ],
           "top5_new": null,
-          "top5_out": [
-            "OXY"
-          ]
+          "top5_out": null
         }
       },
       "materials": {
-        "price": 48.96,
+        "price": 48.92,
         "symbol": "XLB",
-        "weather_score": 56.4,
-        "expected_3m_pct": 0.42,
-        "expected_12m_pct": 1.77,
+        "weather_score": 56.2,
+        "expected_3m_pct": 0.33,
+        "expected_12m_pct": 1.41,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23428,11 +23426,11 @@
         }
       },
       "capital-goods": {
-        "price": 164.96,
+        "price": 165.39,
         "symbol": "XLI",
-        "weather_score": 55.0,
-        "expected_3m_pct": 0.02,
-        "expected_12m_pct": 0.1,
+        "weather_score": 54.8,
+        "expected_3m_pct": -0.05,
+        "expected_12m_pct": -0.23,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23505,11 +23503,11 @@
         }
       },
       "comm-services": {
-        "price": 164.96,
+        "price": 165.39,
         "symbol": "XLI",
-        "weather_score": 52.2,
-        "expected_3m_pct": -0.22,
-        "expected_12m_pct": -0.91,
+        "weather_score": 52.0,
+        "expected_3m_pct": -0.29,
+        "expected_12m_pct": -1.22,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23582,11 +23580,11 @@
         }
       },
       "transportation": {
-        "price": 78.87,
+        "price": 79.03,
         "symbol": "IYT",
-        "weather_score": 48.9,
-        "expected_3m_pct": 0.04,
-        "expected_12m_pct": 0.18,
+        "weather_score": 48.7,
+        "expected_3m_pct": -0.04,
+        "expected_12m_pct": -0.16,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23659,11 +23657,11 @@
         }
       },
       "autos": {
-        "price": 86.02,
+        "price": 86.22,
         "symbol": "CARZ",
-        "weather_score": 52.1,
-        "expected_3m_pct": -0.18,
-        "expected_12m_pct": -0.74,
+        "weather_score": 51.9,
+        "expected_3m_pct": -0.28,
+        "expected_12m_pct": -1.15,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23736,11 +23734,11 @@
         }
       },
       "durables-apparel": {
-        "price": 116.28,
+        "price": 116.83,
         "symbol": "XLY",
-        "weather_score": 32.5,
-        "expected_3m_pct": -0.29,
-        "expected_12m_pct": -1.23,
+        "weather_score": 32.3,
+        "expected_3m_pct": -0.38,
+        "expected_12m_pct": -1.61,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23813,11 +23811,11 @@
         }
       },
       "consumer-services": {
-        "price": 67.65,
+        "price": 67.89,
         "symbol": "PEJ",
-        "weather_score": 54.3,
-        "expected_3m_pct": 0.45,
-        "expected_12m_pct": 1.92,
+        "weather_score": 54.1,
+        "expected_3m_pct": 0.37,
+        "expected_12m_pct": 1.57,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23890,11 +23888,11 @@
         }
       },
       "disc-retail": {
-        "price": 82.22,
+        "price": 82.68,
         "symbol": "XRT",
-        "weather_score": 47.8,
-        "expected_3m_pct": 0.11,
-        "expected_12m_pct": 0.45,
+        "weather_score": 47.6,
+        "expected_3m_pct": 0.01,
+        "expected_12m_pct": 0.05,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -23967,11 +23965,11 @@
         }
       },
       "staples-retail": {
-        "price": 87.64,
+        "price": 87.88,
         "symbol": "XLP",
-        "weather_score": 47.7,
-        "expected_3m_pct": 0.2,
-        "expected_12m_pct": 0.85,
+        "weather_score": 47.6,
+        "expected_3m_pct": 0.16,
+        "expected_12m_pct": 0.68,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24033,7 +24031,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 50.8,
+          "avg_base": 50.7,
           "top3": [
             "TGT",
             "CLX",
@@ -24044,11 +24042,11 @@
         }
       },
       "food-bev": {
-        "price": 45.1,
+        "price": 45.3,
         "symbol": "PBJ",
         "weather_score": 51.6,
-        "expected_3m_pct": 0.08,
-        "expected_12m_pct": 0.33,
+        "expected_3m_pct": 0.04,
+        "expected_12m_pct": 0.18,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24110,7 +24108,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 50.8,
+          "avg_base": 50.7,
           "top3": [
             "TGT",
             "CLX",
@@ -24121,12 +24119,12 @@
         }
       },
       "household": {
-        "price": 87.64,
+        "price": 87.88,
         "symbol": "XLP",
         "weather_score": 62.2,
-        "expected_3m_pct": 0.52,
-        "expected_12m_pct": 2.18,
-        "direction": "상향",
+        "expected_3m_pct": 0.48,
+        "expected_12m_pct": 2.03,
+        "direction": "보합",
         "smart_money": {
           "options": {
             "symbol": "XLP",
@@ -24187,7 +24185,7 @@
         "quant": {
           "shadow": true,
           "gics": "필수소비재",
-          "avg_base": 50.8,
+          "avg_base": 50.7,
           "top3": [
             "TGT",
             "CLX",
@@ -24198,11 +24196,11 @@
         }
       },
       "health-equip": {
-        "price": 56.63,
+        "price": 56.79,
         "symbol": "IHI",
-        "weather_score": 56.0,
-        "expected_3m_pct": 0.42,
-        "expected_12m_pct": 1.76,
+        "weather_score": 55.9,
+        "expected_3m_pct": 0.37,
+        "expected_12m_pct": 1.55,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24283,12 +24281,12 @@
         }
       },
       "pharma-biotech": {
-        "price": 179.27,
+        "price": 179.66,
         "symbol": "XLV",
-        "weather_score": 56.9,
-        "expected_3m_pct": 0.51,
-        "expected_12m_pct": 2.18,
-        "direction": "상향",
+        "weather_score": 56.8,
+        "expected_3m_pct": 0.47,
+        "expected_12m_pct": 1.98,
+        "direction": "보합",
         "smart_money": {
           "options": {
             "symbol": "XLV",
@@ -24360,11 +24358,11 @@
         }
       },
       "banks": {
-        "price": 55.78,
+        "price": 56.06,
         "symbol": "KBE",
-        "weather_score": 37.8,
-        "expected_3m_pct": -0.13,
-        "expected_12m_pct": -0.56,
+        "weather_score": 37.6,
+        "expected_3m_pct": -0.23,
+        "expected_12m_pct": -0.96,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24437,11 +24435,11 @@
         }
       },
       "financial-services": {
-        "price": 54.85,
+        "price": 54.9,
         "symbol": "XLF",
-        "weather_score": 48.0,
-        "expected_3m_pct": -0.14,
-        "expected_12m_pct": -0.58,
+        "weather_score": 47.8,
+        "expected_3m_pct": -0.23,
+        "expected_12m_pct": -0.96,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24514,11 +24512,11 @@
         }
       },
       "insurance": {
-        "price": 144.05,
+        "price": 144.12,
         "symbol": "IAK",
-        "weather_score": 50.5,
-        "expected_3m_pct": -0.0,
-        "expected_12m_pct": -0.01,
+        "weather_score": 50.3,
+        "expected_3m_pct": -0.08,
+        "expected_12m_pct": -0.33,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24591,11 +24589,11 @@
         }
       },
       "software": {
-        "price": 104.01,
+        "price": 104.72,
         "symbol": "IGV",
-        "weather_score": 55.8,
-        "expected_3m_pct": 0.91,
-        "expected_12m_pct": 3.87,
+        "weather_score": 55.6,
+        "expected_3m_pct": 0.82,
+        "expected_12m_pct": 3.47,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -24668,11 +24666,11 @@
         }
       },
       "tech-hardware": {
-        "price": 162.5,
+        "price": 162.99,
         "symbol": "XLK",
-        "weather_score": 62.4,
-        "expected_3m_pct": -0.1,
-        "expected_12m_pct": -0.42,
+        "weather_score": 62.2,
+        "expected_3m_pct": -0.19,
+        "expected_12m_pct": -0.78,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24753,11 +24751,11 @@
         }
       },
       "semiconductors": {
-        "price": 429.86,
+        "price": 431.04,
         "symbol": "SMH",
-        "weather_score": 45.1,
-        "expected_3m_pct": 0.21,
-        "expected_12m_pct": 0.9,
+        "weather_score": 44.8,
+        "expected_3m_pct": 0.11,
+        "expected_12m_pct": 0.46,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24830,11 +24828,11 @@
         }
       },
       "telecom": {
-        "price": 43.73,
+        "price": 43.88,
         "symbol": "IYZ",
-        "weather_score": 57.9,
-        "expected_3m_pct": 0.4,
-        "expected_12m_pct": 1.71,
+        "weather_score": 57.8,
+        "expected_3m_pct": 0.35,
+        "expected_12m_pct": 1.47,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -24907,11 +24905,11 @@
         }
       },
       "media": {
-        "price": 113.24,
+        "price": 113.92,
         "symbol": "XLC",
-        "weather_score": 59.0,
-        "expected_3m_pct": 0.6,
-        "expected_12m_pct": 2.55,
+        "weather_score": 58.8,
+        "expected_3m_pct": 0.52,
+        "expected_12m_pct": 2.2,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -24984,11 +24982,11 @@
         }
       },
       "utilities": {
-        "price": 42.56,
+        "price": 42.62,
         "symbol": "XLU",
-        "weather_score": 54.2,
-        "expected_3m_pct": 0.62,
-        "expected_12m_pct": 2.63,
+        "weather_score": 54.1,
+        "expected_3m_pct": 0.57,
+        "expected_12m_pct": 2.43,
         "direction": "상향",
         "smart_money": {
           "options": {
@@ -25050,7 +25048,7 @@
         "quant": {
           "shadow": true,
           "gics": "유틸리티",
-          "avg_base": 47.5,
+          "avg_base": 47.4,
           "top3": [
             "VST",
             "NRG",
@@ -25061,11 +25059,11 @@
         }
       },
       "reits": {
-        "price": 43.76,
+        "price": 43.7,
         "symbol": "XLRE",
-        "weather_score": 48.0,
-        "expected_3m_pct": 0.07,
-        "expected_12m_pct": 0.3,
+        "weather_score": 47.8,
+        "expected_3m_pct": -0.02,
+        "expected_12m_pct": -0.07,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25127,7 +25125,7 @@
         "quant": {
           "shadow": true,
           "gics": "부동산",
-          "avg_base": 45.0,
+          "avg_base": 45.1,
           "top3": [
             "KIM",
             "DOC",
@@ -25138,11 +25136,11 @@
         }
       },
       "realestate-mgmt": {
-        "price": 100.61,
+        "price": 100.39,
         "symbol": "IYR",
-        "weather_score": 51.6,
-        "expected_3m_pct": 0.21,
-        "expected_12m_pct": 0.9,
+        "weather_score": 51.4,
+        "expected_3m_pct": 0.12,
+        "expected_12m_pct": 0.48,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25204,7 +25202,7 @@
         "quant": {
           "shadow": true,
           "gics": "부동산",
-          "avg_base": 45.0,
+          "avg_base": 45.1,
           "top3": [
             "KIM",
             "DOC",
@@ -25215,11 +25213,11 @@
         }
       },
       "ai": {
-        "price": 73.72,
+        "price": 73.9,
         "symbol": "IGPT",
-        "weather_score": 53.2,
-        "expected_3m_pct": 0.21,
-        "expected_12m_pct": 0.88,
+        "weather_score": 53.0,
+        "expected_3m_pct": 0.11,
+        "expected_12m_pct": 0.45,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25292,11 +25290,11 @@
         }
       },
       "macro": {
-        "price": 721.0,
+        "price": 723.41,
         "symbol": "SPY",
-        "weather_score": 48.8,
-        "expected_3m_pct": -0.04,
-        "expected_12m_pct": -0.17,
+        "weather_score": 48.7,
+        "expected_3m_pct": -0.11,
+        "expected_12m_pct": -0.47,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25336,11 +25334,11 @@
         }
       },
       "crypto": {
-        "price": 49225.58,
+        "price": 49086.17,
         "symbol": "BTC-USD",
-        "weather_score": 39.3,
-        "expected_3m_pct": -0.29,
-        "expected_12m_pct": -1.23,
+        "weather_score": 39.0,
+        "expected_3m_pct": -0.43,
+        "expected_12m_pct": -1.79,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25411,9 +25409,9 @@
       "korea": {
         "price": 5177.8,
         "symbol": "^KS11",
-        "weather_score": 41.6,
-        "expected_3m_pct": 0.13,
-        "expected_12m_pct": 0.56,
+        "weather_score": 41.3,
+        "expected_3m_pct": 0.03,
+        "expected_12m_pct": 0.11,
         "direction": "보합",
         "smart_money": {
           "options": {
@@ -25500,9 +25498,9 @@
         "fdso": 459.554
       },
       "stock_radar": {
-        "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 2 · 300일선 위 11/29(38%)·지지테스트 1 · 150주선 위 19/26(73%)·지지테스트 2 · 300주선 위 21/24(88%)·지지테스트 1 · 평균 RSI 51.1",
+        "summary": "보유 28종목+관심 1 (총 29종목) · 150일선 위 11/29(38%)·지지테스트 2 · 300일선 위 12/29(41%)·지지테스트 2 · 150주선 위 18/26(69%)·지지테스트 2 · 300주선 위 21/24(88%)·지지테스트 1 · 평균 RSI 49.7",
         "count": 29,
-        "generated_at_kst": "2026-12-31 11:59 KST",
+        "generated_at_kst": "2027-01-01 12:08 KST",
         "lines": {
           "d150": {
             "label": "150일선",
@@ -25513,29 +25511,29 @@
             "near_support_pct": 6.9,
             "broken": 18,
             "broken_pct": 62.1,
-            "avg_dist_pct": -10.48
+            "avg_dist_pct": -10.89
           },
           "d300": {
             "label": "300일선",
             "n": 29,
-            "above": 11,
-            "above_pct": 37.9,
-            "near_support": 1,
-            "near_support_pct": 3.4,
-            "broken": 18,
-            "broken_pct": 62.1,
-            "avg_dist_pct": -10.06
+            "above": 12,
+            "above_pct": 41.4,
+            "near_support": 2,
+            "near_support_pct": 6.9,
+            "broken": 17,
+            "broken_pct": 58.6,
+            "avg_dist_pct": -10.58
           },
           "w150": {
             "label": "150주선",
             "n": 26,
-            "above": 19,
-            "above_pct": 73.1,
+            "above": 18,
+            "above_pct": 69.2,
             "near_support": 2,
             "near_support_pct": 7.7,
-            "broken": 7,
-            "broken_pct": 26.9,
-            "avg_dist_pct": 7.6
+            "broken": 8,
+            "broken_pct": 30.8,
+            "avg_dist_pct": 6.7
           },
           "w300": {
             "label": "300주선",
@@ -25546,28 +25544,28 @@
             "near_support_pct": 4.2,
             "broken": 3,
             "broken_pct": 12.5,
-            "avg_dist_pct": 44.74
+            "avg_dist_pct": 43.5
           }
         },
-        "near_support_total": 6,
-        "avg_rsi": 51.1
+        "near_support_total": 7,
+        "avg_rsi": 49.7
       },
-      "crash_score": 32,
+      "crash_score": 33,
       "miniapp": {
-        "updated_at_kst": "2026-12-31 20:07 KST",
+        "updated_at_kst": "2027-01-01 13:04 KST",
         "semiconductor": {
           "asof": "2026-12-31",
           "signal": "하락",
           "score": -1.0
         },
         "market_briefing": {
-          "asof": "2026-12-31",
+          "asof": "2027-01-01",
           "tone": "부정",
-          "tone_score": -1.82,
-          "mood_vs_flow": "일치"
+          "tone_score": -1.03,
+          "mood_vs_flow": "브리핑 낙관론 vs 실제 지수 약세"
         },
         "moving_average_radar": {
-          "data_date": "2026-12-30",
+          "data_date": "2026-12-31",
           "count": 29,
           "counts_tickers": {
             "d150": {
@@ -25578,17 +25576,17 @@
               "-": 0
             },
             "d300": {
-              "S": 1,
-              "H": 1,
+              "S": 0,
+              "H": 2,
               "B": 17,
               "U": 10,
               "-": 0
             },
             "w150": {
-              "S": 0,
+              "S": 1,
               "H": 2,
               "B": 7,
-              "U": 17,
+              "U": 16,
               "-": 3
             },
             "w300": {
@@ -25671,12 +25669,12 @@
             }
           ]
         },
-        "summary": "반도체 현물 2026-12-31: 하락 (점수 -1.00) · DDR5 하락 (-7.0%·-1회 연속) · DDR4 하락 (-4.1%·-3회 연속) · NAND 데이터 12-21 기준(노후) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(12-31) 심리 '부정' (-1.82) · 지수 평균 -1.18% · VIX +8.2% · 일치 · 매크로 ETF 자금 유입(+87.8B$) | 종목 뉴스 앨범(기준 2026-12-31, 최근 10일): 추적 29종목 · 급증 11종목 · 중복 기사 145건 제거 · 당일 DJT 4건(중립)"
+        "summary": "반도체 현물 2026-12-31: 하락 (점수 -1.00) · DDR5 하락 (-7.0%·-1회 연속) · DDR4 하락 (-4.1%·-3회 연속) · NAND 데이터 12-21 기준(노후) | DDR5 고정 +2.0%(둔화) · DDR4 고정 +1.8%(둔화) · NAND 고정 -8.0%(하락 전환) | 미국장 마감 브리핑(01-01) 심리 '부정' (-1.03) · 지수 평균 -0.91% · VIX +5.2% · 브리핑 낙관론 vs 실제 지수 약세 · 매크로 ETF 자금 유입(+84.9B$) | 종목 뉴스 앨범(기준 2026-12-31, 최근 10일): 추적 29종목 · 급증 11종목 · 중복 기사 145건 제거 · 당일 DJT 4건(중립)"
       },
       "derivatives": {
         "source": "derivatives-radar",
         "as_of_max": "2027-01-01",
-        "fetched_at": "2027-01-01T12:00:13+09:00",
+        "fetched_at": "2027-01-01T14:33:20+09:00",
         "symbol_count": 56,
         "worker_calls": 0,
         "pcr_iv_excluded": true,
@@ -26117,9 +26115,9 @@
       },
       "quant_investing": {
         "source": "quant-investing",
-        "generated_at": "2027-01-01 08:02 KST",
+        "generated_at": "2027-01-01 14:25 KST",
         "as_of": "2026-12-31",
-        "fetched_at": "2027-01-01T12:00:13+09:00",
+        "fetched_at": "2027-01-01T14:33:20+09:00",
         "universe": 546,
         "leaders": {
           "quality": {
@@ -26148,40 +26146,32 @@
           {
             "ticker": "APA",
             "base": 78.8,
-            "lead_score": 77.84
+            "lead_score": 77.81
           },
           {
             "ticker": "FOX",
-            "base": 77.1,
-            "lead_score": 77.82
+            "base": 76.9,
+            "lead_score": 77.72
           },
           {
             "ticker": "FOXA",
-            "base": 72.0,
-            "lead_score": 72.54
+            "base": 72.2,
+            "lead_score": 72.64
           },
           {
             "ticker": "EOG",
-            "base": 72.6,
-            "lead_score": 71.65
+            "base": 72.8,
+            "lead_score": 71.77
           },
           {
             "ticker": "CVX",
             "base": 71.0,
-            "lead_score": 71.49
+            "lead_score": 71.45
           }
         ],
-        "top5_new": [
-          "APA",
-          "FOX",
-          "FOXA"
-        ],
-        "top5_out": [
-          "COP",
-          "JBL",
-          "OXY"
-        ],
-        "leader_changed": true,
+        "top5_new": [],
+        "top5_out": [],
+        "leader_changed": false,
         "shadow": true,
         "applied_to_score": false
       }
@@ -26352,6 +26342,7 @@
         "direction": "유출",
         "as_of": "2026-12-31"
       }
-    }
+    },
+    "session_complete": true
   }
 ]
